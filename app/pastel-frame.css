@@ -333,3 +333,22 @@
 .app-shell.figma-design .brief-card.other-traffic-brief>.brief-banner[data-tip]:hover::after{top:-34px;bottom:auto;left:auto;right:120px;transform:none}
 .brief-modal .modal-actions:has(.missing-assignment-note){flex-wrap:wrap}
 .brief-modal .modal-actions .missing-assignment-note{order:99}
+/* stacked windows replace each other in place: opaque */
+.brief-modal[data-slot=dialog-content],.placement-dialog[data-slot=dialog-content]{background:#fff!important}
+/* staff picker (Figma 18) */
+.brief-modal .staff-picker-list{display:flex;flex-direction:column;gap:8px}
+.brief-modal .staff-choice-card{border:0!important;background:transparent!important;padding:0!important;box-shadow:none!important}
+.brief-modal .member-banner{display:flex;align-items:center;gap:10px;min-height:40px;padding:6px 12px;border-radius:10px;background:var(--p-st-done);border:0!important}
+.brief-modal .member-banner[data-active=false]{background:var(--p-box)}
+.brief-modal .member-banner .member-index{display:none}
+.brief-modal .member-banner-avatar .avatar{width:28px!important;height:28px!important;border:1px solid #fff!important;font-size:12px}
+.brief-modal .member-banner .staff-name-count{flex:1;text-align:right;font-size:14px;color:var(--p-ink);background:none;border:0;padding:0}
+.brief-modal .member-banner .staff-name-count span{color:var(--p-ink)}
+.brief-modal .member-banner .member-active{min-width:100px;height:26px;justify-content:center;background:#fff!important;border:0!important;color:var(--p-ink)!important;font-size:12px;border-radius:999px}
+.brief-modal .member-banner[data-active=false] .member-active{background:var(--p-ev-vacation)!important}
+.brief-modal .member-banner .staff-assign{width:100px;height:26px;background:var(--p-primary)!important;color:#fff!important;border:0!important;border-radius:999px!important;font-size:12px}
+.brief-modal .member-banner>button.expand{width:28px;height:28px;border:0!important;background:transparent!important;color:var(--p-ink)}
+.brief-modal .member-banner>button.expand>svg{display:none}
+.brief-modal .member-banner>button.expand::before{content:'';width:20px;height:20px;background:currentColor;-webkit-mask:url('/pastel-icons/info.svg') center/contain no-repeat;mask:url('/pastel-icons/info.svg') center/contain no-repeat}
+.brief-modal .member-banner>button.expand[aria-expanded=true]{color:var(--p-select-text)}
+.brief-modal:has(.staff-picker-list) .modal-actions{display:none}
