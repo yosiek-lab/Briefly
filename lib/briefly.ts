@@ -756,6 +756,20 @@ export function reassignMember(s:DemoState,id:number,role:string,memberId:string
  return sendInfoNotice(next,id,actor,[briefAccount(b),briefTraffic(b),...Object.values(updated.assignees).filter(id=>id!==memberId).map(memberUser)],'השיבוץ לתפקיד '+role+' השתנה ל'+person.name+'.',{type:'assignment',role,target:memberId});
 }
 
+// Completing a missing approver on an active brief (traffic's "השלמת שיבוץ").
+export function assignApprover(s:DemoState,id:number,role:string,personId:string,actor:UserId='traffic'):DemoState{requirePermission(s,actor,'assign');
+ const b=s.briefs.find(x=>x.id===id);
+ if(!b||!canHandleTraffic(b,actor)||b.stage!=='active'||b.splitIds?.length||!(b.approvers||[]).includes(role)||role==='טראפיק')throw new Error('לא ניתן לשבץ גורם מאשר.');
+ const valid=role==='תקציבאי/ת'?ACCOUNTS.includes(personId as AccountId):s.members.some(m=>m.id===personId&&m.role===role&&userActive(memberUser(m.id)));
+ if(!valid)throw new Error('יש לשבץ גורם מאשר לתפקיד '+role);
+ const previous=b.approverAssignments?.[role];if(previous===personId)return s;
+ const name=(id:string)=>s.members.find(m=>m.id===id)?.name||USERS[id as UserId]?.full||'טרם שובץ';
+ const description=USERS[actor].full+' שיבצה '+name(personId)+' כגורם מאשר ('+role+')'+(previous?' במקום '+name(previous):'')+'.';
+ const next:DemoState={...s,briefs:s.briefs.map(x=>x.id===id?{...x,approverAssignments:{...x.approverAssignments,[role]:personId},history:[...x.history,log(description)]}:x)};
+ const recipient=(role==='תקציבאי/ת'?personId:memberUser(personId)) as UserId;
+ return sendInfoNotice(next,id,actor,[recipient],'שובצת כגורם מאשר ('+role+') בבריף '+displayBriefNumber(b)+' · '+b.title+'.',{type:'assignment',role,target:personId});
+}
+
 export function restoreCompletedBrief(s:DemoState,id:number,actor:UserId=briefAccount(s.briefs.find(b=>b.id===id)!)):DemoState{requirePermission(s,actor,'close');
  const b=s.briefs.find(x=>x.id===id);if(!b||!canManageBrief(b,actor)||b.stage!=='closed')throw new Error('רק התקציבאית יכולה להחזיר בריף מהארכיון.');
  if(b.frozen)throw new Error('יש להסיר את ההקפאה לפני החזרת הבריף מהארכיון.');
