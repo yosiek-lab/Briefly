@@ -251,16 +251,16 @@ export function moveBrief(state:DemoState,from:number,to:number,actor?:UserId):D
 }
 
 function messageId(){return typeof crypto.randomUUID==='function'?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');}
-export function sendTrafficReminder(s:DemoState,id:number,kind:TrafficReminderKind,actor:UserId):DemoState{
+export function sendTrafficReminder(s:DemoState,id:number,kind:TrafficReminderKind,actor:UserId,only?:string):DemoState{
  requireTraffic(s,id,actor);requirePermission(s,actor,'comment');
  if(!isTraffic(actor))throw new Error('רק הטראפיק יכולה לשלוח תזכורת טיפול.');
  const b=s.briefs.find(b=>b.id===id)!;
- const recipients=trafficReminderTargets(s,b,kind).filter(id=>id!==actor);
+ const recipients=trafficReminderTargets(s,b,kind).filter(id=>id!==actor&&(!only||id===only||id===memberUser(only)));
  if(!recipients.length)return s;
  const time=new Date().toISOString(),sender=(USERS[actor]?.name||'הטראפיק').split(' ')[0]+(userRole(actor)==='trafficManager'?' מנהלת הטראפיק':' הטראפיק');
- const text=sender+' מבקשת להזכיר לך שהיא ממתינה לטיפולך '+(kind==='approval'?'באישור הבריף.':'בכתיבת סיכום הביצוע.');
+ const text=sender+' מבקשת להזכיר לך שהיא ממתינה לטיפולך '+(kind==='approval'?'באישור הבריף.':kind==='work'?'בסיום העבודה. מועד ההגשה עבר.':'בכתיבת סיכום הביצוע.');
  const messages:Message[]=recipients.map(recipient=>({id:messageId(),author:actor,recipient,infoRecipients:[recipient],channel:'assistant',workflow:{type:'traffic-reminder',scope:kind,value:kind==='approval'?b.studioReview?.submittedAt:undefined},round:b.round,text,time,resolved:false}));
- return {...s,briefs:s.briefs.map(x=>x.id===id?{...x,messages:[...x.messages,...messages],history:[...x.history,{time,text:sender+' שלחה תזכורת אישית '+(kind==='approval'?'לאישור הבריף':'להשלמת סיכום הביצוע')+' אל '+recipients.map(id=>USERS[id]?.full||id).join(', ')}]}:x)};
+ return {...s,briefs:s.briefs.map(x=>x.id===id?{...x,messages:[...x.messages,...messages],history:[...x.history,{time,text:sender+' שלחה תזכורת אישית '+(kind==='approval'?'לאישור הבריף':kind==='work'?'לסיום העבודה':'להשלמת סיכום הביצוע')+' אל '+recipients.map(id=>USERS[id]?.full||id).join(', ')}]}:x)};
 }
 function ensureTrafficReminderExamples(s:DemoState):DemoState{
  if(s.demoTrafficRemindersSeeded)return s;
