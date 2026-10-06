@@ -636,3 +636,6 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .app-shell.figma-design .statistics-workspace [role=group]:not(.personal-view-tabs) button[aria-pressed=true]{background:#EEEBFD!important;color:#5B4BC4!important;border-color:transparent!important}
 .app-shell.figma-design .statistics-workspace [role=group]:not(.personal-view-tabs){background:#F5F6F9!important;border:0!important;box-shadow:none!important}
 .app-shell.figma-design .statistics-workspace [aria-label="תקופת סטטיסטיקה"]{background:none!important}
+.app-shell.figma-design .team-status{grid-template-columns:300px minmax(0,1fr)}
+.app-shell.figma-design .team-status-list{grid-column:1;padding-inline-start:0;padding-inline-end:6px}
+.app-shell.figma-design .team-member-detail{grid-column:2}
