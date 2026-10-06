@@ -4,7 +4,7 @@ import {createPortal} from 'react-dom';
 import {X} from 'lucide-react';
 import {Dialog,DialogContent,DialogTitle,DialogDescription} from '@/components/ui/dialog';
 import UserAvatar from '@/components/user-avatar';
-import {memberStatus,memberUser,displayBriefNumber,deadlineText,WORK,type Brief,type DemoState} from '@/lib/briefly';
+import {memberStatus,memberUser,displayBriefNumber,deadlineText,WORK,briefTraffic,USERS,type Brief,type DemoState} from '@/lib/briefly';
 import {PLAN_DAYS,memberQueue,dateForPlanDay,planDay,type PlanDay,type MemberPlacement} from '@/lib/work-planning';
 
 type Drag={pointerId:number;x:number;y:number;startX:number;startY:number;left:number;top:number;width:number;height:number;offsetX:number;offsetY:number;active:boolean;original?:MemberPlacement};
@@ -89,7 +89,7 @@ export default function MemberPlacementDialog({data,brief,memberId,value,onClose
   {!placement&&<div className="placement-source-home">{incoming()}</div>}
   <div ref={listRef} className="placement-queue-scroll">{days.map(day=>{
    const rows=queues[day],insertIndex=selectedDay===day?(placement?.beforeId===undefined?rows.length:rows.findIndex(b=>b.id===placement.beforeId)):-1;
-   return <section className="placement-day" key={day} data-placement-day={day}><h3>{day==='בהמשך'?'מתוכנן להמשך':'מתוכנן ל'+day} ({rows.length+(selectedDay===day?1:0)})</h3><div className="placement-day-rows">{rows.map((b,index)=><Fragment key={b.id}>{insertIndex===index&&incoming()}<div data-placement-brief={b.id} className={'placement-queue-row '+(b.frozen?'frozen':memberStatus(b,memberId))}><span className="placement-rank">{index+1+(insertIndex>=0&&insertIndex<=index?1:0)}</span><span className="placement-queue-title">{displayBriefNumber(b)} · {b.client} · {b.title}</span><span className="placement-queue-meta">{b.frozen?'מוקפא':WORK[memberStatus(b,memberId)]} · {deadlineText(b.deadline)}</span></div></Fragment>)}{selectedDay===day&&(insertIndex===rows.length||insertIndex<0)&&incoming()}</div></section>;
+   return <section className="placement-day" key={day} data-placement-day={day}><h3>{day==='בהמשך'?'מתוכנן להמשך':'מתוכנן ל'+day} ({rows.length+(selectedDay===day?1:0)})</h3><div className="placement-day-rows">{rows.map((b,index)=><Fragment key={b.id}>{insertIndex===index&&incoming()}<div data-placement-brief={b.id} className={'placement-queue-row '+(b.frozen?'frozen':memberStatus(b,memberId))+(briefTraffic(b)!==briefTraffic(brief)?' other-traffic':'')} data-tip={briefTraffic(b)!==briefTraffic(brief)?'בריף של '+(USERS[briefTraffic(b)]?.full||''):undefined}><span className="placement-rank">{index+1+(insertIndex>=0&&insertIndex<=index?1:0)}</span><span className="placement-queue-title">{displayBriefNumber(b)} · {b.client} · {b.title}</span><span className="placement-queue-meta">{b.frozen?'מוקפא':WORK[memberStatus(b,memberId)]} · {deadlineText(b.deadline)}</span></div></Fragment>)}{selectedDay===day&&(insertIndex===rows.length||insertIndex<0)&&incoming()}</div></section>;
   })}</div>
   <div className="sr-only" aria-live="polite">{placement?'הבריף שובץ ל'+planDay(placement.date):'יש לבחור מיקום לבריף'}</div>
   {drag?.active&&createPortal(<div className="placement-moving-row placement-drag-overlay" dir="rtl" aria-hidden="true" style={{left:drag.left,top:drag.top,width:drag.width,height:drag.height}}>{content(true)}</div>,document.body)}
