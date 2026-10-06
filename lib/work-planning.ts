@@ -1,14 +1,18 @@
 import {allowed,approveBrief,briefTraffic,canHandleTraffic,compareMemberPriority,confirmBriefPlacement,dateAt,isTraffic,memberUser,requirePermission,userActive,visibleBrief,type Brief,type DemoState,type UserId} from './briefly.ts';
 
-export const PLAN_DAYS=['היום','מחר','מחרתיים','בהמשך'] as const;
-export type PlanDay=typeof PLAN_DAYS[number];
+// Day bar: today + the next four working days (Sunday–Thursday) by weekday name, then 'בהמשך'.
+const WEEKDAYS=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+function workDates():string[]{const out=[dateAt(0).slice(0,10)];for(let i=1;out.length<5&&i<14;i++){const d=dateAt(i);const wd=new Date(d.slice(0,10)+'T12:00:00').getDay();if(wd!==5&&wd!==6)out.push(d.slice(0,10));}return out;}
+const WORK_DATES=workDates();
+export const PLAN_DAYS:string[]=[...WORK_DATES.map((d,i)=>i===0?'היום':WEEKDAYS[new Date(d+'T12:00:00').getDay()]),'בהמשך'];
+export type PlanDay=string;
 export type MemberPlacement={date:string;beforeId?:number};
 export type TeamPlacement=Record<string,MemberPlacement>;
 export function planDay(date:string):PlanDay{
- const today=dateAt().slice(0,10);
- return date<=today?'היום':date===dateAt(1).slice(0,10)?'מחר':date===dateAt(2).slice(0,10)?'מחרתיים':'בהמשך';
+ const d=date.slice(0,10);const i=WORK_DATES.findIndex(w=>d<=w);
+ return i<0?'בהמשך':PLAN_DAYS[i];
 }
-export function dateForPlanDay(day:PlanDay){return dateAt(day==='היום'?0:day==='מחר'?1:day==='מחרתיים'?2:3).slice(0,10);}
+export function dateForPlanDay(day:PlanDay){const i=PLAN_DAYS.indexOf(day);if(i>=0&&i<WORK_DATES.length)return WORK_DATES[i];const last=new Date(WORK_DATES[WORK_DATES.length-1]+'T12:00:00');last.setDate(last.getDate()+1);return last.toISOString().slice(0,10);}
 export function memberPlanDate(b:Brief,memberId:string){return b.memberPlanDates?.[memberId]||b.priorityDate||dateAt().slice(0,10);}
 export function memberPlanDay(b:Brief,memberId:string){return planDay(memberPlanDate(b,memberId));}
 export function plannedMembers(b:Brief){return [...new Set([...Object.values(b.assignees),...Object.entries(b.approverAssignments||{}).filter(([role])=>!['טראפיק','תקציבאי/ת'].includes(role)).map(([,id])=>id)])];}

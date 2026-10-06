@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {seed,newBrief,dateAt,briefTraffic,canActOnBrief,rollOverWorkPlan,normalizeState} from '../lib/briefly.ts';
-import {memberQueue,memberPlanDay,sharedPlanRanks,compareSharedPlan,sharedPlanDay,placeMemberBrief,approveWithMemberPlans} from '../lib/work-planning.ts';
+import {planDay,memberQueue,memberPlanDay,sharedPlanRanks,compareSharedPlan,sharedPlanDay,placeMemberBrief,approveWithMemberPlans} from '../lib/work-planning.ts';
 import {reconcileWorkflowNotifications} from '../lib/notification-policy.ts';
 const today=()=>dateAt().slice(0,10),tomorrow=()=>dateAt(1).slice(0,10);
 function fixture(){
@@ -25,7 +25,7 @@ test('shared planning permits a colleague brief without granting editing or chan
  assert.equal(notices.length,2);assert.ok(notices.every(x=>x.b.id===2));assert.deepEqual(new Set(notices.flatMap(x=>x.m.infoRecipients)),new Set(['art','traffic2']));
  const own=reconcileWorkflowNotifications(s,placeMemberBrief(s,'yaniv',1,{date:tomorrow()},'traffic',true),'traffic');
  assert.ok(!own.briefs.flatMap(b=>b.messages).some(m=>m.channel==='assistant'&&m.infoRecipients?.includes('traffic2')));
- const b=own.briefs.find(b=>b.id===1);assert.equal(memberPlanDay(b,'yaniv'),'מחר');assert.equal(memberPlanDay(b,'daniel'),'היום');assert.equal(sharedPlanDay(b),'היום');
+ const b=own.briefs.find(b=>b.id===1);assert.equal(memberPlanDay(b,'yaniv'),planDay(dateAt(1).slice(0,10)));assert.equal(memberPlanDay(b,'daniel'),'היום');assert.equal(sharedPlanDay(b),'היום');
 });
 test('rollover advances only overdue individual plans and preserves future assignments',()=>{
  const s=fixture(),yesterday=dateAt(-1).slice(0,10);s.briefs[0].memberPlanDates={yaniv:yesterday,daniel:tomorrow()};
@@ -52,7 +52,7 @@ test('shared queues can schedule approver-only briefs without changing execution
  const next=placeMemberBrief(s,'yaniv',3,{date:tomorrow()},'traffic',true);
  const moved=next.briefs.find(b=>b.id===3);
  assert.deepEqual(moved.assignees,s.briefs[2].assignees);
- assert.equal(memberPlanDay(moved,'yaniv'),'מחר');
+ assert.equal(memberPlanDay(moved,'yaniv'),planDay(dateAt(1).slice(0,10)));
  assert.equal(memberPlanDay(moved,'daniel'),'היום');
  assert.throws(()=>placeMemberBrief(s,'itai',3,{date:tomorrow()},'traffic',true));
  const notified=reconcileWorkflowNotifications(s,next,'traffic');

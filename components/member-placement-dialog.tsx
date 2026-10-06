@@ -15,7 +15,7 @@ export default function MemberPlacementDialog({data,brief,memberId,value,onClose
  const dragRef=useRef<Drag|null>(null),placementRef=useRef(placement);
  const listRef=useRef<HTMLDivElement>(null),rowRef=useRef<HTMLDivElement>(null);
  const queues=Object.fromEntries(PLAN_DAYS.map(day=>[day,memberQueue(data,memberId,day).filter(b=>b.id!==brief.id)])) as Record<PlanDay,Brief[]>;
- const days=PLAN_DAYS.filter(day=>day!=='מחרתיים'||queues[day].length||value&&planDay(value.date)===day);
+ const days=PLAN_DAYS;
  const choose=(next:MemberPlacement|undefined)=>{
   placementRef.current=next;
   setPlacement(old=>old?.date===next?.date&&old?.beforeId===next?.beforeId?old:next);
