@@ -672,3 +672,36 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .statistics-workspace .team-compare-person span{display:flex;flex-direction:column}
 .statistics-workspace .team-compare-person strong{font-size:13px;font-weight:400}.statistics-workspace .team-compare-person small{font-size:11px;color:#666E82}
 .statistics-workspace .team-compare tfoot td{background:#EEEBFD;color:#5B4BC4;font-size:12px}
+/* column chart: one column per person (team comparison) */
+.statistics-workspace .metric-columns{display:flex;flex-direction:column;gap:8px;padding-top:6px}
+.statistics-workspace .metric-columns-plot{position:relative;display:flex;align-items:flex-end;gap:10px;height:170px;padding:18px 4px 0;border-bottom:1px solid #E3E5EC}
+.statistics-workspace .metric-column{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.statistics-workspace .metric-column b{font-size:11px;font-weight:400;color:#2A2F3D;white-space:nowrap}
+.statistics-workspace .metric-column i{display:block;width:min(34px,70%);min-height:3px;border-radius:6px 6px 2px 2px}
+.statistics-workspace .metric-columns-avg{position:absolute;inset-inline:0;border-top:1.5px dashed #A593F2;pointer-events:none}
+.statistics-workspace .metric-columns-avg em{position:absolute;top:-17px;inset-inline-start:0;font-style:normal;font-size:10px;color:#5B4BC4;background:#F5F6F9;padding:0 4px;border-radius:4px}
+.statistics-workspace .metric-columns-labels{display:flex;gap:10px;padding:0 4px}
+.statistics-workspace .metric-columns-labels span{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.statistics-workspace .metric-columns-labels strong{font-size:11px;font-weight:400;color:#2A2F3D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.statistics-workspace .metric-columns-labels small{font-size:10px;color:#666E82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.statistics-workspace .metric-columns-labels strong{white-space:normal!important;line-height:1.25;overflow:visible!important}
+.statistics-workspace .metric-columns-labels small{white-space:normal!important;line-height:1.2}
+.statistics-workspace .metric-columns-legend{display:flex;align-items:center;gap:6px;font-size:11px;color:#5B4BC4;margin:2px 0 0}
+.statistics-workspace .metric-columns-legend i{display:inline-block;width:18px;border-top:1.5px dashed #A593F2}
+.statistics-workspace .metric-columns-plot{padding-top:22px}
+.statistics-workspace .metric-columns-plot{display:block!important;height:170px;padding:22px 4px 0!important}
+.statistics-workspace .metric-columns-area{position:relative;height:100%;display:flex;align-items:flex-end;gap:10px}
+.statistics-workspace .metric-column i{position:relative;overflow:visible}
+.statistics-workspace .metric-column b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);padding-bottom:3px}
+.statistics-workspace .metric-columns-avg{z-index:1}
+.statistics-workspace .metric-track{position:relative;overflow:visible!important}
+.statistics-workspace .metric-avg-mark{position:absolute;top:-6px;bottom:-6px;width:0;border-inline-start:1.5px dashed #A593F2;pointer-events:none}
+.statistics-workspace .team-compare-grid .metric-horizontal{gap:10px}
+.statistics-workspace .team-compare-grid .metric-horizontal-row{display:grid!important;grid-template-columns:110px minmax(40px,1fr) 92px!important;align-items:center;gap:10px}
+.statistics-workspace .team-compare-grid .metric-horizontal-row>div{display:flex;flex-direction:column;min-width:0}
+.statistics-workspace .team-compare-grid .metric-horizontal-row strong{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.statistics-workspace .team-compare-grid .metric-horizontal-row small{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.statistics-workspace .team-compare-grid .metric-horizontal-row b{font-size:11px;white-space:nowrap;text-align:left}
+.statistics-workspace .team-compare-grid .metric-horizontal-row>:first-child{grid-column:auto!important}
+.statistics-workspace .team-compare-grid .metric-horizontal-row>div{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:0!important}
+.statistics-workspace .team-compare-grid .metric-horizontal-row>div>small{margin:0!important}
