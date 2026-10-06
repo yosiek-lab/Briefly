@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {seed,newBrief,submitBrief,approveBrief,normalizeRoles,visibleBrief,confirmBriefPlacement} from '../lib/briefly.ts';
+import {seed,newBrief,submitBrief,approveBrief,normalizeRoles,visibleBrief,confirmBriefPlacement,saveBriefRevision,approveBriefRevision} from '../lib/briefly.ts';
+import {relevantAssistantNotice} from '../lib/assistant-notice-rules.ts';
 
 test('a creative director can perform a creative brief: no director approval, art and copy can be informed',()=>{
  let s=seed();
@@ -18,5 +19,16 @@ test('a creative director can perform a creative brief: no director approval, ar
  assert.deepEqual(b.informedAssignments,{'קופירייטרים':copy.id});
  assert.equal(visibleBrief(s,'copy',b),false,'not before the placement is confirmed');
  s=confirmBriefPlacement(s,id,'traffic');
- assert.ok(visibleBrief(s,'copy',s.briefs.find(x=>x.id===id)));
+ let live=s.briefs.find(x=>x.id===id);
+ assert.ok(visibleBrief(s,'copy',live));
+ const notice=live.messages.find(m=>m.kind==='info-notice'&&m.infoRecipients?.includes('copy')&&m.text.startsWith('קיבלת בריף לידיעה'));
+ assert.ok(notice,'the informed copywriter gets an update');
+ assert.ok(relevantAssistantNotice(live,notice,'copy'));
+ // An update to the active brief can change who receives it for information.
+ s=saveBriefRevision(s,{...live,informed:['קופירייטרים','ארט']},true,'account');
+ s=approveBriefRevision(s,id,{...live.assignees,'informed:קופירייטרים':copy.id,'informed:ארט':'dana'},'traffic');
+ live=s.briefs.find(x=>x.id===id);
+ assert.deepEqual(live.informed,['קופירייטרים','ארט']);
+ assert.equal(live.informedAssignments['ארט'],'dana');
+ assert.ok(live.approvedUpdate.changes.some(c=>c.label==='בעלי תפקידים לידיעה'));
 });

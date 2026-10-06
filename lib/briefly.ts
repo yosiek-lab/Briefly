@@ -29,7 +29,7 @@ export type TrafficId = string;
 export type TrafficScope = TrafficId | 'all';
 export interface CompletionRequest {text:string;requestedBy:UserId;requestedAt:string;resubmittedAt?:string;}
 export interface Brief { informed?:string[]; informedAssignments?:Record<string,string>; approvals?:Record<string,ApprovalState>; memberPlanDates?:Record<string,string>; priorityMove?:{id:string;memberId:string}; workflowValues?:Record<string,Record<string,string>>;completionRequest?:CompletionRequest; placementNoticeDismissed?:boolean; customValues?:Record<string,string>; roundApprovals?:RoundApproval[]; trafficId?:TrafficId; trafficOverride?:boolean; briefNumber?:string; priorityDate?:string; accountId?:AccountId; memberSummaries?:MemberCompletion[]; approvers?:string[];approverAssignments?:Record<string,string>; demoKey?:string;studioReview?:StudioReview; approvedUpdate?:{approvedAt:string;changes:{label:string;before:string;after:string}[]}; completion?:Completion; completionHistory?:Completion[]; revision?:BriefRevision; freezeReason?:string; updateSeen?:string[]; id:number; parentId?:number; splitIds?:number[]; client:string; title:string; background:string; task:string; deliverables:string; materials:string; deadline:string; department:Department; roles:string[]; roleTasks:Record<string,string>; assignees:Record<string,string>; roleWork?:Record<string,WorkStatus>; stage:Stage; work:WorkStatus; frozen:boolean; updated:boolean; round:number; request:string; previousSummary:string; feedback:string; priority:number; messages:Message[]; history:History[]; }
-export type BriefContent=Pick<Brief,'briefNumber'|'client'|'title'|'background'|'task'|'deliverables'|'materials'|'deadline'|'department'|'roles'|'roleTasks'|'approvers'|'customValues'>;
+export type BriefContent=Pick<Brief,'briefNumber'|'client'|'title'|'background'|'task'|'deliverables'|'materials'|'deadline'|'department'|'roles'|'roleTasks'|'approvers'|'informed'|'customValues'>;
 export interface BriefRevision {approvalRequired?:boolean;completionRequest?:CompletionRequest;content:BriefContent; status:'draft'|'pending'|'returned'; feedback:string; submittedAt:string; notificationId?:string;}
 export interface Member { workflowValues?:Record<string,Record<string,string>>;id:string; name:string; role:string; active:boolean; reason:string; notes:string; absences:{type:string; from:string; to:string; note:string}[]; }
 export interface DemoState {demoManagerApproversSeeded2?:boolean;demoDailyDistributionVersion?:number;demoTrafficRemindersSeeded?:boolean;demoTrafficBalanceVersion?:number;demoTrafficMessagesCurated?:boolean;workPlanSeparated?:boolean;oversightChatsSeeded?:boolean;oversightExamplesSeeded?:boolean;demoPriorityMixSeeded?:boolean;demoWorkTimesRepaired?:boolean; workloadExamplesSeeded?:boolean; reviewDemoSeeded?:boolean; returnedSeen?:Record<string,string[]>; studioExamplesSeeded?:boolean; creativeExamplesSeeded?:boolean; demoScenario?:DemoScenario; analytics?:AnalyticsStore; organization?:Organization; audit?:AuditEvent[]; dismissedAssistant?:Record<string,string[]>; demoRoundChatSeeded?:boolean; demoAttentionSeeded?:boolean; trafficSeen?:Record<string,string[]>; completedSeen?:Record<string,string[]>; memberOrders?:Record<string,number[]>; statusChatBackfilled?:boolean; deadlineRefresh?:string; demoScheduleSnapshot?:Record<string,{deadline:string;priorityDate?:string;revisionDeadline?:string;manualDeadline?:boolean;manualPriority?:boolean;manualRevision?:boolean}>; demoAbsenceSnapshot?:Record<string,{from:string;to:string;manual?:boolean}>; version:1; briefs:Brief[]; members:Member[]; nextId:number; pendingSeen:string; }
@@ -329,7 +329,7 @@ export function assignInformed(s:DemoState,id:number,role:string,personId:string
  const b=s.briefs.find(x=>x.id===id);
  if(!b||!canHandleTraffic(b,actor)||b.stage!=='active'||b.splitIds?.length||!(b.informed||[]).includes(role)||!s.members.some(m=>m.id===personId&&m.role===role))throw new Error('לא ניתן לשבץ איש צוות לידיעה.');
  const name=s.members.find(m=>m.id===personId)!.name;
- return {...s,briefs:s.briefs.map(x=>x.id===id?{...x,informedAssignments:{...(x.informedAssignments||{}),[role]:personId},history:[...x.history,log(USERS[actor].full+' שיבצה את '+name+' לידיעה')]}:x)};
+ return notifyInformed({...s,briefs:s.briefs.map(x=>x.id===id?{...x,informedAssignments:{...(x.informedAssignments||{}),[role]:personId},history:[...x.history,log(USERS[actor].full+' שיבצה את '+name+' לידיעה')]}:x)},id,actor,[personId]);
 }
 export function approveBrief(state:DemoState,id:number,assignees:Record<string,string>,actor?:UserId):DemoState{
  actor=requireTraffic(state,id,actor);requirePermission(state,actor,'approve');
@@ -359,7 +359,7 @@ export function confirmBriefPlacement(state:DemoState,id:number,actor:UserId):De
   }
  }
  next=sendSystemMessage(next,id,actor,'all',USERS[actor].name.split(' ')[0]+' אישרה את הבריף והעבירה אותו לטיפול הצוותים.');
- return notifyBriefAssignment(next,id,actor);
+ return notifyInformed(notifyBriefAssignment(next,id,actor),id,actor);
 }
 
 export function pendingBriefAssignment(b:Brief,memberId:string):Message|undefined{
@@ -369,6 +369,14 @@ export function pendingBriefAssignment(b:Brief,memberId:string):Message|undefine
 }
 export function memberReviewNeedsApproval(b:Brief,memberId:string):boolean{
  return b.stage==='active'&&!b.splitIds?.length&&!!b.studioReview&&b.studioReview.reviewer===memberId&&b.studioReview.status==='pending';
+}
+// People who receive the brief for information get one update: there is nothing to confirm or perform.
+function notifyInformed(s:DemoState,id:number,actor:UserId,memberIds?:string[]):DemoState{
+ const b=s.briefs.find(b=>b.id===id);if(!b||b.stage!=='active'||b.splitIds?.length)return s;
+ const informed=Object.values(b.informedAssignments||{}),targets=[...new Set(memberIds||informed)].filter(id=>informed.includes(id)&&userActive(memberUser(id)));
+ if(!targets.length)return s;const time=new Date().toISOString();
+ const notices:Message[]=targets.map(memberId=>({id:messageId(),kind:'info-notice',author:actor,recipient:'all',infoRecipients:[memberUser(memberId)],round:b.round,system:true,text:'קיבלת בריף לידיעה מ'+USERS[actor].name.split(' ')[0]+' הטראפיק. אין משימה ואין צורך באישור.',time,resolved:true}));
+ return {...s,briefs:s.briefs.map(x=>x.id===id?{...x,messages:[...x.messages,...notices]}:x)};
 }
 function notifyBriefAssignment(s:DemoState,id:number,actor:UserId,memberIds?:string[]):DemoState{
  const b=s.briefs.find(b=>b.id===id);if(!b||b.stage!=='active'||b.splitIds?.length)return s;
@@ -461,8 +469,8 @@ export function setMemberWorkStatus(state:DemoState,id:number,memberId:string,ne
  return recordMemberStatus(updated,id,memberId,next);
 }
 
-export const CONTENT_LABELS:Record<keyof BriefContent,string>={briefNumber:'מספר הבריף',client:'לקוח',title:'שם הבריף',background:'רקע',task:'המשימה עכשיו',deliverables:'תוצרים נדרשים',materials:'חומרים וקישורים',deadline:'מועד הגשה',department:'סוג הבריף',roles:'תפקידים נדרשים',roleTasks:'הנחיות לצוות',approvers:'גורמים מאשרים',customValues:'שדות נוספים'};
-export function briefContent(b:Brief):BriefContent{const {client,title,background,task,deliverables,materials,deadline,department,roles,roleTasks,approvers=[],customValues={}}=normalizeRoles(b);return {briefNumber:displayBriefNumber(b),client,title,background,task,deliverables,materials,deadline,department,roles,roleTasks,approvers,customValues};}
+export const CONTENT_LABELS:Record<keyof BriefContent,string>={briefNumber:'מספר הבריף',client:'לקוח',title:'שם הבריף',background:'רקע',task:'המשימה עכשיו',deliverables:'תוצרים נדרשים',materials:'חומרים וקישורים',deadline:'מועד הגשה',department:'סוג הבריף',roles:'תפקידים נדרשים',roleTasks:'הנחיות לצוות',approvers:'גורמים מאשרים',informed:'בעלי תפקידים לידיעה',customValues:'שדות נוספים'};
+export function briefContent(b:Brief):BriefContent{const {client,title,background,task,deliverables,materials,deadline,department,roles,roleTasks,approvers=[],informed=[],customValues={}}=normalizeRoles(b);return {briefNumber:displayBriefNumber(b),client,title,background,task,deliverables,materials,deadline,department,roles,roleTasks,approvers,informed,customValues};}
 export function revisionDraft(b:Brief):Brief{return normalizeRoles({...b,...b.revision?.content,feedback:b.revision?.feedback||''});}
 function resolveRevisionNotice(b:Brief):Brief{return {...b,messages:b.messages.map(m=>m.id===b.revision?.notificationId?{...m,resolved:true}:m)};}
 export function saveBriefRevision(s:DemoState,draft:Brief,submit:boolean,actor:UserId=briefAccount(draft)):DemoState{requirePermission(s,actor,'edit');if(submit)requirePermission(s,actor,'submit');
@@ -493,7 +501,7 @@ export function approveBriefRevision(s:DemoState,id:number,assign:Record<string,
  const apply=(old:Brief,content:BriefContent):Brief=>{
    const assignees=Object.fromEntries(content.roles.filter(r=>!!assign[r]).map(r=>[r,assign[r]]));
    const roleWork=Object.fromEntries(content.roles.map(r=>[r,old.assignees[r]===assign[r]&&roleStatus(old,r)!=='done'?roleStatus(old,r):'waiting'])) as Record<string,WorkStatus>;
-   return routeDraft(normalizeRoles({...resolveRevisionNotice(old),...content,memberSummaries:[],approverAssignments:approvalAssignments(s,{...old,...content},assign),assignees,roleWork,work:Object.values(roleWork).some(v=>v==='working')?'working':'waiting',revision:undefined,approvals:undefined,updated:true,updateSeen:[],approvedUpdate:{approvedAt:new Date().toISOString(),changes:contentChanges(old,content)},frozen:false,freezeReason:'',history:[...old.history,log(USERS[actor!].full+' אישרה את העדכון והעבירה את הבריף המעודכן לצוות')]}),old);
+   return routeDraft(normalizeRoles({...resolveRevisionNotice(old),...content,memberSummaries:[],approverAssignments:approvalAssignments(s,{...old,...content},assign),informedAssignments:informedAssignmentsFrom(s,normalizeRoles({...old,...content}),assign),assignees,roleWork,work:Object.values(roleWork).some(v=>v==='working')?'working':'waiting',revision:undefined,approvals:undefined,updated:true,updateSeen:[],approvedUpdate:{approvedAt:new Date().toISOString(),changes:contentChanges(old,content)},frozen:false,freezeReason:'',history:[...old.history,log(USERS[actor!].full+' אישרה את העדכון והעבירה את הבריף המעודכן לצוות')]}),old);
  };
  const ids=[id,...(b.splitIds||[])];
  let next={...s,briefs:s.briefs.map(x=>{
@@ -502,7 +510,7 @@ export function approveBriefRevision(s:DemoState,id:number,assign:Record<string,
    const child=normalizeRoles({...x,...c,department:x.department,title:c.title+' · '+DEPTS[x.department]});
    return apply(x,{...briefContent(child),task:child.roles.map(r=>r+': '+(c.roleTasks[r]||c.task)).join('\n')});
  })};
- for(const bid of ids){const target=next.briefs.find(x=>x.id===bid)!,old=s.briefs.find(x=>x.id===bid)!;next=sendWorkNotice(next,bid,target.assignees['ארט']==='yaniv'&&!target.splitIds?.length?'art':'all','הבריף עודכן באישור הטראפיק. יש לעיין בפרטים המעודכנים לפני המשך העבודה.',actor);next=notifyBriefAssignment(next,bid,actor,[...new Set(Object.values(target.assignees))].filter(memberId=>!Object.values(old.assignees).includes(memberId)));}
+ for(const bid of ids){const target=next.briefs.find(x=>x.id===bid)!,old=s.briefs.find(x=>x.id===bid)!;next=sendWorkNotice(next,bid,target.assignees['ארט']==='yaniv'&&!target.splitIds?.length?'art':'all','הבריף עודכן באישור הטראפיק. יש לעיין בפרטים המעודכנים לפני המשך העבודה.',actor);next=notifyBriefAssignment(next,bid,actor,[...new Set(Object.values(target.assignees))].filter(memberId=>!Object.values(old.assignees).includes(memberId)));next=notifyInformed(next,bid,actor,Object.values(target.informedAssignments||{}).filter(memberId=>!Object.values(old.informedAssignments||{}).includes(memberId)));}
  return next;
 }
 export function returnBriefRevision(s:DemoState,id:number,note:string,actor?:UserId):DemoState{
@@ -648,7 +656,7 @@ export function closeBrief(s:DemoState,id:number,actor:UserId=briefAccount(s.bri
 export function contentChanges(b:Brief,c:BriefContent){
  const old=briefContent(b);
  const display=(key:keyof BriefContent,v:BriefContent[keyof BriefContent])=>key==='customValues'?customFieldText(v as Record<string,string>):key==='deadline'?deadlineText(String(v)):key==='department'?DEPTS[v as Department]:Array.isArray(v)?v.join(' · '):typeof v==='object'?Object.entries(v).map(([r,t])=>r+': '+t).join('\n'):String(v||'לא הוזן');
- return (Object.keys(CONTENT_LABELS) as (keyof BriefContent)[]).filter(k=>JSON.stringify(old[k])!==JSON.stringify(c[k])).map(k=>({label:CONTENT_LABELS[k],before:display(k,old[k]),after:display(k,c[k])}));
+ return (Object.keys(CONTENT_LABELS) as (keyof BriefContent)[]).filter(k=>JSON.stringify(k==='informed'?old[k]||[]:old[k])!==JSON.stringify(k==='informed'?c[k]||[]:c[k])).map(k=>({label:CONTENT_LABELS[k],before:display(k,old[k]),after:display(k,c[k])}));
 }
 export function acknowledgeUpdate(s:DemoState,id:number,memberId:string):DemoState{
  const b=s.briefs.find(x=>x.id===id);if(!b||!b.updated||b.updateSeen?.includes(memberId)||!Object.values(b.assignees).includes(memberId))return s;

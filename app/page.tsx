@@ -884,11 +884,11 @@ function RevisionNotice({brief:b,user}:{brief:Brief;user:UserId}){
  return <section className="revision-info"><strong>{b.revision.status==='returned'?'העדכון הוחזר להשלמות':b.revision.status==='draft'?'קיימת טיוטת עדכון':'עדכון ממתין לאישור הטראפיק'}</strong><p>בעמוד זה מוצגת הגרסה המאושרת. השינויים יועברו לצוותים רק לאחר אישור.</p>{b.revision.feedback&&<p className="feedback">{b.revision.feedback}</p>}</section>;
 }
 function RevisionReview({brief:b,data,onClose,onAction}:{brief:Brief;data:DemoState;onClose:()=>void;onAction:(action:'approve'|'return'|'freeze',assign:Record<string,string>,note:string)=>void}){
- const [assign,setAssign]=useState<Record<string,string>>({...b.assignees,...Object.fromEntries(Object.entries(b.approverAssignments||{}).map(([r,id])=>['approval:'+r,id])),...(b.approvers?.includes('טראפיק')?{'approval:טראפיק':briefTraffic(b)}:{})}),[picker,setPicker]=useState<string|null>(null),[mode,setMode]=useState<'review'|'return'|'freeze'>('review'),[note,setNote]=useState('');
+ const [assign,setAssign]=useState<Record<string,string>>({...b.assignees,...Object.fromEntries(Object.entries(b.approverAssignments||{}).map(([r,id])=>['approval:'+r,id])),...Object.fromEntries(Object.entries(b.informedAssignments||{}).map(([r,id])=>['informed:'+r,id])),...(b.approvers?.includes('טראפיק')?{'approval:טראפיק':briefTraffic(b)}:{})}),[picker,setPicker]=useState<string|null>(null),[mode,setMode]=useState<'review'|'return'|'freeze'>('review'),[note,setNote]=useState('');
  if(!b.revision)return null;const proposed=revisionDraft(b),old=briefContent(b),fresh=briefContent(proposed);
  const changed=(Object.keys(CONTENT_LABELS) as (keyof typeof old)[]).filter(k=>JSON.stringify(old[k])!==JSON.stringify(fresh[k]));
- const display=(key:keyof typeof old,value:typeof old[keyof typeof old])=>key==='customValues'?customFieldText(value as Record<string,string>):key==='deadline'?deadlineText(String(value)):key==='department'?DEPTS[value as Department]:key==='roles'||key==='approvers'?(value as string[]).filter(r=>r!=='תקציבאי/ת').map(personRole).join(' · '):Array.isArray(value)?value.join(' · '):typeof value==='object'?Object.entries(value).map(([r,v])=>personRole(r)+': '+v).join('\n'):String(value||'לא הוזן');
- const tabs=assignTabsFor(proposed,false);
+ const display=(key:keyof typeof old,value:typeof old[keyof typeof old])=>key==='customValues'?customFieldText(value as Record<string,string>):key==='deadline'?deadlineText(String(value)):key==='department'?DEPTS[value as Department]:key==='roles'||key==='approvers'||key==='informed'?(value as string[]).filter(r=>r!=='תקציבאי/ת').map(personRole).join(' · '):Array.isArray(value)?value.join(' · '):typeof value==='object'?Object.entries(value).map(([r,v])=>personRole(r)+': '+v).join('\n'):String(value||'לא הוזן');
+ const tabs=assignTabsFor(proposed);
  const current=(t:AssignTab)=>t.approval?assign['approval:'+t.role]:t.informed?assign['informed:'+t.role]:assign[t.role];
  const missing=tabs.some(t=>!current(t));
  const pending=b.revision.status==='pending';
@@ -913,7 +913,7 @@ function RevisionReview({brief:b,data,onClose,onAction}:{brief:Brief;data:DemoSt
    </>}
   </div>
  </ModalBox>
- {picker&&<AssignPicker tab={tabs.find(t=>t.key===picker)!} data={data} brief={proposed} onClose={()=>setPicker(null)} onPick={(t,id)=>{setPicker(null);setAssign(x=>({...x,[t.approval?'approval:'+t.role:t.role]:id}));}}/>}
+ {picker&&<AssignPicker tab={tabs.find(t=>t.key===picker)!} data={data} brief={proposed} onClose={()=>setPicker(null)} onPick={(t,id)=>{setPicker(null);setAssign(x=>({...x,[t.approval?'approval:'+t.role:t.informed?'informed:'+t.role:t.role]:id}));}}/>}
  </>;
 }
 function RoundHistoryTabs({brief:b}:{brief:Brief}){
