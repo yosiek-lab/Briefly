@@ -548,3 +548,6 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .field-counter{align-self:flex-end;font-size:11px;color:var(--p-text-2);margin-top:2px}
 .brief-modal .modal-header .modal-subtitle{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(min-width:1101px){.app-shell.figma-design.traffic-v2 .brief-card .brief-banner .brief-badges>.pill.brief-deadline,.app-shell.figma-design .brief-card .brief-banner .brief-badges>.pill.brief-deadline{width:158px!important;min-width:158px!important;max-width:158px!important}}
+.brief-modal .reminder-recipient{display:flex;align-items:center;gap:10px}
+.brief-modal .reminder-recipient .avatar{width:28px!important;height:28px!important}
+.brief-modal .reminder-recipient small{margin-inline-start:auto;font-size:12px;color:var(--p-text-2)}

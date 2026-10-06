@@ -251,16 +251,17 @@ export function moveBrief(state:DemoState,from:number,to:number,actor?:UserId):D
 }
 
 function messageId(){return typeof crypto.randomUUID==='function'?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');}
-export function sendTrafficReminder(s:DemoState,id:number,kind:TrafficReminderKind,actor:UserId,only?:string):DemoState{
+export function trafficReminderText(kind:TrafficReminderKind,actor:UserId):string{const sender=(USERS[actor]?.name||'הטראפיק').split(' ')[0]+(userRole(actor)==='trafficManager'?' מנהלת הטראפיק':' הטראפיק');return sender+' מבקשת להזכיר לך שהיא ממתינה לטיפולך '+(kind==='approval'?'באישור הבריף.':kind==='work'?'בסיום העבודה. מועד ההגשה עבר.':kind==='start'?'בהתחלת העבודה. מועד ההגשה מתקרב.':kind==='soon'?'בסיום העבודה. מועד ההגשה מתקרב.':kind==='receipt'?'באישור קבלת הבריף.':'בכתיבת סיכום הביצוע.');}
+export function sendTrafficReminder(s:DemoState,id:number,kind:TrafficReminderKind,actor:UserId,only?:string,customText?:string):DemoState{
  requireTraffic(s,id,actor);requirePermission(s,actor,'comment');
  if(!isTraffic(actor))throw new Error('רק הטראפיק יכולה לשלוח תזכורת טיפול.');
  const b=s.briefs.find(b=>b.id===id)!;
  const recipients=trafficReminderTargets(s,b,kind).filter(id=>id!==actor&&(!only||id===only||id===memberUser(only)));
  if(!recipients.length)return s;
  const time=new Date().toISOString(),sender=(USERS[actor]?.name||'הטראפיק').split(' ')[0]+(userRole(actor)==='trafficManager'?' מנהלת הטראפיק':' הטראפיק');
- const text=sender+' מבקשת להזכיר לך שהיא ממתינה לטיפולך '+(kind==='approval'?'באישור הבריף.':kind==='work'?'בסיום העבודה. מועד ההגשה עבר.':'בכתיבת סיכום הביצוע.');
+ const text=customText?.trim()||trafficReminderText(kind,actor);
  const messages:Message[]=recipients.map(recipient=>({id:messageId(),author:actor,recipient,infoRecipients:[recipient],channel:'assistant',workflow:{type:'traffic-reminder',scope:kind,value:kind==='approval'?b.studioReview?.submittedAt:undefined},round:b.round,text,time,resolved:false}));
- return {...s,briefs:s.briefs.map(x=>x.id===id?{...x,messages:[...x.messages,...messages],history:[...x.history,{time,text:sender+' שלחה תזכורת אישית '+(kind==='approval'?'לאישור הבריף':kind==='work'?'לסיום העבודה':'להשלמת סיכום הביצוע')+' אל '+recipients.map(id=>USERS[id]?.full||id).join(', ')}]}:x)};
+ return {...s,briefs:s.briefs.map(x=>x.id===id?{...x,messages:[...x.messages,...messages],history:[...x.history,{time,text:sender+' שלחה תזכורת אישית '+(kind==='approval'?'לאישור הבריף':kind==='work'||kind==='soon'?'לסיום העבודה':kind==='start'?'להתחלת העבודה':kind==='receipt'?'לאישור קבלת הבריף':'להשלמת סיכום הביצוע')+' אל '+recipients.map(id=>USERS[id]?.full||id).join(', ')}]}:x)};
 }
 function ensureTrafficReminderExamples(s:DemoState):DemoState{
  if(s.demoTrafficRemindersSeeded)return s;
