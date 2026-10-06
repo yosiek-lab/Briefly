@@ -90,7 +90,8 @@ export default function PlanningBody({data,days,mode,today,month,events,rangeLab
 
  const pickedLabel=picked.length?`${picked.length} נבחרו`:'כולם';
  const toggle=(t:string)=>setPicked(p=>p.includes(t)?p.filter(x=>x!==t):[...p,t]);
- const chip=(token:string,label:string,logo?:string)=><button type="button" key={token} className="planning-chip" aria-pressed={picked.includes(token)} onClick={()=>toggle(token)}>{logo!==undefined&&<span className="planning-chip-logo" aria-hidden="true">{logo?<img src={'/client-logos/'+logo} alt=""/>:<span>{label.slice(0,2)}</span>}</span>}{label}</button>;
+ const chip=(token:string,label:string,logo?:string)=><label key={token} className="planning-option"><input type="checkbox" checked={picked.includes(token)} onChange={()=>toggle(token)}/>{logo!==undefined&&<span className="planning-chip-logo" aria-hidden="true">{logo?<img src={'/client-logos/'+logo} alt=""/>:<span>{label.slice(0,2)}</span>}</span>}<span>{label}</span></label>;
+ const byName=(list:[string,string][])=>[...list].sort((a,b)=>a[1].localeCompare(b[1],'he'));
  const tabs:[typeof peopleTab,string][]=[['all','כולם'],['creative','קריאייטיב'],['studio','סטודיו'],['account','ניהול לקוח'],['clients','לקוחות']];
  const rows=(date:Date)=>{
   const list=byDay(date);const ev=show==='all'||show==='events'?events.filter(e=>dayKey(e.date)===dayKey(date)&&eventOk(e)):[];const av=show==='all'||show==='availability'?absencesOn(date):[];
@@ -108,10 +109,10 @@ export default function PlanningBody({data,days,mode,today,month,events,rangeLab
     <PillSelect label="סוג הבריף" value={type} options={[{value:'all',label:'הכול'},{value:'creative',label:'קריאייטיב'},{value:'studio',label:'סטודיו'}]} onChange={v=>setType(v as typeof type)}/>
     <PillPopover className="planning-people" label="סינון לפי אנשי צוות ולקוחות" text={`אנשי צוות ולקוחות: ${pickedLabel}`} sizes={['אנשי צוות ולקוחות: כולם','אנשי צוות ולקוחות: 99 נבחרו']}>{()=><div className="planning-people-menu">
      <nav className="planning-people-tabs" aria-label="קבוצה">{tabs.map(([v,l])=><button type="button" key={v} aria-pressed={peopleTab===v} onClick={()=>setPeopleTab(v)}>{l}</button>)}</nav>
-     <div className="planning-chips">{peopleTab==='clients'?clients.map(c=>chip('c:'+c,c,CLIENT_LOGOS[c]||'')):<>
-      {(peopleTab==='all'||peopleTab==='creative')&&creativePeople.map(m=>chip('m:'+m.id,m.name))}
-      {(peopleTab==='all'||peopleTab==='studio')&&studioPeople.map(m=>chip('m:'+m.id,m.name))}
-      {(peopleTab==='all'||peopleTab==='account')&&data.accounts.map(a=>chip('a:'+a.id,a.name))}</>}</div>
+     <div className="planning-options">{peopleTab==='clients'?clients.map(c=>chip('c:'+c,c,CLIENT_LOGOS[c]||'')):byName([
+      ...(peopleTab==='all'||peopleTab==='creative'?creativePeople.map(m=>['m:'+m.id,m.name] as [string,string]):[]),
+      ...(peopleTab==='all'||peopleTab==='studio'?studioPeople.map(m=>['m:'+m.id,m.name] as [string,string]):[]),
+      ...(peopleTab==='all'||peopleTab==='account'?data.accounts.map(a=>['a:'+a.id,a.name] as [string,string]):[])]).map(([t,l])=>chip(t,l))}</div>
      <div className="planning-people-foot"><span>{picked.length?`${picked.length} נבחרו`:'מוצגים כל אנשי הצוות והלקוחות'}</span>{picked.length>0&&<button type="button" onClick={()=>setPicked([])}>ניקוי הבחירה</button>}</div>
     </div>}</PillPopover>
    </div>

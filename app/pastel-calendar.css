@@ -42,7 +42,7 @@
 .app-shell.figma-design .planning-mine{display:grid;grid-template-columns:1fr 1fr;gap:2px;height:40px;padding:3px;border:1px solid #D5DFE4;border-radius:999px;background:#fff;box-sizing:border-box}
 .app-shell.figma-design .planning-mine button{height:32px;padding:0 16px;border:0;border-radius:999px;background:none;font:inherit;font-size:12px;color:#2A2F3D;white-space:nowrap;cursor:pointer}
 .app-shell.figma-design .planning-mine button[aria-pressed=true]{background:#EEEBFD;color:#5B4BC4}
-.planning-people .pill-select-menu{inset-inline-start:auto;inset-inline-end:0;width:440px;padding:14px 16px}
+.planning-people .pill-select-menu{inset-inline-start:auto;inset-inline-end:0;width:640px;padding:14px 16px}
 .planning-people-tabs{display:flex;gap:20px;border-bottom:1px solid #D5DCDF;margin-bottom:12px}
 .planning-people-tabs button{position:relative;padding:4px 0 10px;border:0;background:none;font:inherit;font-size:13px;color:#666E82;cursor:pointer}
 .planning-people-tabs button[aria-pressed=true]{color:#2A2F3D}
@@ -110,3 +110,13 @@
 .app-shell.figma-design .planning-insight p{margin:5px 0 0;font-size:13.5px;line-height:20px}
 .app-shell.figma-design .planning-locate{margin-top:6px;padding:0;border:0;background:none;font:inherit;font-size:12px;color:#5B4BC4;text-decoration:underline;cursor:pointer}
 @media(max-width:740px){.app-shell.figma-design .pastel-calendar>.calendar-toolbar{flex-wrap:wrap!important;gap:10px!important}.app-shell.figma-design .pastel-calendar .calendar-legend{margin-inline-start:0!important;flex-wrap:wrap}.app-shell.figma-design .pastel-calendar .pc-grid.week{grid-template-columns:minmax(0,1fr)}.app-shell.figma-design .planning-filters{flex-wrap:wrap}.app-shell.figma-design .planning-selects{margin-inline-start:0;flex-wrap:wrap}}
+
+/* people and clients: an alphabetical name list in four columns */
+.planning-options{columns:4;column-gap:16px;max-height:300px;overflow-y:auto}
+.planning-option{display:flex;align-items:center;gap:8px;break-inside:avoid;padding:5px 2px;font-size:12px;line-height:17px;color:#2A2F3D;cursor:pointer;white-space:nowrap}
+.planning-option>span:last-child{overflow:hidden;text-overflow:ellipsis}
+.planning-option input{appearance:none;flex:none;width:14px;height:14px;margin:0;border:1px solid #B9C4CB;border-radius:3px;background:#fff;display:grid;place-items:center;cursor:pointer}
+.planning-option input:checked{background:#8B7CF6;border-color:#8B7CF6}
+.planning-option input:checked::after{content:'';width:7px;height:4px;margin-top:-2px;border:solid #fff;border-width:0 0 1.6px 1.6px;transform:rotate(-45deg)}
+.planning-option:hover{color:#5B4BC4}
+.planning-option .planning-chip-logo{margin:0}
