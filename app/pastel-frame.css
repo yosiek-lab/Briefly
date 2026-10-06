@@ -390,3 +390,4 @@
 .brief-modal .assign-text strong{font-weight:500}
 .brief-modal .assign-text em{font-style:normal;color:var(--p-text-2);font-size:12px}
 .brief-modal .assign-text p{margin:0}
+.modal-actions:empty,.admin-modal-actions:empty{display:none!important}
