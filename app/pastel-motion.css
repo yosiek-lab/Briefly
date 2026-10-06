@@ -1,0 +1,69 @@
+/* Briefly · Pastel motion. One easing for the whole system; three durations. */
+:root{
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --ease-in-out:cubic-bezier(.65,0,.35,1);
+  --dur-fast:160ms;   /* hover, press */
+  --dur-base:260ms;   /* row open, new message */
+  --dur-slow:320ms;   /* group unfold, page */
+  interpolate-size:allow-keywords;
+}
+@media (prefers-reduced-motion:reduce){
+  :root{--dur-fast:1ms;--dur-base:1ms;--dur-slow:1ms}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}
+
+/* ---------- buttons: hover tint, press shrink, no shadows ---------- */
+.figma-design :is(button,.btn,.pill,[role=tab]){
+  transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out),opacity var(--dur-fast) var(--ease-out)}
+.figma-design :is(.btn,.v2-filter-trigger,.v2-nav-icons>button,.design-top-tabs>button,.inbox-message-actions button,.brief-banner>button.expand):active:not(:disabled){transform:scale(.96)}
+.figma-design .v2-nav-icons>button:not(.selected):hover{background:#fff!important}
+
+/* secondary buttons: lilac fill spreading from the pointer */
+.figma-design .motion-fill,.figma-design .v2-filter-trigger{position:relative;overflow:hidden;isolation:isolate}
+.figma-design :is(.motion-fill,.v2-filter-trigger)::before{content:'';position:absolute;z-index:-1;left:var(--fill-x,50%);top:var(--fill-y,50%);width:12px;height:12px;border-radius:50%;
+  background:var(--p-select-soft);transform:translate(-50%,-50%) scale(0);transition:transform var(--dur-slow) var(--ease-out);pointer-events:none}
+.figma-design :is(.motion-fill,.v2-filter-trigger):hover::before{transform:translate(-50%,-50%) scale(32)}
+
+/* stable width: all labels share one grid cell, so the button is always as wide as its longest label */
+.stable-label{display:inline-grid;place-items:center}
+.stable-label>span{grid-area:1/1;opacity:0;transition:opacity var(--dur-fast) var(--ease-out)}
+.stable-label>span[data-on=true]{opacity:1}
+
+/* ---------- status colors change gradually ---------- */
+.figma-design .brief-banner,.figma-design .brief-card,.figma-design .attention-card,.figma-design .assistant-reminder{transition:background-color .45s var(--ease-in-out)}
+
+/* ---------- line tabs: underline fades in ---------- */
+.figma-design [role=tablist][data-variant=line]>[role=tab]::after{transition:opacity var(--dur-base) var(--ease-out)}
+
+/* ---------- new notifications open as a row and push the others down ---------- */
+.motion-ready .figma-design :is(.inbox-scroll>.attention-card,.assistant-scroll>.assistant-reminder){
+  transition:height var(--dur-base) var(--ease-out),opacity var(--dur-base) var(--ease-out),transform var(--dur-base) var(--ease-out),background-color 1.4s var(--ease-out)}
+@starting-style{
+  .motion-ready .figma-design :is(.inbox-scroll>.attention-card,.assistant-scroll>.assistant-reminder){height:0;opacity:0;transform:translateY(-6px);overflow:hidden;background-color:var(--p-select-soft)!important}
+}
+
+/* message reply area fades in when a message opens */
+.motion-ready .figma-design .attention-card>:is(.inbox-reply,.inbox-message-actions,.forwarded-reply-note){transition:opacity var(--dur-base) var(--ease-out),transform var(--dur-base) var(--ease-out)}
+@starting-style{.motion-ready .figma-design .attention-card>:is(.inbox-reply,.inbox-message-actions,.forwarded-reply-note){opacity:0;transform:translateY(-4px)}}
+
+/* ---------- open row: details open in height, team cards rise in one after another ---------- */
+.motion-ready .figma-design .brief-card>.brief-details{transition:height var(--dur-base) var(--ease-out),opacity var(--dur-base) var(--ease-out)}
+@starting-style{.motion-ready .figma-design .brief-card>.brief-details{height:0;opacity:0;overflow:hidden}}
+.motion-ready .figma-design .brief-details :is(.design-owner-card,.crew-status>*>*){transition:opacity var(--dur-base) var(--ease-out),transform var(--dur-base) var(--ease-out)}
+@starting-style{.motion-ready .figma-design .brief-details :is(.design-owner-card,.crew-status>*>*){opacity:0;transform:translateY(8px)}}
+.motion-ready .figma-design .brief-details .crew-status>*>*:nth-child(2){transition-delay:40ms}
+.motion-ready .figma-design .brief-details .crew-status>*>*:nth-child(3){transition-delay:80ms}
+.motion-ready .figma-design .brief-details .crew-status>*>*:nth-child(4){transition-delay:120ms}
+.figma-design .brief-banner>button.expand>img{transition:transform var(--dur-base) var(--ease-out)}
+
+/* ---------- page transitions: only the content moves ---------- */
+.figma-design main.main-column{view-transition-name:pastel-page}
+::view-transition-old(root),::view-transition-new(root){animation:none}
+::view-transition-group(pastel-page){animation-duration:var(--dur-slow)}
+::view-transition-old(pastel-page){animation:pastel-out 180ms var(--ease-in-out) both}
+::view-transition-new(pastel-page){animation:pastel-in var(--dur-slow) var(--ease-out) both}
+::view-transition-group(*.pastel-bar){animation:none}
+::view-transition-old(*.pastel-bar){display:none}
+::view-transition-new(*.pastel-bar){animation:none}
+@keyframes pastel-out{to{opacity:0;transform:translateY(-6px)}}
+@keyframes pastel-in{from{opacity:0;transform:translateY(10px)}}
