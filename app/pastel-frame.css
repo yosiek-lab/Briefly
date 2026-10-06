@@ -504,3 +504,4 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .placement-dialog .placement-queue-row.other-traffic :is(img,svg,.pastel-icon){filter:brightness(0) invert(.74)!important}
 .placement-dialog .placement-queue-row.other-traffic[data-tip]:hover::after{content:attr(data-tip);position:absolute;top:-30px;right:40px;padding:4px 10px;border-radius:8px;background:var(--p-ink);color:#fff;font-size:12px;white-space:nowrap;z-index:5;pointer-events:none}
 .placement-dialog .placement-queue-hint{font-size:12px;color:var(--p-text-2);margin-top:10px}
+.app-shell.figma-design .brief-details .design-owner-card{display:flex!important;flex-direction:column!important}.app-shell.figma-design .brief-details .design-owner-card>.design-owner-actions{margin-top:auto!important}
