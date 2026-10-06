@@ -52,7 +52,7 @@
 .planning-chip[aria-pressed=true]{background:#EEEBFD;border-color:#CFC6FA;color:#5B4BC4}
 .planning-chip-logo{display:grid;place-items:center;width:20px;height:20px;margin-inline-start:-6px;border-radius:50%;overflow:hidden;background:#F5F6F9;font-size:9px}
 .planning-chip-logo img{width:100%;height:100%;object-fit:cover}
-.planning-people-foot{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font-size:12px;color:#666E82}
+.planning-people-foot{display:flex;align-items:center;justify-content:flex-end;margin-top:12px;font-size:12px;color:#666E82}
 .planning-people-foot button{border:0;background:none;padding:0;font:inherit;font-size:12px;color:#5B4BC4;text-decoration:underline;cursor:pointer}
 
 /* day grid, shared by both calendars */
@@ -115,8 +115,8 @@
 .planning-options{columns:4;column-gap:16px;max-height:300px;overflow-y:auto}
 .planning-option{display:flex;align-items:center;gap:8px;break-inside:avoid;padding:5px 2px;font-size:12px;line-height:17px;color:#2A2F3D;cursor:pointer;white-space:nowrap}
 .planning-option>span:last-child{overflow:hidden;text-overflow:ellipsis}
-.planning-option input{appearance:none;flex:none;width:14px;height:14px;margin:0;border:1px solid #B9C4CB;border-radius:3px;background:#fff;display:grid;place-items:center;cursor:pointer}
-.planning-option input:checked{background:#8B7CF6;border-color:#8B7CF6}
-.planning-option input:checked::after{content:'';width:7px;height:4px;margin-top:-2px;border:solid #fff;border-width:0 0 1.6px 1.6px;transform:rotate(-45deg)}
+.planning-option input{appearance:none;flex:none;width:14px;height:14px;margin:0;border:1px solid #B9C4CB;border-radius:50%;background:#fff;display:grid;place-items:center;cursor:pointer}
+.planning-option input:checked{border-color:#8B7CF6}
+.planning-option input:checked::after{content:'';width:8px;height:8px;border-radius:50%;background:#8B7CF6}
 .planning-option:hover{color:#5B4BC4}
 .planning-option .planning-chip-logo{margin:0}
