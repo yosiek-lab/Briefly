@@ -544,11 +544,13 @@ function recordMemberStatus(s:DemoState,id:number,memberId:string,status:WorkSta
   return {...b,messages:[...b.messages,event]};
  })};
 }
-export function currentMemberSummaries(b:Brief):MemberCompletion[]{return (b.memberSummaries||[]).filter(c=>c.round===b.round&&b.roles.includes(c.role)&&b.assignees[c.role]===c.memberId&&roleStatus(b,c.role)==='done');}
+// A summary kept after returning to work (needsReview) counts again only once the member confirms or updates it.
+export function currentMemberSummaries(b:Brief):MemberCompletion[]{return (b.memberSummaries||[]).filter(c=>c.round===b.round&&b.roles.includes(c.role)&&b.assignees[c.role]===c.memberId&&roleStatus(b,c.role)==='done'&&!c.needsReview);}
+export function summaryNeedsConfirmation(b:Brief,role:string):boolean{return (b.memberSummaries||[]).some(c=>c.round===b.round&&c.role===role&&b.assignees[role]===c.memberId&&!!c.needsReview);}
 export function memberSummaryAction(b:Brief,role:string):{mode:'create'|'view'|'edit';label:string}{
  const summary=(b.memberSummaries||[]).find(c=>c.round===b.round&&c.role===role&&c.memberId===b.assignees[role]);
  // After returning to work the saved summary is kept but marked for review; offer to update it.
- return !summary?{mode:'create',label:'סיכום ביצוע'}:summary.needsReview?{mode:'edit',label:'עדכון סיכום ביצוע'}:{mode:'view',label:'צפיה בסיכום ביצוע'};
+ return !summary?{mode:'create',label:'סיכום ביצוע'}:summary.needsReview?{mode:'edit',label:'אישור או עדכון הסיכום'}:{mode:'view',label:'צפיה בסיכום ביצוע'};
 }
 export function saveMemberCompletion(s:DemoState,id:number,memberId:string,role:string,fields:Pick<MemberCompletion,'performed'|'sent'|'links'>):DemoState{
  requirePermission(s,memberUser(memberId),'summarize');const b=s.briefs.find(b=>b.id===id),person=s.members.find(m=>m.id===memberId);
