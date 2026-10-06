@@ -2,14 +2,12 @@
 import {useState} from 'react';
 import {ChevronRight,ChevronLeft} from 'lucide-react';
 import {Dialog,DialogContent,DialogTitle,DialogDescription} from '@/components/ui/dialog';
-const addDays=(date:Date,n:number)=>new Date(date.getFullYear(),date.getMonth(),date.getDate()+n);
-const weekStart=(date:Date)=>addDays(date,-date.getDay());
-const key=(date:Date)=>`${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
-const dayNames=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
-const shortDate=(date:Date)=>`${date.getDate()}.${date.getMonth()+1}.${String(date.getFullYear()).slice(-2)}`;
-type Event={id:number;date:Date;title:string;time:string;kind:string;place:string;people:string;note:string};
+import PillSelect from '@/components/pill-select';
+import PlanningBody,{type PlanningData} from '@/components/planning-calendar';
+import type {Member} from '@/lib/briefly';
+import {addDays,weekStart,dayKey,dayNames,fullDate,shortDayMonth,absenceDays,absenceClass,type CalendarEvent} from '@/lib/calendar-utils';
 const samples=[
- [0,'09:30 - 10:00','ישיבת תכנון שבועית','ישיבת צוות','חדר ישיבות ראשי','מאיה רוזן, יעל כהן, רעות ברק ונועה לוי','מעבר על עומסים, דדליינים ושיבוץ הצוותים לשבוע הקרוב.'],
+ [0,'09:30 - 10:00','ישיבת תכנון שבועית','ישיבת צוות','חדר ישיבות ראשי','מאיה רוזן, יעל כהן, רעות ברק ונועה לוי','מעבר על עומסים, בריפים להגשה ושיבוץ הצוותים לשבוע הקרוב.'],
  [1,'10:00 - 12:30','לומינה - יום צילום קולקציית תאורה','יום צילום','סטודיו צילום','יניב אשואל, דניאל גולן ורעות ברק','צילום מוצרי הקולקציה ובדיקת התאמה לקונספט הקריאייטיבי.'],
  [2,'11:00 - 12:00','נובה מרקט - הצגת קונספטים','פגישת לקוח','חדר ישיבות ראשי','רעות ברק, יניב אשואל ויעל כהן','הצגת כיוונים לקמפיין החורף וריכוז הערות הלקוח.'],
  [2,'14:00 - 14:45','סטודיו - תיאום הפקות','ישיבת צוות','חדר סטודיו','מאיה רוזן, מיכל שפירא ואיתי רוזן','תכנון התאמות, בדיקת חומרים ותיאום זמני מסירה.'],
@@ -22,28 +20,44 @@ const samples=[
 ] as const;
 // Team members get their own calendar: events they take part in, plus events for their team or the whole office.
 function concerns(people:string,person:{name:string;team:string}){const creative=/ארט|קופי|קריאייטיב/.test(person.team);return people.includes(person.name)||/(^|[\s,])כל /.test(people)||(creative?people.includes('קריאייטיב'):/סטודיו|הפקה/.test(people));}
-export default function OfficeCalendar({person,team,title}:{person?:{name:string;team:string};team?:{name:string;team:string}[];title?:string}={}){
+const kindClass=(kind:string)=>kind==='יום צילום'?'shoot':kind==='פגישת לקוח'?'meeting':kind==='אירוע משרד'?'office':'team';
+const LEGEND:[string,string][]=[['ישיבת צוות','team'],['פגישת לקוח','meeting'],['יום צילום','shoot'],['חופשה','vacation'],['מחלה','sick'],['אירוע משרד','office']];
+export type CalendarTab='office'|'planning';
+export default function OfficeCalendar({person,team,title,members=[],planning}:{person?:{name:string;team:string};team?:{name:string;team:string}[];title?:string;members?:Member[];planning?:PlanningData}={}){
  const [who,setWho]=useState('all');const focus=person||team?.find(t=>t.name===who);
  const [today]=useState(()=>new Date());
  const [cursor,setCursor]=useState(()=>new Date());
- const [mode,setMode]=useState('week');
- const [selected,setSelected]=useState<Event|null>(null);
- const [events]=useState<Event[]>(()=>samples.map(([offset,time,title,kind,place,people,note],id)=>({id,date:addDays(weekStart(new Date()),offset),time,title,kind,place,people,note})));
+ const [mode,setMode]=useState<'day'|'week'|'month'>('week');
+ const [selected,setSelected]=useState<CalendarEvent|null>(null);
+ const [events]=useState<CalendarEvent[]>(()=>samples.map(([offset,time,title,kind,place,people,note],id)=>({id,date:addDays(weekStart(new Date()),offset),time,title,kind,place,people,note})));
  const shown=events.filter(e=>!focus||concerns(e.people,focus));
- const first=mode==='week'?weekStart(cursor):weekStart(new Date(cursor.getFullYear(),cursor.getMonth(),1));
  const monthFirst=new Date(cursor.getFullYear(),cursor.getMonth(),1);
  const monthLast=new Date(cursor.getFullYear(),cursor.getMonth()+1,0);
- const days=Array.from({length:mode==='week'?7:Math.ceil((monthFirst.getDay()+monthLast.getDate())/7)*7},(_,i)=>addDays(first,i));
+ const days=mode==='day'?[new Date(cursor.getFullYear(),cursor.getMonth(),cursor.getDate())]:mode==='week'?Array.from({length:7},(_,i)=>addDays(weekStart(cursor),i)):Array.from({length:Math.ceil((monthFirst.getDay()+monthLast.getDate())/7)*7},(_,i)=>addDays(weekStart(monthFirst),i));
+ const move=(n:number)=>setCursor(d=>mode==='day'?addDays(d,n):mode==='week'?addDays(d,7*n):new Date(d.getFullYear(),d.getMonth()+n,1));
+ const rangeLabel=mode==='day'?`${dayNames[cursor.getDay()]} ${shortDayMonth(cursor)}`:mode==='week'?`${dayNames[days[0].getDay()]} ${shortDayMonth(days[0])} עד ${dayNames[days.at(-1)!.getDay()]} ${shortDayMonth(days.at(-1)!)}`:cursor.toLocaleDateString('he-IL',{month:'long',year:'numeric'});
+ const unit=mode==='day'?'ליום':mode==='week'?'לשבוע':'לחודש';
+ const absent=(date:Date)=>members.flatMap(m=>m.absences.filter(a=>absenceDays(a,today).has(dayKey(date))).map(a=>({member:m,type:a.type}))).filter(x=>!focus||x.member.name===focus.name);
  const dateLabel=(d:Date)=>d.toLocaleDateString('he-IL',{day:'numeric',month:'long'});
- const move=(period:'week'|'month',n:number)=>{setMode(period);setCursor(d=>period==='week'?addDays(d,7*n):new Date(d.getFullYear(),d.getMonth()+n,1));};
- const kindClass=(kind:string)=>kind==='יום צילום'?'shoot':kind==='פגישת לקוח'?'meeting':kind==='אירוע משרד'?'office':'team';
- return <section className="office-calendar" aria-label={person?"לוח השנה שלי":"לוח שנה משרדי"}>
- <header className="calendar-toolbar"><h1 className="design-list-title calendar-title">{title||(person?"לוח השנה שלי":"לוח שנה משרדי")}</h1><div className="calendar-period-controls">{(['week','month'] as const).map(period=><div className={'calendar-period-control '+(mode===period?'selected':'')} key={period} role="group" aria-label={period==='week'?'ניווט שבועות':'ניווט חודשים'}><button type="button" aria-label={period==='week'?'לשבוע הקודם':'לחודש הקודם'} onClick={()=>move(period,-1)}><ChevronRight size={18}/></button><button type="button" className="calendar-mode-button" aria-pressed={mode===period} onClick={()=>setMode(period)}>{period==='week'?'שבוע':'חודש'}</button><button type="button" aria-label={period==='week'?'לשבוע הבא':'לחודש הבא'} onClick={()=>move(period,1)}><ChevronLeft size={18}/></button></div>)}<button className="btn small calendar-today" onClick={()=>setCursor(new Date())}>היום</button></div><div className="calendar-legend">{['ישיבת צוות','פגישת לקוח','יום צילום','אירוע משרד'].map(kind=><span key={kind} className={kindClass(kind)}>{kind}</span>)}</div></header>{team&&team.length>0&&<nav className="calendar-person-tabs" aria-label="לוח שנה לפי איש צוות">{[{name:'all',label:'כל הצוות'},...team.map(t=>({name:t.name,label:t.name}))].map(t=><button type="button" key={t.name} aria-pressed={who===t.name} onClick={()=>setWho(t.name)}>{t.label}</button>)}</nav>}
- <h2 id="calendar-period-title" className="calendar-period-title" aria-live="polite">{mode==='week'?<>מיום ראשון <bdi dir="ltr">{shortDate(first)}</bdi> עד יום שבת <bdi dir="ltr">{shortDate(addDays(first,6))}</bdi></>:cursor.toLocaleDateString('he-IL',{month:'long',year:'numeric'})}</h2>
- <div className="calendar-days-scroll" key={mode+key(first)}>
- <div className={'calendar-grid '+mode} role="group" aria-labelledby="calendar-period-title">{days.map(date=>{const items=shown.filter(e=>key(e.date)===key(date));return <section key={key(date)} className={'calendar-day '+(key(date)===key(today)?'today ':'')+(mode==='month'&&date.getMonth()!==cursor.getMonth()?'outside':'')}><h3>{mode==='week'?`יום ${dayNames[date.getDay()]}`:dayNames[date.getDay()]} <span>{date.getDate()}{mode==='week'?`/${date.getMonth()+1}`:''}</span>{key(date)===key(today)&&<small>היום</small>}</h3>{items.map(event=><button key={event.id} className={'calendar-event '+kindClass(event.kind)} onClick={()=>setSelected(event)}><time dir="ltr">{event.time}</time><strong>{event.title}</strong><span>{event.place}</span></button>)}{mode==='week'&&!items.length&&<p className="calendar-empty-day">אין אירועים מתוכננים</p>}</section>;})}</div>
- {!days.some(d=>shown.some(e=>key(e.date)===key(d)))&&<p className="calendar-empty-day">אין אירועי הדגמה בתקופה זו. לחצו על ״היום״ לחזרה לאירועי הדוגמה.</p>}
- </div>
+ const heading=planning?'לוח שנה · תכנון עומסים':title||(person?'לוח השנה שלי':'לוח שנה משרדי');
+ return <section className={'office-calendar pastel-calendar '+(planning?'planning-calendar':'')} aria-label={heading}>
+ <header className="calendar-toolbar"><h1 className="design-list-title calendar-title">{heading}</h1>
+  <div className="calendar-period-controls">
+   <PillSelect label="תצוגה" value={mode} options={[{value:'day',label:'יום'},{value:'week',label:'שבוע'},{value:'month',label:'חודש'}]} onChange={v=>setMode(v as typeof mode)}/>
+   <div className="calendar-date-nav" role="group" aria-label="ניווט בתאריכים"><button type="button" aria-label={unit+' הקודם'} onClick={()=>move(-1)}><ChevronRight size={14}/></button><span id="calendar-period-title" aria-live="polite">{rangeLabel}</span><button type="button" aria-label={unit+' הבא'} onClick={()=>move(1)}><ChevronLeft size={14}/></button></div>
+   <button type="button" className="calendar-today" onClick={()=>setCursor(new Date())}>היום</button>
+  </div>
+  <div className="calendar-legend">{LEGEND.map(([kind,cls])=><span key={kind} className={'calendar-legend-item '+cls}>{kind}</span>)}</div>
+ </header>
+ {!planning&&team&&team.length>0&&<nav className="calendar-person-tabs" aria-label="לוח שנה לפי איש צוות">{[{name:'all',label:'כל הצוות'},...team.map(t=>({name:t.name,label:t.name}))].map(t=><button type="button" key={t.name} aria-pressed={who===t.name} onClick={()=>setWho(t.name)}>{t.label}</button>)}</nav>}
+ {planning?<PlanningBody data={planning} days={days} mode={mode} today={today} month={cursor.getMonth()} events={events} rangeLabel={rangeLabel} onEvent={setSelected}/>:
+ <div className="calendar-days-scroll" key={mode+dayKey(days[0])}>
+  <div className={'pc-grid '+mode} role="group" aria-labelledby="calendar-period-title">{days.map(date=>{const items=shown.filter(e=>dayKey(e.date)===dayKey(date));const away=absent(date);return <section key={dayKey(date)} className={'pc-day '+(dayKey(date)===dayKey(today)?'today ':'')+(mode==='month'&&date.getMonth()!==cursor.getMonth()?'outside':'')}>
+   <h3>{dayNames[date.getDay()]} · {fullDate(date)}{dayKey(date)===dayKey(today)&&<small>היום</small>}</h3>
+   {items.map(event=><button type="button" key={event.id} className={'pc-event '+kindClass(event.kind)} onClick={()=>setSelected(event)}><time dir="ltr">{event.time}</time><strong>{event.title.replace(' - ',' · ')} · {event.place}</strong></button>)}
+   {away.map(({member,type})=><div key={member.id+type} className={'pc-event '+absenceClass(type)}><time>כל היום</time><strong>{type} · {member.name}</strong></div>)}
+  </section>;})}</div>
+ </div>}
  <Dialog open={!!selected} onOpenChange={open=>{if(!open)setSelected(null);}}><DialogContent dir="rtl" className="calendar-event-dialog">{selected&&<><DialogTitle>{selected.title}</DialogTitle><DialogDescription>אירוע פיקטיבי להדגמה</DialogDescription><dl><dt>מועד</dt><dd>{dateLabel(selected.date)} · <span dir="ltr">{selected.time}</span></dd><dt>סוג האירוע</dt><dd>{selected.kind}</dd><dt>מיקום</dt><dd>{selected.place}</dd><dt>משתתפים</dt><dd>{selected.people}</dd></dl><p>{selected.note}</p></>}</DialogContent></Dialog>
  </section>;
 }
