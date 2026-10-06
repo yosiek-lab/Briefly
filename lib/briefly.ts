@@ -466,11 +466,12 @@ export function approveBriefRevision(s:DemoState,id:number,assign:Record<string,
  actor=requireTraffic(s,id,actor);requirePermission(s,actor,'approve');
  const b=s.briefs.find(x=>x.id===id);if(!b||b.stage!=='active'||b.revision?.status!=='pending')throw new Error('אין עדכון שממתין לאישור.');
  if(b.frozen)throw new Error('יש להסיר את ההקפאה לפני אישור העדכון.');
- const c=b.revision.content;validateDepartmentAssignment({...b,...c},assign);if(c.roles.some(r=>!s.members.some(m=>m.id===assign[r]&&m.role===r&&userActive(memberUser(m.id)))))throw new Error('יש לשבץ איש צוות מתאים לכל תפקיד נדרש.');
+ const c=b.revision.content;validateDepartmentAssignment({...b,...c},assign);// Assignment stays at the traffic's discretion here too: unassigned roles show as missing; assigned ones must be valid.
+ if(c.roles.some(r=>!!assign[r]&&!s.members.some(m=>m.id===assign[r]&&m.role===r&&userActive(memberUser(m.id)))))throw new Error('יש לשבץ איש צוות מתאים לתפקיד.');
  const apply=(old:Brief,content:BriefContent):Brief=>{
-   const assignees=Object.fromEntries(content.roles.map(r=>[r,assign[r]]));
+   const assignees=Object.fromEntries(content.roles.filter(r=>!!assign[r]).map(r=>[r,assign[r]]));
    const roleWork=Object.fromEntries(content.roles.map(r=>[r,old.assignees[r]===assign[r]&&roleStatus(old,r)!=='done'?roleStatus(old,r):'waiting'])) as Record<string,WorkStatus>;
-   return routeDraft(normalizeRoles({...resolveRevisionNotice(old),...content,memberSummaries:[],approverAssignments:approvalAssignments(s,{...old,...content},assign),assignees,roleWork,work:Object.values(roleWork).some(v=>v==='working')?'working':'waiting',revision:undefined,updated:true,updateSeen:[],approvedUpdate:{approvedAt:new Date().toISOString(),changes:contentChanges(old,content)},frozen:false,freezeReason:'',history:[...old.history,log(USERS[actor!].full+' אישרה את העדכון והעבירה את הבריף המעודכן לצוות')]}),old);
+   return routeDraft(normalizeRoles({...resolveRevisionNotice(old),...content,memberSummaries:[],approverAssignments:approvalAssignments(s,{...old,...content},assign),assignees,roleWork,work:Object.values(roleWork).some(v=>v==='working')?'working':'waiting',revision:undefined,approvals:undefined,updated:true,updateSeen:[],approvedUpdate:{approvedAt:new Date().toISOString(),changes:contentChanges(old,content)},frozen:false,freezeReason:'',history:[...old.history,log(USERS[actor!].full+' אישרה את העדכון והעבירה את הבריף המעודכן לצוות')]}),old);
  };
  const ids=[id,...(b.splitIds||[])];
  let next={...s,briefs:s.briefs.map(x=>{

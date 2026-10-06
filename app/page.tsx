@@ -609,7 +609,7 @@ function ReviewForm({brief:b,data,onClose,onApprove,onReturn}:{brief:Brief;data:
      {custom&&<p className="brief-facts-extra">{custom}</p>}
     </PastelSection>
     <PastelSection icon="background" title="הרקע"><p>{b.background||'לא צוין רקע.'}</p></PastelSection>
-    <PastelSection icon="history" title="היסטוריית הסבבים"><p>{b.previousSummary||(b.round>1?'אין סיכום לסבב הקודם.':'זה הסבב הראשון של הבריף.')}</p></PastelSection>
+    <PastelSection icon="history" title="היסטוריית הסבבים"><RoundHistoryTabs brief={b}/></PastelSection>
     <div className="pastel-section-pair">
      <PastelSection icon="task-now" title="המשימה עכשיו" fixed><p>{b.task}</p></PastelSection>
      <PastelSection icon="deliverables" title="תוצרים נדרשים" fixed><p>{b.deliverables||'—'}</p></PastelSection>
@@ -830,8 +830,41 @@ function RevisionReview({brief:b,data,onClose,onAction}:{brief:Brief;data:DemoSt
  const [assign,setAssign]=useState<Record<string,string>>({...b.assignees,...Object.fromEntries(Object.entries(b.approverAssignments||{}).map(([r,id])=>['approval:'+r,id])),...(b.approvers?.includes('טראפיק')?{'approval:טראפיק':briefTraffic(b)}:{})}),[picker,setPicker]=useState<string|null>(null),[mode,setMode]=useState<'review'|'return'|'freeze'>('review'),[note,setNote]=useState('');
  if(!b.revision)return null;const proposed=revisionDraft(b),old=briefContent(b),fresh=briefContent(proposed);
  const changed=(Object.keys(CONTENT_LABELS) as (keyof typeof old)[]).filter(k=>JSON.stringify(old[k])!==JSON.stringify(fresh[k]));
- const display=(key:keyof typeof old,value:typeof old[keyof typeof old])=>key==='customValues'?customFieldText(value as Record<string,string>):key==='deadline'?deadlineText(String(value)):key==='department'?DEPTS[value as Department]:Array.isArray(value)?value.join(' · '):typeof value==='object'?Object.entries(value).map(([r,v])=>r+': '+v).join('\n'):String(value||'לא הוזן');
- return <><ModalBox title={mode==='return'?'החזרת העדכון להשלמות':mode==='freeze'?'הקפאת הבריף ועצירת העבודה':'בדיקת עדכון לבריף פעיל'} onClose={onClose}><div className="modal-scroll" key={mode}><CompletionRequestNotice brief={b}/><ReadField label="הבריף" value={displayBriefNumber(b)+' · '+b.client+' · '+b.title}/>{b.frozen&&<p className="feedback">הבריף מוקפא. אישור העדכון יאפשר לצוותים לחזור לעבודה.</p>}{mode==='review'?<><p>השינויים המבוקשים מול הגרסה המאושרת:</p>{changed.map(k=><section className="revision-diff" key={k}><h3>{CONTENT_LABELS[k]}</h3><ReadField label="הגרסה המאושרת" value={display(k,old[k])}/><ReadField label="העדכון המבוקש" value={display(k,fresh[k])}/></section>)}{b.revision.feedback&&<ReadField label="הערות להשלמה" value={b.revision.feedback}/>}<h3>צוות הבריף לאחר אישור העדכון</h3>{proposed.roles.map(role=><Field label={role} key={role}><button className="picker-field" onClick={()=>setPicker(role)}>{data.members.find(m=>m.id===assign[role]&&m.role===role)?.name||'נדרש שיבוץ'}<ChevronDown size={16}/></button></Field>)}<ApproverFields trafficOwner={briefTraffic(b)} roles={proposed.approvers||[]} data={data} assign={assign} onChange={setAssign}/></>:<><label>{mode==='freeze'?'סיבת ההקפאה והנחיות לצוות':'מה צריך להשלים?'}<Textarea value={note} onChange={e=>setNote(e.target.value)} rows={4}/></label><p>{mode==='freeze'?'העבודה תיעצר אצל הצוותים. העדכון יישאר ממתין לאישור, והבריף יישאר ברשימות.':'העדכון יחזור לניהול הלקוח. הגרסה המאושרת ומצב ההקפאה לא ישתנו.'}</p></>}</div><div className="modal-actions multiple">{mode==='review'?<><button className="btn green" disabled={b.revision.status!=='pending'||(proposed.approvers||[]).some(r=>!assign['approval:'+r])||proposed.roles.some(r=>!data.members.some(m=>m.id===assign[r]&&m.role===r))} onClick={()=>onAction('approve',assign,'')}>{b.frozen?'אישור התיקונים וביטול ההקפאה':'אישור העדכון והעברה לצוותים'}</button><button className="btn" disabled={b.revision.status!=='pending'} onClick={()=>setMode('return')}>{b.frozen?'החזרה לתיקונים נוספים':'החזרה להשלמות'}</button><button className="btn red" disabled={b.frozen} onClick={()=>setMode('freeze')}>הקפאה ועצירת עבודה</button></>:<><button className="btn green" disabled={!note.trim()} onClick={()=>onAction(mode,assign,note)}>{mode==='freeze'?'הקפאת הבריף':'שליחה להשלמות'}</button><button className="btn" onClick={()=>setMode('review')}>חזרה לבדיקת העדכון</button></>}</div></ModalBox>{picker&&<StaffPicker role={picker} data={data} deadline={b.deadline} allowedMemberIds={departmentMembers(b.department)} onClose={()=>setPicker(null)} onSelect={id=>{setAssign(x=>({...x,[picker]:id}));setPicker(null);}}/>}</>;
+ const display=(key:keyof typeof old,value:typeof old[keyof typeof old])=>key==='customValues'?customFieldText(value as Record<string,string>):key==='deadline'?deadlineText(String(value)):key==='department'?DEPTS[value as Department]:key==='roles'||key==='approvers'?(value as string[]).filter(r=>r!=='תקציבאי/ת').map(personRole).join(' · '):Array.isArray(value)?value.join(' · '):typeof value==='object'?Object.entries(value).map(([r,v])=>personRole(r)+': '+v).join('\n'):String(value||'לא הוזן');
+ const tabs=assignTabsFor(proposed);
+ const current=(t:AssignTab)=>t.approval?assign['approval:'+t.role]:assign[t.role];
+ const missing=tabs.some(t=>!current(t));
+ const pending=b.revision.status==='pending';
+ const actions=mode==='review'?<><button className="btn green" disabled={!pending} onClick={()=>onAction('approve',assign,'')}>{b.frozen?'אישור וביטול ההקפאה':'אישור העדכון'}</button><button className="btn" disabled={!pending} onClick={()=>setMode('return')}>החזרה להשלמות</button>{!b.frozen&&<button className="btn" onClick={()=>setMode('freeze')}>הקפאת הבריף</button>}{missing&&<small className="missing-assignment-note"><span className="pastel-icon pastel-icon-missing" aria-hidden="true"/>חסר שיבוץ</small>}</>
+  :<><button className="btn green" disabled={!note.trim()} onClick={()=>onAction(mode,assign,note)}>{mode==='freeze'?'הקפאת הבריף':'שליחה לניהול הלקוח'}</button><button className="btn" onClick={()=>setMode('review')}>חזרה לבדיקת העדכון</button></>;
+ return <><ModalBox workflowForm="none" className="pastel-review-modal" title={mode==='return'?'החזרת העדכון להשלמות':mode==='freeze'?'הקפאת הבריף':'בדיקת עדכון לבריף'} subtitle={b.client+' · '+b.title} leading={<ClientLogoBadge client={b.client} logo={CLIENT_LOGOS[b.client]}/>} actions={actions} onClose={onClose}>
+  <div className="modal-scroll" key={mode}>
+   <CompletionRequestNotice brief={b}/>
+   {b.frozen&&<div className="task-notice is-frozen"><span className="pastel-icon pastel-icon-info" aria-hidden="true"/>הבריף מוקפא. אישור העדכון יאפשר לצוותים לחזור לעבודה.</div>}
+   {mode==='review'?<>
+    <PastelSection icon="background" title="מה השתנה בעדכון" open>
+     <div className="revision-changes">{changed.map(k=><div className="revision-change" key={k}><strong>{CONTENT_LABELS[k]}</strong><div className="revision-pair"><div className="revision-new"><small>העדכון המבוקש</small><p>{display(k,fresh[k])}</p></div><div className="revision-old"><small>הגרסה המאושרת</small><p>{display(k,old[k])}</p></div></div></div>)}
+      {!changed.length&&<p className="pastel-hint">לא נמצאו שינויים בפרטי הבריף.</p>}{changed.length>0&&<small className="pastel-hint">שאר פרטי הבריף לא השתנו.</small>}</div>
+     {b.revision.feedback&&<p className="pastel-hint">הערות להשלמה: {b.revision.feedback}</p>}
+    </PastelSection>
+    <PastelSection icon="brief-details" title="פרטי הבריף"><div className="brief-facts"><dl><div><dt>ניהול לקוח:</dt><dd>{USERS[briefAccount(b)]?.full||'—'}</dd></div><div><dt>לקוח:</dt><dd>{b.client}</dd></div><div><dt>נושא:</dt><dd>{proposed.title}</dd></div></dl><dl><div><dt>מספר הבריף:</dt><dd>{displayBriefNumber(b)}</dd></div><div><dt>סוג הבריף:</dt><dd>{DEPTS[proposed.department]}</dd></div><div><dt>סבב מספר:</dt><dd>{String(b.round).padStart(2,'0')}</dd></div></dl><DeadlineCard value={proposed.deadline}/></div></PastelSection>
+    <PastelSection icon="team" title="שיבוץ אנשי צוות" open><AssignTabs brief={proposed} data={data} tabs={tabs} current={current} onPick={t=>setPicker(t.key)}/></PastelSection>
+    <PastelSection icon="links" title="קישורים וחומרים"><MaterialsList text={proposed.materials}/></PastelSection>
+   </>:<>
+    <PastelSection icon="brief-details" title="הבריף" fixed><p>{displayBriefNumber(b)} · {b.client} · {b.title}</p></PastelSection>
+    <PastelSection icon="background" title={mode==='freeze'?'סיבת ההקפאה והנחיות לצוות':'מה צריך להשלים? · ההערות יישלחו ל'+(USERS[briefAccount(b)]?.full||'ניהול הלקוח')} fixed><Textarea value={note} onChange={e=>setNote(e.target.value)} rows={5}/><small className="pastel-hint">{mode==='freeze'?'העבודה תיעצר אצל הצוותים. העדכון יישאר ממתין לאישור, והבריף יישאר ברשימות.':'העדכון יחזור לניהול הלקוח. הגרסה המאושרת ומצב ההקפאה לא ישתנו.'}</small></PastelSection>
+   </>}
+  </div>
+ </ModalBox>
+ {picker&&<AssignPicker tab={tabs.find(t=>t.key===picker)!} data={data} brief={proposed} onClose={()=>setPicker(null)} onPick={(t,id)=>{setPicker(null);setAssign(x=>({...x,[t.approval?'approval:'+t.role:t.role]:id}));}}/>}
+ </>;
+}
+function RoundHistoryTabs({brief:b}:{brief:Brief}){
+ const rounds=roundCompletions(b);const [tab,setTab]=useState(rounds.length?rounds[rounds.length-1].round:0);
+ if(!rounds.length)return <p>{b.previousSummary||(b.round>1?'אין סיכום לסבב הקודם.':'זה הסבב הראשון של הבריף.')}</p>;
+ const c=rounds.find(r=>r.round===tab)||rounds[rounds.length-1];
+ return <><div className="assign-tabs round-tabs" role="tablist" data-variant="line">{rounds.map(r=><button key={r.round} type="button" role="tab" aria-selected={r.round===c.round} onClick={()=>setTab(r.round)}>סבב {r.round}</button>)}</div>
+  <div className="round-summary"><p>{c.team?c.team+'\n':''}{c.performed||'לא תועד סיכום'}{c.notes?'\nהערות: '+c.notes:''}</p></div></>;
 }
 
 function AvailabilityEvents({member:m}:{member:Member}){

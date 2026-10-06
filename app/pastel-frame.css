@@ -529,3 +529,17 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .app-shell.figma-design .v2-nav-icons .manager-scope-button.scope-all>.shared-dashboard-icon{width:29px;height:29px}
 .scope-overview-icon.shared-dashboard-badge{background:#A593F2!important;border:0!important}
 .app-shell.figma-design .v2-nav-icons .manager-scope-button.scope-all>.shared-dashboard-icon,.scope-overview-icon.shared-dashboard-badge>.shared-dashboard-icon{filter:brightness(0) invert(1)!important}
+/* ---------- בדיקת עדכון לבריף (Figma 34) ---------- */
+.brief-modal .revision-changes{display:flex;flex-direction:column;gap:14px}
+.brief-modal .revision-change>strong{display:block;font-size:14px;font-weight:600;color:var(--p-ink);margin-bottom:6px}
+.brief-modal .revision-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.brief-modal .revision-pair>div{border-radius:10px;padding:10px 14px;display:flex;flex-direction:column;gap:4px}
+.brief-modal .revision-pair small{font-size:11px;color:var(--p-text-2)}
+.brief-modal .revision-pair p{margin:0;font-size:14px;line-height:1.6;white-space:pre-wrap}
+.brief-modal .revision-new{background:var(--p-select-soft)}
+.brief-modal .revision-new p{color:var(--p-ink)}
+.brief-modal .revision-old{background:#fff}
+.brief-modal .revision-old p{color:#888;text-decoration:line-through}
+.brief-modal .round-tabs{margin-bottom:12px}
+.brief-modal .round-tabs>button{min-width:80px}
+.brief-modal .round-summary p{margin:0;font-size:14px;line-height:1.75;white-space:pre-wrap;color:var(--p-ink)}
