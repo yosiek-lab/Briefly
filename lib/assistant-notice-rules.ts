@@ -38,7 +38,7 @@ export function relevantAssistantNotice(brief: Brief, message: Message, viewer: 
     return brief.stage === 'active' && !!assignment && assignment.time === message.time;
   }
   if (text.includes('חזר לאחר השלמות')) return brief.stage === 'pending';
-  if (text.includes('הביצוע הסתיים והבריף הועבר לתקציבאית')) return brief.stage === 'completed';
+  if (text.includes('הביצוע הסתיים והבריף הועבר לניהול הלקוח') || text.includes('הביצוע הסתיים והבריף הועבר לתקציבאית')) return brief.stage === 'completed';
   if (text.includes('החזיר את הביצוע לתיקונים') || text.includes('נשלחו תיקונים')) return brief.stage === 'active' && brief.studioReview?.status === 'changes';
   if (text.includes('אישר את הבריף')) return brief.stage === 'active' && brief.studioReview?.status === 'approved';
 

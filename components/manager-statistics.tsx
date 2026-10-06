@@ -9,7 +9,7 @@ import ManagerStatisticsPerson from './manager-statistics-person';
 import WorkflowProcess from './workflow-process';
 import {durationBands} from '@/lib/statistics-distributions';
 const topics=[['overview','תמונת מצב'],['individual','פרטני'],['process','תהליך ועיכובים'],['response','זמני תגובה'],['clients','לקוחות וסבבים'],['comparison','השוואת עובדות']];
-const kindNames:Partial<Record<ResponseKind,string>>={traffic:'מקבלת בריף עד החלטת הטראפיק',wrapup:'מסיום הצוותים עד מסירה לתקציבאית',account:'ממסירת הטראפיק עד סגירה או סבב נוסף',message:'מענה להודעות אישיות'};
+const kindNames:Partial<Record<ResponseKind,string>>={traffic:'מקבלת בריף עד החלטת הטראפיק',wrapup:'מסיום הצוותים עד מסירה לניהול הלקוח',account:'ממסירת הטראפיק עד סגירה או סבב נוסף',message:'מענה להודעות אישיות'};
 const dayBefore=(now:number,days:number)=>{const date=new Date(now);date.setDate(date.getDate()-days);return dayKey(date);};
 export default function ManagerStatistics({data,managerId,initialPerson='all'}:{data:DemoState;managerId:string;initialPerson?:string}){
  const [clock,setClock]=useState(Date.now),[mode,setMode]=useState<DataMode>('demo'),[tab,setTab]=useState(initialPerson==='all'?'overview':'individual');
@@ -30,7 +30,7 @@ export default function ManagerStatistics({data,managerId,initialPerson='all'}:{
   {label:'מכניסת בריף ועד טיפול',value:report.process.totals.trafficDecisionMean,count:report.process.totals.trafficDecisions},
   {label:'מסיום הצוותים עד סגירת הטראפיק',value:report.process.totals.wrapupMean,count:report.metrics.find(m=>m.kind==='wrapup')?.stats.count||0},
   {label:'מענה להודעות אישיות בצ׳אט',value:message?.stats.count?message.stats.mean:null,count:message?.stats.count||0},
-  {label:'מחזור חיים ממוצע · עד מסירה לתקציבאית',value:report.process.totals.trafficDeliveryMean,count:report.process.totals.trafficDeliveries}
+  {label:'מחזור חיים ממוצע · עד מסירה לניהול הלקוח',value:report.process.totals.trafficDeliveryMean,count:report.process.totals.trafficDeliveries}
  ]:[
   {label:'השלמות לאחר החזרה',value:report.process.totals.returnResubmittedMean,count:report.process.rows.flatMap(r=>r.returnResubmitted).length},
   {label:'המשך טיפול אחרי מסירה',value:report.process.totals.accountHandlingMean,count:primary?.stats.count||0},
@@ -63,7 +63,7 @@ export default function ManagerStatistics({data,managerId,initialPerson='all'}:{
   <div className="statistics-scroll" key={tab}>
    {!report.valid&&<p role="alert" className="stats-empty">יש לבחור טווח תאריכים תקין.</p>}
    {!team.people.length&&<p className="stats-empty">לא הוגדרו עובדות בצוות שבאחריותך.</p>}
-   {tab==='individual'&&<ManagerStatisticsPerson people={team.people} selectedId={selectedPerson} onSelect={setPerson} role={traffic?'טראפיק':'תקציבאית'}/>}
+   {tab==='individual'&&<ManagerStatisticsPerson people={team.people} selectedId={selectedPerson} onSelect={setPerson} role={traffic?'טראפיק':'ניהול לקוח'}/>}
    {['overview','individual'].includes(tab)&&<>
     <section className="personal-kpis" aria-label="סיכום פעילות המחלקה">{[
      [traffic?'מכניסת בריף ועד טיפול':'המשך טיפול אחרי מסירה',statHours(primary?.stats.count?primary.stats.mean:null),(primary?.stats.count||0)+' מקרים שנמדדו'],
@@ -93,6 +93,6 @@ export default function ManagerStatistics({data,managerId,initialPerson='all'}:{
 
    <p className="stats-note">{mode==='demo'?'נתוני המחשה פיקטיביים. ':''}— מציין שאין מדידה מלאה. מדידות שתחילתן אינה ידועה אינן נכללות בממוצעים.{!traffic?' '+ACCOUNT_RESPONSE_NOTE:''}</p>
   </div>
-  {tab!=='process'&&<InsightRail><div className="manager-insights"><article><h3>היקף הטיפול</h3><p>{report.briefCount} בריפים בחיתוך, {report.responses.completed.length} טיפולים שהושלמו ו־{report.responses.pending.length} בקשות ממתינות{tab==='individual'&&picked?' אצל '+picked.name:' בצוות'}.</p></article><article><h3>מה דורש תשומת לב?</h3><p>{report.oldest===null?'אין בקשות פתוחות בחיתוך הנבחר.':'הבקשה הפתוחה הוותיקה ביותר ממתינה '+statHours(report.oldest)+'. כדאי לבדוק את סיבת ההמתנה ואת חלוקת העומס.'}</p></article><article><h3>השוואה בתוך הצוות</h3><p>השוו כל סוג טיפול בנפרד, לפי מספר המקרים, התקופה וסוג הבריף. זמן ההמתנה תלוי גם במורכבות ובגורמים נוספים בתהליך.</p><button type="button" className="btn" onClick={()=>go('comparison')}>השוואת עובדות הצוות</button></article>{primary?.stats.count?<article><h3>{traffic?'החלטות טראפיק':'המשך טיפול בתקציבאות'}</h3><p>ממוצע {statHours(primary.stats.mean)}, חציון {statHours(primary.stats.median)} על סמך {statNumber(primary.stats.count)} מקרים.</p></article>:null}</div></InsightRail>}
+  {tab!=='process'&&<InsightRail><div className="manager-insights"><article><h3>היקף הטיפול</h3><p>{report.briefCount} בריפים בחיתוך, {report.responses.completed.length} טיפולים שהושלמו ו־{report.responses.pending.length} בקשות ממתינות{tab==='individual'&&picked?' אצל '+picked.name:' בצוות'}.</p></article><article><h3>מה דורש תשומת לב?</h3><p>{report.oldest===null?'אין בקשות פתוחות בחיתוך הנבחר.':'הבקשה הפתוחה הוותיקה ביותר ממתינה '+statHours(report.oldest)+'. כדאי לבדוק את סיבת ההמתנה ואת חלוקת העומס.'}</p></article><article><h3>השוואה בתוך הצוות</h3><p>השוו כל סוג טיפול בנפרד, לפי מספר המקרים, התקופה וסוג הבריף. זמן ההמתנה תלוי גם במורכבות ובגורמים נוספים בתהליך.</p><button type="button" className="btn" onClick={()=>go('comparison')}>השוואת עובדות הצוות</button></article>{primary?.stats.count?<article><h3>{traffic?'החלטות טראפיק':'המשך טיפול בניהול לקוח'}</h3><p>ממוצע {statHours(primary.stats.mean)}, חציון {statHours(primary.stats.median)} על סמך {statNumber(primary.stats.count)} מקרים.</p></article>:null}</div></InsightRail>}
  </StatisticsWorkspace>;
 }

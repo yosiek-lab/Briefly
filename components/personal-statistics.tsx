@@ -26,9 +26,9 @@ export default function PersonalStatistics({data,viewer}:{data:DemoState;viewer:
  const metrics=kinds.map(kind=>{const found=report.responseKinds.find(r=>r.kind===kind);return {kind,label:kindNames[kind],value:found?.mean??null,count:found?.count||0,pending:found?.pending||0};});
  const trafficResponseMetrics=[
   {label:'מכניסת בריף ועד טיפול',value:report.process?.totals.trafficDecisionMean??null,count:report.process?.totals.trafficDecisions||0,note:'עד אישור או החזרה להשלמות'},
-  {label:'מסיום הצוותים עד סגירת הטראפיק',value:metrics.find(m=>m.kind==='wrapup')?.value??null,count:metrics.find(m=>m.kind==='wrapup')?.count||0,note:'עד מסירת הבריף לתקציבאית'},
+  {label:'מסיום הצוותים עד סגירת הטראפיק',value:metrics.find(m=>m.kind==='wrapup')?.value??null,count:metrics.find(m=>m.kind==='wrapup')?.count||0,note:'עד מסירת הבריף לניהול הלקוח'},
   {label:'מענה להודעות אישיות בצ׳אט',value:metrics.find(m=>m.kind==='message')?.value??null,count:metrics.find(m=>m.kind==='message')?.count||0,note:'רק פניות אישיות שטופלו'},
-  {label:'מחזור חיים ממוצע · עד סגירה ושליחה לתקציבאית',value:report.process?.totals.trafficDeliveryMean??null,count:report.process?.totals.trafficDeliveries||0,note:'מהקבלה הראשונה בטראפיק עד הסגירה והשליחה האחרונה לתקציבאית, כולל המתנות וסבבים. כל בריף נספר פעם אחת.'}
+  {label:'מחזור חיים ממוצע · עד סגירה ושליחה לניהול הלקוח',value:report.process?.totals.trafficDeliveryMean??null,count:report.process?.totals.trafficDeliveries||0,note:'מהקבלה הראשונה בטראפיק עד הסגירה והשליחה האחרונה לניהול הלקוח, כולל המתנות וסבבים. כל בריף נספר פעם אחת.'}
  ];
  const topResponses=(kind:keyof typeof kindNames)=>{const matching=report.responses.filter(r=>r.kind===kind&&(kind!=='traffic'||r.decision==='approved'));const unique=[...new Set(matching.map(r=>r.briefId))].map(id=>matching.filter(r=>r.briefId===id).sort((a,b)=>b.hours-a.hours)[0]);return unique.sort((a,b)=>b.hours-a.hours).slice(0,5).map(r=>({label:r.client+' · '+r.title,value:r.hours,detail:'זמן המקרה הארוך ביותר בבריף'}));};
  const insightItems:PersonalInsight[]=[];

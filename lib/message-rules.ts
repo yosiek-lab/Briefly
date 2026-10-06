@@ -6,7 +6,7 @@ export function isSystemMessage(m:Message){if(['brief-return','revision-return',
 export function normalizeSystemMessage(m:Message):Message{
  if(!isSystemMessage(m))return m;
  let text=m.text.replace(/\s*(?:אנא עדכני|נא לעדכן) אם (?:אפשר לסגור או שנדרש סבב נוסף|נדרש סבב נוסף או שאפשר לסגור)\.?/g,'');
- text=text.replace(/^.+?, הביצוע הסתיים והבריף ממתין להמשך טיפולך\. סיכום סבב (\d+) זמין בבריף\./,'סבב $1 הסתיים. החומרים וסיכום הסבב הועברו לתקציבאית.');
+ text=text.replace(/^.+?, הביצוע הסתיים והבריף ממתין להמשך טיפולך\. סיכום סבב (\d+) זמין בבריף\./,'סבב $1 הסתיים. החומרים וסיכום הסבב הועברו לניהול הלקוח.');
  text=text.replace('נדרש אישורך לפני העברתו לצוותים.','העדכון ממתין לאישור הטראפיק לפני העברתו לצוותים.').replace('יש לבדוק את השינויים ולאשר חזרה לעבודה או להחזיר לתיקונים נוספים.','העדכון ממתין להחלטת הטראפיק.');
  return {...m,text,system:true,recipient:'all',recipients:undefined,resolved:true};
 }

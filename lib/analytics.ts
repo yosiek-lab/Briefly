@@ -3,12 +3,12 @@ import {messageTargets,messageResolvedFor} from './message-rules.ts';
 
 // Analytics is a demo-local ledger. It never infers historical work from chat text.
 export type Phase='draft'|'traffic'|'returned'|'execution'|'approval'|'wrapup'|'account'|'frozen'|'closed';
-export const PHASES:Record<Phase,string>={draft:'כתיבת הבריף',traffic:'אישור טראפיק',returned:'השלמות לבריף',execution:'ביצוע בצוות',approval:'אישור תוצרים',wrapup:'סיכום ומסירה בטראפיק',account:'המשך טיפול בתקציבאות',frozen:'הקפאה',closed:'סגור'};
+export const PHASES:Record<Phase,string>={draft:'כתיבת הבריף',traffic:'אישור טראפיק',returned:'השלמות לבריף',execution:'ביצוע בצוות',approval:'אישור תוצרים',wrapup:'סיכום ומסירה בטראפיק',account:'המשך טיפול בניהול לקוח',frozen:'הקפאה',closed:'סגור'};
 export interface FlowPoint {at:string;round:number;stage:Stage;phase:Phase;deadline:string;kind:'baseline'|'created'|'change';returned?:boolean;finished?:boolean;closed?:boolean;deadlineChanged?:boolean;frozenStarted?:boolean;}
 export interface WorkSession {memberId:string;name:string;roles:string[];round:number;start:string;end?:string;}
 export type ResponseKind='traffic'|'account'|'approval'|'wrapup'|'message';
 export const RESPONSE_KINDS:Record<ResponseKind,string>={traffic:'משליחה לטראפיק עד החלטה',account:'ממסירת הטראפיק לסגירה או סבב נוסף',approval:'תגובה של גורם מאשר',wrapup:'מסיום הצוות למסירה בטראפיק',message:'התייחסות להודעה אישית'};
-export const ACCOUNT_RESPONSE_NOTE='המשך הטיפול נמדד ממסירת הטראפיק ועד סגירה או פתיחת סבב נוסף. הוא עשוי לכלול המתנה ללקוח, ואינו מודד זמן עבודה פעיל של התקציבאית.';
+export const ACCOUNT_RESPONSE_NOTE='המשך הטיפול נמדד ממסירת הטראפיק ועד סגירה או פתיחת סבב נוסף. הוא עשוי לכלול המתנה ללקוח, ואינו מודד זמן עבודה פעיל של ניהול הלקוח.';
 export interface ResponseItem {key:string;kind:ResponseKind;personId:string;name:string;role:string;round:number;start:string;end?:string;outcome?:'handled'|'cancelled'|'transferred';decision?:'approved'|'returned';baseline?:boolean;text?:string;}
 export interface MetricRecord {events:FlowPoint[];sessions:WorkSession[];responses?:ResponseItem[];}
 export interface AnalyticsStore {demoBriefs?:Brief[];version:1;since:string;records:Record<string,MetricRecord>;}
@@ -28,7 +28,7 @@ export function dayKey(value:Date|number|string){const d=new Date(value);return 
 export function rangeLimits(from:string,to:string,now=Date.now()){const start=from?new Date(from+'T00:00:00').getTime():0;const endDate=to?new Date(to+'T00:00:00'):new Date(now);if(to)endDate.setDate(endDate.getDate()+1);return {start,end:Math.min(now,endDate.getTime()),valid:(!from||!to||from<=to)&&Number.isFinite(start)&&Number.isFinite(endDate.getTime())};}
 const teamsDone=(b:Brief)=>b.roles.length>0&&b.roles.every(r=>(b.roleWork?.[r]||b.work)==='done');
 export function phaseOf(b:Brief):Phase{if(b.frozen)return 'frozen';if(b.stage==='pending'||b.stage==='placement')return 'traffic';if(b.stage==='active')return b.studioReview?.status==='pending'?'approval':teamsDone(b)?'wrapup':'execution';if(b.stage==='completed')return 'account';return b.stage as 'draft'|'returned'|'closed';}
-function identity(s:DemoState,id:string){const u=s.organization?.users.find(u=>u.id===id||u.memberId===id),m=s.members.find(m=>m.id===id||m.id===u?.memberId);return {personId:u?.id||id,name:u?.name||m?.name||id,role:u?.job||m?.role||(u?.role==='account'?'תקציבאות':u?.role==='traffic'?'טראפיק':u?.role==='trafficManager'?'מנהלת טראפיק':u?.role==='accountManager'?'מנהלת לקוחות':u?.role||'')};}
+function identity(s:DemoState,id:string){const u=s.organization?.users.find(u=>u.id===id||u.memberId===id),m=s.members.find(m=>m.id===id||m.id===u?.memberId);return {personId:u?.id||id,name:u?.name||m?.name||id,role:u?.job||m?.role||(u?.role==='account'?'ניהול לקוח':u?.role==='traffic'?'טראפיק':u?.role==='trafficManager'?'מנהלת טראפיק':u?.role==='accountManager'?'מנהלת לקוחות':u?.role||'')};}
 function pendingResponses(s:DemoState,b:Brief,now:string):ResponseItem[]{
  const out:ResponseItem[]=[];const add=(key:string,kind:ResponseKind,id:string,text?:string)=>out.push({key,kind,...identity(s,id),round:b.round,start:now,text});
  if(b.stage==='pending'||b.stage==='placement')add('traffic:'+b.round,'traffic',b.trafficId||'traffic');

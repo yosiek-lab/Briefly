@@ -55,8 +55,8 @@ export default function BriefFocusPicker({data,value,onChange}:{data:DemoState;v
  const selected=value.kind==='person'?users.find(u=>u.id===value.id):undefined;
  const label=value.kind==='client'?value.name:selected?.name||'כולם';
  const candidates=users.filter(u=>focusCategory(u)===category);
- const roleLabel=(u:typeof users[number])=>u.role==='art'?'ארטים':u.role==='copy'?'קופירייטרים':u.role==='creativeDirector'?'מנהלי קריאייטיב':u.role==='accountManager'?'מנהלות לקוחות':u.role==='account'?'תקציבאיות':u.job||ORG_ROLES[u.role];
- const roleOrder=category==='creative'?['ארטים','קופירייטרים','מנהלי קריאייטיב']:category==='accounts'?['מנהלות לקוחות','תקציבאיות']:['מנהלת הסטודיו','סטודיו','פוטושופ','מושיין','דיגיטל ו-AI'];
+ const roleLabel=(u:typeof users[number])=>u.role==='art'?'ארטים':u.role==='copy'?'קופירייטרים':u.role==='creativeDirector'?'מנהלי קריאייטיב':u.role==='accountManager'?'מנהלות לקוחות':u.role==='account'?'אנשי ניהול לקוח':u.job||ORG_ROLES[u.role];
+ const roleOrder=category==='creative'?['ארטים','קופירייטרים','מנהלי קריאייטיב']:category==='accounts'?['מנהלות לקוחות','אנשי ניהול לקוח']:['מנהלת הסטודיו','סטודיו','פוטושופ','מושיין','דיגיטל ו-AI'];
  const roles=[...new Set(candidates.map(roleLabel))].sort((a,b)=>{const rank=(v:string)=>roleOrder.includes(v)?roleOrder.indexOf(v):roleOrder.length;return rank(a)-rank(b);});
  const clients=(data.organization?.clients||[]).filter(c=>c.active);
  const studioPeople=[...candidates.filter(u=>u.role==='studioManager'),...roles.flatMap(role=>candidates.filter(u=>u.role!=='studioManager'&&roleLabel(u)===role))];

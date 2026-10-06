@@ -190,7 +190,7 @@ export function workflowAlerts(state: DemoState, viewer: UserId, now = new Date(
       const complete = brief.roles.length > 0 && brief.roles.every(role => brief.assignees[role] && roleStatus(brief, role) === 'done' && summaries.some(summary => summary.role === role));
       if (complete && brief.studioReview?.status !== 'pending' &&
         eventAge(summaries.map(summary => summary.savedAt).sort().at(-1), now) >= WORKFLOW_ALERT_SETTINGS.minutesForTrafficClose * MINUTE)
-        add(brief, 'ready-to-close', 'כל סיכומי הביצוע הוגשו. הבריף עדיין ממתין לסגירת הטראפיק ולהעברה לתקציבאית.', false);
+        add(brief, 'ready-to-close', 'כל סיכומי הביצוע הוגשו. הבריף עדיין ממתין לסגירת הטראפיק ולהעברה לניהול הלקוח.', false);
     }
 
     if (traffic && brief.stage === 'active' && brief.frozen && dueSoon)
@@ -240,7 +240,7 @@ export function workflowAlerts(state: DemoState, viewer: UserId, now = new Date(
       if (message.author !== briefAccount(brief) || isSystemMessage(message) || message.kind === 'brief-assignment') continue;
       if (!messageTargets(message).includes(briefTraffic(brief)) || messageResolvedFor(message, briefTraffic(brief))) continue;
       if (officeWorkMinutes(message.time, now) < WORKFLOW_ALERT_SETTINGS.minutesForAccountTrafficFollowup) continue;
-      const accountName = state.organization?.users.find(user => user.id === briefAccount(brief))?.name || 'התקציבאית';
+      const accountName = state.organization?.users.find(user => user.id === briefAccount(brief))?.name || 'ניהול הלקוח';
       const trafficName = state.organization?.users.find(user => user.id === briefTraffic(brief))?.name || 'הטראפיק';
       add(brief, 'account-awaiting-reply', `ההודעה ש${viewer === briefAccount(brief) ? 'שלחת' : accountName + ' שלחה'} ל${trafficName} עדיין ממתינה למענה. כדאי לבדוק אם אפשר לקדם את הטיפול.`, false, message.id);
       break;

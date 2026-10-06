@@ -48,10 +48,10 @@ test('new brief: account → own traffic → placement → worker → receipt �
  state=saveMemberCompletion(state,id,'itai','סטודיו',{performed:'הוכנה גרסה',sent:'קובץ PDF',links:''});
  assert.ok(info(state,id,'traffic2').some(message=>message.text.includes('סיכומי הביצוע')));
  state=finishBrief(state,id,{performed:'',sent:'',links:'',notes:'הושלם'},true,'traffic2');
- assert.equal(get(state,id).stage,'completed');assert.ok(info(state,id,'account2').some(message=>message.text.includes('הועבר לתקציבאית')));
+ assert.equal(get(state,id).stage,'completed');assert.ok(info(state,id,'account2').some(message=>message.text.includes('הועבר לניהול הלקוח')));
  state=closeBrief(state,id,'account2');assert.equal(get(state,id).stage,'closed');
  assert.ok(info(state,id,'traffic2').length>0,'informational history remains available after closure');
- assert.ok(get(state,id).messages.some(message=>message.text.includes('התקציבאית סגרה')),'closure remains in the brief history');
+ assert.ok(get(state,id).messages.some(message=>message.text.includes('ניהול הלקוח סגר')),'closure remains in the brief history');
 });
 
 test('returned brief: personal correction request goes to its account and a resubmission creates a fresh traffic request',()=>{
