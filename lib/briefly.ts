@@ -1427,7 +1427,7 @@ export interface OrgClient {id:string;name:string;teamId:string;accountIds:strin
 export interface BriefDepartment {id:string;name:string;memberIds:string[];enabled:boolean;managerId?:string;}
 export type BriefFieldPlacement='title'|'identity'|'brief-meta'|'background'|'task'|'roles'|'details'|'deliverables'|'bottom';
 export interface BriefField {formId?:string;help?:string;placement?:BriefFieldPlacement;id:string;label:string;type:'text'|'textarea'|'number'|'date'|'select';required:boolean;departments:string[];options:string[];enabled:boolean;}
-export interface Organization {dashboardAppearanceVersion?:number;overviewPermissionsVersion?:number;briefDepartments?:BriefDepartment[];briefFields?:BriefField[];users:OrgUser[];teams:OrgTeam[];clients:OrgClient[];rolePermissions:Record<OrgRole,Permission[]>;}
+export interface Organization {dashboardAppearanceVersion?:number;overviewPermissionsVersion?:number;briefDepartments?:BriefDepartment[];briefFields?:BriefField[];users:OrgUser[];teams:OrgTeam[];clients:OrgClient[];rolePermissions:Record<OrgRole,Permission[]>;personalStats?:Partial<Record<OrgRole,{off?:boolean;hidden?:string[]}>>;}
 export interface AuditEvent {id:string;time:string;actorId:string;actorName:string;entity:'user'|'team'|'client'|'role'|'brief'|'form';entityId:string;label:string;action:string;changes:{field:string;before:string;after:string}[];}
 const ORIGINAL_USERS=structuredClone(USERS),ORIGINAL_CLIENTS=structuredClone(CLIENTS);
 let currentOrganization:Organization|undefined;
@@ -1600,6 +1600,11 @@ export function saveOrgUser(s:DemoState,user:OrgUser,clientIds:string[],replacem
  const fields:AuditEvent['changes']=[{field:'שם',before:old?.name||'',after:user.name},{field:'מייל',before:old?.email||'',after:user.email},{field:'תפקיד',before:old?ORG_ROLES[old.role]:'',after:ORG_ROLES[user.role]},{field:'צוות',before:s.organization!.teams.find(t=>t.id===old?.teamId)?.name||'',after:org.teams.find(t=>t.id===user.teamId)?.name||''},{field:'מצב',before:old?(old.active?'פעיל':'לא פעיל'):'',after:user.active?'פעיל':'לא פעיל'},{field:'הרשאות בפועל',before:old?effectivePermissions(s.organization!,old).map(p=>PERMISSIONS[p]).join(' · '):'',after:effectivePermissions(org,user).map(p=>PERMISSIONS[p]).join(' · ')},{field:'לקוחות מורשים',before:s.organization!.clients.filter(c=>c.accountIds.includes(user.id)).map(c=>c.name).join(' · '),after:org.clients.filter(c=>c.accountIds.includes(user.id)).map(c=>c.name).join(' · ')}];
  if(setDemoPassword)fields.push({field:'סיסמת דמו',before:old?.demoPasswordSet?'הוגדרה':'לא הוגדרה',after:'עודכנה'});if(replacementId&&!user.active)fields.push({field:'העברת אחריות',before:old?.name||'',after:org.users.find(u=>u.id===replacementId)?.name||''});
  return commitOrganization(collectAnalytics(s,next),org,auditEvent('admin','user',user.id,user.name,old?'עדכון משתמש':'יצירת משתמש',fields.filter(c=>c.before!==c.after)));
+}
+export function savePersonalStats(s:DemoState,role:OrgRole,setting:{off?:boolean;hidden?:string[]}):DemoState{
+ requirePermission(s,'admin','manage');const org=structuredClone(s.organization!),before=org.personalStats?.[role]||{};org.personalStats={...(org.personalStats||{}),[role]:{off:!!setting.off,hidden:[...new Set(setting.hidden||[])]}};
+ const describe=(v:{off?:boolean;hidden?:string[]})=>v.off?'מוסתרת':'מוצגת'+(v.hidden?.length?' · '+v.hidden.length+' פריטים מוסתרים':' · כל הנתונים');
+ return commitOrganization(s,org,auditEvent('admin','role',role,ORG_ROLES[role],'עדכון סטטיסטיקה אישית',[{field:'סטטיסטיקה אישית בדשבורד',before:describe(before),after:describe(setting)}].filter(c=>c.before!==c.after)));
 }
 export function saveRolePermissions(s:DemoState,role:OrgRole,permissions:Permission[]):DemoState{
  requirePermission(s,'admin','manage');if(role==='admin'&&!permissions.includes('manage'))throw new Error('יש להשאיר הרשאת ניהול לאדמין.');

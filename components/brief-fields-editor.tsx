@@ -28,7 +28,7 @@ export default function BriefFieldsEditor({data,onChange,formId='brief',title='�
  const edit=(field:BriefField)=>{setDraft({...field,options:[...field.options],departments:[...field.departments]});setEditingId(field.id);setError('');};
  const toggleDepartment=(key:string,checked:boolean)=>update({departments:checked?draft.departments.length?[...draft.departments,key]:[key]:draft.departments.filter(d=>d!==key).length?draft.departments.filter(d=>d!==key):[]});
  return <div className="workflow-field-editor" dir="rtl">
-  <div className="workflow-editor-heading"><h3>הוספת שדות · {title}</h3><button type="button" className="workflow-add-field" onClick={reset}><Plus size={16}/> הוספת שדה</button></div>
+  <div className="workflow-editor-heading"><h3>שדות נוספים בטופס</h3><button type="button" className="workflow-add-field" onClick={reset}><Plus size={14}/>הוספת שדה</button></div>
   <p className="workflow-core-note">שדות הבסיס והפעולות של הטופס נשארים במקומם. שדות חדשים יישמרו יחד עם הפעולה ויופיעו בפרטי הבריף.</p>
   <form className="workflow-field-form" onSubmit={submit}>
    <h4>{editingId?'עריכת שדה':'שדה '+(fields.length+1)}</h4>

@@ -14,6 +14,7 @@ import './app/pastel-tokens.css';
 import './app/pastel-status-remap.css';
 import './app/pastel-frame.css';
 import './app/pastel-motion.css';
+import './app/pastel-admin.css';
 import {enableMotionAfterLoad} from './lib/motion';
 const Screen=location.pathname.replace(/\/$/,'')==='/admin'?Admin:Home;
 enableMotionAfterLoad();
