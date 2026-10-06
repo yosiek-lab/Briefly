@@ -391,3 +391,9 @@
 .brief-modal .assign-text em{font-style:normal;color:var(--p-text-2);font-size:12px}
 .brief-modal .assign-text p{margin:0}
 .modal-actions:empty,.admin-modal-actions:empty{display:none!important}
+/* missing assignment: icon + label beside the action button (Figma 20c–20e) */
+.brief-modal .missing-assignment-note{display:inline-flex!important;flex-direction:row-reverse;align-items:center;gap:6px;font-size:12px!important;color:var(--p-ink)!important;white-space:nowrap;margin:0!important}
+.brief-modal .missing-assignment-note .pastel-icon{width:24px;height:24px;flex:none}
+.brief-modal .modal-header-actions{flex-direction:row-reverse!important;align-items:center!important;gap:12px!important}
+.brief-modal .modal-actions .missing-assignment-note{order:-1!important}
+.brief-modal .modal-actions:has(.missing-assignment-note){flex-wrap:nowrap}
