@@ -1,0 +1,4 @@
+const colors=['#008cff','#c9e98d','#aac5f8','#2e2e2e','#ffd477','#cdb5e4'];
+export default function StatisticBars({items,format=(n:number)=>String(n),maxValue}:{items:{label:string;value:number|null;detail?:string;valueLabel?:string;valueDetail?:string}[];format?:(n:number)=>string;maxValue?:number}){
+ const max=Math.max(.01,maxValue??Math.max(...items.map(x=>x.value||0)));return <div className="stats-bars">{items.map((item,i)=><div className="review-stat-bar" key={item.label}><span className="stats-bar-label">{item.label}{item.detail&&<small>{item.detail}</small>}</span><span className="stats-bar-track" aria-hidden="true"><span style={{width:Math.min(100,Math.max(0,100*(item.value||0)/max))+'%',background:colors[i%colors.length]}}/></span><b>{item.valueLabel??(item.value===null?'—':format(item.value))}{item.valueDetail&&<small>{item.valueDetail}</small>}</b></div>)}</div>;
+}

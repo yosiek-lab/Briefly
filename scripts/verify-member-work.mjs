@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict';
+import {seed,installOrganization,setMemberWorkStatus,memberStatus,roleStatus,memberSummaryAction,saveMemberCompletion,ensureDemoSummaries,memberUser} from '../lib/briefly.ts';
+import {initializeAnalytics,collectAnalytics} from '../lib/analytics.ts';
+
+const base=seed();installOrganization(base.organization);
+const brief=base.briefs.find(b=>b.stage==='active'&&!b.frozen&&!b.splitIds?.length&&b.roles.some(r=>roleStatus(b,r)==='waiting'));
+assert(brief);
+const role=brief.roles.find(r=>roleStatus(brief,r)==='waiting'),memberId=brief.assignees[role];
+let state=initializeAnalytics({...base,analytics:undefined},'2026-09-26T08:00:00Z');
+const row=()=>state.briefs.find(b=>b.id===brief.id);
+const change=(status,hour)=>{
+ const before=state;
+ state=collectAnalytics(before,ensureDemoSummaries(setMemberWorkStatus(before,brief.id,memberId,status)),`2026-09-26T${hour}:00:00Z`);
+ assert.equal(memberStatus(row(),memberId),status);
+ assert.equal(row().messages.at(-1).workStatus,status);
+ assert.equal(row().messages.at(-1).memberId,memberId);
+ for(const other of brief.roles.filter(r=>brief.assignees[r]!==memberId))assert.equal(roleStatus(row(),other),roleStatus(brief,other));
+};
+assert.throws(()=>setMemberWorkStatus(state,brief.id,memberId,'done'),/להתחיל/);
+change('working','09');change('waiting','10');
+change('working','12');change('done','13');
+assert.equal(memberSummaryAction(row(),role).label,'סיכום ביצוע');
+const fields={performed:'הושלמו העיצובים',sent:'הקבצים נשלחו לטראפיק',links:''};
+state=saveMemberCompletion(state,brief.id,memberId,role,fields);
+assert.equal(memberSummaryAction(row(),role).label,'צפיה בסיכום ביצוע');
+change('working','14');change('done','15');
+assert.equal(memberSummaryAction(row(),role).mode,'view');
+assert.equal(row().memberSummaries.find(s=>s.memberId===memberId&&s.role===role&&s.round===row().round).performed,fields.performed);
+change('waiting','16');change('working','17');change('done','18');
+assert.equal(memberSummaryAction(row(),role).label,'צפיה בסיכום ביצוע');
+const sessions=state.analytics.records[brief.id].sessions.filter(s=>s.memberId===memberId);
+assert.equal(sessions.length,4);
+assert.equal(sessions.reduce((hours,s)=>hours+(Date.parse(s.end)-Date.parse(s.start))/3600000,0),4);
+assert.equal(setMemberWorkStatus(state,brief.id,memberId,'done'),state);
+console.log('PASS explicit work transitions preserve team states, authored summaries and four timed sessions without stopped gaps');
+
+const frozen={...state,briefs:state.briefs.map(b=>b.id===brief.id?{...b,frozen:true}:b)};
+assert.equal(setMemberWorkStatus(frozen,brief.id,memberId,'working'),frozen);
+const completed={...state,briefs:state.briefs.map(b=>b.id===brief.id?{...b,stage:'completed'}:b)};
+assert.equal(setMemberWorkStatus(completed,brief.id,memberId,'working'),completed);
+assert.equal(setMemberWorkStatus(state,brief.id,'not-assigned','working'),state);
+const denied=structuredClone(state),user=denied.organization.users.find(u=>u.id===memberUser(memberId));
+user.overrides.finish=false;user.overrides.start=false;installOrganization(denied.organization);
+assert.throws(()=>setMemberWorkStatus(denied,brief.id,memberId,'waiting'),/אין הרשאה/);
+assert.throws(()=>setMemberWorkStatus(denied,brief.id,memberId,'working'),/אין הרשאה/);
+console.log('PASS frozen, completed, unassigned and restricted work actions are blocked');

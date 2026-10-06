@@ -1,0 +1,14 @@
+import React from 'react';
+import {createRoot} from 'react-dom/client';
+import Home from './app/page';
+import Admin from './app/admin/page';
+import './app/globals.css';
+import './app/design-fonts.css';
+import './app/figma-design.css';
+import './app/figma-refresh.css';
+import './app/personal-statistics.css';
+import './app/statistics-workspace.css';
+import './app/scrollbars.css';
+import './app/dashboard-refinements.css';
+const Screen=location.pathname.replace(/\/$/,'')==='/admin'?Admin:Home;
+createRoot(document.getElementById('root')!).render(<Screen/>);

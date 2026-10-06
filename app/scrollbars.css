@@ -1,0 +1,24 @@
+/* One scrollbar treatment across dashboards, dialogs, tables and menus. */
+*{scrollbar-width:thin!important;scrollbar-color:#aeaeb2 #f4f6f7!important}
+@supports selector(::-webkit-scrollbar){
+ *{scrollbar-width:auto!important;scrollbar-color:auto!important}
+ *::-webkit-scrollbar{display:block!important;width:8px!important;height:8px!important}
+ *::-webkit-scrollbar-track{background:#f4f6f7!important;border-radius:999px!important}
+ *::-webkit-scrollbar-thumb{background:#a8aaae!important;border:0!important;border-radius:999px!important;min-height:40px;min-width:40px}
+ *::-webkit-scrollbar-thumb:hover{background:#999a9f!important}
+ *::-webkit-scrollbar-button{display:none!important;width:0!important;height:0!important}
+ *::-webkit-scrollbar-corner{background:transparent}
+}
+
+/* The parent panel provides the outer inset; padding keeps content off the track. */
+:is(.figma-design,.admin-app) :is(.brief-list,.team-list,.inbox-scroll,.assistant-scroll,.chat-scroll,.traffic-brief-scroll,.full-brief-scroll,.calendar-days-scroll,.statistics-scroll,.statistics-insight-scroll,.member-job-list),
+:is(.profile-settings-scroll,.stats-detail-scroll,.staff-picker-list,.modal-scroll,.workflow-preview-scroll,.workflow-catalog-editor,.workflow-form-description,.admin-modal-scroll,.stats-profile-scroll){scrollbar-gutter:stable;padding-inline-end:18px}
+.statistics-data{padding-bottom:20px}
+.statistics-insight-scroll{margin-top:12px;padding-top:0}
+.daily-chart-scroll,.stats-table{padding-bottom:12px}
+.admin-main:not(.admin-statistics-view)>[data-slot=tabs-content][data-state=active]{border:20px solid #fff;padding:4px 16px 20px}
+
+@media(max-width:740px){
+ :is(.figma-design,.admin-app) :is(.brief-list,.team-list,.inbox-scroll,.assistant-scroll,.chat-scroll,.traffic-brief-scroll,.full-brief-scroll,.calendar-days-scroll,.statistics-scroll,.statistics-insight-scroll,.member-job-list),
+ :is(.profile-settings-scroll,.stats-detail-scroll,.staff-picker-list){padding-inline-end:12px}
+}

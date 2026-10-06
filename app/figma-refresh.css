@@ -1,0 +1,343 @@
+/* Figma Page 4: 53:899. Shared design across dashboards, brief rows and staff pickers. */
+@font-face{font-family:'Google Sans Flex';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/google-sans-flex-400.ttf') format('truetype')}
+@font-face{font-family:'Google Sans Flex';font-style:normal;font-weight:500;font-display:swap;src:url('/fonts/google-sans-flex-500.ttf') format('truetype')}
+@font-face{font-family:'Google Sans Flex';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/google-sans-flex-600.ttf') format('truetype')}
+@font-face{font-family:'Google Sans Flex';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/google-sans-flex-700.ttf') format('truetype')}
+:root{--background:#e9ecfd;--font-sans:'Google Sans Flex',sans-serif;--brief-working:#e4f1ff;--brief-done:#eafac8;--brief-waiting:#f4f6f7;--outline:#d5dcdf;--brief-alert:#df4a4d}
+html,body,button,input,select,textarea,.v2-hover-menu [role=menuitem]{font-family:'Google Sans Flex',sans-serif}
+.figma-design.app-shell,.figma-design .workspace,.figma-design.app-shell:not(.split-demo) .workspace-header,.admin-app,.admin-sidebar{background:#e9ecfd}
+.refresh-icon{display:block;flex:none;max-width:none;object-fit:contain}
+.figma-design .header-profile .avatar{font-size:23.649px;font-weight:400;border:1px solid #2e2e2e}
+.figma-design .v2-hello strong{font-size:23.333px;font-weight:400;line-height:28px;letter-spacing:0}
+.figma-design .v2-hello small{font-size:14px;line-height:16.8px;font-weight:400;color:#405058}
+.figma-design .brief-banner.working,.figma-design .brief-banner.worker-status-working{background:var(--brief-working)!important}
+.figma-design .brief-banner.done,.figma-design .brief-banner.worker-status-done{background:var(--brief-done)!important}
+.figma-design .brief-banner.waiting,.figma-design .brief-banner.muted,.figma-design .brief-banner.worker-status-waiting{background:var(--brief-waiting)!important}
+.figma-design .brief-card.new-pending,.figma-design .brief-card.new-completed{--brief-surface:var(--brief-done)}
+.figma-design .brief-card.new-pending>.brief-banner,.figma-design .brief-card.new-completed>.brief-banner{background:var(--brief-done)!important}
+.figma-design .brief-card{border:.5px solid transparent;border-radius:10px;overflow:hidden}
+.figma-design .brief-card:has(.brief-details){border:.5px solid var(--outline);background:white!important}
+.figma-design .brief-card .brief-details{background:white!important;padding:15px 17px 17px;gap:16px}
+.figma-design .brief-card.frozen{opacity:1}
+.figma-design .brief-card.frozen .brief-banner{border:0;color:#b4b4b4;background:#fff!important}
+.figma-design .brief-card.frozen{border:.5px solid var(--outline)}
+.figma-design .brief-card.frozen .brief-name,.figma-design .brief-card.frozen .v2-row-meta,.figma-design .brief-card.frozen .brief-badges>.brief-deadline{color:#b4b4b4!important;opacity:1}
+.figma-design .brief-title-text{gap:12px}
+.figma-design .brief-title-text>.refresh-icon{width:6px;height:6px}
+.figma-design .brief-name .v2-row-meta{display:flex;align-items:center;gap:9px;font-size:11.6px;line-height:18.89px;font-weight:400;color:#8e8e93!important;letter-spacing:normal}
+.figma-design .v2-row-meta>.refresh-icon{width:4.38px;height:4.38px}
+.figma-design .brief-card .brief-banner .brief-badges>.brief-deadline{font-size:16px!important;letter-spacing:normal;gap:5px}
+.figma-design .deadline-time{font-size:15px}
+.figma-design .brief-card .brief-banner .brief-badges{gap:10px!important}
+.figma-design .brief-card .brief-banner .brief-badges>.row-icon{width:32px!important;flex-basis:32px!important;justify-content:center}
+.figma-design .brief-card .brief-banner>.expand{width:36px;height:35px;min-height:35px;flex-basis:36px;background:transparent!important}
+.figma-design .expand>.is-expanded{transform:rotate(180deg)}
+.figma-design .brief-details>.design-owner-card,.figma-design .brief-details .crew-row{min-width:0;min-height:101px;padding:13px 18px;border:.5px solid var(--outline);border-radius:8px;gap:8px;justify-content:flex-start;font-size:14px;line-height:18.89px;letter-spacing:normal}
+.figma-design .brief-details>.design-owner-card{border-radius:9px}
+.figma-design .brief-details .crew-row.crew-surface-working{background:var(--brief-working)}
+.figma-design .brief-details .crew-row.crew-surface-done{background:var(--brief-done)}
+.figma-design .brief-details .crew-row.crew-surface-waiting{background:var(--brief-waiting);border-color:var(--brief-waiting)}
+.figma-design .brief-details .crew-person{display:flex;gap:4px;line-height:19px;min-height:20px;flex-wrap:wrap}
+.figma-design .brief-details .crew-person strong,.figma-design .brief-details .crew-role{font-size:14px;line-height:19px;font-weight:700}
+.figma-design .brief-details .crew-person>.pill{width:20px;min-width:20px;max-width:20px;margin-inline-end:5px}
+.figma-design .brief-details .crew-status-label{font-size:14px;font-weight:400;white-space:nowrap}
+.figma-design .brief-details .crew-work-times{display:flex;flex-wrap:wrap;gap:4px 7px;font-size:14px;line-height:19px;font-weight:400;color:#8e8e93;padding-inline-start:29px}
+.figma-design .crew-work-times>span+span:before{content:'·';margin-inline-end:7px}
+.figma-design .brief-details .crew-actions{padding-inline-start:29px;gap:12px;margin-top:auto;min-height:19px}
+.figma-design .brief-details .crew-actions .text-link,.figma-design .brief-details .design-owner-actions .text-link{font-size:11px;font-weight:500;line-height:18.89px;color:#08f}
+.figma-design .brief-details .design-owner-card>p{font-size:14px;line-height:18.89px}
+.figma-design .brief-details .crew-rows{gap:16px}
+.figma-design .v2-rail-heading{gap:12px;min-height:51px;margin-bottom:18px;align-items:center}
+.figma-design .v2-rail-heading-text h2{font-size:22px;font-weight:400;line-height:30px;letter-spacing:0}
+.figma-design .v2-rail-subtitle{font-size:14px;line-height:18.89px;letter-spacing:normal;color:#2e2e2e}
+.figma-design .v2-rail-assistant-icon,.figma-design .v2-bell{display:flex;align-items:center;justify-content:center;width:35px;height:41px;min-width:35px;flex:0 0 35px}
+.figma-design .v2-bell i{font-size:12px;font-weight:600;min-width:20.5px;height:20.5px;top:0;right:-3px;background:#DF4A4D}
+.figma-design .inbox,.figma-design .assistant{padding:23px 25px 21px 23px;border-radius:20px;background:white}
+.figma-design .inbox-scroll,.figma-design .assistant-scroll{gap:10px;padding-inline-end:11px;scrollbar-width:auto;scrollbar-color:#aeaeb2 #f4f6f7}
+.figma-design .inbox-scroll::-webkit-scrollbar,.figma-design .assistant-scroll::-webkit-scrollbar{width:16px}
+.figma-design .inbox-scroll::-webkit-scrollbar-track,.figma-design .assistant-scroll::-webkit-scrollbar-track{background:#f4f6f7;border-radius:200px}
+.figma-design .inbox-scroll::-webkit-scrollbar-thumb,.figma-design .assistant-scroll::-webkit-scrollbar-thumb{background:#aeaeb2;border:0;border-radius:200px}
+.figma-design .attention-card{position:relative;padding:15px 19px 12px 14px;gap:10px;border:0;border-radius:11.684px;background:#f4f6f7;display:grid;grid-template-columns:1fr;min-height:204px}
+.figma-design .attention-card[data-new=true]{background:#eafac8}
+.figma-design .attention-card>strong{padding-inline-end:22px;font-size:13.632px;line-height:20.447px;font-weight:700;color:#2e2e2e}
+.figma-design .attention-card>p,.figma-design .assistant-reminder>p{font-size:13.632px;line-height:20.447px;color:#405058;font-weight:400}
+.figma-design .attention-card .message-meta{font-size:11.684px;line-height:17.526px;font-weight:500;color:#657176}
+.figma-design .attention-card>.reply{display:grid;grid-template-columns:1fr;background:transparent;padding:0;border:0;gap:16px;border-radius:0;min-height:0;margin:2px 0 0}
+.figma-design .attention-card .reply textarea{background:white;border:0;border-radius:18px;font-size:11.684px;line-height:17.526px;padding:7px 14px;min-height:31px;width:100%}
+.figma-design .attention-card .reply button.pill.green{justify-self:end;width:53px;min-width:53px;height:19px;min-height:19px;padding:0 8px;background:#2e2e2e;color:white;font-size:10px;font-weight:500;border-radius:200px;opacity:1;line-height:15px}
+.figma-design .attention-links{display:flex;justify-content:space-between;align-items:center;padding-inline-end:69px;margin-top:-29px;min-height:19px;pointer-events:none;font-size:10px;font-weight:500;color:#08f}
+.figma-design .attention-links button{pointer-events:auto;color:#08f!important;font-size:10px}
+.figma-design .attention-dismiss,.figma-design .assistant-dismiss{position:absolute;inset-inline-end:9px;inset-inline-start:auto;top:9px;padding:0;border:0;background:transparent;width:24px;height:24px;display:grid;place-items:center}
+.figma-design .attention-dismiss{display:none}
+.figma-design .attention-card[data-new=true]>.attention-dismiss{display:grid}
+.figma-design .assistant-scroll>div{padding:12px 19px 18px;border-radius:11.684px;background:#f7eefd;min-height:130px;flex:0 0 auto;display:flex;flex-direction:column;gap:5px}
+.figma-design .assistant-reminder>strong{font-size:13.632px;line-height:20.447px;font-weight:700}
+.figma-design .reminder-time{font-size:11.684px;font-weight:500;line-height:17.526px;color:#657176;padding-inline-end:20px}
+.figma-design .assistant .text-link{font-size:11.684px;line-height:17.526px;font-weight:500;color:#08f;margin-top:8px;text-decoration:none}
+/* Shared staff status layout: wide dashboard, compact assignment dialog. */
+.member-card{border:.5px solid #d5dcdf;border-radius:10px;background:white;overflow:hidden;margin-bottom:28px;color:#2e2e2e}
+.member-card .member-banner{display:flex;align-items:center;flex-wrap:nowrap;gap:12px;min-height:49px;padding:5px 20px 5px 8px;background:#f4f6f7}
+.member-card .member-banner strong{font-size:16px;font-weight:400;line-height:22.8px;letter-spacing:normal;min-width:0}
+.member-card .member-index{font-size:14px;font-weight:400}
+.member-card .member-banner>small{font-size:12.95px;font-weight:400;color:#405058;white-space:nowrap}
+.member-card .member-active{width:73px;min-width:73px;min-height:20px;height:20px;border:.5px solid #405058;border-radius:30px;padding:0 6px;background:#eafac8;color:#405058;font-size:12px;line-height:18px;font-weight:400}
+.member-card .member-active.sick{background:#ffb9b3}.member-card .member-active.away{background:#ebebeb}
+.member-card .expand{width:36px;height:35px;flex:0 0 36px;background:transparent;padding:0;border:0;display:grid;place-items:center}
+.member-card .expand .refresh-icon{transform:rotate(180deg)}
+.member-card .expand .refresh-icon.is-expanded{transform:none}
+.member-overview{display:grid;grid-template-columns:minmax(210px,1.6fr) minmax(145px,1fr) minmax(300px,3.15fr);gap:12px;padding:15px 17px 17px;direction:rtl;min-height:127px}
+.member-overview .member-panel{margin:0;padding:14px 16px;border:.5px solid #d5dcdf;border-radius:8px;min-width:0;display:flex;flex-direction:column;gap:8px;background:white}
+.member-panel header{display:flex;align-items:center;gap:8px;min-width:0}
+.member-panel h3,.team-list .member-panel h3{margin:0;font-size:14px;font-weight:700;line-height:18.891px}
+.member-panel p,.member-panel-body{font-size:12px;line-height:19.449px;color:#405058;white-space:pre-wrap}
+.member-panel .text-link{font-size:11px;line-height:18.891px;font-weight:500;color:#08f;text-decoration:none;white-space:nowrap}
+.member-panel>button{margin-top:auto;align-self:flex-start;padding-top:12px}
+.member-absence{display:flex;align-items:baseline;gap:7px;font-size:11px;line-height:19.45px;margin-bottom:5px}
+.absence-tag{border-radius:30px;padding:0 9px;min-width:70px;text-align:center;font-size:11px;line-height:18px;flex:none;background:#ebebeb;color:#405058}
+.absence-tag.vacation{background:#d9ebff}.absence-tag.shoot{background:#f4e4fe}.absence-tag.sick{background:#ffb9b3}
+.member-panel.member-workload{padding:12px 16px;min-height:110px}
+.member-workload header small{font-size:11px;color:#c7c7cc;font-weight:500;white-space:nowrap}
+.member-workload header .text-link{margin-inline-start:auto}
+.member-job-list{display:flex;flex-direction:column;gap:4px;max-height:128px;overflow:auto;scrollbar-width:thin;scrollbar-color:#aeaeb2 #f4f6f7}
+.member-job-list.all-jobs{max-height:320px}
+.member-job-line{display:flex;align-items:center;gap:8px;min-height:22px;padding:2px 7px;border:0;border-radius:1.68px;width:100%;background:#f4f6f7;color:#405058;text-align:right;font-size:10.077px;font-weight:400;line-height:16.331px}
+.member-job-line:disabled{opacity:1;cursor:default}
+.member-job-line.working{background:#d9ebff}.member-job-line.done{background:#eafac8}
+.member-job-number{font-size:7.56px;flex:none}.member-job-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.member-job-deadline{flex:none;white-space:nowrap;font-size:10.077px}
+.brief-modal:has(.staff-picker-list){width:min(760px,calc(100vw - 32px));max-width:none}
+.staff-picker-list .member-card{margin-bottom:18px;flex-shrink:0}
+.member-overview.compact-member{grid-template-columns:minmax(190px,230px) minmax(0,1fr);grid-template-rows:auto auto;gap:8px 11px;padding:16px 15px}
+.compact-member .member-panel{padding:9px 12px}
+.compact-member .member-availability{grid-column:1;grid-row:1}
+.compact-member .member-notes{grid-column:1;grid-row:2}
+.compact-member .member-workload{grid-column:2;grid-row:1/3}
+.compact-member .member-panel header .text-link{margin-inline-start:auto}
+.compact-member .member-workload header{flex-wrap:wrap;gap:4px 8px}
+.compact-member .member-workload header small{flex:1}
+.staff-assign{font-size:11px;color:#08f;white-space:nowrap}
+@media(min-width:741px){
+ .figma-design.traffic-v2 .brief-card .brief-banner,.figma-design.traffic-v2 .brief-card.frozen .brief-banner{min-height:49px!important;padding-block:6px!important;padding-inline:22px 8px!important}
+ .figma-design .brief-name,.figma-design:not(.split-demo) .brief-name .brief-title-text{font-size:16px!important;line-height:22.8px;letter-spacing:normal}
+ .figma-design .brief-title-text strong{font-weight:600}
+ .figma-design .brief-details{grid-template-columns:minmax(280px,1.4fr) minmax(0,2fr)}
+ .figma-design .brief-details .crew-rows{grid-template-columns:repeat(var(--crew-columns,2),minmax(0,1fr))}
+ .figma-design .brief-details:has(.crew-row:nth-child(3)){grid-template-columns:minmax(0,1fr)}
+ .figma-design .brief-details:has(.crew-row:nth-child(3)) .crew-rows{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:1250px){.member-overview{grid-template-columns:minmax(180px,1.2fr) minmax(140px,1fr)}.member-overview:not(.compact-member) .member-workload{grid-column:1/-1}}
+@media(max-width:1100px){.figma-design .brief-details>.design-owner-card{display:flex}.figma-design .brief-details .crew-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.figma-design .brief-details .crew-status>h3{display:none}}
+@media(max-width:740px){.figma-design .brief-details{display:flex;flex-direction:column}.figma-design .brief-title-text>.refresh-icon{display:inline-block;margin:0 5px}.member-overview,.member-overview.compact-member{display:flex;flex-direction:column}.member-card .member-banner{flex-wrap:wrap}.member-card .member-banner strong{flex:1}.member-card .member-banner>small{font-size:11px}.figma-design .v2-rail-heading-text h2{font-size:22px}.figma-design .inbox,.figma-design .assistant{padding:20px 16px}.figma-design .brief-card .brief-banner>.expand{min-width:28px;width:28px;flex-basis:28px}.member-job-deadline{font-size:9px}}
+/* Panels grow with their content; page-level navigation remains scrollable. */
+.admin-team-people,.member-job-list,.member-job-list.all-jobs{max-height:none!important;overflow:visible!important}
+.admin-team-grid{align-items:start}
+.member-job-title{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+.first-view-inbox{display:flex;flex-direction:column;min-height:0;height:100%;flex:1}
+.first-view-inbox>.inbox{height:100%;min-height:0;flex:1}
+.brief-configuration{display:flex;flex-direction:column;gap:34px;padding-bottom:24px}
+.configuration-section{border:.5px solid #d5dcdf;border-radius:16px;padding:24px}
+.configuration-section p{font-size:14px;color:#657176;line-height:1.6}
+.configuration-departments{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.configuration-department{padding:18px;background:#f4f6f7;border:.5px solid #d5dcdf;border-radius:10px;display:flex;flex-direction:column;gap:8px}
+.configuration-department header{display:flex;align-items:center;justify-content:space-between}
+.configuration-department>span,.configuration-field>small{font-size:12px;color:#657176}
+.configuration-fields{display:flex;flex-direction:column;gap:16px;margin:20px 0}
+.configuration-field{border:.5px solid #d5dcdf;border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.configuration-field legend{padding:0 8px;font-size:14px}
+.configuration-field-main{display:flex;align-items:end;gap:20px;flex-wrap:wrap}
+.configuration-field-main>label:first-child{flex:1;min-width:220px}
+.configuration-field label,.configuration-member-options label{font-size:14px}
+.configuration-field input,.configuration-field select,.configuration-field textarea{margin-top:6px}
+.configuration-check,.configuration-scope label,.configuration-member-options label{display:flex!important;align-items:center;gap:9px}
+.configuration-field-main .configuration-check{min-height:40px}
+.configuration-order{display:flex;gap:4px;padding-bottom:4px}
+.configuration-order button:disabled{opacity:.3;cursor:default}
+.configuration-scope{display:flex;align-items:center;flex-wrap:wrap;gap:14px;font-size:13px}
+.configuration-scope strong{font-weight:500}
+.configuration-core{background:#f4f6f7;padding:16px 20px;border-radius:10px}
+.configuration-core strong{font-size:14px}
+.configuration-member-options{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.configuration-member-options small{display:block;font-size:12px;color:#657176}
+.field-hidden{background:#f8f9fa}
+.custom-brief-fields{display:flex;flex-direction:column;gap:15px}
+.configuration-section>.admin-section-title{align-items:start}
+@media(min-width:741px){
+ .figma-design.traffic-v2:not(.split-demo) .brief-name{flex-direction:row;flex-wrap:nowrap;gap:22px}
+ .figma-design.traffic-v2:not(.split-demo) .brief-name .brief-title-text{display:flex!important;flex-direction:row;align-items:center;white-space:nowrap;overflow:hidden;gap:12px}
+ .figma-design.traffic-v2:not(.split-demo) .brief-title-text strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .figma-design.traffic-v2:not(.split-demo) .brief-name .v2-row-meta{display:flex!important;flex-direction:row;align-items:center;gap:8px;white-space:nowrap;font-size:11.6px;line-height:18.89px}
+}
+.figma-design .attention-card .reply button{justify-self:end;width:53px;min-width:53px;height:19px;min-height:19px;padding:0 8px;background:#2e2e2e!important;color:#fff;font-size:10px;font-weight:500;border-radius:200px;line-height:15px}
+.figma-design .brief-card .brief-banner>.expand>.refresh-icon{width:36px;height:35px;max-width:36px;max-height:35px}
+.user-avatar{position:relative;overflow:hidden;isolation:isolate;border:1px solid #2e2e2e!important}
+.user-avatar .avatar-photo-clip{position:absolute;inset:0;display:block!important;width:100%;height:100%;border-radius:50%;overflow:hidden}
+.user-avatar .avatar-photo-clip>img{display:block!important;position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover;border:0;transform:none!important}
+.user-avatar .avatar-photo-clip>img.avatar-portrait-sheet{width:400%!important;height:400%!important;left:var(--portrait-x)!important;top:var(--portrait-y)!important;right:auto!important;bottom:auto!important;object-fit:fill}
+.profile-settings-modal{width:min(440px,calc(100vw - 32px));border:.5px solid #d5dcdf;border-radius:20px;padding:28px;background:white}
+.profile-photo-editor{display:flex;flex-direction:column;align-items:center;gap:14px;padding:12px 0}
+.profile-photo-preview{width:128px;height:128px;display:grid;place-items:center;border-radius:50%;border:1px solid #2e2e2e;font-size:45px;font-weight:400}
+.profile-photo-editor small{text-align:center;font-size:12px;line-height:1.6;color:#657176}
+.profile-photo-editor .text-link{font-size:13px;color:#08f}
+.profile-reset{padding-top:12px;border-top:.5px solid #d5dcdf;font-size:12px;color:#657176}
+.admin-sidebar nav{display:flex;flex-direction:column;gap:20px}
+.admin-personal-settings{margin:0;align-self:center}
+.figma-design .attention-card .reply button{font-size:10px!important;color:white!important;opacity:1!important}
+.figma-design.app-shell.dashboard-personalized,.admin-app.dashboard-personalized{background-size:cover;background-position:center center;background-repeat:no-repeat}
+.figma-design.dashboard-personalized .workspace,.figma-design.dashboard-personalized .workspace-header,.figma-design.dashboard-personalized .traffic-sidebar,.admin-app.dashboard-personalized .admin-sidebar{background:transparent!important}
+.admin-app.dashboard-personalized>main{background:transparent!important}
+.profile-settings-modal{width:min(780px,calc(100vw - 28px));max-width:780px;max-height:min(90dvh,900px);display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.profile-settings-modal [data-slot="dialog-close"]{right:auto;left:18px}
+.profile-appearance-overlay{background:transparent!important}
+.profile-settings-modal .profile-design-button{margin-inline-start:auto;background:#2e2e2e;color:white}
+.profile-settings-form{display:flex;flex-direction:column;min-height:0;gap:12px}
+.profile-settings-scroll{overflow-y:auto;min-height:0;padding:2px 6px 10px;scrollbar-color:#c2cbd0 transparent}
+.profile-settings-tabs{display:flex;gap:6px;border-bottom:1px solid #d5dcdf;padding-bottom:8px}
+.profile-settings-tabs button{border:0;background:transparent;color:#405058;padding:8px 14px;border-radius:16px;font-size:15px}
+.profile-settings-tabs button.active{background:#2e2e2e;color:white}
+.profile-settings-scroll h3{font-size:16px;font-weight:600;margin:14px 0 10px}
+.profile-preview-hint{margin:4px 0 10px;padding:10px 13px;border-radius:10px;background:#edf5fa;color:#334b59;font-size:13px;line-height:1.5}
+.profile-photo-editor{padding:8px 0 16px}
+.profile-photo-preview{width:94px;height:94px}
+.profile-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.profile-fields label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500;color:#2e2e2e}
+.profile-fields .wide{grid-column:1/-1}
+.profile-fields input{width:100%;height:42px;border:1px solid #c6d0d4;border-radius:9px;padding:9px 12px;background:white;color:#2e2e2e;font-size:14px;text-align:start}
+.profile-fields input:read-only{background:#f4f6f7;color:#59686d}
+.profile-explainer{display:block;margin:12px 0 0;color:#657176;font-size:13px}
+.profile-color-grid{display:flex;flex-wrap:wrap;gap:11px;margin:6px 0 20px}
+.profile-color-grid>button{width:46px;height:46px;border:1px solid #ced5d7;border-radius:50%;cursor:pointer}
+.profile-color-grid>button.selected,.profile-background-grid>button.selected,.profile-personal-item>button.selected{outline:3px solid #2e2e2e;outline-offset:3px}
+.profile-custom-color{position:relative;display:grid;place-items:center;width:46px;height:46px;flex:none;border:2px solid #2e2e2e;border-radius:50%;background:#fff;color:#2e2e2e;cursor:pointer}
+.profile-custom-color input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.profile-custom-color span{pointer-events:none;font-size:28px;font-weight:400;line-height:1}
+.profile-custom-color:focus-within{outline:2px solid #0088ff;outline-offset:3px}
+.profile-background-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:4px;margin-bottom:15px}
+.profile-background-grid .profile-library-title{grid-column:1/-1;margin:8px 0 0;font-size:15px;font-weight:700;color:#2e2e2e}
+.profile-background-grid>button,.profile-personal-item>button:first-child{position:relative;aspect-ratio:1.65;border:1px solid #d5dcdf;border-radius:10px;overflow:hidden;background:#eee;cursor:pointer;padding:0}
+.profile-personal-item{position:relative;min-width:0}
+.profile-personal-item>button:first-child{display:block;width:100%}
+.profile-personal-item .profile-background-delete{position:absolute;top:7px;left:7px;display:grid;place-items:center;width:27px;height:27px;border:1px solid #2e2e2e;border-radius:50%;background:#fff;color:#2e2e2e;font-size:21px;line-height:1;cursor:pointer;box-shadow:0 1px 4px #0003}
+.profile-personal-item .profile-background-delete:hover{background:#2e2e2e;color:#fff}
+.profile-personal-item .profile-background-delete:focus-visible{outline:2px solid #0088ff;outline-offset:2px}
+.profile-background-grid img{display:block;width:100%;height:100%;object-fit:cover}
+.profile-background-grid span{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,rgba(46,46,46,.68));color:white;padding:18px 6px 5px;font-size:12px}
+.profile-background-grid>button.profile-background-upload{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;background:#fff;border:1px solid #9ba9ae;color:#2e2e2e}
+.profile-background-grid .profile-background-upload span{position:static;inset:auto;background:none;color:inherit;padding:0;font-size:14px}
+.profile-background-grid .profile-background-upload .profile-upload-plus{display:grid;place-items:center;width:44px;height:44px;border:3px solid #2e2e2e;border-radius:50%;font-size:28px;line-height:1}
+.profile-background-grid .profile-background-upload:hover{background:#f4f6f7}
+.profile-background-grid .profile-background-upload:focus-visible{outline:2px solid #0088ff;outline-offset:2px}
+.v2-brand-reset{display:grid;place-items:center;width:64px;height:58px;margin:auto;padding:0;border:0;background:transparent;cursor:pointer}
+.v2-brand-reset:focus-visible,.admin-brand-mark:focus-visible{outline:2px solid #2e2e2e;outline-offset:3px;border-radius:8px}
+.traffic-brief-top{position:relative;padding-left:0}
+.traffic-brief-top:not(:has(button)){display:none}
+.figma-design .design-page-heading:has(.traffic-brief-close){flex-shrink:0;gap:16px}
+.figma-design .design-page-heading:has(.traffic-brief-close) h1{flex:1;min-width:0}
+.traffic-brief-close{flex:0 0 36px;margin-inline-start:auto;width:36px;height:36px;display:grid;place-items:center;pointer-events:auto;border:1px solid #c6ced2;border-radius:50%;background:white;color:#2e2e2e;cursor:pointer}
+.traffic-brief-close:hover{background:#f4f6f7}
+.traffic-brief-close:focus-visible{outline:2px solid #008cff;outline-offset:2px}
+.profile-own-image{height:80px;background-size:cover;background-position:center;border-radius:9px;color:white;display:flex;align-items:end;padding:8px;margin-bottom:12px;text-shadow:0 1px 5px #2e2e2e}
+.profile-contrast{display:flex;justify-content:space-between;gap:18px;align-items:center;border:1px solid #d5dcdf;background:#f4f6f7;border-radius:12px;padding:14px 16px}
+.profile-contrast strong,.profile-contrast small{display:block}.profile-contrast strong{font-size:15px}.profile-contrast small{font-size:13px;color:#59686d;margin-top:2px}
+.profile-contrast button{flex:none;width:46px;height:27px;border-radius:20px;border:0;background:#aeb9bd;padding:3px;cursor:pointer}
+.profile-contrast button.on{background:#2e2e2e}.profile-contrast button span{display:block;width:21px;height:21px;border-radius:50%;background:white;transition:transform .15s}
+.profile-contrast button.on span{transform:translateX(-19px)}
+.profile-settings-modal .modal-actions{flex:none;margin-top:0}
+.profile-footer-mode{display:flex;align-items:center;gap:4px;margin-inline-start:auto;padding:4px;border:1px solid #d5dfe2;border-radius:30px;background:#eef1f2}
+.profile-footer-mode button{border:0;border-radius:24px;background:transparent;color:#2e2e2e;padding:9px 16px;font:inherit;font-size:13px;white-space:nowrap;cursor:pointer}
+.profile-footer-mode button[aria-pressed="true"]{background:#2e2e2e;color:#fff}
+.profile-footer-mode button:focus-visible{outline:2px solid #0088ff;outline-offset:2px}
+@media(max-width:600px){.profile-settings-modal{padding:18px}.profile-fields{grid-template-columns:1fr}.profile-fields .wide{grid-column:auto}.profile-background-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-appearance-modal .modal-actions{flex-wrap:wrap}.profile-footer-mode{width:100%;justify-content:center;margin-inline-start:0}.profile-footer-mode button{flex:1;padding-inline:7px}}
+
+.figma-design .brief-details .crew-person{justify-content:flex-start}
+.figma-design .brief-details .crew-person strong{flex:0 1 auto;margin:0}
+.figma-design .brief-details .crew-status-label{margin:0}
+.staff-name-count{display:flex;gap:5px;flex-wrap:wrap;align-items:center;flex:1;font-size:16px!important}
+.staff-name-count span{font-size:inherit;font-weight:400}
+.staff-choice-card .staff-assign{background:#2e2e2e!important;color:#fff!important;width:73px;min-width:73px;height:20px;min-height:20px;border-radius:24px;padding:0 2px;white-space:nowrap;font-size:10.5px;line-height:18px}
+.member-active.vacation,.absence-tag.vacation{background:#d8eaff!important;color:#2e2e2e!important}
+.member-active.shoot,.absence-tag.shoot{background:#f3e2ff!important;color:#2e2e2e!important}
+.member-active.away,.absence-tag.away{background:#ebebeb!important;color:#2e2e2e!important}
+.member-active.sick,.absence-tag.sick{background:#ffe2df!important;color:#2e2e2e!important}
+
+
+.workflow-form-catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.workflow-form-catalog details,.workflow-message-catalog{padding:16px;border:1px solid #d4dfe3;border-radius:12px;background:#fff}.workflow-form-catalog summary{display:flex;justify-content:space-between;gap:12px;cursor:pointer}.workflow-form-catalog summary span{color:#687c84;font-size:13px}.workflow-form-catalog p{padding:12px 0}.workflow-message-catalog{margin-top:16px}.workflow-message-catalog summary{cursor:pointer}.workflow-message-catalog p{margin-top:12px}@media(max-width:740px){.workflow-form-catalog{grid-template-columns:1fr}}
+.admin-app.dashboard-personalized>main{background:#fff!important}
+
+.figma-design.traffic-v2 .brief-card.placement-pending{overflow:visible;position:relative}
+.figma-design.traffic-v2 .brief-card.placement-pending:has(.placement-hint){padding-top:42px}
+.figma-design.traffic-v2 .brief-card.placement-pending .brief-banner{position:relative;background:#df4a4d!important;color:#fff!important}
+.figma-design.traffic-v2 .brief-card.placement-pending .brief-name,.figma-design.traffic-v2 .brief-card.placement-pending .v2-row-meta,.figma-design.traffic-v2 .brief-card.placement-pending .priority,.figma-design.traffic-v2 .brief-card.placement-pending .brief-badges>.brief-deadline{color:#fff!important}
+.figma-design.traffic-v2 .brief-card.placement-pending .brief-name img,.figma-design.traffic-v2 .brief-card.placement-pending .priority svg,.figma-design.traffic-v2 .brief-card.placement-pending .brief-deadline img{filter:brightness(0) invert(1)}
+.figma-design.traffic-v2 .brief-card.placement-pending .brief-badges>.brief-deadline{background:transparent!important;border-color:rgba(255,255,255,.65)!important}
+.figma-design.traffic-v2 .brief-card.placement-pending .placement-confirm{position:absolute;left:119px;top:3px;width:112px;height:26px;display:grid;place-items:center;border:1px solid #fff;border-radius:20px;background:transparent;color:#fff;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer}
+.figma-design.traffic-v2 .brief-card.placement-pending .placement-confirm:hover,.figma-design.traffic-v2 .brief-card.placement-pending .placement-confirm:focus-visible{background:#fff;color:#df4a4d;outline:none;box-shadow:none}
+.figma-design.traffic-v2 .brief-card.placement-pending .placement-hint{position:absolute;top:-32px;left:50%;transform:translateX(-50%);width:244px;min-height:54px;display:flex;align-items:center;justify-content:center;gap:12px;padding:7px 14px;border:1px solid #526771;border-radius:10px;background:#fff;color:#435862;text-align:center;font-size:16px;line-height:1.2;white-space:nowrap;z-index:3;pointer-events:none;box-shadow:none}
+.figma-design .placement-hint-arrows{display:flex;flex-direction:column;gap:0;flex:none}
+.figma-design.traffic-v2 .brief-card.placement-pending .placement-hint-arrows svg{width:22px!important;height:17px!important;max-width:none;max-height:none;stroke-width:1.3;scale:1}
+.figma-design.traffic-v2 .brief-card .brief-banner[data-draggable=true]{cursor:grab;user-select:none}
+.figma-design.traffic-v2 .brief-card .brief-banner[data-draggable=true] .brief-name{cursor:grab;text-decoration:none}
+.figma-design.traffic-v2 .brief-card .brief-banner[data-draggable=true]:active{cursor:grabbing}
+@media(max-width:740px){.figma-design.traffic-v2 .brief-card.placement-pending .brief-badges{overflow:visible;flex-wrap:wrap;min-height:28px}.figma-design.traffic-v2 .brief-card.placement-pending .placement-confirm{position:static;flex:none;width:104px;height:26px}.figma-design.traffic-v2 .brief-card.placement-pending .placement-hint{width:232px;font-size:14px}.figma-design.traffic-v2 .brief-card.placement-pending .brief-badges>.brief-deadline{position:static}}
+
+/* The clickable profile portrait keeps the same dark ring in every view. */
+.figma-design .header-profile .avatar,
+.profile .avatar,
+.traffic-v2 .v2-nav-icons .manager-scope-button.scope-person .avatar,
+.v2-hover-menu [role="menuitem"] .avatar,
+.traffic-mobile-menu button .avatar,
+.org-user-menu [role="menuitem"] .user-avatar,
+.admin-profile-switch .admin-avatar{border:1px solid #2e2e2e}
+
+.figma-design .office-calendar{display:flex;flex-direction:column;min-height:0;overflow:hidden;padding:0}
+.office-calendar .calendar-toolbar{flex-shrink:0;gap:12px;min-height:44px;margin:0 0 16px;padding-bottom:16px;border-bottom:1px solid #d5dcdf}
+.office-calendar .calendar-period-title{flex-shrink:0;margin:0 0 16px;font-size:14px;font-weight:600;line-height:1.6;text-align:right;color:#2e2e2e}
+.calendar-days-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable;overscroll-behavior:contain;padding:4px 0 8px}
+.figma-design .office-calendar .calendar-title{display:block;margin:0;margin-inline-end:24px;padding-inline-start:0;text-align:right;white-space:nowrap;font-size:27.817px;font-weight:700;line-height:44px}
+.office-calendar .calendar-toolbar .calendar-legend{margin:0;margin-inline-start:auto;justify-content:flex-end}
+.figma-design.calendar-view .traffic-mobile-title{display:none}
+@media(max-width:740px){.figma-design .office-calendar .calendar-title{flex-basis:100%;margin-inline-end:0;font-size:22px;line-height:34px}.office-calendar .calendar-toolbar .calendar-legend{margin-inline-start:0;justify-content:flex-start}}
+
+/* One contrast palette for controls laid over a personal background. */
+.figma-design,.admin-app{--dashboard-ink:#2e2e2e;--dashboard-wash:rgba(255,255,255,.3);--dashboard-icon-filter:brightness(0) invert(18.0392%);--dashboard-selected-ink:#fff;--dashboard-selected-icon-filter:brightness(0) invert(1)}
+.figma-design.dashboard-white-controls,.admin-app.dashboard-white-controls{--dashboard-ink:#fff;--dashboard-wash:rgba(46,46,46,.3);--dashboard-icon-filter:brightness(0) invert(1);--dashboard-selected-ink:#2e2e2e;--dashboard-selected-icon-filter:brightness(0) invert(18.0392%)}
+.figma-design .v2-hello strong,.figma-design .v2-hello small,.figma-design .traffic-mobile-topbar{color:var(--dashboard-ink)!important}
+.admin-app .admin-header .admin-profile-switch,.admin-app .admin-header .admin-profile-switch strong,.admin-app .admin-header .admin-profile-switch small,.admin-app .admin-header h1{color:var(--dashboard-ink)!important}
+.admin-app .admin-header .admin-profile-switch:hover,.admin-app .admin-header .admin-profile-switch:focus-visible{background:var(--dashboard-wash)}
+.figma-design .v2-brand-mark,.admin-app .admin-brand-mark img{filter:var(--dashboard-icon-filter)}
+.figma-design .header-search label{border:1px solid var(--dashboard-ink)!important;background:var(--dashboard-wash)!important;color:var(--dashboard-ink)}
+.figma-design .header-search input,.figma-design .header-search input::placeholder{color:var(--dashboard-ink)!important}
+.figma-design .header-search img{filter:var(--dashboard-icon-filter)}
+.figma-design .v2-nav-icons>button,.figma-design .v2-nav-icons>.v2-menu-wrap>button,.figma-design .traffic-sidebar .reset-link,.admin-app .admin-sidebar nav button{border:1px solid var(--dashboard-ink)!important;background:var(--dashboard-wash)!important;color:var(--dashboard-ink)!important}
+.figma-design .v2-nav-icons>button.selected,.figma-design .v2-nav-icons>.v2-menu-wrap>button.selected,.admin-app .admin-sidebar nav button.selected,.admin-app .admin-sidebar nav button[data-state=active]{background:var(--dashboard-ink)!important;color:var(--dashboard-selected-ink)!important}
+.figma-design .v2-nav-icons>button>.v2-original-icon,.figma-design .v2-nav-icons>.v2-menu-wrap>button>.v2-original-icon,.figma-design .traffic-sidebar .reset-link>img{filter:var(--dashboard-icon-filter)!important}
+.figma-design .v2-nav-icons>button.selected>.v2-original-icon,.figma-design .v2-nav-icons>.v2-menu-wrap>button.selected>.v2-original-icon{filter:var(--dashboard-selected-icon-filter)!important}
+.figma-design .v2-nav-icons .user-avatar .avatar-photo-clip>img{filter:none!important}
+.figma-design .v2-nav-icons>.v2-menu-wrap>.manager-scope-button.scope-person{padding:0;border:0!important;background:transparent!important}
+.figma-design .v2-nav-icons>.v2-menu-wrap>.manager-scope-button.scope-all{background:#b5d4ff!important;color:#2e2e2e!important}
+.figma-design .v2-nav-icons .manager-scope-button.scope-person>.avatar{width:100%;height:100%;border:1px solid #2e2e2e}
+.figma-design .dashboard-notification-dot{position:absolute;right:-2px;top:2px;width:13px;height:13px;border:1px solid var(--dashboard-ink);border-radius:50%;background:#DF4A4D;pointer-events:none}
+.figma-design .design-top-tabs:not(:has(#personal-stats-topnav)){display:flex;align-items:center;gap:0;width:max-content;max-width:100%;height:40px;padding:0;border:0;box-shadow:inset 0 0 0 1px var(--dashboard-ink);border-radius:999px;background:var(--dashboard-wash);overflow:hidden}
+.figma-design .design-top-tabs:not(:has(#personal-stats-topnav))>button{flex:none;display:flex;align-items:center;justify-content:space-between;gap:14px;height:40px;min-width:142px;padding:5px 10px 5px 16px;border:1px solid transparent!important;border-radius:999px;background:transparent!important;color:var(--dashboard-ink)!important;font-size:14px;white-space:nowrap}
+.figma-design .design-top-tabs:not(:has(#personal-stats-topnav))>button.selected{background:var(--dashboard-ink)!important;color:var(--dashboard-selected-ink)!important;border-color:var(--dashboard-ink)!important}
+.figma-design .design-top-tabs:not(:has(#personal-stats-topnav))>button .design-tab-count{width:28px;height:28px;flex:none;border:1px solid var(--dashboard-ink)!important;border-radius:50%;background:transparent!important;color:inherit!important;font-weight:500}
+.figma-design .design-top-tabs:not(:has(#personal-stats-topnav))>button .design-tab-count.has-unread{border-color:var(--dashboard-ink)!important;background:#DF4A4D!important;color:#fff!important}
+.figma-design .design-top-tabs:not(:has(#personal-stats-topnav))>button.selected .design-tab-count{border-color:var(--dashboard-selected-ink)!important;color:var(--dashboard-selected-ink)!important}
+.figma-design .design-top-tabs:not(:has(#personal-stats-topnav))>button.selected .design-tab-count.has-unread{color:#fff!important}
+@media(max-width:1100px){.figma-design .design-top-tabs:not(:has(#personal-stats-topnav)){width:auto;overflow-x:auto;overflow-y:hidden}}
+/* Place the whole logo button, so hover cannot move the image to the header. */
+@media(min-width:741px){
+ .figma-design .traffic-sidebar{position:relative}
+ .figma-design .traffic-sidebar .v2-brand-reset{position:absolute;bottom:26px;left:calc(50% - 12px);width:36px;height:36px;margin:0;padding:0;display:block;transform:none!important;transition:none}
+ .figma-design .traffic-sidebar .v2-brand-mark{position:static;display:block;width:36px;height:36px;max-width:none;max-height:none;transform:none!important}
+ .figma-design.calendar-view .design-page-heading{display:none}
+}
+.admin-sidebar .admin-brand-mark{width:36px;height:36px;transform:translateX(6px)}
+.admin-sidebar .admin-brand-mark img{width:36px;height:36px}
+@media(min-width:741px){.figma-design.art-shell .main-column:has(>.brief-list)>.design-page-heading,.figma-design.art-shell .main-column:has(>.brief-list)>.art-top-controls{display:none!important}}
+@media(min-width:741px){.figma-design.art-shell .main-column:has(>.brief-list)>.brief-list{border-top:0;padding-top:0}}
+
+.figma-design .brief-card.row-dragging{opacity:.55}
+
+/* Keep every native choice arrow inside the same comfortable inset. */
+select:not([multiple]):not([size]){appearance:none!important;background-image:url('/design-icons/select-chevron.svg')!important;background-repeat:no-repeat!important;background-size:14px 14px!important;background-position:left 14px center!important;padding-left:40px!important;padding-right:16px!important}
+select:not([multiple]):not([size]):dir(ltr){background-position:right 14px center!important;padding-right:40px!important;padding-left:16px!important}
