@@ -159,10 +159,11 @@
 *{scrollbar-color:#aeaeb2 rgba(222,222,222,.4)!important}
 @supports selector(::-webkit-scrollbar){
  *{scrollbar-color:auto!important}
- .figma-design *::-webkit-scrollbar{width:13px!important;height:13px!important}
- .figma-design *::-webkit-scrollbar-track{background:rgba(222,222,222,.4)!important;border-radius:16px!important}
- .figma-design *::-webkit-scrollbar-thumb{background:#aeaeb2!important;border-radius:16px!important}
- .figma-design *::-webkit-scrollbar-thumb:hover{background:#9a9aa0!important}
+ :is(.figma-design,[data-slot=dialog-content]) *::-webkit-scrollbar,[data-slot=dialog-content]::-webkit-scrollbar{width:13px!important;height:13px!important}
+ :is(.figma-design,[data-slot=dialog-content]) *::-webkit-scrollbar-track,[data-slot=dialog-content]::-webkit-scrollbar-track{background:rgba(222,222,222,.4)!important;border-radius:16px!important}
+ :is(.figma-design,[data-slot=dialog-content]) *::-webkit-scrollbar-thumb,[data-slot=dialog-content]::-webkit-scrollbar-thumb{background:#aeaeb2!important;border-radius:16px!important}
+ :is(.figma-design,[data-slot=dialog-content]) *::-webkit-scrollbar-button,[data-slot=dialog-content]::-webkit-scrollbar-button{display:none!important;width:0!important;height:0!important}
+ :is(.figma-design,[data-slot=dialog-content]) *::-webkit-scrollbar-thumb:hover,[data-slot=dialog-content]::-webkit-scrollbar-thumb:hover{background:#9a9aa0!important}
 }
 
 /* ======================================================================
