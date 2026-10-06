@@ -551,3 +551,69 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .brief-modal .reminder-recipient{display:flex;align-items:center;gap:10px}
 .brief-modal .reminder-recipient .avatar{width:28px!important;height:28px!important}
 .brief-modal .reminder-recipient small{margin-inline-start:auto;font-size:12px;color:var(--p-text-2)}
+
+/* team status (Figma 06) */
+.pastel-icon-pen{--pastel-icon:url('/pastel-icons/pen.svg')}
+.pastel-icon-clock{--pastel-icon:url('/pastel-icons/clock.svg')}
+.app-shell.figma-design .team-status{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start;min-height:0;height:100%}
+.app-shell.figma-design .team-status-list{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:18px;overflow:auto;max-height:100%;padding-inline-start:6px}
+.app-shell.figma-design .team-status-list section{display:flex;flex-direction:column;gap:7px}
+.app-shell.figma-design .team-status-list h3{font-size:14px;font-weight:400;color:var(--p-ink,#2A2F3D);margin:0 0 3px}
+.app-shell.figma-design .team-member-card{display:flex;align-items:center;gap:8px;min-height:54px;padding:5px 9px;border:0;border-radius:12px;background:#F5F6F9;text-align:right;font-family:inherit;cursor:pointer;width:100%}
+.app-shell.figma-design .team-member-card.selected{background:#DFF2E5}
+.app-shell.figma-design .team-member-card .avatar,.app-shell.figma-design .team-member-card .user-avatar{width:32px!important;height:32px!important;flex:none}
+.app-shell.figma-design .team-member-name{flex:1;display:flex;flex-direction:column;min-width:0}
+.app-shell.figma-design .team-member-name strong{font-size:14px;font-weight:400;color:#2A2F3D}
+.app-shell.figma-design .team-member-name small{font-size:12px;color:#666E82}
+.app-shell.figma-design .team-state{display:inline-flex;align-items:center;justify-content:center;min-width:76px;height:28px;padding:0 12px;border-radius:14px;border:0;background:#DFF2E5;color:#2A2F3D;font-size:12px;font-family:inherit;flex:none}
+.app-shell.figma-design .team-state.vacation,.app-shell.figma-design .team-state.away{background:#E3EAFE}
+.app-shell.figma-design .team-state.sick{background:#FBE4E7}
+.app-shell.figma-design .team-state.shoot{background:#FFF3C9}
+.app-shell.figma-design .team-member-card.selected .team-state{background:#fff}
+.app-shell.figma-design button.team-state{cursor:pointer}
+.app-shell.figma-design .team-member-detail{grid-column:1;grid-row:1;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:16px;background:#F5F6F9;min-height:0;max-height:100%;overflow:auto}
+.app-shell.figma-design .team-member-head{display:flex;align-items:center;gap:12px;padding-bottom:4px}
+.app-shell.figma-design .team-member-head .avatar,.app-shell.figma-design .team-member-head .user-avatar{width:54px!important;height:54px!important;flex:none}
+.app-shell.figma-design .team-member-head>div{flex:1;min-width:0}
+.app-shell.figma-design .team-member-head h2{font-size:19px;font-weight:400;margin:0;color:#2A2F3D}
+.app-shell.figma-design .team-member-head p{font-size:13px;color:#62727B;margin:2px 0 0}
+.app-shell.figma-design .team-dashboard-link{font-size:12px}
+.app-shell.figma-design .team-member-boxes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.app-shell.figma-design .team-box{background:#fff;border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.app-shell.figma-design .team-box>header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.app-shell.figma-design .team-box h3{font-size:14px;font-weight:400;margin:0;color:#2A2F3D}
+.app-shell.figma-design .team-box>p,.app-shell.figma-design .team-absences p{font-size:14px;color:#2A2F3D;margin:0 10px 0 0}
+.app-shell.figma-design .team-edit{width:27px;height:27px;border:0;background:none;display:grid;place-items:center;color:#2A2F3D;cursor:pointer;border-radius:50%}
+.app-shell.figma-design .team-edit:hover{background:#EEEBFD}
+.app-shell.figma-design .team-edit .pastel-icon{width:20px;height:20px}
+.app-shell.figma-design .team-absences{display:flex;flex-direction:column;gap:10px;padding-inline-start:10px}
+.app-shell.figma-design .team-absence{display:flex;align-items:center;gap:12px;font-size:14px;color:#2A2F3D}
+.app-shell.figma-design .team-absence .absence-tag{display:inline-flex;align-items:center;height:24px;padding:0 12px;border-radius:12px;font-size:12px;background:#E3EAFE;color:#2A2F3D}
+.app-shell.figma-design .team-absence .absence-tag.sick{background:#FBE4E7}
+.app-shell.figma-design .team-absence .absence-tag.shoot{background:#EEEBFD}
+.app-shell.figma-design .team-member-briefs{padding:12px 16px;gap:8px;flex:1;min-height:200px}
+.app-shell.figma-design .team-briefs-top{display:flex;align-items:center;justify-content:space-between;gap:17px}
+.app-shell.figma-design .team-day-tabs{display:flex;gap:3px;flex:1;overflow-x:auto}
+.app-shell.figma-design .team-day-tabs button{flex:1;white-space:nowrap;height:38px;padding:0 8px;border:0;border-bottom:1px solid #E3E5EC;background:none;font-size:13px;color:#666E82;font-family:inherit;cursor:pointer}
+.app-shell.figma-design .team-day-tabs button[aria-pressed=true]{color:#5B4BC4;border-bottom:2px solid #8B7CF6}
+.app-shell.figma-design .team-briefs-filter{display:flex;gap:2px;padding:3px 0;flex:none}
+.app-shell.figma-design .team-briefs-filter button{height:24px;padding:0 12px;border-radius:12px;border:0;background:none;font-size:12px;color:#2A2F3D;font-family:inherit;cursor:pointer}
+.app-shell.figma-design .team-briefs-filter button[aria-pressed=true]{background:#EEEBFD;color:#5B4BC4}
+.app-shell.figma-design .team-brief-rows{display:flex;flex-direction:column;gap:4px}
+.app-shell.figma-design .team-brief-row{display:flex;align-items:center;gap:8px;min-height:36px;padding:6px 9px;border:0;border-radius:4px;background:#ECEDF2;font-size:13px;color:#2A2F3D;text-align:right;font-family:inherit;cursor:pointer}
+.app-shell.figma-design .team-brief-row.working{background:#E3EAFE}
+.app-shell.figma-design .team-brief-row.done{background:#DFF2E5}
+.app-shell.figma-design .team-brief-index{width:16px;flex:none;text-align:center}
+.app-shell.figma-design .team-brief-title{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app-shell.figma-design .team-brief-end{display:inline-flex;align-items:center;gap:8px;flex:none;font-size:13px}
+.app-shell.figma-design .team-brief-end .pastel-icon{width:18px;height:18px;color:#2A2F3D}
+.app-shell.figma-design .team-brief-row.late .team-brief-end .pastel-icon{color:#C9404A}
+.app-shell.figma-design .team-briefs-empty,.app-shell.figma-design .team-status-empty{font-size:13px;color:#666E82;margin:12px 0}
+.app-shell.figma-design .team-briefs-top{flex-wrap:wrap-reverse;row-gap:6px}
+.app-shell.figma-design .team-day-tabs{flex:1 1 520px;overflow:visible;flex-wrap:nowrap}
+.app-shell.figma-design .team-day-tabs button{font-size:12px;padding:0 4px;min-width:0}
+.app-shell.figma-design .team-briefs-filter{margin-inline-start:auto}
+.app-shell.figma-design .team-brief-rows button.team-brief-row{background:#ECEDF2!important;color:#2A2F3D!important}
+.app-shell.figma-design .team-brief-rows button.team-brief-row.working{background:#E3EAFE!important}
+.app-shell.figma-design .team-brief-rows button.team-brief-row.done{background:#DFF2E5!important}
+.app-shell.figma-design .team-brief-rows button.team-brief-row:hover{filter:brightness(.98)}
