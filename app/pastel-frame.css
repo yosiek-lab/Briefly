@@ -283,3 +283,53 @@
 .app-shell.figma-design .crew-row[data-status=waiting] .crew-work-times .is-assigned,
 .app-shell.figma-design .crew-row[data-status=working] .crew-work-times .is-start,
 .app-shell.figma-design .crew-row[data-status=done] .crew-work-times .is-finish{color:var(--p-ink)!important}
+
+/* ======================================================================
+   Windows: one size for the brief / assignment flow, X always top-left
+   ====================================================================== */
+.brief-modal[data-slot=dialog-content],.placement-dialog[data-slot=dialog-content]{
+  width:min(740px,calc(100vw - 32px))!important;max-width:740px!important;height:min(780px,calc(100dvh - 48px))!important;max-height:calc(100dvh - 48px)!important;
+  background:rgba(255,255,255,.96)!important;border:1px solid rgba(255,255,255,.7)!important;border-radius:24px!important;box-shadow:0 12px 40px rgba(41,51,69,.14)!important;color:var(--p-ink);font-family:'Polin',Arial,sans-serif}
+.brief-modal[data-slot=dialog-content]{position:fixed}
+.brief-modal .modal-header{position:relative;padding-left:52px}
+.brief-modal .modal-header>button.icon-button,.placement-dialog .placement-close{position:absolute!important;left:-4px;top:-2px;width:28px;height:28px;border:0!important;background:transparent!important;color:var(--p-icon-2)!important;box-shadow:none!important}
+.placement-dialog .placement-close{left:24px;top:24px}
+.brief-modal .modal-header>button.icon-button:hover,.placement-dialog .placement-close:hover{background:var(--p-select-soft)!important;color:var(--p-select-text)!important;border-radius:50%}
+/* primary/secondary buttons in windows */
+.brief-modal .btn,.placement-dialog .btn{height:30px;border-radius:999px!important;font-size:12px;box-shadow:none!important}
+.brief-modal .btn.green,.placement-dialog .btn.green{background:var(--p-primary)!important;color:#fff!important;border:0!important}
+.brief-modal .btn:not(.green){background:#fff!important;color:var(--p-ink)!important;border:1px solid var(--p-outline)!important}
+.brief-modal .missing-assignment-note{font-size:11px;color:var(--p-text-2);align-self:center;margin-inline-end:8px}
+/* checkboxes: lilac */
+.figma-design [data-slot=checkbox],.brief-modal [data-slot=checkbox]{border-color:#A9AEBC!important;border-radius:4px!important}
+.figma-design [data-slot=checkbox][data-state=checked],.brief-modal [data-slot=checkbox][data-state=checked]{background:var(--p-primary)!important;border-color:var(--p-primary)!important;color:#fff!important}
+/* placement: the brief being placed is lilac (red is reserved for late) */
+.placement-dialog .placement-moving-row{background:var(--p-select-soft)!important;color:var(--p-ink)!important;border:1.5px solid var(--p-primary)!important;border-radius:8px!important;box-shadow:0 6px 16px rgba(91,75,196,.18)}
+.placement-dialog .placement-moving-row *{color:var(--p-ink)!important}
+.placement-dialog .placement-confirm-inline{background:var(--p-primary)!important;color:#fff!important;border:0!important;border-radius:999px!important;height:26px;padding:0 14px;font-size:12px}
+.placement-dialog .placement-moving-row .placement-confirm-inline{color:#fff!important}
+
+/* ======================================================================
+   Missing assignment icon (rows) + tooltip
+   ====================================================================== */
+.pastel-icon-missing{--pastel-icon:url('/pastel-icons/missing.svg');width:24px;height:24px}
+.row-missing-assignment{position:relative;display:grid;place-items:center;width:30px;height:30px;border:0;background:transparent;border-radius:50%;color:var(--p-ink);padding:0}
+.row-missing-assignment:not(.is-info):hover{background:rgba(255,255,255,.7)}
+.row-missing-assignment.is-info{cursor:default}
+:is(.row-missing-assignment,.other-traffic-brief>.brief-banner)[data-tip]:hover::after,.row-missing-assignment:focus-visible::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--p-ink);color:#fff;font-size:12px;line-height:1;padding:7px 10px;border-radius:8px;pointer-events:none;z-index:20}
+.crew-icon-button.is-info{display:grid;place-items:center;width:30px;height:30px}
+
+/* ======================================================================
+   Shared view: briefs of the other traffic manager are faded
+   ====================================================================== */
+.app-shell.figma-design .brief-card.other-traffic-brief>.brief-banner{background:#fff!important;border:1px solid var(--p-outline)!important;color:#A9AEBC!important}
+.app-shell.figma-design .brief-card.other-traffic-brief>.brief-banner :is(span,strong,button,p,div){color:#A9AEBC!important}
+.app-shell.figma-design .brief-card.other-traffic-brief>.brief-banner :is(img,.brief-status-symbol,.v2-action-icon){filter:grayscale(1) brightness(1.55)!important;opacity:1!important}
+.app-shell.figma-design.dashboard-white-controls .brief-card.other-traffic-brief>.brief-banner{background:transparent!important;border-color:rgba(255,255,255,.18)!important}
+.app-shell.figma-design.dashboard-white-controls .brief-card.other-traffic-brief>.brief-banner :is(span,strong,button,p,div){color:rgba(255,255,255,.45)!important}
+.app-shell.figma-design .brief-card.other-traffic-brief>.brief-banner[data-tip]:hover::after{bottom:auto;top:calc(100% + 4px);left:50%}.app-shell.figma-design .brief-card.other-traffic-brief>.brief-banner{position:relative}
+.app-shell.figma-design .brief-card.other-traffic-brief>.brief-banner :is(img,.brief-status-symbol,.v2-action-icon){filter:brightness(0) invert(.74)!important}
+.app-shell.figma-design .brief-card.other-traffic-brief:not(:has(>.brief-details)){overflow:visible!important}
+.app-shell.figma-design .brief-card.other-traffic-brief>.brief-banner[data-tip]:hover::after{top:-34px;bottom:auto;left:auto;right:120px;transform:none}
+.brief-modal .modal-actions:has(.missing-assignment-note){flex-wrap:wrap}
+.brief-modal .modal-actions .missing-assignment-note{order:99}

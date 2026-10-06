@@ -15,7 +15,9 @@ export function plannedMembers(b:Brief){return [...new Set([...Object.values(b.a
 export function memberQueue(s:DemoState,memberId:string,day?:PlanDay){return s.briefs.filter(b=>b.stage==='active'&&!b.splitIds?.length&&plannedMembers(b).includes(memberId)&&(!day||memberPlanDay(b,memberId)===day)).sort((a,b)=>compareMemberPriority(s,memberId,a,b)||a.id-b.id);}
 export function sharedPlanDay(b:Brief):PlanDay{
  const days=plannedMembers(b).map(id=>memberPlanDay(b,id));
- return PLAN_DAYS.find(day=>days.includes(day))||planDay(b.priorityDate||dateForPlanDay('היום'));
+ // A brief approved without any assignment is planned by its deadline until someone is placed on it.
+ const unassigned=!Object.values(b.assignees||{}).some(Boolean);
+ return PLAN_DAYS.find(day=>days.includes(day))||planDay(unassigned&&b.deadline?b.deadline.slice(0,10):b.priorityDate||dateForPlanDay('היום'));
 }
 export function sharedPlanRanks(s:DemoState):Map<number,number>{
  const ranks=new Map<number,number>();
@@ -47,7 +49,7 @@ export function approveWithMemberPlans(s:DemoState,id:number,assign:Record<strin
  const original=s.briefs.find(b=>b.id===id);if(!original)throw new Error('הבריף לא נמצא.');
  requirePermission(s,actor,'approve');
  if(!canHandleTraffic(original,actor))throw new Error('אין הרשאה לאישור הבריף.');
- for(const role of original.roles)if(!assign[role]||!plans[assign[role]])throw new Error('יש לקבוע מיקום ברשימת המשימות של כל איש צוות.');
+ for(const role of original.roles)if(assign[role]&&!plans[assign[role]])throw new Error('יש לקבוע מיקום ברשימת המשימות של כל איש צוות ששובץ.');
  // Older drafts already in placement still pass through the same assignment validation.
  let next=approveBrief(original.stage==='placement'?{...s,briefs:s.briefs.map(b=>b.id===id?{...b,stage:'pending'}:b)}:s,id,assign,actor);
  const approved=next.briefs.find(b=>b.id===id)!;
