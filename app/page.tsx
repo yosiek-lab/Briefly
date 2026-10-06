@@ -593,7 +593,7 @@ function ReviewForm({brief:b,data,onClose,onApprove,onReturn}:{brief:Brief;data:
  const title=returning?'החזרת בריף להשלמות':`בדיקת בריף ושיבוץ צוות${b.round>1?' · סבב '+b.round:''}`;
  const actions=returning?<><button className="btn green" disabled={!note.trim()} onClick={()=>onReturn(note)}>שליחה לניהול הלקוח</button><button className="btn" onClick={()=>setReturning(false)}>חזרה לבדיקת הבריף</button></>
   :<><button className="btn green" disabled={!canApprove} onClick={()=>onApprove(assign,plans)}>{b.department==='combined'?'אישור ופיצול הבריף':'אישור'}</button><button className="btn" onClick={()=>setReturning(true)}>החזרה להשלמות</button>{missing&&<small className="missing-assignment-note"><span className="pastel-icon pastel-icon-missing" aria-hidden="true"/>חסר שיבוץ</small>}</>;
- return <><ModalBox workflowForm={returning?'return':'assign'} className="pastel-review-modal" title={title} subtitle={b.client+' · '+b.title} onClose={onClose} leading={<ClientLogoBadge client={b.client} logo={logo}/>} actions={actions}>
+ return <><ModalBox workflowForm={returning?'return':'assign'} className={"pastel-review-modal"+(returning?" is-compact":"")} title={title} subtitle={b.client+' · '+b.title} onClose={onClose} leading={<ClientLogoBadge client={b.client} logo={logo}/>} actions={actions}>
   <div className="modal-scroll" key={returning?'return':'review'}>
    {returning?<>
     <PastelSection icon="brief-details" title="הבריף" fixed><p>{displayBriefNumber(b)} · {b.client} · {b.title}</p></PastelSection>
@@ -837,7 +837,7 @@ function RevisionReview({brief:b,data,onClose,onAction}:{brief:Brief;data:DemoSt
  const pending=b.revision.status==='pending';
  const actions=mode==='review'?<><button className="btn green" disabled={!pending} onClick={()=>onAction('approve',assign,'')}>{b.frozen?'אישור וביטול ההקפאה':'אישור העדכון'}</button><button className="btn" disabled={!pending} onClick={()=>setMode('return')}>החזרה להשלמות</button>{!b.frozen&&<button className="btn" onClick={()=>setMode('freeze')}>הקפאת הבריף</button>}{missing&&<small className="missing-assignment-note"><span className="pastel-icon pastel-icon-missing" aria-hidden="true"/>חסר שיבוץ</small>}</>
   :<><button className="btn green" disabled={!note.trim()} onClick={()=>onAction(mode,assign,note)}>{mode==='freeze'?'הקפאת הבריף':'שליחה לניהול הלקוח'}</button><button className="btn" onClick={()=>setMode('review')}>חזרה לבדיקת העדכון</button></>;
- return <><ModalBox workflowForm="none" className="pastel-review-modal" title={mode==='return'?'החזרת העדכון להשלמות':mode==='freeze'?'הקפאת הבריף':'בדיקת עדכון לבריף'} subtitle={b.client+' · '+b.title} leading={<ClientLogoBadge client={b.client} logo={CLIENT_LOGOS[b.client]}/>} actions={actions} onClose={onClose}>
+ return <><ModalBox workflowForm="none" className={"pastel-review-modal"+(mode!=='review'?' is-compact':'')} title={mode==='return'?'החזרת העדכון להשלמות':mode==='freeze'?'הקפאת הבריף':'בדיקת עדכון לבריף'} subtitle={b.client+' · '+b.title} leading={<ClientLogoBadge client={b.client} logo={CLIENT_LOGOS[b.client]}/>} actions={actions} onClose={onClose}>
   <div className="modal-scroll" key={mode}>
    <CompletionRequestNotice brief={b}/>
    {b.frozen&&<div className="task-notice is-frozen"><span className="pastel-icon pastel-icon-info" aria-hidden="true"/>הבריף מוקפא. אישור העדכון יאפשר לצוותים לחזור לעבודה.</div>}

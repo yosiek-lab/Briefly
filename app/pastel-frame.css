@@ -543,3 +543,4 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .brief-modal .round-tabs{margin-bottom:12px}
 .brief-modal .round-tabs>button{min-width:80px}
 .brief-modal .round-summary p{margin:0;font-size:14px;line-height:1.75;white-space:pre-wrap;color:var(--p-ink)}
+.brief-modal.is-compact[data-slot=dialog-content],.pastel-review-modal.is-compact{height:auto!important}
