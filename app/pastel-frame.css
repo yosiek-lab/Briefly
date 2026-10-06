@@ -138,11 +138,11 @@
 /* deadline: red when due today or late, otherwise ink */
 .app-shell.figma-design .brief-badges>.brief-deadline{color:var(--p-ink)}
 .app-shell.figma-design .brief-badges>.brief-deadline.red{color:var(--p-late)!important}
-/* frozen row: grey #E2E3E8, white text and icons (Figma 3017:561) */
+/* frozen row: grey #E2E3E8 with grey #888888 text and icons (Figma 3017:561) */
 .app-shell.figma-design .brief-card.frozen{border:0!important}
-.app-shell.figma-design .brief-card.frozen .brief-banner{background:var(--p-st-frozen)!important;color:#fff!important}
-.app-shell.figma-design .brief-card.frozen .brief-name,.app-shell.figma-design .brief-card.frozen .v2-row-meta,.app-shell.figma-design .brief-card.frozen .priority,.app-shell.figma-design .brief-card.frozen .brief-badges>.brief-deadline{color:#fff!important}
-.app-shell.figma-design .brief-card.frozen .brief-banner img{filter:brightness(0) invert(1)!important}
+.app-shell.figma-design .brief-card.frozen .brief-banner{background:var(--p-st-frozen)!important;color:var(--p-frozen-ink)!important}
+.app-shell.figma-design .brief-card.frozen .brief-name,.app-shell.figma-design .brief-card.frozen .v2-row-meta,.app-shell.figma-design .brief-card.frozen .priority,.app-shell.figma-design .brief-card.frozen .brief-badges>.brief-deadline{color:var(--p-frozen-ink)!important}
+.app-shell.figma-design .brief-card.frozen .brief-banner img{filter:none!important}
 
 /* logo at the bottom of the rail */
 .app-shell.figma-design .v2-brand-reset{width:58px;height:58px}
@@ -198,3 +198,13 @@
 .app-shell.figma-design.dashboard-white-controls .v2-filter-trigger{background:#fff!important;color:#4c4c4c!important}
 /* scrollbars on dark panels */
 .app-shell.figma-design.dashboard-white-controls *::-webkit-scrollbar-track{background:rgba(255,255,255,.12)!important}
+/* frozen row: override the older white treatment (text and the drawn chevron) */
+.app-shell.figma-design.traffic-v2 .brief-card.frozen>.brief-banner :is(.brief-name,.brief-name strong,.brief-client,.brief-meta,.priority,.pill,.deadline-label,.deadline-time,.row-text-pill,.v2-row-meta,.v2-row-meta span,.round-label){color:var(--p-frozen-ink)!important}
+.app-shell.figma-design.traffic-v2 .brief-card.frozen:not(.other-traffic-brief)>.brief-banner .expand img{visibility:visible!important}
+.app-shell.figma-design.traffic-v2 .brief-card.frozen:not(.other-traffic-brief)>.brief-banner .expand::before,
+.app-shell.figma-design.traffic-v2 .brief-card.frozen:not(.other-traffic-brief)>.brief-banner .expand::after{content:none!important}
+.app-shell.figma-design .brief-card.frozen>.brief-banner .expand[aria-expanded=true] img{transform:rotate(180deg)}
+.app-shell.figma-design.traffic-v2 .brief-card.frozen>.brief-banner,.app-shell.figma-design.traffic-v2 .brief-card.frozen>.brief-banner *{color:var(--p-frozen-ink)!important}
+.app-shell.figma-design.traffic-v2 .brief-card.frozen>.brief-banner img,.app-shell.figma-design .brief-card.frozen>.brief-banner img{filter:none!important}
+.app-shell.figma-design.traffic-v2 .brief-card.frozen:not(.other-traffic-brief)>.brief-banner :is(span,strong,button,svg,p,div){color:var(--p-frozen-ink)!important}
+.app-shell.figma-design.traffic-v2 .brief-card.frozen:not(.other-traffic-brief)>.brief-banner :is(img,.brief-status-symbol,.v2-action-icon){filter:none!important}
