@@ -30,7 +30,7 @@
 .app-shell.figma-design .v2-nav-icons .dashboard-notification-dot{width:13px;height:13px;background:var(--p-dot)!important;border:1.5px solid #fff!important}
 .app-shell.figma-design .v2-nav-icons .manager-scope-button .avatar,
 .app-shell.figma-design .v2-nav-icons .manager-scope-button.scope-person .avatar{border:1px solid #fff!important;background:#fff!important}
-.app-shell.figma-design .v2-nav-icons>.v2-menu-wrap>.manager-scope-button.scope-all{background:rgba(255,255,255,.7)!important;border:1.5px solid #fff!important;color:var(--p-ink)!important}
+.app-shell.figma-design .v2-nav-icons>.v2-menu-wrap>.manager-scope-button.scope-all{background:#A593F2!important;border:1.5px solid #fff!important;color:var(--p-ink)!important}
 
 /* ---------- top bar ---------- */
 .app-shell.figma-design .design-top-tabs{gap:2px;height:40px;background:rgba(255,255,255,.5)!important;box-shadow:none!important;border:0!important;padding:0}
@@ -525,3 +525,6 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .brief-modal .correction-target [role=checkbox]{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--p-icon-2)}
 .brief-modal .correction-target [role=checkbox][data-state=checked]{background:var(--p-primary)!important;border-color:var(--p-primary)!important;color:#fff}
 .app-shell.figma-design .brief-details .crew-status .crew-rows{height:auto!important;align-content:start}
+/* shared / overview dashboard: the rail avatar becomes the shared-dashboard mark (traffic and managers alike) */
+.app-shell.figma-design .v2-nav-icons .manager-scope-button.scope-all>.shared-dashboard-icon{width:29px;height:29px}
+.scope-overview-icon.shared-dashboard-badge{background:#A593F2!important;border:0!important}
