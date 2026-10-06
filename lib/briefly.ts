@@ -116,7 +116,7 @@ export function transferAccount(s:DemoState,id:number,target:AccountId,actor:Use
 export const WORK:Record<WorkStatus,string>={waiting:'בהמתנה',working:'בעבודה',done:'הסתיים'};
 export const DEPTS:Record<Department,string>={creative:'קריאייטיב',studio:'סטודיו',combined:'משולב'};
 export const STAGES:Record<Stage,string>={draft:'טיוטה',pending:'ממתין לאישור טראפיק',returned:'ממתין להשלמות מניהול הלקוח',placement:'ממתין לאישור שיבוץ',active:'מאושר לעבודה',completed:'בוצע וממתין לסגירת ניהול לקוח',closed:'נסגר סופית'};
-export const STUDIO_ROLES=['סטודיו','פוטושופ','מושיין','דיגיטל ו-AI'];
+export const STUDIO_ROLES=['סטודיו','פוטושופ','מושיין','דיגיטל · AI'];
 export const ROLES=['ארט','קופירייטרים',...STUDIO_ROLES];
 export const APPROVER_ROLES=[...ROLES,'מנהלת הסטודיו','מנהל קריאייטיב','תקציבאי/ת','טראפיק'];
 export function allowedApproverRoles(department:Department):string[]{return department==='studio'?['ארט','קופירייטרים','מנהל קריאייטיב','מנהלת הסטודיו']:department==='creative'?['מנהל קריאייטיב']:APPROVER_ROLES;}
@@ -134,8 +134,8 @@ function validateDepartmentAssignment(b:Brief,assign:Record<string,string>){cons
 export function normalizeRoles(b:Brief):Brief{b={...b,approvers:b.approvers?.map(r=>r.replace('ניהול לקוח','תקציבאי/ת')),approverAssignments:Object.fromEntries(Object.entries(b.approverAssignments||{}).map(([r,id])=>[r==='ניהול לקוח'?'תקציבאי/ת':r,id]))};const rename=(v:Record<string,any>)=>Object.fromEntries(Object.entries(v).map(([r,x])=>[r==='ביצועיסט'?'סטודיו':r,x]));b={...b,roles:b.roles.map(r=>r==='ביצועיסט'?'סטודיו':r),roleTasks:rename(b.roleTasks),assignees:rename(b.assignees),...(b.roleWork?{roleWork:rename(b.roleWork)}:{})};const allowed=allowedRoles(b.department),roles=[...new Set(b.roles)].filter(r=>allowed.includes(r));const selected=(values:Record<string,any>)=>Object.fromEntries(Object.entries(values).filter(([r])=>roles.includes(r)));const approvers=[...new Set((b.approvers||[]).map(r=>r.split(' · ').at(-1)!).filter(r=>allowedApproverRoles(b.department).includes(r)))];return {...b,approvers,approverAssignments:Object.fromEntries(Object.entries(b.approverAssignments||{}).filter(([r])=>approvers.includes(r))),roles,roleTasks:selected(b.roleTasks),assignees:selected(b.assignees),...(b.roleWork?{roleWork:selected(b.roleWork)}:{})};}
 export function changeDepartment(b:Brief,department:Department):Brief{return normalizeRoles({...b,department});}
 const STATISTICS_DEMO_MEMBERS:Member[]=[{id:'art-demo-4',name:'איתי שפירא',role:'ארט'},{id:'art-demo-5',name:'ליה רז',role:'ארט'},{id:'copy-demo-3',name:'עומר בן דוד',role:'קופירייטרים'},{id:'copy-demo-4',name:'מאיה הדר',role:'קופירייטרים'},{id:'copy-demo-5',name:'אלון שחר',role:'קופירייטרים'}].map(m=>({...m,active:true,reason:'',notes:'איש צוות פיקטיבי להמחשת פעילות המשרד',absences:[]}));
-const EXTRA_MEMBERS:Member[]=[...STATISTICS_DEMO_MEMBERS,...[1,2,3,4].map(i=>({id:'creative-director-'+i,name:['אורי לביא','תמר רונן','עידו ברק','נועה שחר'][i-1],role:'מנהל קריאייטיב',active:true,reason:'',notes:'',absences:[]})),{id:'studio-manager-demo',name:'מיכל שפירא',role:'מנהלת הסטודיו',active:true,reason:'',notes:'',absences:[]},{id:'motion-demo',name:'עומר דגן',role:'מושיין',active:true,reason:'',notes:'',absences:[]},{id:'digital-ai-demo',name:'אייל שחר',role:'דיגיטל ו-AI',active:true,reason:'',notes:'',absences:[]},...([{id:'studio-second',name:'תמר הדר',role:'סטודיו'},{id:'photoshop-second',name:'אלון כרמי',role:'פוטושופ'},{id:'motion-second',name:'שירה פלג',role:'מושיין'},{id:'digital-ai-second',name:'רועי ארבל',role:'דיגיטל ו-AI'}].map(m=>({...m,active:true,reason:'',notes:'',absences:[]})))];
-function migrateCopywriterLabel(value:unknown):unknown{const rename=(text:string)=>text.replace(/(?<![א-ת])קופי(?![א-ת])/g,'קופירייטרים');if(typeof value==='string')return rename(value);if(Array.isArray(value))return value.map(migrateCopywriterLabel);if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).map(([key,item])=>[rename(key),migrateCopywriterLabel(item)]));return value;}
+const EXTRA_MEMBERS:Member[]=[...STATISTICS_DEMO_MEMBERS,...[1,2,3,4].map(i=>({id:'creative-director-'+i,name:['אורי לביא','תמר רונן','עידו ברק','נועה שחר'][i-1],role:'מנהל קריאייטיב',active:true,reason:'',notes:'',absences:[]})),{id:'studio-manager-demo',name:'מיכל שפירא',role:'מנהלת הסטודיו',active:true,reason:'',notes:'',absences:[]},{id:'motion-demo',name:'עומר דגן',role:'מושיין',active:true,reason:'',notes:'',absences:[]},{id:'digital-ai-demo',name:'אייל שחר',role:'דיגיטל · AI',active:true,reason:'',notes:'',absences:[]},...([{id:'studio-second',name:'תמר הדר',role:'סטודיו'},{id:'photoshop-second',name:'אלון כרמי',role:'פוטושופ'},{id:'motion-second',name:'שירה פלג',role:'מושיין'},{id:'digital-ai-second',name:'רועי ארבל',role:'דיגיטל · AI'}].map(m=>({...m,active:true,reason:'',notes:'',absences:[]})))];
+function migrateCopywriterLabel(value:unknown):unknown{const rename=(text:string)=>text.replace(/(?<![א-ת])קופי(?![א-ת])/g,'קופירייטרים').replace(/דיגיטל ו[-־]?AI|AI ו[-־]?דיגיטל/g,'דיגיטל · AI');if(typeof value==='string')return rename(value);if(Array.isArray(value))return value.map(migrateCopywriterLabel);if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).map(([key,item])=>[rename(key),migrateCopywriterLabel(item)]));return value;}
 export function normalizeState(s:DemoState):DemoState{s=migrateCopywriterLabel(s) as DemoState;s={...s,organization:s.organization||createOrganization([...s.members,...EXTRA_MEMBERS.filter(m=>!s.members.some(x=>x.id===m.id))])};s.organization=upgradeOrganization(s.organization!);installOrganization(s.organization);s={...s,briefs:s.briefs.map(b=>b.demoKey==='studio-art-review'&&b.title==='התאמות קמפיין דיגיטל לאישור ארט'?{...b,title:'התאמות קמפיין דיגיטל'}:b)};s=ensureDemoFreezeRequests(s);s=ensureCompletedExamples(ensureRoundExamples(splitPendingCombined(ensureStudioReviewDemo(s))));s=ensureNoaExamples(s);s=ensurePresentationExamples(s);s=renameDemoClient(s);s=ensureTrafficOwners(s);s=ensureAttentionExamples(ensureRoundConversations(s));s=refreshDemoDeadlines(s);s=ensureStudioWorkExamples(s);s=ensureCreativeWorkExamples(s);s=ensureFourPersonStudioExample(s);s=ensurePendingRevisionExample(s);s=ensureChatMetadata(s);s=rollOverWorkPlan(s);return ensureDemoDailyDistribution(curateDemoTrafficMessages(refreshDemoDeadlines(finishDemoNormalization(ensureReviewDemo(syncOrgMembers(ensureDemoSummaries(backfillStatusChat(ensureAccounts({...s,briefs:s.briefs.map(b=>{const mapped={...b.approverAssignments};for(const entry of b.approvers||[]){if(!entry.includes(' · '))continue;const role=entry.split(' · ').at(-1)!;const name=entry.split(' · ')[0];const person=s.members.find(m=>m.name===name&&m.role===role);if(person)mapped[role]=person.id;else if(role==='תקציבאי/ת')mapped[role]='account';else if(role==='טראפיק')mapped[role]='traffic';}return normalizeRoles({...b,approverAssignments:mapped});}),members:[...s.members.map(m=>m.id==='shani'?{...m,name:'שני לביא'}:['studio-manager-demo','motion-demo','digital-ai-demo'].includes(m.id)?{...m,name:EXTRA_MEMBERS.find(x=>x.id===m.id)?.name||m.name}:m.role==='ביצועיסט'?{...m,role:'סטודיו'}:m.id.startsWith('creative-director-')&&/^מנהל קריאייטיב [1-4]$/.test(m.name)?{...m,name:EXTRA_MEMBERS.find(x=>x.id===m.id)?.name||m.name}:m),...EXTRA_MEMBERS.filter(m=>!s.members.some(x=>x.id===m.id))]})))))))));}
 
 export function dateAt(days=0,hour='16:00'){
@@ -854,7 +854,7 @@ export function ensureDemoSummaries(s:DemoState):DemoState {
     'סטודיו':['בוצעו התאמות לפי המאסטר, עודכנו הטקסטים ונבדקו יישורים, שוליים וקריאות בפורמטים הנדרשים.','קובצי תצוגה וקובצי מקור של ההתאמות'],
     'פוטושופ':['בוצעו ריטוש, ניקוי רקע ותיקוני צבע. נבדקו שילוב התמונה בעיצוב ואיכות הייצוא.','תמונות מעובדות וקובץ מקור בשכבות'],
     'מושיין':['הוכנה אנימציה לפי הכיוון שנבחר, עודכנו מעברים ותזמונים ונבדקה קריאות הטקסט לאורך הסרטון.','סרטון תצוגה וקובץ הפרויקט'],
-    'דיגיטל ו-AI':['הוכנו וריאציות דיגיטליות, בוצעו התאמות לפורמטים ונבדקו פרטי התמונה, הטקסט והלוגו.','וריאציות נבחרות וקבצים מותאמים לדיגיטל'],
+    'דיגיטל · AI':['הוכנו וריאציות דיגיטליות, בוצעו התאמות לפורמטים ונבדקו פרטי התמונה, הטקסט והלוגו.','וריאציות נבחרות וקבצים מותאמים לדיגיטל'],
     'מנהלת הסטודיו':['רוכזו התוצרים ונבדקו שלמות הקבצים, שמות הגרסאות והתאמה לדרישות המסירה.','רשימת תוצרים וסיכום בדיקת הסטודיו']
    };
    const [performed,sent]=actions[role]||['הושלמה המשימה ונבדקה ההתאמה להנחיות הבריף.','התוצרים וסיכום העבודה'];
@@ -957,7 +957,7 @@ function ensureOversightChats(s:DemoState):DemoState{
   'סטודיו':['יש אישור סופי למחיר ולשורת התנאים לפני סגירת הפורמטים?','כן, ניהול הלקוח אישר את המחיר בקובץ האחרון. נבדוק יחד את הפורמט הקטן לפני ייצוא.'],
   'פוטושופ':['איזה צילום הוא הרפרנס לאיזון הצבעים של כל הסדרה?','הצילום הראשון בתיקיית החומרים אושר כרפרנס. עדכני אותי אם אחד הקבצים חסר.'],
   'מושיין':['הקריינות נעולה? שינוי שלה ישפיע על תזמון הכותרות.','הגרסה המצורפת היא הסופית. אפשר להתחיל אנימציה ולשלוח בדיקת תזמון קצרה לפני ייצוא.'],
-  'דיגיטל ו-AI':['יש מגבלות לשינוי הרקע סביב המוצר כדי לשמור על דיוק האריזה?','כן. משאירים את הצילום והמוצר כפי שאושרו, ומחליפים רק את סביבת הרקע.']
+  'דיגיטל · AI':['יש מגבלות לשינוי הרקע סביב המוצר כדי לשמור על דיוק האריזה?','כן. משאירים את הצילום והמוצר כפי שאושרו, ומחליפים רק את סביבת הרקע.']
  };
  const briefs=s.briefs.map(b=>{
   if(!b.demoKey?.startsWith('workload-20260926-')||!b.demoKey.endsWith('-0')||b.messages.some(m=>m.id.startsWith('oversight-chat-')))return b;
@@ -1064,7 +1064,7 @@ function ensureWorkloadExamples(s:DemoState):DemoState{
    ['לופ למסכי הסניפים','להכנת לופ בן שמונה שניות שבו הפריים הראשון והאחרון מתחברים בצורה חלקה.','MP4 רוחבי וקובץ פרויקט.'],
    ['כתוביות ומעברים לסרטון מוצר','לתזמון כותרות ומעברים לפי הקריינות המאושרת ובדיקת קריאות במובייל.','סרטון בן 20 שניות בשני פורמטים.']
   ],
-  'דיגיטל ו-AI':[
+  'דיגיטל · AI':[
    ['סביבת מוצר לקמפיין חדש','ליצירת שלוש חלופות סביבה סביב צילום המוצר תוך שמירה על צורתו וצבעיו.','שלושה ויזואלים ומאסטר ברזולוציה מלאה.'],
    ['ויזואל ראשי לעמוד נחיתה','להכנת ויזואל עם אזור נקי לכותרת והתאמתו לתצוגת מחשב ומובייל.','שני חיתוכים וגרסת מקור.'],
    ['סדרת רקעים למהלך עונתי','ליצירת ארבעה רקעים באותה שפה ושמירה על אחידות צבע ואור.','ארבע תמונות 4K.'],
@@ -1112,7 +1112,7 @@ function ensureStudioWorkExamples(s:DemoState):DemoState{
    {title:'סטוריז מונפשים למבצע',task:'להפיק שלושה סטוריז בני שש שניות עם מחיר והנעה לפעולה, לפי השפה המאושרת.',deliverables:'שלושה סרטוני MP4 בגודל 1080×1920.'},
    {title:'תיקוני תזמון לסרטון תדמית',task:'להאריך את הצגת הכותרות ולדייק מעברים ותזמון לוגו בהתאם למשוב מסבב 1.',deliverables:'סרטון של 20 שניות בשני פורמטים וקובץ פרויקט.'}
   ],
-  'דיגיטל ו-AI':[
+  'דיגיטל · AI':[
    {title:'וריאציות רקע לקמפיין דיגיטלי',task:'להכין ארבע חלופות רקע ולשלב בהן את צילום המוצר המאושר, תוך בדיקת פרטים, צבעים ולוגו.',deliverables:'ארבע סקיצות JPG וקובצי עבודה.'},
    {title:'התאמות ויזואל לעמוד נחיתה',task:'להרחיב את הוויזואל המאושר לתצוגת מחשב ומובייל ולשמור אזור קריא לכותרת.',deliverables:'שני ויזואלים ראשיים ושלוש תמונות משנה.'},
    {title:'סדרת ויזואלים לסושיאל',task:'לדייק את שלוש החלופות שנבחרו בסבב הראשון ולבדוק אחידות מוצר וצבעוניות.',deliverables:'שלושה ויזואלים בריבוע ובסטורי וקובצי מקור.'}
@@ -1648,16 +1648,16 @@ function ensureFourPersonStudioExample(s:DemoState):DemoState{
   'סטודיו':'התאמת שפת הקמפיין לבאנרים ולמודעות בשלושה פורמטים.',
   'פוטושופ':'ריטוש ארבע תמונות מוצר והתאמת תאורה ורקע.',
   'מושיין':'הנפשת סרטון השקה באורך 10 שניות והתאמה לסטורי.',
-  'דיגיטל ו-AI':'יצירת רקעים משלימים והתאמת החומרים לעמוד הנחיתה.'
+  'דיגיטל · AI':'יצירת רקעים משלימים והתאמת החומרים לעמוד הנחיתה.'
  };
  const b:Brief={...newBrief(id),demoKey,briefNumber:String(id),client:'לומינה',accountId:'account',trafficId:clientTraffic('לומינה'),title:'השקת קולקציית הסתיו בדיגיטל',department:'studio',roles:[...STUDIO_ROLES],stage:'active',work:'working',deadline:dateAt(0,'18:00'),priority:s.briefs.length,
  background:'השקת קולקציית התאורה החדשה באתר וברשתות החברתיות.',
  task:'להכין את חבילת ההשקה לדיגיטל: התאמות עיצוב, ריטוש תמונות המוצרים, סרטון מונפש ורקעים לעמוד הנחיתה. יש לשמור על שפה אחידה בין כל התוצרים.',
  deliverables:'באנרים בשלושה גדלים, ארבע תמונות מוצר, סרטון 10 שניות ורקעים לעמוד נחיתה.',roleTasks,
  assignees:Object.fromEntries(STUDIO_ROLES.map((role,i)=>[role,people[i]!.id])),
- roleWork:Object.fromEntries(STUDIO_ROLES.map(role=>[role,role==='דיגיטל ו-AI'?'waiting':'working'])) as Record<string,WorkStatus>,
+ roleWork:Object.fromEntries(STUDIO_ROLES.map(role=>[role,role==='דיגיטל · AI'?'waiting':'working'])) as Record<string,WorkStatus>,
  roundApprovals:[{round:1,approvedAt:startedAt,actor:clientTraffic('לומינה')}],
- messages:people.flatMap((person,i)=>STUDIO_ROLES[i]==='דיגיטל ו-AI'?[]:[{id:`four-studio-start-${id}-${person!.id}`,author:memberUser(person!.id),recipient:'all',text:person!.name+' התחיל/ה עבודה.',time:startedAt,resolved:true,system:true,kind:'member-status' as const,memberId:person!.id,memberName:person!.name,memberRole:STUDIO_ROLES[i],round:1,workStatus:'working' as const}]),
+ messages:people.flatMap((person,i)=>STUDIO_ROLES[i]==='דיגיטל · AI'?[]:[{id:`four-studio-start-${id}-${person!.id}`,author:memberUser(person!.id),recipient:'all',text:person!.name+' התחיל/ה עבודה.',time:startedAt,resolved:true,system:true,kind:'member-status' as const,memberId:person!.id,memberName:person!.name,memberRole:STUDIO_ROLES[i],round:1,workStatus:'working' as const}]),
  history:[{time:startedAt,text:'הבריף אושר ושובץ על ידי '+USERS[clientTraffic('לומינה')].full}]
  };
  return {...s,nextId:id+1,briefs:[...s.briefs,b]};
