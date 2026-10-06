@@ -617,3 +617,22 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .app-shell.figma-design .team-brief-rows button.team-brief-row.working{background:#E3EAFE!important}
 .app-shell.figma-design .team-brief-rows button.team-brief-row.done{background:#DFF2E5!important}
 .app-shell.figma-design .team-brief-rows button.team-brief-row:hover{filter:brightness(.98)}
+
+/* statistics (Figma 08) */
+.app-shell.figma-design [aria-label="נושאי הסטטיסטיקה"]{background:rgba(255,255,255,.7)!important;border:0!important;border-radius:20px!important;padding:4px!important;gap:2px!important;box-shadow:none!important}
+.app-shell.figma-design [aria-label="נושאי הסטטיסטיקה"] button{border:0!important;background:none!important;color:#2A2F3D!important;border-radius:16px!important;height:32px!important;padding:0 18px!important;font-size:12px!important;box-shadow:none!important}
+.app-shell.figma-design [aria-label="נושאי הסטטיסטיקה"] button[aria-pressed=true],.app-shell.figma-design [aria-label="נושאי הסטטיסטיקה"] button[aria-selected=true],.app-shell.figma-design [aria-label="נושאי הסטטיסטיקה"] button.selected{background:#fff!important;color:#2A2F3D!important;box-shadow:0 1px 3px rgba(42,47,61,.08)!important}
+.app-shell.figma-design [aria-label="תקופת סטטיסטיקה"]{background:none!important;border:0!important;gap:4px!important;padding:0!important}
+.app-shell.figma-design [aria-label="תקופת סטטיסטיקה"] button{border:0!important;background:none!important;color:#2A2F3D!important;height:28px!important;padding:0 12px!important;border-radius:14px!important;font-size:12px!important}
+.app-shell.figma-design [aria-label="תקופת סטטיסטיקה"] button[aria-pressed=true]{background:#EEEBFD!important;color:#5B4BC4!important}
+.app-shell.figma-design .statistics-workspace select{background-color:#fff!important;border:1px solid #E3E5EC!important;border-radius:16px!important;min-height:30px!important;height:30px!important;font-size:12px!important;color:#2A2F3D!important}
+.app-shell.figma-design .statistics-workspace input[type=date]{background:#fff!important;border:1px solid #E3E5EC!important;border-radius:16px!important;height:30px!important;font-size:12px!important}
+.app-shell.figma-design .statistics-workspace .metric-panel{background:#F5F6F9!important;border:0!important;border-radius:16px!important;box-shadow:none!important}
+.app-shell.figma-design .statistics-workspace .personal-insight,.app-shell.figma-design .statistics-insight-rail article{background:#EAF0FE!important;border:0!important;border-radius:12px!important;box-shadow:none!important}
+.app-shell.figma-design .statistics-export button,.app-shell.figma-design .statistics-export a{background:#fff!important;border:0!important;border-radius:16px!important;height:28px;font-size:12px!important;color:#2A2F3D!important;box-shadow:none!important}
+.app-shell.figma-design.personal-stats-view .statistics-header-nav .personal-view-tabs,.figma-design.personal-stats-view .statistics-header-nav .personal-view-tabs{background:rgba(255,255,255,.7)!important;box-shadow:none!important;border:0!important;padding:4px!important;gap:2px!important;height:40px!important;border-radius:20px!important}
+.app-shell.figma-design.personal-stats-view .statistics-header-nav .personal-view-tabs button,.figma-design.personal-stats-view .statistics-header-nav .personal-view-tabs button{background:none!important;border:0!important;color:#2A2F3D!important;height:32px!important;border-radius:16px!important;font-size:12px!important}
+.app-shell.figma-design.personal-stats-view .statistics-header-nav .personal-view-tabs button[aria-pressed=true],.figma-design.personal-stats-view .statistics-header-nav .personal-view-tabs button[aria-pressed=true]{background:#fff!important;color:#2A2F3D!important;border:0!important;box-shadow:0 1px 3px rgba(42,47,61,.08)!important}
+.app-shell.figma-design .statistics-workspace [role=group]:not(.personal-view-tabs) button[aria-pressed=true]{background:#EEEBFD!important;color:#5B4BC4!important;border-color:transparent!important}
+.app-shell.figma-design .statistics-workspace [role=group]:not(.personal-view-tabs){background:#F5F6F9!important;border:0!important;box-shadow:none!important}
+.app-shell.figma-design .statistics-workspace [aria-label="תקופת סטטיסטיקה"]{background:none!important}
