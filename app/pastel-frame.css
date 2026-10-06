@@ -705,3 +705,6 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .statistics-workspace .team-compare-grid .metric-horizontal-row>:first-child{grid-column:auto!important}
 .statistics-workspace .team-compare-grid .metric-horizontal-row>div{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:0!important}
 .statistics-workspace .team-compare-grid .metric-horizontal-row>div>small{margin:0!important}
+.statistics-workspace .team-compare-grid .metric-panel{position:relative}
+.statistics-workspace .team-compare-grid .metric-columns-legend{position:absolute;top:22px;inset-inline-end:20px;margin:0}
+.statistics-workspace .team-compare-grid .metric-panel>header h3{padding-inline-end:150px}

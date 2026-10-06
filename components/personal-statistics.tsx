@@ -44,7 +44,7 @@ export default function PersonalStatistics({data,viewer}:{data:DemoState;viewer:
   insightItems.push(...report.insights.filter(i=>/סבב|לקוח|ריכוז/.test(i.title)));
  }else if(tab==='comparison')insightItems.push(...report.insights.filter(i=>i.kind==='praise'||/מגמה/.test(i.title)));
  else if(tab==='overview')insightItems.push(...report.insights);
- if(!insightItems.length&&tab!=='process')insightItems.push({kind:'suggestion',title:'מסתכלים על עבודה דומה',text:rows.length?'החיתוך כולל '+rows.length+' בריפים. אפשר לבחור לקוח וסוג בריף כדי להבין את התהליך, ולבחון שוב את אותה תקופה לאחר שינוי.':'אין מספיק נתונים בחיתוך הנבחר. כדאי להרחיב את התקופה או לנקות את הסינון.'});
+ if(!insightItems.length&&tab!=='process')insightItems.push({kind:'praise',title:'אין חריגות בחיתוך הזה',text:rows.length?'ב־'+rows.length+' הבריפים שבחיתוך לא נמצאו עיכובים, המתנות או סבבים חריגים.':'אין מספיק נתונים בחיתוך הנבחר כדי להסיק מסקנות.'});
  const comparisonMetrics=[
   ...metrics.map(m=>({label:m.kind==='message'?'זמן ממוצע למענה בצ׳אט':'ממוצע '+m.label,own:m.value,peer:report.peerResponses.find(p=>p.kind===m.kind)?.mean??null,prior:report.prior?.responseKinds.find(p=>p.kind===m.kind)?.mean??null,format:elapsed})),
   {label:'שיעור בריפים שעברו לסבב נוסף',own:report.followupRate,peer:report.comparison.followupRate,prior:report.prior?.followupRate??null,format:(v:number)=>Math.round(v*100)+'%'},

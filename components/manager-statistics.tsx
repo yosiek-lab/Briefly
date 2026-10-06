@@ -38,6 +38,15 @@ export default function ManagerStatistics({data,managerId,initialPerson='all'}:{
   {label:'מענה להודעות אישיות בצ׳אט',value:message?.stats.count?message.stats.mean:null,count:message?.stats.count||0}
  ];
  const range=(value:string)=>{setPeriod(value);if(value==='custom')return;setFrom(value==='all'?'':dayBefore(clock,Number(value)-1));setTo(dayKey(clock));};
+ const teamInsights:{kind:'attention'|'suggestion'|'praise';title:string;text:string;action?:string;actionLabel?:string}[]=[];
+ {const rows=report.comparison,pct=(a:number,b:number)=>b?Math.round(a/b*100):0;
+  if(report.oldest!==null&&report.oldest>=8)teamInsights.push({kind:'attention',title:'בקשה פתוחה ממתינה '+statHours(report.oldest),text:'זו הבקשה הוותיקה ביותר בצוות. כדאי לבדוק מה מעכב אותה ומי יכולה לטפל בה עכשיו.'});
+  const open=rows.reduce((a,p)=>a+p.open,0);if(rows.length>1&&open){const top=[...rows].sort((a,b)=>b.open-a.open)[0],low=[...rows].sort((a,b)=>a.open-b.open)[0],avg=open/rows.length;
+   if(top.open>avg*1.2)teamInsights.push({kind:'suggestion',title:'העומס לא מתחלק שווה',text:top.user.name+' מחזיקה '+top.open+' בריפים פתוחים, '+pct(top.open,open)+'% מהצוות, מול '+low.open+' אצל '+low.user.name+'. כדאי לשקול העברה של חלק מהבריפים.',action:'comparison',actionLabel:'להשוואת העובדות'});
+   else teamInsights.push({kind:'praise',title:'העומס מאוזן בצוות',text:'הבריפים הפתוחים מתחלקים באופן דומה: '+rows.map(p=>p.user.name.split(' ')[0]+' '+p.open).join(', ')+'.'});}
+  const pend=[...rows].sort((a,b)=>b.pending-a.pending)[0];if(pend&&pend.pending>=2&&pend.pending>=rows.reduce((a,p)=>a+p.pending,0)*.6)teamInsights.push({kind:'attention',title:'רוב הבקשות הממתינות אצל '+pend.user.name.split(' ')[0],text:pend.pending+' בקשות ממתינות לטיפולה. כדאי לבדוק אם אפשר לפנות לה זמן או להעביר חלק מהבקשות.'});
+  for(const metric of report.metrics){const vals=rows.map(p=>({p,m:p.metrics.find(m=>m.kind===metric.kind)})).filter(x=>x.m&&x.m.stats.count>=5);if(vals.length<2)continue;const avg=vals.reduce((a,x)=>a+x.m!.stats.mean,0)/vals.length;const slow=vals.sort((a,b)=>b.m!.stats.mean-a.m!.stats.mean)[0];if(slow.m!.stats.mean>avg*1.25)teamInsights.push({kind:'suggestion',title:'זמן ארוך מהממוצע אצל '+slow.p.user.name.split(' ')[0],text:kindNames[metric.kind]+': '+statHours(slow.m!.stats.mean)+' בממוצע, מול '+statHours(avg)+' בצוות. כדאי לבדוק אילו בריפים מאריכים את הזמן.'});}
+  if(!teamInsights.length)teamInsights.push({kind:'praise',title:'אין חריגות בצוות',text:'בחיתוך הנבחר אין עומס חריג, המתנות ארוכות או זמני טיפול חריגים.'});}
  const go=(id:string)=>{setTab(id);if(id==='individual'&&!selectedPerson)setPerson(team.people[0]?.id||'');};
  const exportRows=()=>[
   ['Briefly · '+label,mode==='demo'?'נתוני המחשה פיקטיביים':'תיעוד הפעולות בדמו'],['מתאריך',from||'תחילת התיעוד','עד תאריך',to],['בחירה',tab==='individual'?picked?.name||'אין עובדות':'כל הצוות'],
@@ -93,6 +102,6 @@ export default function ManagerStatistics({data,managerId,initialPerson='all'}:{
 
    <p className="stats-note">{mode==='demo'?'נתוני המחשה פיקטיביים. ':''}— מציין שאין מדידה מלאה. מדידות שתחילתן אינה ידועה אינן נכללות בממוצעים.{!traffic?' '+ACCOUNT_RESPONSE_NOTE:''}</p>
   </div>
-  {tab!=='process'&&<InsightRail><div className="manager-insights"><article><h3>היקף הטיפול</h3><p>{report.briefCount} בריפים בחיתוך, {report.responses.completed.length} טיפולים שהושלמו ו־{report.responses.pending.length} בקשות ממתינות{tab==='individual'&&picked?' אצל '+picked.name:' בצוות'}.</p></article><article><h3>מה דורש תשומת לב?</h3><p>{report.oldest===null?'אין בקשות פתוחות בחיתוך הנבחר.':'הבקשה הפתוחה הוותיקה ביותר ממתינה '+statHours(report.oldest)+'. כדאי לבדוק את סיבת ההמתנה ואת חלוקת העומס.'}</p></article><article><h3>השוואה בתוך הצוות</h3><p>השוו כל סוג טיפול בנפרד, לפי מספר המקרים, התקופה וסוג הבריף. זמן ההמתנה תלוי גם במורכבות ובגורמים נוספים בתהליך.</p><button type="button" className="btn" onClick={()=>go('comparison')}>השוואת עובדות הצוות</button></article>{primary?.stats.count?<article><h3>{traffic?'החלטות טראפיק':'המשך טיפול בניהול לקוח'}</h3><p>ממוצע {statHours(primary.stats.mean)}, חציון {statHours(primary.stats.median)} על סמך {statNumber(primary.stats.count)} מקרים.</p></article>:null}</div></InsightRail>}
+  {tab!=='process'&&<InsightRail><div className="manager-insights">{teamInsights.map((x,i)=><article key={i} className={'personal-insight '+x.kind}><h3>{x.title}</h3><p>{x.text}</p>{x.action&&<button type="button" className="btn" onClick={()=>go(x.action!)}>{x.actionLabel}</button>}</article>)}</div></InsightRail>}
  </StatisticsWorkspace>;
 }
