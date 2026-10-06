@@ -650,3 +650,10 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .app-shell.figma-design .calendar-person-tabs{border-top:1px solid #D5DCDF;margin-bottom:0}
 .app-shell.figma-design .calendar-person-tabs button{position:relative;border-bottom:0!important;padding:4px 0!important;margin-inline-end:22px}
 .app-shell.figma-design .calendar-person-tabs button[aria-pressed=true]::after{content:'';position:absolute;bottom:-1px;background:#8B7CF6}
+/* Divider without a day-tab bar: 23px to the first row, scrollbar starts with the rows (Figma 02) */
+.app-shell.figma-design .main-column>[class*="group/tabs"]:not(:has(.brief-day-navigation)):has(>.brief-list){border-top:1px solid #D5DCDF}
+.app-shell.figma-design .main-column>[class*="group/tabs"]:not(:has(.brief-day-navigation))>.brief-list{border-top:0!important;padding-top:0!important;margin-top:23px!important}
+/* Calendar header: 20px title→divider, 23px divider→content; with person tabs the divider sits on the tab bar */
+.app-shell.figma-design .office-calendar>.calendar-toolbar{padding-bottom:20px!important;margin-bottom:23px!important}
+.app-shell.figma-design .office-calendar:has(>.calendar-person-tabs)>.calendar-toolbar{border-bottom:0!important;margin-bottom:0!important}
+.app-shell.figma-design .office-calendar>.calendar-person-tabs{margin-bottom:7px!important}
