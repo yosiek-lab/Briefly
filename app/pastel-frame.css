@@ -164,3 +164,37 @@
  .figma-design *::-webkit-scrollbar-thumb{background:#aeaeb2!important;border-radius:16px!important}
  .figma-design *::-webkit-scrollbar-thumb:hover{background:#9a9aa0!important}
 }
+
+/* ======================================================================
+   Dark background ("light elements" in personal settings): Figma "01 · בריפים פעילים · DARK" (3132:1770)
+   Panels turn dark and translucent; cards and rows keep their pastel status colors;
+   filters, count circles and the selected top-bar pill stay white with dark text.
+   ====================================================================== */
+.app-shell.figma-design.dashboard-white-controls{--p-dark-panel:rgba(46,46,46,.85);--p-dark-control:rgba(76,76,76,.7);--p-dark-muted:#A9AEBC}
+.app-shell.figma-design.dashboard-white-controls main.main-column,
+.app-shell.figma-design.dashboard-white-controls section.inbox,
+.app-shell.figma-design.dashboard-white-controls section.assistant{background:var(--p-dark-panel)!important;border-color:rgba(255,255,255,.18)!important;color:#fff}
+/* text that sits on the dark panels or directly on the background */
+.app-shell.figma-design.dashboard-white-controls :is(.header-profile .v2-hello strong,.header-profile .v2-hello small,.v2-rail-heading h2,.v2-rail-heading .v2-rail-subtitle,main .design-list-title,main .design-page-heading h1,main .list-total-count,main .design-status-filters span){color:#fff!important}
+.app-shell.figma-design.dashboard-white-controls :is(.v2-rail-heading .v2-bell img,.v2-rail-heading .v2-rail-assistant-icon img,.v2-rail-heading .rail-expand img,.v2-brand-reset .v2-brand-mark){filter:brightness(0) invert(1)!important}
+/* rail */
+.app-shell.figma-design.dashboard-white-controls .v2-nav-icons>button:not(.selected),
+.app-shell.figma-design.dashboard-white-controls .v2-nav-icons>.v2-menu-wrap>button:not(.manager-scope-button):not(.selected),
+.app-shell.figma-design.dashboard-white-controls .traffic-sidebar .reset-link{background:var(--p-dark-control)!important;color:#fff!important;border-color:#fff!important}
+.app-shell.figma-design.dashboard-white-controls .v2-nav-icons>button:not(.selected):hover{background:rgba(96,96,96,.8)!important}
+/* top bar */
+.app-shell.figma-design.dashboard-white-controls .design-top-tabs:not(:has(#personal-stats-topnav)){background:var(--p-dark-control)!important}
+.app-shell.figma-design.dashboard-white-controls .design-top-tabs:not(:has(#personal-stats-topnav))>button:not(.selected) .design-tab-label{color:#fff!important}
+.app-shell.figma-design.dashboard-white-controls .design-top-tabs:not(:has(#personal-stats-topnav))>button .design-tab-count:not(.has-unread),
+.app-shell.figma-design.dashboard-white-controls .design-top-tabs:not(:has(#personal-stats-topnav))>button:is(:hover,:focus-visible,.selected) .design-tab-count:not(.has-unread){background:#fff!important;border-color:#fff!important;color:#4c4c4c!important}
+.app-shell.figma-design.dashboard-white-controls .header-search input,.app-shell.figma-design.dashboard-white-controls .header-search input::placeholder{color:#fff}
+.app-shell.figma-design.dashboard-white-controls .header-search img{filter:brightness(0) invert(1)}
+/* line tabs on a dark panel */
+.app-shell.figma-design.dashboard-white-controls [role=tablist][data-variant=line]{border-bottom-color:rgba(255,255,255,.18)!important}
+.app-shell.figma-design.dashboard-white-controls [role=tablist][data-variant=line]>[role=tab]{color:var(--p-dark-muted)!important}
+.app-shell.figma-design.dashboard-white-controls [role=tablist][data-variant=line]>[role=tab][data-state=active]{color:#fff!important}
+.app-shell.figma-design.dashboard-white-controls [role=tablist][data-variant=default]>[role=tab]:not([data-state=active]){color:#fff!important}
+/* filters: solid white with dark text */
+.app-shell.figma-design.dashboard-white-controls .v2-filter-trigger{background:#fff!important;color:#4c4c4c!important}
+/* scrollbars on dark panels */
+.app-shell.figma-design.dashboard-white-controls *::-webkit-scrollbar-track{background:rgba(255,255,255,.12)!important}
