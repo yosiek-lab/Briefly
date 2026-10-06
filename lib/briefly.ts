@@ -547,7 +547,8 @@ function recordMemberStatus(s:DemoState,id:number,memberId:string,status:WorkSta
 export function currentMemberSummaries(b:Brief):MemberCompletion[]{return (b.memberSummaries||[]).filter(c=>c.round===b.round&&b.roles.includes(c.role)&&b.assignees[c.role]===c.memberId&&roleStatus(b,c.role)==='done');}
 export function memberSummaryAction(b:Brief,role:string):{mode:'create'|'view'|'edit';label:string}{
  const summary=(b.memberSummaries||[]).find(c=>c.round===b.round&&c.role===role&&c.memberId===b.assignees[role]);
- return !summary?{mode:'create',label:'סיכום ביצוע'}:{mode:'view',label:'צפיה בסיכום ביצוע'};
+ // After returning to work the saved summary is kept but marked for review; offer to update it.
+ return !summary?{mode:'create',label:'סיכום ביצוע'}:summary.needsReview?{mode:'edit',label:'עדכון סיכום ביצוע'}:{mode:'view',label:'צפיה בסיכום ביצוע'};
 }
 export function saveMemberCompletion(s:DemoState,id:number,memberId:string,role:string,fields:Pick<MemberCompletion,'performed'|'sent'|'links'>):DemoState{
  requirePermission(s,memberUser(memberId),'summarize');const b=s.briefs.find(b=>b.id===id),person=s.members.find(m=>m.id===memberId);
