@@ -258,3 +258,23 @@
 .app-shell.figma-design .crew-actions .text-link{color:var(--p-select-text)}
 .app-shell.figma-design .crew-work-times>span+span:before{content:none!important}
 .app-shell.figma-design .brief-details .crew-role:after{content:none!important}
+/* open row: header keeps rounded top corners only */
+.app-shell.figma-design .brief-card:has(>.brief-details)>.brief-banner{border-radius:9px 9px 0 0!important}
+/* status label sits near the left end of the fill, centred over its time column below */
+.app-shell.figma-design .crew-bar-label{position:absolute;top:50%;left:83.333%;transform:translate(-50%,-50%);font-size:14px;font-weight:500;line-height:19.6px;color:var(--p-ink);white-space:nowrap;transition:left .45s var(--ease-out,ease)}
+.app-shell.figma-design .crew-row[data-status=working] .crew-bar-label{left:50%}
+.app-shell.figma-design .crew-row[data-status=done] .crew-bar-label{left:16.667%}
+.app-shell.figma-design .crew-row:is([data-status=frozen],[data-status=empty]) .crew-bar-label{left:50%}
+.app-shell.figma-design .crew-row[data-status=done] .crew-bar-fill{padding:0!important}
+.app-shell.figma-design .crew-work-times .crew-time,.app-shell.figma-design .crew-work-times .is-assigned,.app-shell.figma-design .crew-work-times .is-finish{text-align:center!important}
+/* label at the left end of the fill (fill grows from the right); each time is centred under its stage label */
+.app-shell.figma-design .crew-row{--crew-label-pad:28px;--crew-label-half:23px}
+.app-shell.figma-design .crew-bar-label,
+.app-shell.figma-design .crew-row[data-status] .crew-bar-label{left:calc(var(--fill-left,66.666%) + var(--crew-label-pad))!important;transform:translateY(-50%)!important}
+.app-shell.figma-design .crew-row[data-status=working]{--fill-left:33.333%}
+.app-shell.figma-design .crew-row:is([data-status=done],[data-status=frozen],[data-status=empty]){--fill-left:0%}
+.app-shell.figma-design .crew-work-times{position:relative;display:block!important;height:15px}
+.app-shell.figma-design .crew-work-times .crew-time{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.app-shell.figma-design .crew-work-times .is-assigned{left:calc(66.666% + var(--crew-label-pad) + var(--crew-label-half))}
+.app-shell.figma-design .crew-work-times .is-start{left:calc(33.333% + var(--crew-label-pad) + var(--crew-label-half))}
+.app-shell.figma-design .crew-work-times .is-finish{left:calc(var(--crew-label-pad) + var(--crew-label-half))}

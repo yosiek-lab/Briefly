@@ -598,7 +598,8 @@ function CrewWorkTimes({brief,memberId,role,status}:{brief:Brief;memberId?:strin
  const start=events.find(m=>m.workStatus==='working')?.time;
  const finish=status==='done'?(events.findLast(m=>m.workStatus==='done')?.time||currentMemberSummaries(brief).find(c=>c.role===role&&c.memberId===memberId)?.savedAt):undefined;
  const format=(value:string)=>{const d=new Date(value);return d.getDate()+'.'+(d.getMonth()+1)+' · '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});};
- const slot=(label:string,value:string|undefined,cls:string)=><span className={'crew-time '+cls}>{label} {value?<time dateTime={value} dir="ltr">{format(value)}</time>:<span className="crew-time-empty">—</span>}</span>;
+ // A stage that has not happened yet is not shown; its column stays in place.
+ const slot=(label:string,value:string|undefined,cls:string)=><span className={'crew-time '+cls}>{value&&<>{label} <time dateTime={value} dir="ltr">{format(value)}</time></>}</span>;
  // Each stage keeps its own record: assignment on the right, start in the middle, finish on the left.
  return <div className="crew-work-times">{slot('שיבוץ:',assigned,'is-assigned')}{slot('התחלה:',start,'is-start')}{slot('סיום:',finish,'is-finish')}</div>;
 }
@@ -616,7 +617,7 @@ function CrewStatus({brief:b,members,user,readOnly=false,reassignRoles,onWorkCha
   return <div className={"crew-row crew-surface-"+(b.frozen?"waiting":status)} key={role} data-status={b.frozen?'frozen':id?status:'empty'}>
    <div className="crew-head"><div className="crew-person">{id&&<Avatar id={memberUser(id) as UserId}/>}<strong>{person?.name||'טרם שובץ'}</strong><span className="crew-dot">·</span><span className="crew-role">{role}</span>{b.approvedUpdate&&id&&<small className="read-receipt">{b.updateSeen?.includes(id)?'קרא את העדכון':'טרם אישר קריאה'}</small>}</div>
     <div className="crew-tools">{!canChange&&hasSummary&&<button type="button" className="crew-icon-button" aria-label={'צפייה בסיכום ביצוע · '+(person?.name||role)} title={'סיכום ביצוע · '+(person?.name||role)} onClick={()=>onViewSummary(role)}><BriefStatusIcon asset="summary-view"/></button>}{canReassign&&<button type="button" className="crew-icon-button" aria-label={'שינוי שיבוץ '+role} title={'שינוי שיבוץ '+role} onClick={()=>onReassign(role)}><span className="pastel-icon pastel-icon-swap" aria-hidden="true"/></button>}</div></div>
-   <div className="crew-bar" aria-label={'מצב: '+label}><span className="crew-bar-fill"><span>{label}</span></span></div>
+   <div className="crew-bar" aria-label={'מצב: '+label}><span className="crew-bar-fill"/><span className="crew-bar-label">{label}</span></div>
    <CrewWorkTimes brief={b} memberId={id} role={role} status={status}/>
    {(canChange||(status==='done'&&!hasSummary))&&<div className="crew-actions">{canChange?<MemberWorkActions brief={b} role={role} onChange={onWorkChange} onSummary={()=>onSummary(role)} onViewSummary={()=>onViewSummary(role)} onAcknowledge={onAcknowledge}/>:<small className="subtle">טרם הוגש סיכום</small>}</div>}
   </div>;
