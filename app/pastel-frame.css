@@ -6,6 +6,7 @@
   -webkit-mask:var(--pastel-icon) center/contain no-repeat;mask:var(--pastel-icon) center/contain no-repeat}
 .pastel-icon-briefs{--pastel-icon:url('/pastel-icons/briefs.svg')}
 .pastel-icon-brief-details{--pastel-icon:url('/pastel-icons/brief-details.svg')}.pastel-icon-background{--pastel-icon:url('/pastel-icons/background.svg')}.pastel-icon-history{--pastel-icon:url('/pastel-icons/history.svg')}.pastel-icon-task-now{--pastel-icon:url('/pastel-icons/task-now.svg')}.pastel-icon-deliverables{--pastel-icon:url('/pastel-icons/deliverables.svg')}.pastel-icon-links{--pastel-icon:url('/pastel-icons/links.svg')}
+.pastel-icon-brush{--pastel-icon:url('/pastel-icons/brush.svg')}.pastel-icon-chat{--pastel-icon:url('/pastel-icons/chat.svg')}
 .pastel-icon-team{--pastel-icon:url('/pastel-icons/team.svg')}
 .pastel-icon-calendar{--pastel-icon:url('/pastel-icons/calendar.svg')}
 .pastel-icon-stats{--pastel-icon:url('/pastel-icons/stats.svg')}
@@ -435,3 +436,50 @@
 .brief-modal .modal-header-actions .btn:not(.green){background:var(--p-box)!important;border:0!important}
 .brief-modal .modal-header-actions .btn:not(.green):hover{background:var(--p-select-soft)!important}
 .brief-modal .pastel-section textarea{min-height:140px!important;padding:12px 14px!important;font-size:14px}
+/* ---------- כרטיס משימה (Figma 31a0–31d) ---------- */
+.app-shell.figma-design .row-task-card{position:relative;display:grid;place-items:center;width:30px;height:30px;border:0;background:transparent;border-radius:50%;color:var(--p-ink);padding:0;cursor:pointer}
+.app-shell.figma-design .row-task-card:hover{background:rgba(255,255,255,.7)}
+.app-shell.figma-design .row-task-card .pastel-icon{width:24px;height:24px}
+.app-shell.figma-design .row-task-card.is-new::after{content:'';position:absolute;top:3px;left:3px;width:7px;height:7px;border-radius:50%;background:var(--p-dot)}
+.task-card-modal{height:auto!important;max-height:min(780px,calc(100dvh - 48px))}
+.task-card-modal .modal-header .modal-subtitle{font-size:13px}
+.task-card-modal .modal-header-actions{align-self:center!important}
+.task-status-pill{display:inline-grid;place-items:center;min-width:76px;height:26px;padding:0 14px;border-radius:999px;font-size:12px;color:var(--p-ink);background:var(--p-st-waiting)}
+.task-status-pill[data-kind=new]{background:var(--p-select-soft);color:var(--p-select-text)}
+.task-status-pill[data-kind=working]{background:var(--p-st-working)}
+.task-status-pill[data-kind=done]{background:var(--p-st-done)}
+.task-card-modal .modal-scroll{gap:12px!important}
+.brief-modal .task-notice{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;font-size:13px;color:var(--p-ink)}
+.brief-modal .task-notice .pastel-icon{width:18px;height:18px;flex:none}
+.brief-modal .task-notice.is-missing{background:var(--p-st-missing);color:var(--p-late)}
+.brief-modal .task-notice.is-frozen{background:var(--p-st-frozen);color:var(--p-frozen-ink)}
+.brief-modal .task-notice.is-sent{background:var(--p-st-done)}
+.brief-modal .task-notice.is-sent .text-link{margin-inline-start:auto;font-size:12px;color:var(--p-select-text);background:none;border:0;cursor:pointer}
+.brief-modal .task-notice-check{width:16px;height:16px;border:1.5px solid currentColor;border-radius:50%;position:relative;flex:none}
+.brief-modal .task-notice-check::after{content:'';position:absolute;left:4px;top:3px;width:6px;height:3.5px;border:solid currentColor;border-width:0 0 1.5px 1.5px;transform:rotate(-45deg)}
+.brief-modal .task-links{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.brief-modal .task-links li{display:flex;align-items:center;gap:12px;font-size:14px}
+.brief-modal .task-links li.is-text{color:var(--p-ink)}
+.brief-modal .task-links a{display:inline-flex;align-items:center;gap:6px;color:var(--p-select-text);text-decoration:none}
+.brief-modal .task-links a:hover{text-decoration:underline}
+.brief-modal .task-links a .pastel-icon{width:16px;height:16px}
+.brief-modal .task-links small{color:var(--p-text-2);font-size:12px;direction:ltr}
+.brief-modal .task-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;padding-top:4px}
+.brief-modal .task-footer-actions{display:flex;align-items:center;gap:10px}
+.brief-modal .task-footer-actions .btn{padding:0 20px!important;min-width:0!important}
+.brief-modal .task-footer-actions .btn:not(.green){background:var(--p-box)!important;border:0!important}
+.brief-modal .task-footer-actions .btn:not(.green):hover{background:var(--p-select-soft)!important}
+.brief-modal .task-footer-note{font-size:12px;color:var(--p-text-2)}
+.brief-modal .task-footer-links{display:flex;gap:18px}
+.brief-modal .task-footer-links .text-link{display:inline-flex;align-items:center;gap:5px;background:none;border:0;padding:0;font-size:13px;color:var(--p-select-text);cursor:pointer}
+.brief-modal .task-footer-links .pastel-icon{width:18px;height:18px}
+.brief-modal.task-card-modal[data-slot=dialog-content]{height:auto!important}
+.brief-modal .task-footer-links .text-link{text-decoration:none!important}
+.brief-modal .task-footer-links .text-link:hover{text-decoration:underline!important}
+.pastel-icon-info{--pastel-icon:url('/pastel-icons/info.svg')}
+.completion-modal .modal-form{display:flex;flex-direction:column;gap:16px;min-height:0}
+.brief-modal .pastel-field{display:flex;flex-direction:column;gap:8px}
+.brief-modal .pastel-field-label{font-size:14px;color:var(--p-ink)}
+.brief-modal .pastel-field-box{background:var(--p-box);border-radius:10px;padding:14px 16px;font-size:14px;color:var(--p-ink);white-space:pre-wrap}
+.brief-modal .pastel-field textarea{background:var(--p-box)!important;border:1px solid transparent!important;border-radius:10px!important;padding:12px 16px!important;font-size:14px;min-height:96px}
+.brief-modal .pastel-field textarea:focus{border-color:var(--p-primary)!important;outline:none;background:#fff!important}
