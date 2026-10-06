@@ -528,3 +528,4 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 /* shared / overview dashboard: the rail avatar becomes the shared-dashboard mark (traffic and managers alike) */
 .app-shell.figma-design .v2-nav-icons .manager-scope-button.scope-all>.shared-dashboard-icon{width:29px;height:29px}
 .scope-overview-icon.shared-dashboard-badge{background:#A593F2!important;border:0!important}
+.app-shell.figma-design .v2-nav-icons .manager-scope-button.scope-all>.shared-dashboard-icon,.scope-overview-icon.shared-dashboard-badge>.shared-dashboard-icon{filter:brightness(0) invert(1)!important}
