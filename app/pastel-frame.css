@@ -208,3 +208,4 @@
 .app-shell.figma-design.traffic-v2 .brief-card.frozen>.brief-banner img,.app-shell.figma-design .brief-card.frozen>.brief-banner img{filter:none!important}
 .app-shell.figma-design.traffic-v2 .brief-card.frozen:not(.other-traffic-brief)>.brief-banner :is(span,strong,button,svg,p,div){color:var(--p-frozen-ink)!important}
 .app-shell.figma-design.traffic-v2 .brief-card.frozen:not(.other-traffic-brief)>.brief-banner :is(img,.brief-status-symbol,.v2-action-icon){filter:none!important}
+.app-shell.figma-design.traffic-v2 .brief-card.frozen:not(.other-traffic-brief)>.brief-banner .brief-badges>.brief-deadline::before{filter:none!important}
