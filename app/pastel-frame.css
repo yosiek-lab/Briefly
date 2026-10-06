@@ -505,3 +505,23 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .placement-dialog .placement-queue-row.other-traffic[data-tip]:hover::after{content:attr(data-tip);position:absolute;top:-30px;right:40px;padding:4px 10px;border-radius:8px;background:var(--p-ink);color:#fff;font-size:12px;white-space:nowrap;z-index:5;pointer-events:none}
 .placement-dialog .placement-queue-hint{font-size:12px;color:var(--p-text-2);margin-top:10px}
 .app-shell.figma-design .brief-details .design-owner-card{display:flex!important;flex-direction:column!important}.app-shell.figma-design .brief-details .design-owner-card>.design-owner-actions{margin-top:auto!important}
+/* ---------- approver cards in the open row (Figma 33c) ---------- */
+.app-shell.figma-design .crew-status .approver-section{margin-top:12px}
+.app-shell.figma-design .crew-status .approver-section>h4{font-size:12px;font-weight:400;color:var(--p-text-2);margin:0 0 8px;text-align:right}
+.app-shell.figma-design .crew-row[data-status=approval-pending] .crew-bar-fill{width:33.333%;background:var(--p-select-soft)}
+.app-shell.figma-design .crew-row[data-status=approval-changes]{--fill-left:33.333%}
+.app-shell.figma-design .crew-row[data-status=approval-changes] .crew-bar-fill{width:66.666%;background:var(--p-st-missing)}
+.app-shell.figma-design .crew-row:is([data-status=approval-approved],[data-status=approval-idle]){--fill-left:0%}
+.app-shell.figma-design .crew-row[data-status=approval-approved] .crew-bar-fill{width:100%;background:var(--p-st-done)}
+.app-shell.figma-design .crew-row[data-status=approval-idle] .crew-bar-fill{width:100%;background:var(--p-box)}
+.app-shell.figma-design .crew-row[data-status=approval-idle] .crew-bar-label{color:var(--p-text-2)}
+.app-shell.figma-design .approver-row .crew-work-times .crew-time.is-current{color:var(--p-ink)!important}
+.app-shell.figma-design .approval-wait{background:var(--p-select-soft)!important;color:var(--p-select-text)!important;border:0!important}
+/* approval card + corrections */
+.brief-modal .approval-summaries{display:flex;flex-direction:column;gap:10px}
+.brief-modal .handover-card.is-white{background:#fff}
+.brief-modal .correction-targets{display:flex;flex-wrap:wrap;gap:22px;align-items:center}
+.brief-modal .correction-target{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+.brief-modal .correction-target [role=checkbox]{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--p-icon-2)}
+.brief-modal .correction-target [role=checkbox][data-state=checked]{background:var(--p-primary)!important;border-color:var(--p-primary)!important;color:#fff}
+.app-shell.figma-design .brief-details .crew-status .crew-rows{height:auto!important;align-content:start}

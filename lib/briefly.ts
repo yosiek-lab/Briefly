@@ -22,12 +22,13 @@ export function resolveMessageFor(m:Message,viewer:UserId,time=new Date().toISOS
 export interface History { time:string; text:string; }
 export interface MemberCompletion {needsReview?:boolean;memberId:string;name:string;role:string;round:number;performed:string;sent:string;links:string;savedAt:string;}
 export interface Completion {recipientName?:string;authorId?:UserId;memberSummaries?:MemberCompletion[];round:number;team:string;performed:string;sent:string;links:string;notes:string;finishedAt:string;}
+export interface ApprovalState {status:'pending'|'changes'|'approved';reviewer:string;sentAt:string;changesAt?:string;approvedAt?:string;note?:string;targets?:string[];}
 export interface StudioReview {status:'pending'|'changes'|'approved';reviewer:string;performed:string;materials:string;attachments:{name:string;url:string}[];feedback:string;submittedAt:string;decisionAt?:string;}
 export type AccountId = string;
 export type TrafficId = string;
 export type TrafficScope = TrafficId | 'all';
 export interface CompletionRequest {text:string;requestedBy:UserId;requestedAt:string;resubmittedAt?:string;}
-export interface Brief { memberPlanDates?:Record<string,string>; priorityMove?:{id:string;memberId:string}; workflowValues?:Record<string,Record<string,string>>;completionRequest?:CompletionRequest; placementNoticeDismissed?:boolean; customValues?:Record<string,string>; roundApprovals?:RoundApproval[]; trafficId?:TrafficId; trafficOverride?:boolean; briefNumber?:string; priorityDate?:string; accountId?:AccountId; memberSummaries?:MemberCompletion[]; approvers?:string[];approverAssignments?:Record<string,string>; demoKey?:string;studioReview?:StudioReview; approvedUpdate?:{approvedAt:string;changes:{label:string;before:string;after:string}[]}; completion?:Completion; completionHistory?:Completion[]; revision?:BriefRevision; freezeReason?:string; updateSeen?:string[]; id:number; parentId?:number; splitIds?:number[]; client:string; title:string; background:string; task:string; deliverables:string; materials:string; deadline:string; department:Department; roles:string[]; roleTasks:Record<string,string>; assignees:Record<string,string>; roleWork?:Record<string,WorkStatus>; stage:Stage; work:WorkStatus; frozen:boolean; updated:boolean; round:number; request:string; previousSummary:string; feedback:string; priority:number; messages:Message[]; history:History[]; }
+export interface Brief { approvals?:Record<string,ApprovalState>; memberPlanDates?:Record<string,string>; priorityMove?:{id:string;memberId:string}; workflowValues?:Record<string,Record<string,string>>;completionRequest?:CompletionRequest; placementNoticeDismissed?:boolean; customValues?:Record<string,string>; roundApprovals?:RoundApproval[]; trafficId?:TrafficId; trafficOverride?:boolean; briefNumber?:string; priorityDate?:string; accountId?:AccountId; memberSummaries?:MemberCompletion[]; approvers?:string[];approverAssignments?:Record<string,string>; demoKey?:string;studioReview?:StudioReview; approvedUpdate?:{approvedAt:string;changes:{label:string;before:string;after:string}[]}; completion?:Completion; completionHistory?:Completion[]; revision?:BriefRevision; freezeReason?:string; updateSeen?:string[]; id:number; parentId?:number; splitIds?:number[]; client:string; title:string; background:string; task:string; deliverables:string; materials:string; deadline:string; department:Department; roles:string[]; roleTasks:Record<string,string>; assignees:Record<string,string>; roleWork?:Record<string,WorkStatus>; stage:Stage; work:WorkStatus; frozen:boolean; updated:boolean; round:number; request:string; previousSummary:string; feedback:string; priority:number; messages:Message[]; history:History[]; }
 export type BriefContent=Pick<Brief,'briefNumber'|'client'|'title'|'background'|'task'|'deliverables'|'materials'|'deadline'|'department'|'roles'|'roleTasks'|'approvers'|'customValues'>;
 export interface BriefRevision {approvalRequired?:boolean;completionRequest?:CompletionRequest;content:BriefContent; status:'draft'|'pending'|'returned'; feedback:string; submittedAt:string; notificationId?:string;}
 export interface Member { workflowValues?:Record<string,Record<string,string>>;id:string; name:string; role:string; active:boolean; reason:string; notes:string; absences:{type:string; from:string; to:string; note:string}[]; }
@@ -417,7 +418,7 @@ export function workerAlerts(s:DemoState,memberId:string,now=new Date()):WorkerA
  return alerts.sort((a,b)=>['update','summary','approval','deadline'].indexOf(a.kind)-['update','summary','approval','deadline'].indexOf(b.kind));
 }
 
-export function nextRound(b:Brief,actor:UserId=briefAccount(b)):Brief{if(currentOrganization){const u=currentOrganization.users.find(u=>u.id===actor);if(!u||!effectivePermissions(currentOrganization,u).includes('close'))throw new Error('אין הרשאה לפתיחת סבב המשך.');}if(!canManageBrief(b,actor))throw new Error('רק ניהול הלקוח האחראי או מנהלת הלקוחות יכולה לפתוח סבב המשך.');if(b.frozen)throw new Error('יש להסיר את ההקפאה לפני פתיחת סבב המשך.');return {...b,completionRequest:undefined,priorityDate:undefined,memberSummaries:[],completionHistory:roundCompletions(b),completion:undefined,studioReview:undefined,approvedUpdate:undefined,updateSeen:[],revision:undefined,splitIds:undefined,round:b.round+1,request:'סבב תיקונים',stage:'draft',work:'waiting',task:'',deliverables:'',materials:'',feedback:'',assignees:{},approverAssignments:{},roleWork:{},roleTasks:{},previousSummary:b.completion?completionText(b.completion):b.previousSummary||`סיכום סבב ${b.round}\nמה בוצע: ${b.task}\nתוצרים: ${b.deliverables}`};}
+export function nextRound(b:Brief,actor:UserId=briefAccount(b)):Brief{if(currentOrganization){const u=currentOrganization.users.find(u=>u.id===actor);if(!u||!effectivePermissions(currentOrganization,u).includes('close'))throw new Error('אין הרשאה לפתיחת סבב המשך.');}if(!canManageBrief(b,actor))throw new Error('רק ניהול הלקוח האחראי או מנהלת הלקוחות יכולה לפתוח סבב המשך.');if(b.frozen)throw new Error('יש להסיר את ההקפאה לפני פתיחת סבב המשך.');return {...b,completionRequest:undefined,priorityDate:undefined,memberSummaries:[],completionHistory:roundCompletions(b),completion:undefined,approvals:undefined,studioReview:undefined,approvedUpdate:undefined,updateSeen:[],revision:undefined,splitIds:undefined,round:b.round+1,request:'סבב תיקונים',stage:'draft',work:'waiting',task:'',deliverables:'',materials:'',feedback:'',assignees:{},approverAssignments:{},roleWork:{},roleTasks:{},previousSummary:b.completion?completionText(b.completion):b.previousSummary||`סיכום סבב ${b.round}\nמה בוצע: ${b.task}\nתוצרים: ${b.deliverables}`};}
 
 // Existing browser records retain their prior work state until individually updated.
 export function roleStatus(b:Brief,role:string):WorkStatus{return b.assignees[role]?(b.roleWork?.[role]??b.work):'waiting';}
@@ -561,7 +562,8 @@ export function saveMemberCompletion(s:DemoState,id:number,memberId:string,role:
  const summary:MemberCompletion={memberId,name:person.name,role,round:b.round,performed:fields.performed.trim(),sent:fields.sent.trim(),links:fields.links.trim(),savedAt:new Date().toISOString()};
  const updated={...s,briefs:s.briefs.map(x=>x.id===id?{...x,memberSummaries:[...(x.memberSummaries||[]).filter(c=>!(c.role===role&&c.round===b.round)),summary],history:[...x.history,log(person.name+' שמר/ה סיכום ביצוע לסבב '+b.round)]}:x)};
  const next=recordMemberStatus(updated,id,memberId,'done',true),current=next.briefs.find(x=>x.id===id)!;
- return current.roles.every(r=>currentMemberSummaries(current).some(item=>item.role===r))&&!b.roles.every(r=>currentMemberSummaries(b).some(item=>item.role===r))?sendInfoNotice(next,id,memberUser(memberId),[briefTraffic(b)],'כל סיכומי הביצוע של הצוות הושלמו. הבריף מוכן לסיכום הטראפיק.'):next;
+ const notified=current.roles.every(r=>currentMemberSummaries(current).some(item=>item.role===r))&&!b.roles.every(r=>currentMemberSummaries(b).some(item=>item.role===r))?sendInfoNotice(next,id,memberUser(memberId),[briefTraffic(b)],approvalRoles(current).length?'כל סיכומי הביצוע של הצוות הושלמו. הבריף נשלח לאישור.':'כל סיכומי הביצוע של הצוות הושלמו. הבריף מוכן לסיכום הטראפיק.'):next;
+ return startApprovals(notified,id,memberUser(memberId));
 }
 export function teamCompletionFields(b:Brief,members:Member[]){
  const summaries=currentMemberSummaries(b);
@@ -595,6 +597,7 @@ export function finishBrief(s:DemoState,id:number,fields:Pick<Completion,'perfor
  if(!b||b.stage!=='active'||b.splitIds?.length)throw new Error('יש לסיים את הביצוע בבריף העבודה הפעיל.');
  if(b.frozen)throw new Error('יש להסיר את ההקפאה לפני סיום הביצוע.');
  if(b.studioReview&&b.studioReview.status!=='approved')throw new Error('יש לקבל את אישור הארט לביצוע לפני העברה לניהול הלקוח.');
+ if(!b.studioReview&&approvalsPending(b).length&&approvalRoles(b).some(r=>b.approvals?.[r]))throw new Error('יש לקבל את אישור כל הגורמים המאשרים לפני המסירה לניהול הלקוח.');
  if(b.revision)throw new Error('יש להשלים את הטיפול בעדכון הבריף לפני סיום הביצוע.');
  const summaries=currentMemberSummaries(b);
  if(!confirmed||!summaries.length)throw new Error('נדרש סיכום ביצוע של איש צוות ואישור הטראפיק לסיום.');
@@ -765,9 +768,54 @@ export function assignApprover(s:DemoState,id:number,role:string,personId:string
  const previous=b.approverAssignments?.[role];if(previous===personId)return s;
  const name=(id:string)=>s.members.find(m=>m.id===id)?.name||USERS[id as UserId]?.full||'טרם שובץ';
  const description=USERS[actor].full+' שיבצה '+name(personId)+' כגורם מאשר ('+role+')'+(previous?' במקום '+name(previous):'')+'.';
- const next:DemoState={...s,briefs:s.briefs.map(x=>x.id===id?{...x,approverAssignments:{...x.approverAssignments,[role]:personId},history:[...x.history,log(description)]}:x)};
+ const pendingApproval=b.approvals?.[role]&&b.approvals[role].status!=='approved'?{...b.approvals,[role]:{...b.approvals[role],reviewer:personId}}:b.approvals;
+ const next:DemoState={...s,briefs:s.briefs.map(x=>x.id===id?{...x,approverAssignments:{...x.approverAssignments,[role]:personId},approvals:pendingApproval,history:[...x.history,log(description)]}:x)};
  const recipient=(role==='תקציבאי/ת'?personId:memberUser(personId)) as UserId;
- return sendInfoNotice(next,id,actor,[recipient],'שובצת כגורם מאשר ('+role+') בבריף '+displayBriefNumber(b)+' · '+b.title+'.',{type:'assignment',role,target:personId});
+ return startApprovals(sendInfoNotice(next,id,actor,[recipient],'שובצת כגורם מאשר ('+role+') בבריף '+displayBriefNumber(b)+' · '+b.title+'.',{type:'assignment',role,target:personId}),id,actor);
+}
+
+// ---------- Approvals (Figma 33a–33c) ----------
+// After every assigned team member finished and submitted a summary, the brief goes to all assigned approvers in parallel.
+// An approver approves, or sends corrections to chosen team members; only they return to waiting, and when they finish
+// again the brief returns only to that approver. Handover to account management waits until every approver approved.
+// Account management is not part of brief approvals; traffic approves through the handover itself.
+export const NON_APPROVAL_ROLES=['טראפיק','תקציבאי/ת'];
+export function approvalRoles(b:Brief):string[]{return (b.approvers||[]).filter(r=>!NON_APPROVAL_ROLES.includes(r)&&!!b.approverAssignments?.[r]);}
+export function approverUser(role:string,id:string):UserId{return (role==='תקציבאי/ת'?id:memberUser(id)) as UserId;}
+export function approvalsPending(b:Brief):string[]{return approvalRoles(b).filter(r=>b.approvals?.[r]?.status!=='approved');}
+export function myApprovalRole(b:Brief,viewer:UserId):string|undefined{return Object.entries(b.approvals||{}).find(([r,a])=>a.status==='pending'&&approverUser(r,a.reviewer)===viewer)?.[0];}
+function teamReady(b:Brief,memberIds?:string[]):boolean{const roles=b.roles.filter(r=>!!b.assignees[r]&&(!memberIds||memberIds.includes(b.assignees[r])));return roles.length>0&&roles.every(r=>roleStatus(b,r)==='done'&&currentMemberSummaries(b).some(c=>c.role===r));}
+export function startApprovals(s:DemoState,id:number,actor:UserId):DemoState{
+ const b=s.briefs.find(x=>x.id===id);if(!b||b.stage!=='active'||b.frozen||b.splitIds?.length||b.studioReview)return s;
+ const roles=approvalRoles(b);if(!roles.length)return s;
+ const now=new Date().toISOString();const approvals={...(b.approvals||{})};const sent:string[]=[];
+ for(const role of roles){const a=approvals[role],reviewer=b.approverAssignments![role];
+  if(!a&&teamReady(b)){approvals[role]={status:'pending',reviewer,sentAt:now};sent.push(role);}
+  else if(a?.status==='changes'&&teamReady(b,a.targets)){approvals[role]={...a,status:'pending',reviewer,sentAt:now};sent.push(role);}
+ }
+ if(!sent.length)return s;
+ let next:DemoState={...s,briefs:s.briefs.map(x=>x.id===id?{...x,approvals,history:[...x.history,log('הבריף נשלח לאישור: '+sent.join(' · '))]}:x)};
+ for(const role of sent)next=sendInfoNotice(next,id,actor,[approverUser(role,b.approverAssignments![role])],'הבריף '+displayBriefNumber(b)+' · '+b.title+' ממתין לאישורך.');
+ return sendInfoNotice(next,id,actor,[briefTraffic(b)],'הבריף נשלח לאישור.');
+}
+export function decideApproval(s:DemoState,id:number,role:string,decision:'approved'|'changes',note:string,targets:string[],actor:UserId):DemoState{
+ const b=s.briefs.find(x=>x.id===id),a=b?.approvals?.[role];
+ if(!b||!a||b.stage!=='active'||b.frozen||a.status!=='pending'||approverUser(role,a.reviewer)!==actor)throw new Error('הבריף אינו ממתין לאישורך כרגע.');
+ const now=new Date().toISOString();const name=s.members.find(m=>m.id===a.reviewer)?.name||USERS[actor]?.full||'הגורם המאשר';
+ if(decision==='approved'){
+  const next:DemoState={...s,briefs:s.briefs.map(x=>x.id===id?{...x,approvals:{...x.approvals,[role]:{...a,status:'approved',approvedAt:now}},history:[...x.history,log(name+' אישר/ה את הביצוע')]}:x)};
+  return sendInfoNotice(next,id,actor,[briefTraffic(b)],name+' אישר/ה את הביצוע.');
+ }
+ const members=[...new Set(targets)].filter(t=>b.roles.some(r=>b.assignees[r]===t));
+ if(!note.trim())throw new Error('יש לפרט מה צריך לתקן.');if(!members.length)throw new Error('יש לבחור למי מאנשי הצוות ההערות מיועדות.');
+ const roleWork=Object.fromEntries(b.roles.map(r=>[r,members.includes(b.assignees[r])?'waiting':roleStatus(b,r)])) as Record<string,WorkStatus>;
+ const work:WorkStatus=Object.values(roleWork).some(v=>v!=='waiting')?'working':'waiting';
+ let next:DemoState={...s,briefs:s.briefs.map(x=>x.id===id?{...x,roleWork,work,approvals:{...x.approvals,[role]:{...a,status:'changes',changesAt:now,note:note.trim(),targets:members}},memberSummaries:(x.memberSummaries||[]).map(c=>c.round===x.round&&members.includes(c.memberId)?{...c,needsReview:true}:c),history:[...x.history,log(name+' שלח/ה הערות לתיקון')]}:x)};
+ for(const memberId of members){
+  next=appendMessage(next,id,actor,memberUser(memberId),name+' שלח/ה הערות לתיקון: '+note.trim());
+  next={...next,briefs:next.briefs.map(x=>x.id===id?{...x,messages:x.messages.map((m,i)=>i===x.messages.length-1?{...m,noticeContext:{type:'studio-correction',target:memberId}}:m)}:x)};
+ }
+ return sendInfoNotice(next,id,actor,[briefTraffic(b)],name+' שלח/ה הערות לתיקון ל'+members.map(m=>s.members.find(x=>x.id===m)?.name||m).join(' ול')+'.');
 }
 
 export function restoreCompletedBrief(s:DemoState,id:number,actor:UserId=briefAccount(s.briefs.find(b=>b.id===id)!)):DemoState{requirePermission(s,actor,'close');
