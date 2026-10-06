@@ -1,0 +1,75 @@
+/* Briefly · Pastel — design tokens (source: Figma 3108:2 "00 · מערכת עיצוב") */
+@font-face{font-family:'Polin';font-weight:100;font-display:swap;src:url('/fonts/polin-100.otf') format('opentype')}
+@font-face{font-family:'Polin';font-weight:200;font-display:swap;src:url('/fonts/polin-200.otf') format('opentype')}
+@font-face{font-family:'Polin';font-weight:400;font-display:swap;src:url('/fonts/polin-400.otf') format('opentype')}
+@font-face{font-family:'Polin';font-weight:500;font-display:swap;src:url('/fonts/polin-500.otf') format('opentype')}
+@font-face{font-family:'Polin';font-weight:600;font-display:swap;src:url('/fonts/polin-600.otf') format('opentype')}
+@font-face{font-family:'Polin';font-weight:700;font-display:swap;src:url('/fonts/polin-700.otf') format('opentype')}
+@font-face{font-family:'Polin';font-weight:800;font-display:swap;src:url('/fonts/polin-800.otf') format('opentype')}
+@font-face{font-family:'Polin';font-weight:900;font-display:swap;src:url('/fonts/polin-900.otf') format('opentype')}
+
+:root{
+  /* text & icons */
+  --p-ink:#2A2F3D;
+  --p-text-2:#666E82;
+  --p-icon-2:#7A8194;
+  /* lilac */
+  --p-primary:#8B7CF6;
+  --p-select-text:#5B4BC4;
+  --p-select-soft:#EEEBFD;
+  /* surfaces & lines */
+  --p-box:#F5F6F9;
+  --p-track:#E3E5EC;
+  --p-outline:#D5DFE4;
+  --p-today-col:#F6F4FE;
+  /* red */
+  --p-late:#C9404A;
+  --p-dot:#E5636A;
+  /* statuses */
+  --p-st-waiting:#ECEDF2;
+  --p-st-working:#E3EAFE;
+  --p-st-done:#DFF2E5;
+  --p-st-missing:#FBE4E7;
+  --p-st-frozen:#E2E3E8;
+  /* charts */
+  --p-chart-blue:#8EA5F3;
+  --p-chart-mint:#6CC493;
+  --p-chart-lilac:#A593F2;
+  --p-chart-peach:#EC9563;
+  /* calendar events */
+  --p-ev-vacation:#E3EAFE;
+  --p-ev-sick:#FDE8E1;
+  --p-ev-shoot:#FFF3C9;
+  --p-ev-meeting:#ECEDF2;
+  --p-ev-office:#EFE9FC;
+  /* background */
+  --p-bg:#EEF0F8;
+  /* panels */
+  --p-panel:rgba(255,255,255,.9);
+  --p-panel-blur:24px;
+  /* spacing */
+  --p-gap:12px;
+  --p-pad:16px;
+  /* type scale */
+  --p-fs-screen:25px;
+  --p-fs-window:22px;
+  --p-fs-box:17px;
+  --p-fs-body:14px;
+  --p-fs-small:12px;
+  --p-fs-meta:11px;
+  --p-fw-regular:400;
+  --p-fw-medium:500;
+  /* icons */
+  --p-icon-size:24px;
+  --p-icon-stroke:1.75;
+  --p-btn-h:30px;
+
+  --font-sans:'Polin',Arial,sans-serif;
+}
+
+/* Polin everywhere (intentionally overrides Google Sans / Google Sans Flex) */
+html,body,button,input,select,textarea,.v2-hover-menu [role=menuitem],
+.manager-statistics-person-menu,.statistics-workspace .statistics-insight-rail{
+  font-family:'Polin',Arial,sans-serif;
+  font-variation-settings:normal;
+}
