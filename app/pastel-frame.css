@@ -278,3 +278,8 @@
 .app-shell.figma-design .crew-work-times .is-assigned{left:calc(66.666% + var(--crew-label-pad) + var(--crew-label-half))}
 .app-shell.figma-design .crew-work-times .is-start{left:calc(33.333% + var(--crew-label-pad) + var(--crew-label-half))}
 .app-shell.figma-design .crew-work-times .is-finish{left:calc(var(--crew-label-pad) + var(--crew-label-half))}
+/* only the current stage time is in ink; earlier stages turn grey like the assignment */
+.app-shell.figma-design .crew-work-times .crew-time{color:#888!important}
+.app-shell.figma-design .crew-row[data-status=waiting] .crew-work-times .is-assigned,
+.app-shell.figma-design .crew-row[data-status=working] .crew-work-times .is-start,
+.app-shell.figma-design .crew-row[data-status=done] .crew-work-times .is-finish{color:var(--p-ink)!important}
