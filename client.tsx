@@ -11,5 +11,7 @@ import './app/statistics-workspace.css';
 import './app/scrollbars.css';
 import './app/dashboard-refinements.css';
 import './app/pastel-tokens.css';
+import './app/pastel-status-remap.css';
+import './app/pastel-frame.css';
 const Screen=location.pathname.replace(/\/$/,'')==='/admin'?Admin:Home;
 createRoot(document.getElementById('root')!).render(<Screen/>);

@@ -1,0 +1,21 @@
+/* Briefly · Pastel — status color remap (generated): same selectors as the older layers, Pastel status tokens. */
+:root{--brief-working:var(--p-st-working);--brief-done:var(--p-st-done);--brief-waiting:var(--p-st-waiting)}
+.brief-card.frozen .brief-banner{background:var(--p-st-waiting)!important}
+.traffic-v2 .brief-banner{background:var(--p-st-waiting)}
+.traffic-v2 .brief-banner.waiting{background:var(--p-st-waiting)!important}
+.traffic-v2 .brief-banner.worker-status-waiting{background:var(--p-st-waiting)!important}
+.mobile-full-brief-header .icon-button{background:var(--p-st-waiting)}
+.figma-design .brief-banner.waiting{background:var(--p-st-waiting)!important}
+.figma-design .brief-card:has(>.brief-banner){--brief-surface:var(--p-st-waiting)}
+.traffic-brief-close:hover{background:var(--p-st-waiting)}
+.brief-read-only{background:var(--p-st-waiting)}
+.brief-modal .completion-form .team-summary-text{background:var(--p-st-waiting)}
+.figma-design .brief-card:has(>.brief-banner:is(.waiting,.worker-status-waiting)){--brief-surface:var(--p-st-waiting)}
+.figma-design .brief-card:has(>.brief-banner:is(.working,.worker-status-working)){--brief-surface:var(--p-st-working)}
+.figma-design .brief-card:has(>.brief-banner:is(.done,.worker-status-done)){--brief-surface:var(--p-st-done)}
+.figma-design.traffic-v2 .brief-card:not(.frozen):not(.other-traffic-brief)>.brief-banner:is(.waiting,.worker-status-waiting){background:var(--p-st-waiting)!important}
+.figma-design.traffic-v2 .brief-card:not(.frozen):not(.other-traffic-brief)>.brief-banner:is(.working,.worker-status-working){background:var(--p-st-working)!important}
+.figma-design.traffic-v2 .brief-card:not(.frozen):not(.other-traffic-brief)>.brief-banner:is(.done,.worker-status-done){background:var(--p-st-done)!important}
+.placement-queue-row.waiting{background:var(--p-st-waiting)!important}
+.placement-queue-row.working{background:var(--p-st-working)!important}
+.placement-queue-row.done{background:var(--p-st-done)!important}

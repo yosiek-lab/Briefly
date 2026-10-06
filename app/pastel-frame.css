@@ -1,0 +1,166 @@
+/* Briefly · Pastel — app frame (Figma 3017:3): rail, top bar, side panels, main panel.
+   Loaded last. Visual only: no logic or data depends on these rules. */
+
+/* ---------- icons (mask, so they follow currentColor) ---------- */
+.pastel-icon{display:inline-block;width:26px;height:26px;flex:none;background:currentColor;
+  -webkit-mask:var(--pastel-icon) center/contain no-repeat;mask:var(--pastel-icon) center/contain no-repeat}
+.pastel-icon-briefs{--pastel-icon:url('/pastel-icons/briefs.svg')}
+.pastel-icon-team{--pastel-icon:url('/pastel-icons/team.svg')}
+.pastel-icon-calendar{--pastel-icon:url('/pastel-icons/calendar.svg')}
+.pastel-icon-stats{--pastel-icon:url('/pastel-icons/stats.svg')}
+.pastel-icon-settings{--pastel-icon:url('/pastel-icons/settings.svg')}
+
+/* ---------- base ---------- */
+.app-shell.figma-design{color:var(--p-ink)}
+
+/* ---------- side rail ---------- */
+.app-shell.figma-design .v2-nav-icons{gap:20px}
+.app-shell.figma-design .v2-nav-icons>button,
+.app-shell.figma-design .v2-nav-icons>.v2-menu-wrap>button:not(.manager-scope-button),
+.app-shell.figma-design .traffic-sidebar .reset-link{
+  width:48px!important;height:48px!important;border-radius:24px!important;
+  background:rgba(255,255,255,.7)!important;border:1.5px solid #fff!important;color:var(--p-ink)!important;box-shadow:none!important}
+.app-shell.figma-design .v2-nav-icons>button.selected,
+.app-shell.figma-design .v2-nav-icons>.v2-menu-wrap>button.selected{background:var(--p-primary)!important;color:#fff!important;border-color:#fff!important}
+.app-shell.figma-design .v2-nav-icons .pastel-icon,
+.app-shell.figma-design .traffic-sidebar .reset-link .pastel-icon{width:26px;height:26px}
+.app-shell.figma-design .v2-nav-icons>button>svg{width:24px;height:24px;stroke-width:1.75}
+.app-shell.figma-design .v2-nav-icons .dashboard-notification-dot{width:13px;height:13px;background:var(--p-dot)!important;border:1.5px solid #fff!important}
+.app-shell.figma-design .v2-nav-icons .manager-scope-button .avatar,
+.app-shell.figma-design .v2-nav-icons .manager-scope-button.scope-person .avatar{border:1px solid #fff!important;background:#fff!important}
+.app-shell.figma-design .v2-nav-icons>.v2-menu-wrap>.manager-scope-button.scope-all{background:rgba(255,255,255,.7)!important;border:1.5px solid #fff!important;color:var(--p-ink)!important}
+
+/* ---------- top bar ---------- */
+.app-shell.figma-design .design-top-tabs{gap:2px;height:40px;background:rgba(255,255,255,.5)!important;box-shadow:none!important;border:0!important;padding:0}
+.app-shell.figma-design .design-top-tabs:not(:has(#personal-stats-topnav))>button{min-width:200px;height:40px;gap:14px;padding:5px 10px 5px 6px;border:0!important;border-radius:999px;
+  background:transparent!important;color:var(--p-ink)!important;font-size:12px;justify-content:space-between}
+.app-shell.figma-design .design-top-tabs:not(:has(#personal-stats-topnav))>button.selected{background:#fff!important;color:var(--p-ink)!important}
+.app-shell.figma-design .design-top-tabs:not(:has(#personal-stats-topnav))>button .design-tab-label{flex:1;text-align:center;font-size:12px;color:var(--p-ink)!important}
+.app-shell.figma-design .design-top-tabs:not(:has(#personal-stats-topnav))>button .design-tab-count,.app-shell.figma-design .design-top-tabs:not(:has(#personal-stats-topnav))>button:is(:hover,:focus-visible,.selected) .design-tab-count{width:28px;height:28px;font-size:12px;font-weight:400;
+  background:rgba(255,255,255,.55)!important;border:1px solid rgba(42,47,61,.14)!important;color:var(--p-ink)!important}
+.app-shell.figma-design .design-top-tabs:not(:has(#personal-stats-topnav))>button .design-tab-count.has-unread,.app-shell.figma-design .design-top-tabs:not(:has(#personal-stats-topnav))>button.selected .design-tab-count.has-unread{background:var(--p-dot)!important;border-color:var(--p-dot)!important;color:#fff!important}
+
+.app-shell.figma-design .header-search label{background:rgba(255,255,255,.3)!important;border:0!important;border-radius:32px;height:40px}
+.app-shell.figma-design .header-search input{color:var(--p-ink)}
+.app-shell.figma-design .header-search input::placeholder{color:var(--p-ink);opacity:1}
+.app-shell.figma-design .header-profile .v2-hello strong{font-size:23.333px;line-height:28px;font-weight:400;color:var(--p-ink)}
+.app-shell.figma-design .header-profile .v2-hello small{font-size:14px;color:var(--p-ink)}
+.app-shell.figma-design .header-profile .avatar{border:1px solid #fff!important;background:#fff!important}
+
+/* ---------- large panels: white 90% + blur 24 ---------- */
+.app-shell.figma-design main.main-column,
+.app-shell.figma-design section.inbox,
+.app-shell.figma-design section.assistant{
+  background:rgba(255,255,255,.9)!important;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
+  border:1px solid rgba(255,255,255,.7)!important;border-radius:16px!important;box-shadow:0 4px 16px rgba(41,51,69,.06)!important}
+
+/* panel headings */
+.app-shell.figma-design .v2-rail-heading h2{font-size:22px;line-height:26px;font-weight:400;color:var(--p-ink)}
+.app-shell.figma-design .v2-rail-heading .v2-rail-subtitle{font-size:12px;line-height:16px;color:var(--p-ink)}
+.app-shell.figma-design .v2-rail-heading i{background:var(--p-dot)!important;color:#fff!important;font-size:11px;font-weight:500}
+
+/* ---------- notification cards ---------- */
+.app-shell.figma-design .attention-card,
+.app-shell.figma-design .assistant-scroll>div.assistant-reminder{
+  border:1px solid rgba(255,255,255,.55)!important;border-radius:12px!important;box-shadow:0 2px 8px rgba(41,51,69,.04)!important;
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:var(--p-ink)}
+/* "for attention": open card mint, closed cards grey (Figma 3017:744 / 3017:775) */
+.app-shell.figma-design .inbox-scroll>.attention-card{background:rgba(245,246,249,.9)!important;display:flex;flex-direction:column;gap:1px}
+/* new / first / open message: mint */
+.app-shell.figma-design .inbox-scroll>.attention-card:first-child,
+.app-shell.figma-design .inbox-scroll>.attention-card[data-new=true],
+.app-shell.figma-design .inbox-scroll>.attention-card[data-expanded=true]{background:rgba(234,247,238,.9)!important}
+.app-shell.figma-design .inbox-scroll>.attention-card[data-expanded=true]{gap:5px}
+.app-shell.figma-design .inbox-scroll>.attention-card.assignment-message{background:rgba(242,237,251,.9)!important}
+.app-shell.figma-design .attention-card>.message-meta{order:-1;font-size:10px;line-height:12.5px;font-weight:400;color:var(--p-text-2)}
+.app-shell.figma-design .attention-card>.message-meta *{color:inherit}
+.app-shell.figma-design .attention-card>strong,.app-shell.figma-design .attention-card .inbox-brief-link{font-size:13.632px;line-height:20.45px;font-weight:500;color:var(--p-ink)}
+.app-shell.figma-design .attention-card>p{font-size:13.632px;line-height:20.45px;color:var(--p-ink)}
+/* toggle + dismiss: icons only, ink, top-left */
+.app-shell.figma-design .attention-card>.attention-toggle,
+.app-shell.figma-design .attention-card>.attention-dismiss,
+.app-shell.figma-design .assistant-scroll>div.assistant-reminder>.assistant-dismiss{
+  background:transparent!important;border:0!important;color:var(--p-ink)!important;width:19px;height:19px;box-shadow:none!important}
+.app-shell.figma-design .attention-card>.attention-toggle:hover,
+.app-shell.figma-design .attention-card>.attention-dismiss:hover,
+.app-shell.figma-design .assistant-scroll>div.assistant-reminder>.assistant-dismiss:hover{background:var(--p-select-soft)!important;color:var(--p-select-text)!important}
+.app-shell.figma-design .attention-card .message-textarea{background:#fff;border-radius:999px;font-size:11.684px;color:var(--p-ink)}
+.app-shell.figma-design .attention-card .inbox-message-actions button{height:26px;font-size:12px;border-radius:999px;box-shadow:none!important}
+
+/* "updates": pastel tones (Figma 3017:890…942) */
+.app-shell.figma-design .assistant-scroll>div.assistant-reminder{background:rgba(255,245,236,.9)!important}
+.app-shell.figma-design .assistant-scroll>div.assistant-reminder:first-child,
+.app-shell.figma-design .assistant-scroll>div.assistant-reminder.assistant-general,
+.app-shell.figma-design .assistant-scroll>div.assistant-reminder.assistant-info{background:rgba(242,237,251,.9)!important}
+.app-shell.figma-design .assistant-scroll>div.assistant-reminder.assistant-traffic-reminder{background:rgba(251,228,231,.9)!important}
+.app-shell.figma-design .assistant-scroll .assistant-time{font-size:10px;line-height:12.5px;color:var(--p-text-2)}
+.app-shell.figma-design .assistant-scroll .assistant-brief-title,
+.app-shell.figma-design .assistant-scroll .assistant-info-heading{font-size:13.5px;line-height:18.9px;font-weight:500;color:var(--p-ink)}
+.app-shell.figma-design .assistant-scroll>div.assistant-reminder>p{font-size:13px;line-height:18.2px;color:var(--p-ink)}
+
+/* ---------- panel scrollbars (Figma track #dedede@40, thumb #aeaeb2) ---------- */
+.app-shell.figma-design .inbox-scroll,.app-shell.figma-design .assistant-scroll{scrollbar-color:#aeaeb2 rgba(222,222,222,.4)}
+
+/* reply actions (Figma: send = soft lilac, resolved = white, view = ink link) */
+.app-shell.figma-design .attention-card .inbox-message-actions .message-send{background:var(--p-select-soft)!important;color:var(--p-select-text)!important}
+.app-shell.figma-design .attention-card .inbox-message-actions .message-resolved{background:#fff!important;color:var(--p-ink)!important}
+.app-shell.figma-design .attention-card .inbox-message-actions .message-view-brief{color:var(--p-ink)!important}
+
+/* ======================================================================
+   Lists & dashboards (Figma 3017:3 main panel)
+   ====================================================================== */
+.app-shell.figma-design main .design-list-title,
+.app-shell.figma-design main .design-page-heading h1{font-size:25px;font-weight:400;color:var(--p-ink)}
+.app-shell.figma-design main .list-total-count{font-size:14px;color:var(--p-ink)}
+
+/* line tabs (days, sections): lilac underline 3px under the selected tab, light grey rule under the list */
+.app-shell.figma-design [role=tablist][data-variant=line]{border-bottom-color:var(--p-outline)!important;background:transparent!important}
+.app-shell.figma-design [role=tablist][data-variant=line]>[role=tab]{color:var(--p-text-2)!important;font-weight:400}
+.app-shell.figma-design [role=tablist][data-variant=line]>[role=tab][data-state=active]{color:var(--p-ink)!important}
+.app-shell.figma-design [role=tablist][data-variant=line]>[role=tab]::after{background:var(--p-primary)!important;height:3px!important;border-radius:3px}
+
+/* segmented choice (my briefs / all briefs): soft lilac selection, dark lilac text */
+.app-shell.figma-design [role=tablist][data-variant=default]{border:0!important;background:transparent!important;gap:0}
+.app-shell.figma-design [role=tablist][data-variant=default]>[role=tab]{background:transparent!important;color:var(--p-ink)!important;border-radius:15px!important;box-shadow:none!important;padding-inline:14px}
+.app-shell.figma-design [role=tablist][data-variant=default]>[role=tab][data-state=active]{background:var(--p-select-soft)!important;color:var(--p-select-text)!important}
+
+/* filter buttons */
+.app-shell.figma-design .v2-filter-trigger{height:30px;background:rgba(255,255,255,.55)!important;border:1px solid rgba(42,47,61,.14)!important;border-radius:999px!important;color:var(--p-ink)!important;font-size:12px;box-shadow:none!important}
+.app-shell.figma-design .v2-filter-trigger:hover{background:var(--p-select-soft)!important;color:var(--p-select-text)!important}
+
+/* rows: status colors */
+.app-shell.figma-design .brief-card{border-radius:10px}
+.app-shell.figma-design .brief-banner{border-radius:9px!important;color:var(--p-ink)}
+.app-shell.figma-design .brief-banner.working,.app-shell.figma-design .brief-banner.worker-status-working{background:var(--p-st-working)!important}
+.app-shell.figma-design .brief-banner.done,.app-shell.figma-design .brief-banner.worker-status-done{background:var(--p-st-done)!important}
+.app-shell.figma-design .brief-banner.waiting,.app-shell.figma-design .brief-banner.muted,.app-shell.figma-design .brief-banner.placement,.app-shell.figma-design .brief-banner.worker-status-waiting{background:var(--p-st-waiting)!important}
+.app-shell.figma-design .brief-card .brief-name,.app-shell.figma-design .brief-card .v2-row-meta,.app-shell.figma-design .brief-card .priority{color:var(--p-ink)}
+/* deadline: red when due today or late, otherwise ink */
+.app-shell.figma-design .brief-badges>.brief-deadline{color:var(--p-ink)}
+.app-shell.figma-design .brief-badges>.brief-deadline.red{color:var(--p-late)!important}
+/* frozen row: grey #E2E3E8, white text and icons (Figma 3017:561) */
+.app-shell.figma-design .brief-card.frozen{border:0!important}
+.app-shell.figma-design .brief-card.frozen .brief-banner{background:var(--p-st-frozen)!important;color:#fff!important}
+.app-shell.figma-design .brief-card.frozen .brief-name,.app-shell.figma-design .brief-card.frozen .v2-row-meta,.app-shell.figma-design .brief-card.frozen .priority,.app-shell.figma-design .brief-card.frozen .brief-badges>.brief-deadline{color:#fff!important}
+.app-shell.figma-design .brief-card.frozen .brief-banner img{filter:brightness(0) invert(1)!important}
+
+/* logo at the bottom of the rail */
+.app-shell.figma-design .v2-brand-reset{width:58px;height:58px}
+.app-shell.figma-design .v2-brand-reset .v2-brand-mark{width:58px;height:58px;max-width:none}
+
+/* row icons: 24px outline icons, no circles; open chevron grey 20px without a circle at the left edge */
+.app-shell.figma-design .brief-banner .brief-status-symbol{width:24px!important;height:24px!important;max-width:none}
+.app-shell.figma-design .brief-banner .row-icon,.app-shell.figma-design .brief-banner .row-icon .v2-action-icon{background:transparent!important;border:0!important;box-shadow:none!important}
+.app-shell.figma-design .brief-banner>button.expand{background:transparent!important;border:0!important;box-shadow:none!important;width:36px;height:35px}
+.app-shell.figma-design .brief-banner>button.expand>img{width:20px!important;height:20px!important}
+.app-shell.figma-design .brief-banner>button.expand:hover{background:rgba(255,255,255,.6)!important}
+
+/* scrollbars (Figma "Briefly scrollbar"): 13px pill, track #dedede@40, thumb #aeaeb2 */
+*{scrollbar-color:#aeaeb2 rgba(222,222,222,.4)!important}
+@supports selector(::-webkit-scrollbar){
+ *{scrollbar-color:auto!important}
+ .figma-design *::-webkit-scrollbar{width:13px!important;height:13px!important}
+ .figma-design *::-webkit-scrollbar-track{background:rgba(222,222,222,.4)!important;border-radius:16px!important}
+ .figma-design *::-webkit-scrollbar-thumb{background:#aeaeb2!important;border-radius:16px!important}
+ .figma-design *::-webkit-scrollbar-thumb:hover{background:#9a9aa0!important}
+}

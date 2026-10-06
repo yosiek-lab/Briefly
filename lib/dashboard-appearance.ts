@@ -1,5 +1,6 @@
 export type DashboardAppearance={type:'color'|'image';value:string;whiteControls:boolean};
-export const DEFAULT_APPEARANCE:DashboardAppearance={type:'color',value:'#e9ecfd',whiteControls:false};
+export const PASTEL_APPEARANCE:DashboardAppearance={type:'image',value:'pastel',whiteControls:false};
+export const DEFAULT_APPEARANCE:DashboardAppearance=PASTEL_APPEARANCE;
 // Explicit profile choices take precedence over the earlier contrast substitutions.
 export function configuredUserAppearance(id:string):DashboardAppearance|undefined{
  const choices:Record<string,[string,boolean]>={
@@ -11,6 +12,8 @@ export function configuredUserAppearance(id:string):DashboardAppearance|undefine
 }
 // Image defaults for the demo; personal changes made afterwards stay per user.
 export function defaultUserAppearance(id:string,role:string):DashboardAppearance{
+ // Pastel is the default background for everyone; users can still choose a color or an image.
+ if(id||role)return PASTEL_APPEARANCE;
  const configured=configuredUserAppearance(id);if(configured)return configured;
  const backgrounds:Record<string,[string,boolean]>={
   traffic:['229287943',false],
@@ -38,6 +41,7 @@ export function reviewedDashboardAppearance(appearance:DashboardAppearance):Dash
  return choice?{type:'image',value:choice[0],whiteControls:choice[1]}:appearance;
 }
 export const BACKGROUND_IMAGES=[
+ {id:'pastel',name:'פסטל'},
  {id:'1817219624',name:'מסע במדבר'},
  {id:'2500946363',name:'כחול רך'},
  {id:'2053051844',name:'נצנוץ סגלגל'},
