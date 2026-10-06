@@ -8,7 +8,7 @@ import {StatisticsWorkspace,InsightRail,ExportButtons,MetricPanel,HorizontalChar
 import ManagerStatisticsPerson from './manager-statistics-person';
 import WorkflowProcess from './workflow-process';
 import {durationBands} from '@/lib/statistics-distributions';
-const topics=[['overview','תמונת מצב'],['individual','פרטני'],['process','תהליך ועיכובים'],['response','זמני תגובה'],['clients','לקוחות וסבבים'],['comparison','השוואת עובדות']];
+const topics=[['overview','תמונת מצב'],['process','תהליך ועיכובים'],['response','זמני תגובה'],['clients','לקוחות וסבבים'],['comparison','השוואת עובדות']];
 const kindNames:Partial<Record<ResponseKind,string>>={traffic:'מקבלת בריף עד החלטת הטראפיק',wrapup:'מסיום הצוותים עד מסירה לניהול הלקוח',account:'ממסירת הטראפיק עד סגירה או סבב נוסף',message:'מענה להודעות אישיות'};
 const dayBefore=(now:number,days:number)=>{const date=new Date(now);date.setDate(date.getDate()-days);return dayKey(date);};
 export default function ManagerStatistics({data,managerId,initialPerson='all'}:{data:DemoState;managerId:string;initialPerson?:string}){

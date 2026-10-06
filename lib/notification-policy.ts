@@ -1,6 +1,6 @@
 import {memberPlanDay,memberQueue} from './work-planning.ts';
 import {trafficReminderVisible} from './traffic-reminders.ts';
-import {priorityBucket, type Brief, type DemoState, type Message} from './briefly.ts';
+import {priorityBucket,userRole, type Brief, type DemoState, type Message} from './briefly.ts';
 
 // One catalogue owns both the delivery rules and the user-facing specification.
 export const NOTIFICATION_POLICY = [
@@ -112,7 +112,7 @@ export function reconcileWorkflowNotifications(before:DemoState,after:DemoState,
   const messages=b.messages.map(m=>!oldIds.has(m.id)&&(m.system||m.kind||m.noticeContext)?{...m,channel:'internal' as const}:m);
   for(const e of events){
    const row=NOTIFICATION_POLICY.find(r=>r[0]===e.type)!;
-   const values={actor:name(actor),round:String(b.round),role:'',detail:'',previousName:'',targetName:'',...e.values};
+   const values={actor:name(actor)+(userRole(actor)==='studioManager'?' · מנהלת הסטודיו':''),round:String(b.round),role:'',detail:'',previousName:'',targetName:'',...e.values};
    const format=(text:string)=>text.replace(/\{(\w+)\}/g,(_,key)=>values[key as keyof typeof values]||'').trim();
    const eventId=crypto.randomUUID(),workflow={type:e.type,scope:e.scope,target:e.memberId,value:e.type==='updated'?b.approvedUpdate?.approvedAt:e.type==='revision-submitted'?b.revision?.submittedAt:undefined};
    messages.push({id:eventId,author:actor,recipient:'all',system:true,kind:'info-notice',channel:'chat',workflow,round:b.round,text:format(row[2]),time,resolved:true});

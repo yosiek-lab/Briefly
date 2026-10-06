@@ -1,4 +1,4 @@
-import {allowed,approveBrief,briefTraffic,canHandleTraffic,compareMemberPriority,confirmBriefPlacement,dateAt,isTraffic,memberUser,requirePermission,userActive,visibleBrief,type Brief,type DemoState,type UserId} from './briefly.ts';
+import {managedStudioMembers,userRole,allowed,approveBrief,briefTraffic,canHandleTraffic,compareMemberPriority,confirmBriefPlacement,dateAt,isTraffic,memberUser,requirePermission,userActive,visibleBrief,type Brief,type DemoState,type UserId} from './briefly.ts';
 
 // Day bar: today + the next four working days (Sunday–Thursday) by weekday name, then 'בהמשך'.
 const WEEKDAYS=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
@@ -33,6 +33,7 @@ export function sharedPlanRanks(s:DemoState):Map<number,number>{
 export function compareSharedPlan(ranks:Map<number,number>,a:Brief,b:Brief){return (ranks.get(a.id)??Infinity)-(ranks.get(b.id)??Infinity)||a.deadline.localeCompare(b.deadline)||a.id-b.id;}
 export function canPlanMember(s:DemoState,actor:UserId,b:Brief,memberId:string,shared=false){
  if(!allowed(s,actor,'priority')||!visibleBrief(s,actor,b)||!['active','placement'].includes(b.stage)||b.splitIds?.length||!plannedMembers(b).includes(memberId))return false;
+ if(userRole(actor)==='studioManager')return managedStudioMembers(s,actor).some(m=>m.id===memberId);
  return shared&&isTraffic(actor)&&allowed(s,actor,'overview')||canHandleTraffic(b,actor);
 }
 export function placeMemberBrief(s:DemoState,memberId:string,id:number,placement:MemberPlacement,actor:UserId,shared=false):DemoState{

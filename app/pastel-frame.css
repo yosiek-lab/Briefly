@@ -639,3 +639,6 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .app-shell.figma-design .team-status{grid-template-columns:300px minmax(0,1fr)}
 .app-shell.figma-design .team-status-list{grid-column:1;padding-inline-start:0;padding-inline-end:6px}
 .app-shell.figma-design .team-member-detail{grid-column:2}
+.app-shell.figma-design .calendar-person-tabs{display:flex;gap:4px;padding:0 0 4px;margin:0 0 10px;flex-wrap:wrap}
+.app-shell.figma-design .calendar-person-tabs button{height:32px;padding:0 14px;border:0;border-bottom:2px solid transparent;background:none;font-size:14px;color:#666E82;font-family:inherit;cursor:pointer}
+.app-shell.figma-design .calendar-person-tabs button[aria-pressed=true]{color:#2A2F3D;border-bottom-color:#8B7CF6}

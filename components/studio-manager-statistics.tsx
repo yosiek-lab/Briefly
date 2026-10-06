@@ -7,7 +7,7 @@ import {managementTeam,studioManagerStatistics} from '@/lib/manager-statistics';
 import {durationBands} from '@/lib/statistics-distributions';
 import {StatisticsWorkspace,InsightRail,ExportButtons,MetricPanel,HorizontalChart,DailyActivityChart,RoundsChart,PersonalHoursChart,statHours,statNumber} from './statistics-shared';
 import ManagerStatisticsPerson from './manager-statistics-person';
-const topics=[['overview','תמונת מצב'],['individual','פרטני'],['response','זמני תגובה'],['clients','לקוחות וסבבים'],['comparison','השוואת אנשי הצוות']];
+const topics=[['overview','תמונת מצב'],['response','זמני תגובה'],['clients','לקוחות וסבבים'],['comparison','השוואת אנשי הצוות']];
 const kindNames={approval:'תגובה לבקשות אישור',message:'מענה להודעות אישיות'};
 const since=(days:number)=>{const date=new Date();date.setDate(date.getDate()-days+1);return dayKey(date);};
 export default function StudioManagerStatistics({data,managerId,initialPerson='all'}:{data:DemoState;managerId:string;initialPerson?:string}){
