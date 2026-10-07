@@ -1119,3 +1119,8 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 :is(.statistics-workspace,.admin-app) .metric-panel>header p,.statistics-workspace .workflow-chart .workflow-chart-sub,.statistics-workspace .workflow-process>header p{margin:2px 0 0!important;line-height:1.5!important}
 .statistics-workspace .workflow-chart .workflow-chart-sub{margin-bottom:14px!important}
 .statistics-workspace :is(.workflow-timings,.workflow-clients)>h3{margin-bottom:14px!important}
+/* Rounds donut: no outline; legend reads "108 בריפים · 39%" in one size */
+.statistics-workspace .metric-donut svg,.statistics-workspace .metric-donut svg *{outline:none!important}
+.statistics-workspace .metric-donut-legend .metric-donut-value{font-size:13px!important;font-weight:400!important;color:var(--p-ink);white-space:nowrap}
+.statistics-workspace .metric-donut-legend>div{align-items:center!important}.statistics-workspace .metric-donut-legend>div>*{margin-block:0!important;line-height:20px!important}
+.statistics-workspace .metric-donut-legend>div>span{font-size:13px!important}
