@@ -889,8 +889,12 @@ function MemberForm({member,onClose,onSave}:{member:Member;onClose:()=>void;onSa
 
 function CrewWorkTimes({brief,memberId,role,status}:{brief:Brief;memberId?:string;role:string;status:WorkStatus}){
  const events=brief.messages.filter(m=>m.kind==='member-status'&&m.memberId===memberId&&m.round===brief.round).sort((a,b)=>Date.parse(a.time)-Date.parse(b.time));
- const assigned=brief.messages.filter(m=>m.kind==='brief-assignment'&&m.memberId===memberId).sort((a,b)=>Date.parse(a.time)-Date.parse(b.time)).at(-1)?.time||(memberId?brief.history.find(h=>/שיבצה|שובץ|שיבוץ/.test(h.text))?.time:undefined);
  const start=events.find(m=>m.workStatus==='working')?.time;
+ // Assignment: the member's own assignment notice; otherwise when the traffic approved this round and sent it to the team;
+ // otherwise the first activity of the round. Never later than the start of work.
+ const roundMessages=brief.messages.filter(m=>m.round===brief.round).map(m=>m.time).sort();
+ const assignedRaw=brief.messages.filter(m=>m.kind==='brief-assignment'&&m.memberId===memberId).sort((a,b)=>Date.parse(a.time)-Date.parse(b.time)).at(-1)?.time||brief.roundApprovals?.find(r=>r.round===brief.round)?.approvedAt||(memberId?brief.history.findLast(h=>/שיבצה|שובץ|שיבוץ|אישרה את הבריף|העבירה אותו לצוותים|לטיפול/.test(h.text))?.time:undefined)||(memberId?roundMessages[0]:undefined);
+ const assigned=assignedRaw&&start&&Date.parse(assignedRaw)>Date.parse(start)?start:assignedRaw;
  const finish=status==='done'?(events.findLast(m=>m.workStatus==='done')?.time||currentMemberSummaries(brief).find(c=>c.role===role&&c.memberId===memberId)?.savedAt):undefined;
  const format=(value:string)=>{const d=new Date(value);return d.getDate()+'.'+(d.getMonth()+1)+' · '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});};
  // A stage that has not happened yet is not shown; its column stays in place.

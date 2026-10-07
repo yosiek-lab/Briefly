@@ -734,3 +734,8 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .app-shell.figma-design .brief-details>.done-row-actions{display:flex;justify-content:flex-start;gap:8px}
 .app-shell.figma-design .done-row-actions .btn{height:30px!important;min-height:30px!important;padding:0 20px!important;border:1px solid #D5DFE4!important;border-radius:999px!important;background:#fff!important;color:#2A2F3D!important;font-size:12px!important;font-weight:400!important;box-shadow:none!important}
 .app-shell.figma-design .done-row-actions .btn.dark{border-color:#8B7CF6!important;background:#8B7CF6!important;color:#fff!important}
+
+/* A finished member's bar is one full segment: assignment on its right edge, start in its middle, finish on its left edge. */
+.app-shell.figma-design .crew-row[data-status=done] .crew-work-times .is-assigned{left:auto!important;right:0;transform:none!important}
+.app-shell.figma-design .crew-row[data-status=done] .crew-work-times .is-start{left:50%!important;transform:translateX(-50%)!important}
+.app-shell.figma-design .crew-row[data-status=done] .crew-work-times .is-finish{left:0!important;transform:none!important}
