@@ -825,3 +825,20 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .app-shell.figma-design .dashboard-rail-tabbar{padding-left:58px!important}.app-shell.figma-design .dashboard-rail-tabs{min-width:0;overflow:hidden}.app-shell.figma-design .dashboard-rail-tabs button{white-space:nowrap}
 .app-shell.figma-design .dashboard-rail-tabs{gap:14px!important}.app-shell.figma-design .dashboard-rail-tabs button{font-size:13px!important;gap:6px!important}.app-shell.figma-design .dashboard-rail-tabbar{padding-right:18px!important;padding-left:54px!important}
 .app-shell.figma-design .dashboard-rail-tabs{overflow:visible!important}.app-shell.figma-design .dashboard-rail-tabbar{padding-top:22px!important}
+
+/* ---------- Dark look (Figma DARK frames): every panel dark, cards inside stay light, panel text white ---------- */
+.app-shell.figma-design.dashboard-white-controls :is(.planning-rail,section.chat,.statistics-data,.statistics-insight-rail,.dashboard-rail-tabbed,.dashboard-rail-tabbar){background:var(--p-dark-panel)!important;border-color:rgba(255,255,255,.18)!important;color:#fff}
+.app-shell.figma-design.dashboard-white-controls .dashboard-rail-tabbar{border-bottom-color:rgba(255,255,255,.18)!important}
+.app-shell.figma-design.dashboard-white-controls .dashboard-rail-tabs button{color:var(--p-dark-muted)!important}
+.app-shell.figma-design.dashboard-white-controls .dashboard-rail-tabs button[aria-selected=true]{color:#fff!important;border-bottom-color:#fff!important}
+.app-shell.figma-design.dashboard-white-controls .dashboard-rail-tabs .dashboard-tab-icon img,.app-shell.figma-design.dashboard-white-controls .dashboard-rail-expand img,.app-shell.figma-design.dashboard-white-controls .chat-header h2 img,.app-shell.figma-design.dashboard-white-controls .statistics-insight-icon img,.app-shell.figma-design.dashboard-white-controls .planning-rail .v2-rail-heading img{filter:brightness(0) invert(1)!important}
+/* panel-level headings and captions */
+.app-shell.figma-design.dashboard-white-controls :is(.planning-rail .v2-rail-heading h2,.planning-rail .v2-rail-heading p,.planning-rail .v2-rail-heading small,.chat-header h2,.chat-header small,.chat-round-heading strong,.chat-round-heading small,.statistics-insight-heading h2,.statistics-insight-heading p,.statistics-data .personal-head h1,.statistics-data .personal-head h2,.statistics-data>.personal-filter-row label,.statistics-data .personal-filter-row>label,.statistics-data .personal-filters label,.team-status-list h3,.calendar-legend-item,.calendar-title,.recipient-select,.crew-status>h3,.approver-cards>h4,.approver-cards>small){color:#fff!important}
+.app-shell.figma-design.dashboard-white-controls .chat-round-heading small,.app-shell.figma-design.dashboard-white-controls .chat-header small{color:var(--p-dark-muted)!important}
+.app-shell.figma-design.dashboard-white-controls .chat-header{border-color:rgba(255,255,255,.18)!important}
+.app-shell.figma-design.dashboard-white-controls .chat-header h2::before{background-color:#fff!important}
+.app-shell.figma-design.dashboard-white-controls .chat-composer{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.18)!important}
+.app-shell.figma-design.dashboard-white-controls .statistics-data [role=group]:not(.personal-view-tabs){background:rgba(255,255,255,.9)!important}
+.app-shell.figma-design.dashboard-white-controls .statistics-export button{background:#fff!important}
+.app-shell.figma-design.dashboard-white-controls .calendar-toolbar{border-color:rgba(255,255,255,.18)!important}
+.app-shell.figma-design.dashboard-white-controls .statistics-data :is(.metric-panel,.metric-panel *,article,article *):not(svg *){color:#2A2F3D}.app-shell.figma-design.dashboard-white-controls .statistics-data .metric-panel :is(header p,small,.stats-note){color:#666E82!important}.app-shell.figma-design.dashboard-white-controls .statistics-data .metric-panel h3{color:#2A2F3D!important}

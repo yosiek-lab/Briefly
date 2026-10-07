@@ -6,8 +6,15 @@ const STILL_BARS='main.main-column .design-page-heading, main.main-column .list-
 
 type ViewTransitionDoc=Document&{startViewTransition?:(update:()=>void)=>{finished:Promise<void>}};
 
-function markBars(){document.querySelectorAll<HTMLElement>(STILL_BARS).forEach((el,i)=>{el.style.viewTransitionName='pastel-bar-'+i;el.style.setProperty('view-transition-class','pastel-bar');});}
-function clearBars(){document.querySelectorAll<HTMLElement>(STILL_BARS).forEach(el=>{el.style.viewTransitionName='';el.style.removeProperty('view-transition-class');});}
+// The panels themselves (the main box, the side rails) never move: only what is inside the main box fades in.
+const named=new Set<HTMLElement>();
+function name(el:HTMLElement,n:string,cls:string){el.style.viewTransitionName=n;el.style.setProperty('view-transition-class',cls);named.add(el);}
+function markBars(){
+ document.querySelectorAll<HTMLElement>(STILL_BARS).forEach((el,i)=>name(el,'pastel-bar-'+i,'pastel-bar'));
+ const main=document.querySelector<HTMLElement>('main.main-column');
+ if(main)[...main.children].forEach((el,i)=>{const h=el as HTMLElement;if(!h.matches(STILL_BARS)&&h.offsetParent!==null)name(h,'pastel-content-'+i,'pastel-content');});
+}
+function clearBars(){named.forEach(el=>{el.style.viewTransitionName='';el.style.removeProperty('view-transition-class');});named.clear();}
 
 export function reducedMotion(){return typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;}
 

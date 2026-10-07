@@ -57,11 +57,11 @@
 .figma-design .brief-banner>button.expand>img{transition:transform var(--dur-base) var(--ease-out)}
 
 /* ---------- page transitions: only the content moves ---------- */
-.figma-design main.main-column{view-transition-name:pastel-page}
+/* The boxes stay put: the page itself swaps instantly and only the content inside the main box fades in. */
 ::view-transition-old(root),::view-transition-new(root){animation:none}
-::view-transition-group(pastel-page){animation-duration:var(--dur-slow)}
-::view-transition-old(pastel-page){animation:pastel-out 180ms var(--ease-in-out) both}
-::view-transition-new(pastel-page){animation:pastel-in var(--dur-slow) var(--ease-out) both}
+::view-transition-group(*.pastel-content){animation:none}
+::view-transition-old(*.pastel-content){display:none}
+::view-transition-new(*.pastel-content){animation:pastel-in var(--dur-slow) var(--ease-out) both}
 ::view-transition-group(*.pastel-bar){animation:none}
 ::view-transition-old(*.pastel-bar){display:none}
 ::view-transition-new(*.pastel-bar){animation:none}
