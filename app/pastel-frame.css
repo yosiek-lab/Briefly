@@ -721,11 +721,12 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .app-shell.figma-design .assistant-scroll>div.notice-stack-card{padding-bottom:36px!important;margin-bottom:15px!important;box-shadow:0 5px 0 -1px #fff,0 6px 0 -1px var(--work-edge,#E9E3F8),0 11px 0 -3px #fff,0 12px 0 -3px var(--work-edge,#ECE7F9),0 17px 0 -5px #fff,0 18px 0 -5px var(--work-edge,#EFEBFA)!important}
 .app-shell.figma-design .notice-stack-foot{position:absolute;inset-inline:14px 14px;bottom:10px;display:flex;align-items:center;justify-content:space-between;font-size:11px;line-height:16px;color:#2A2F3D}
 .app-shell.figma-design .notice-stack-foot>span{color:#666E82}
-.app-shell.figma-design .notice-stack-toggle{display:grid;place-items:center;width:24px;height:24px;padding:0;border:0;border-radius:12px;background:none;color:#2A2F3D;cursor:pointer}
-.app-shell.figma-design .notice-stack-toggle:hover{background:rgba(42,47,61,.06)}
+/* the same arrow as the toggle on messages for attention */
+.app-shell.figma-design .notice-stack-toggle{display:grid;place-items:center;width:19px;height:19px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--p-ink);cursor:pointer}
+.app-shell.figma-design .notice-stack-toggle:hover{background:var(--p-select-soft);color:var(--p-select-text)}
 .app-shell.figma-design .notice-stack-clear{padding:0;border:0;background:none;font:inherit;font-size:11px;color:#2A2F3D;cursor:pointer}
 .app-shell.figma-design .notice-stack-clear:hover{text-decoration:underline}
-.app-shell.figma-design .notice-stack-close{position:absolute;top:6.5px;left:50%;transform:translateX(-50%)}
+.app-shell.figma-design .notice-stack-close{position:absolute;top:8px;left:50%;transform:translateX(-50%)}
 
 /* ---------- account · executed briefs (Figma 12b to 12d) ---------- */
 /* Briefs that arrived since the last visit are lilac on the first entry; seen ones are green like finished work. */
