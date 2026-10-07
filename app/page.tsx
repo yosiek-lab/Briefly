@@ -141,7 +141,7 @@ function TrafficBrief({brief:b,data,onOpen,onReassign,onReview,onFreeze,onComple
    <PastelSection icon="task-now" title="המשימה עכשיו" fixed className="brief-page-task"><p>{b.task||'לא הוגדרה משימה'}</p></PastelSection>
   </div>
   {detailsAt('identity')}{detailsAt('brief-meta')}
-  <PastelSection icon="team" title="סטטוס צוותים" open className="brief-page-team" extra={b.stage==='active'&&!b.splitIds?.length?<span className={'brief-page-state '+(b.frozen?'frozen':b.work)}>{b.frozen?'מוקפא':WORK[b.work]}</span>:null}>
+  <PastelSection icon="team" title="סטטוס צוותים" open className={"brief-page-team team-state-"+(b.stage!=='active'||b.splitIds?.length?'none':b.frozen?'frozen':b.work)} extra={b.stage==='active'&&!b.splitIds?.length?<span className={'brief-page-state '+(b.frozen?'frozen':b.work)}>{b.frozen?'מוקפא':WORK[b.work]}</span>:null}>
    {b.roles.length?<div className="brief-details brief-page-crew"><CrewStatus readOnly={readOnly||!viewer} reassignRoles={canReassign?reassignRoles:[]} brief={b} members={data.members} user={viewer||'traffic'} onViewSummary={role=>onViewSummary?.(role)} onSummary={role=>onSummary?.(role)} onWorkChange={status=>onWorkChange?.(status)} onAcknowledge={()=>onAcknowledge?.()} onReassign={onReassign}/></div>:<p>לא נבחרו תפקידים.</p>}
   </PastelSection>
   {b.parentId&&card('בריף משולב','document',<div>נוצר מתוך בריף {displayBriefNumber(data.briefs.find(x=>x.id===b.parentId)||b)} · <button className="traffic-brief-change" onClick={()=>onOpen(b.parentId!)}>לבריף המקורי ←</button>{data.briefs.filter(x=>x.parentId===b.parentId&&x.id!==b.id).map(x=><button className="traffic-brief-change" key={x.id} onClick={()=>onOpen(x.id)}>לבריף {displayBriefNumber(x)} ←</button>)}</div>)}

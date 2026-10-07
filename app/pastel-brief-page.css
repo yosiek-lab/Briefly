@@ -97,3 +97,12 @@
 /* The page heading lets clicks through to the page, but the brief heading and its actions must stay clickable */
 .app-shell.figma-design .design-page-heading .brief-page-heading,.app-shell.figma-design .design-page-heading .brief-heading-actions,.app-shell.figma-design .design-page-heading .brief-heading-actions *{pointer-events:auto}
 .app-shell.figma-design .main-column>.design-page-heading:has(.brief-page-heading) .brief-heading-actions{margin-inline-end:0!important}
+/* Brief page, team status (Figma 04): the section bar takes the brief's work-status colour, its title and icon dark gray,
+   and the state pill is white with a gray outline */
+.app-shell.figma-design .brief-page-team.team-state-waiting>.pastel-section-head{background:var(--p-st-waiting)!important}
+.app-shell.figma-design .brief-page-team.team-state-working>.pastel-section-head{background:var(--p-st-working)!important}
+.app-shell.figma-design .brief-page-team.team-state-done>.pastel-section-head{background:var(--p-st-done)!important}
+.app-shell.figma-design .brief-page-team.team-state-frozen>.pastel-section-head{background:var(--p-st-frozen)!important}
+.app-shell.figma-design .brief-page-team:not(.team-state-none)>.pastel-section-head :is(h3,.pastel-icon){color:var(--p-ink)!important}
+.app-shell.figma-design .brief-page-team:not(.team-state-none)>.pastel-section-head .pastel-section-chev{background:var(--p-ink)!important}
+.app-shell.figma-design .brief-page-state,.app-shell.figma-design .brief-page-state:is(.working,.done,.waiting,.frozen){background:#fff!important;border:1px solid #D5DFE4!important;color:var(--p-ink)!important}
