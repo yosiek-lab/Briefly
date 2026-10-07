@@ -1774,19 +1774,26 @@ function spreadSeedTimes(s:DemoState,now=Date.now()):DemoState{
   const artId=x.assignees['ארט'];x.messages=x.messages.map(m=>m.id==='seed-1'&&m.author==='art'&&artId&&artId!=='yaniv'?{...m,author:memberUser(artId)}:m);
   const push=(time:string|undefined,rank:number,set:(iso:string)=>void)=>{const t=Date.parse(time||'');if(Number.isFinite(t)&&t<=now+minute)items.push({t,rank,set});};
   x.roundApprovals?.forEach(r=>push(r.approvedAt,0,v=>r.approvedAt=v));
-  x.history.forEach(h=>push(h.time,1,v=>h.time=v));
+  x.history.forEach(h=>push(h.time,/פתחה את הבריף|פתח את הבריף|שלחה|נשלח לאישור|נוצר/.test(h.text)?-1:/אושר ושובץ/.test(h.text)?0.5:1,v=>h.time=v));
   x.messages.forEach(m=>push(m.time,m.kind==='member-status'?(m.workStatus==='done'?4:2):3,v=>m.time=v));
   x.memberSummaries?.forEach(c=>push(c.savedAt,5,v=>c.savedAt=v));
   x.completionHistory?.forEach(c=>push(c.finishedAt,6,v=>c.finishedAt=v));
   if(x.completion)push(x.completion.finishedAt,6,v=>x.completion!.finishedAt=v);
   if(items.length<2)return b;
   items.sort((a,c)=>a.t-c.t||a.rank-c.rank);
-  const gap=(prev:Item,it:Item,i:number)=>{const g=(it.t-prev.t)/minute;if(g>=2)return Math.min(g,9*60);
+  // Within events stamped the same minute, the story order decides: sent, approved, started, ..., finished, closed.
+  for(let i=0;i<items.length;){let j=i+1;while(j<items.length&&items[j].t-items[j-1].t<2*minute)j++;const part=items.slice(i,j).sort((a,c)=>a.rank-c.rank);items.splice(i,j-i,...part);i=j;}
+  const gap=(prev:Item,it:Item,i:number)=>{const g=(it.t-prev.t)/minute;if(prev.rank===0&&it.rank===0.5&&g<2)return 0;if(g>=2)return Math.min(g,9*60);
    return it.rank===2?(prev.rank===2?4+(i*7+b.id)%9:10+(b.id*3+i)%25):it.rank===4?(prev.rank===4?6+(i*5+b.id)%15:60+(b.id*11+i*13)%90):4+(i*3+b.id)%9;};
   const last=items.at(-1)!;let t=officeBack(Math.min(last.t,now-(5+b.id%7)*minute),0);
   const times:number[]=[];times[items.length-1]=t;
   for(let i=items.length-1;i>0;i--){t=officeBack(t,gap(items[i-1],items[i],i));times[i-1]=t;}
   items.forEach((it,i)=>it.set(new Date(times[i]).toISOString()));
+  // A follow-up round is approved only after the previous round ended and the new round was sent.
+  for(const r of x.roundApprovals||[]){if(r.round<2)continue;const ap=Date.parse(r.approvedAt);
+   const fix=(time:string,before:number)=>Date.parse(time)>ap-before*minute?new Date(officeBack(ap,before)).toISOString():time;
+   x.history=x.history.map(h=>new RegExp('סבב '+(r.round-1)+' (הסתיים|הושלם)').test(h.text)?{...h,time:fix(h.time,150)}:new RegExp('את סבב '+r.round+' ').test(h.text+' ')?{...h,time:fix(h.time,20)}:h);
+   x.completionHistory=x.completionHistory?.map(c=>c.round===r.round-1?{...c,finishedAt:fix(c.finishedAt,150)}:c);}
   x.messages.sort((a,c)=>Date.parse(a.time)-Date.parse(c.time));x.history.sort((a,c)=>Date.parse(a.time)-Date.parse(c.time));
   return x;
  });
