@@ -200,3 +200,4 @@ html:has(.admin-app),body:has(.admin-app){height:100%;overflow:hidden}
 .daily-metric-head{position:absolute;top:20px;inset-inline-end:24px;margin:0}
 .daily-metric-head .daily-metric-switch{margin:0}
 .daily-metric-switch button{padding:6px 12px!important;font-size:12px!important}
+.daily-metric-legend{justify-content:flex-start;margin:0 0 6px}

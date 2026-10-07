@@ -132,13 +132,16 @@ export function demoAnalytics(s:DemoState,now=new Date()):AnalyticsStore{
    const deadline=t+(code%6===0?.7:code%9===0?1.4:6)*hour;b.deadline=iso(deadline);
    const add=(at:number,stage:Stage,phase:Phase,extra:Partial<FlowPoint>={})=>r.events.push({at:iso(at),round,stage,phase,deadline:iso(deadline),kind:'change',...extra});
    // Opening a follow-up round is separate from the later day assigned to its crew.
-   const draft=job.nextDraft??t-(26+code%32)*hour;job.nextDraft=undefined;
-   add(draft,'draft','draft',round===1?{kind:'created'}:{});
+   // About two thirds of the first rounds are approved and assigned the previous workday afternoon and worked on the next
+   // morning, so briefs stay in handling across days, as in a real office (approved by Yosi).
+   const weekday=new Date(t).getDay(),carry=round===1&&code%3!==2&&weekday!==6&&di>(weekday===0?2:0),activeAt=carry?new Date(t-(weekday===0?72:24)*hour).setHours(16,30,0,0):t;
    const trafficMinutes=code%23===0?120+code%91:code%8===0?45+code%61:8+code%33;
-   const submitted=Math.max(draft+.5*hour,t-trafficMinutes*60000);add(submitted,'pending','traffic');
-   if(code%7===0){add(submitted+(t-submitted)*.25,'returned','returned',{returned:true});add(submitted+(t-submitted)*.65,'pending','traffic');}
-   if(code%17===0){add(t-Math.min(.35*hour,(t-submitted)*.15),'active','frozen',{frozenStarted:true});}
-   add(t,'active','execution');
+   const draft=Math.min(job.nextDraft??t-(26+code%32)*hour,activeAt-trafficMinutes*60000-.5*hour);job.nextDraft=undefined;
+   add(draft,'draft','draft',round===1?{kind:'created'}:{});
+   const submitted=Math.max(draft+.5*hour,activeAt-trafficMinutes*60000);add(submitted,'pending','traffic');
+   if(code%7===0){add(submitted+(activeAt-submitted)*.25,'returned','returned',{returned:true});add(submitted+(activeAt-submitted)*.65,'pending','traffic');}
+   if(code%17===0){add(activeAt-Math.min(.35*hour,(activeAt-submitted)*.15),'active','frozen',{frozenStarted:true});}
+   add(activeAt,'active','execution');
    let teamEnd=t;
    for(const [role,memberId] of Object.entries(b.assignees)){
     const person=s.members.find(m=>m.id===memberId)!;
