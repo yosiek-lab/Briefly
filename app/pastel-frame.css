@@ -770,3 +770,7 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .app-shell.figma-design .crew-row:is([data-status=frozen],[data-status=empty]) .crew-bar-label{left:50%!important;transform:translate(-50%,-50%)!important}
 /* Missing execution summary: our summary icon in red, beside the reassign icon */
 .summary-missing-icon{display:block;width:24px;height:24px;background:var(--p-late,#C9404A);-webkit-mask:url('/brief-status-icons/summary-view.svg') center/24px no-repeat;mask:url('/brief-status-icons/summary-view.svg') center/24px no-repeat}
+.summary-missing{color:var(--p-late,#C9404A)!important}
+.summary-missing-list{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.summary-missing-list>span{display:inline-flex;align-items:center;gap:4px}
+.summary-missing-list .summary-missing-icon{width:20px;height:20px;-webkit-mask-size:20px;mask-size:20px}
