@@ -106,3 +106,12 @@
 .app-shell.figma-design .brief-page-team:not(.team-state-none)>.pastel-section-head :is(h3,.pastel-icon){color:var(--p-ink)!important}
 .app-shell.figma-design .brief-page-team:not(.team-state-none)>.pastel-section-head .pastel-section-chev{background:var(--p-ink)!important}
 .app-shell.figma-design .brief-page-state,.app-shell.figma-design .brief-page-state:is(.working,.done,.waiting,.frozen){background:#fff!important;border:1px solid #D5DFE4!important;color:var(--p-ink)!important}
+/* ---------- Brief page: the same parameters as the brief windows (Figma "שיבוץ חדש") ---------- */
+.app-shell.figma-design .traffic-brief-scroll .pastel-section-head{height:34px!important;min-height:34px!important;padding:0 24px 0 16px!important;gap:8px!important}
+.app-shell.figma-design .traffic-brief-scroll .pastel-section-head h3{font-size:13.6px!important;line-height:20.4px!important;letter-spacing:-.24px}
+.app-shell.figma-design .traffic-brief-scroll .pastel-section-head .pastel-icon{width:21.6px!important;height:21.6px!important}
+.app-shell.figma-design .traffic-brief-scroll .pastel-section-body{padding:14px 29px!important}
+.app-shell.figma-design .traffic-brief-scroll .pastel-section-body :is(p,dt,dd,.material-link,.traffic-brief-materials>div){font-size:12px!important;line-height:18px!important}
+.app-shell.figma-design .traffic-brief-scroll .pastel-section-body :is(dt,dd){line-height:23.2px!important}
+.app-shell.figma-design .traffic-brief-scroll .pastel-section-body dt{font-weight:500!important}
+.app-shell.figma-design .traffic-brief-scroll .brief-page-state{height:22px!important;font-size:12px!important}
