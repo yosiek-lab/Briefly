@@ -1087,3 +1087,8 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .brief-modal .assign-layout>.assign-cards>.assign-panel{grid-area:1/1;align-items:flex-start!important;visibility:hidden}
 .brief-modal .assign-layout>.assign-cards>.assign-panel[data-active]{visibility:visible}
 .brief-modal .assign-layout .assign-cards>.assign-panel{flex:1;min-width:0;display:flex;gap:24px;min-height:138px;padding:16px 24px 16px 20px;background:#fff;border-radius:11px}
+/* Rail heading icons from Figma (bell, info) in a 40px slot, counters as in Figma */
+.app-shell.figma-design .v2-rail-heading :is(.v2-bell,.v2-rail-assistant-icon){width:40px!important;height:40px!important;min-width:40px!important;flex:0 0 40px!important;position:relative;display:flex;align-items:center;justify-content:center}
+.app-shell.figma-design .v2-rail-heading .rail-bell-icon{width:28px!important;height:29px!important;object-fit:contain}
+.app-shell.figma-design .v2-rail-heading .rail-info-icon{width:30.5px!important;height:30.5px!important;object-fit:contain}
+.app-shell.figma-design .v2-rail-heading :is(.v2-bell,.v2-rail-assistant-icon)>i{position:absolute;top:-1px!important;right:-6px!important;left:auto!important;min-width:21px!important;height:19.3px!important;padding:0 4px!important;border-radius:99px!important;background:#E5636A!important;color:#fff!important;font-size:11px!important;font-weight:500!important;line-height:13px;font-style:normal;display:grid;place-items:center}

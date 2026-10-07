@@ -71,8 +71,8 @@ const statusIconAssets:Record<StateIconKind,string>={update:'notice',pause:'paus
 function BriefStatusIcon({asset}:{asset:string}){return <img className="brief-status-symbol" src={'/brief-status-icons/'+asset+'.svg'} alt="" aria-hidden="true"/>;}
 function V2StateIcon({kind}:{kind:StateIconKind}){return <BriefStatusIcon asset={statusIconAssets[kind]}/>;}
 type V2IconKind='briefs'|'team'|'calendar'|'archive'|'bell';
-function V2Icon({kind}:{kind:V2IconKind}){if(kind==='bell')return <RefreshIcon name="messages-imgGroup1"/>;if(kind==='archive')return <Archive className="design-archive-icon" size={24} strokeWidth={1.6} aria-hidden="true"/>;return <span className={`pastel-icon pastel-icon-${kind==='briefs'||kind==='team'||kind==='calendar'?kind:'settings'}`} aria-hidden="true"/>;}
-function AssistantIcon(){return <RefreshIcon name="messages-imgGroup2"/>;}
+function V2Icon({kind}:{kind:V2IconKind}){if(kind==='bell')return <img className="refresh-icon rail-heading-icon rail-bell-icon" src="/pastel-icons/rail-bell.svg" alt="" aria-hidden="true"/>;if(kind==='archive')return <Archive className="design-archive-icon" size={24} strokeWidth={1.6} aria-hidden="true"/>;return <span className={`pastel-icon pastel-icon-${kind==='briefs'||kind==='team'||kind==='calendar'?kind:'settings'}`} aria-hidden="true"/>;}
+function AssistantIcon(){return <img className="refresh-icon rail-heading-icon rail-info-icon" src="/pastel-icons/rail-info.svg" alt="" aria-hidden="true"/>;}
 function SharedDashboardIcon({size=29}:{size?:number}){return <img className="shared-dashboard-icon" src="/design-icons/shared-dashboard.svg" width={size} height={size} alt="" aria-hidden="true" draggable={false}/>;}
 type V2MenuItem={value:string;label:string;avatarId?:string;overview?:boolean;shared?:boolean;selected?:boolean;unread?:boolean;onSelect:()=>void};
 function V2HoverMenu({label,items,children,className='',side='bottom',notificationCount=0,onTriggerSelect}:{label:string;items:V2MenuItem[];children:ReactNode;className?:string;side?:'bottom'|'right';notificationCount?:number;onTriggerSelect?:()=>void}){
