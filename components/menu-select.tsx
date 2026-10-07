@@ -45,6 +45,6 @@ export default function MenuSelect(props:SelectHTMLAttributes<HTMLSelectElement>
   <select ref={ref} {...rest} data-menu-open={open||undefined}
    onMouseDown={e=>{onMouseDown?.(e);if(e.button!==0||props.disabled)return;e.preventDefault();ref.current?.focus();setOpen(o=>!o);}}
    onKeyDown={e=>{onKeyDown?.(e);if([' ','Enter'].includes(e.key)||(e.altKey&&e.key==='ArrowDown')||e.key==='F4'){e.preventDefault();setOpen(true);}}}>{children}</select>
-  {open&&host&&createPortal(<div ref={menuRef} className="menu-select-menu pill-select-menu" role="listbox" dir="rtl" style={pos}><ul>{options.map((o,i)=>{const head=o.group&&o.group!==lastGroup;lastGroup=o.group;return <li key={o.value+'|'+i}>{head&&<small className="menu-select-group">{o.group}</small>}<button type="button" role="option" aria-selected={o.value===current} disabled={o.disabled} onClick={()=>choose(o.value)}>{o.label}</button></li>;})}</ul></div>,host)}
+  {open&&host&&createPortal(<div ref={menuRef} className={'menu-select-menu pill-select-menu'+((rest as Record<string,unknown>)['data-menu-class']?' '+String((rest as Record<string,unknown>)['data-menu-class']):'')} role="listbox" dir="rtl" style={pos}><ul>{options.map((o,i)=>{const head=o.group&&o.group!==lastGroup;lastGroup=o.group;return <li key={o.value+'|'+i}>{head&&<small className="menu-select-group">{o.group}</small>}<button type="button" role="option" aria-selected={o.value===current} disabled={o.disabled} onClick={()=>choose(o.value)}>{o.label}</button></li>;})}</ul></div>,host)}
  </>;
 }

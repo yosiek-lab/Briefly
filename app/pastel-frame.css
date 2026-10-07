@@ -1178,3 +1178,7 @@ html body .round-history-body h4,html body .round-history-label{font-weight:600!
 html body .round-history-body section{background:none!important;border:0!important;padding:0!important;box-shadow:none!important}
 /* Chat recipient: one width for every user, room for the arrow */
 html body .chat-composer .recipient-select select{width:156px!important;min-width:156px!important;flex:none!important;padding-inline-end:30px!important}
+/* Chat recipient menu: a little tighter */
+html body .menu-select-menu.recipient-menu{padding:4px!important}
+html body .menu-select-menu.recipient-menu ul{gap:0!important}
+html body .menu-select-menu.recipient-menu [role=option]{padding:5px 12px!important;line-height:18px!important;min-height:0!important}
