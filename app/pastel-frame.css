@@ -1124,3 +1124,4 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .statistics-workspace .metric-donut-legend .metric-donut-value{font-size:13px!important;font-weight:400!important;color:var(--p-ink);white-space:nowrap}
 .statistics-workspace .metric-donut-legend>div{align-items:center!important}.statistics-workspace .metric-donut-legend>div>*{margin-block:0!important;line-height:20px!important}
 .statistics-workspace .metric-donut-legend>div>span{font-size:13px!important}
+.statistics-workspace .metric-horizontal-row>b{white-space:nowrap;font-weight:400!important;text-align:left}
