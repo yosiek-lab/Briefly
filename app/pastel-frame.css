@@ -849,3 +849,6 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .app-shell.figma-design .traffic-sidebar .v2-brand-reset{position:absolute!important;left:50%!important;bottom:59px!important;width:58px!important;height:58px!important;transform:translateX(calc(-50% + 6px))!important;margin:0!important}
 .admin-sidebar .admin-brand-mark,.admin-sidebar .admin-brand-mark img{width:58px!important;height:58px!important;object-fit:contain}
 .admin-sidebar .admin-brand-mark{transform:translate(6px,17px)!important}
+/* Tabbed rail: one translucent panel; the panels inside it add no second layer */
+.app-shell.figma-design .dashboard-rail-tab-content :is(section.inbox,section.assistant,.first-view-inbox){background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;box-shadow:none!important}
+.app-shell.figma-design .dashboard-rail-tabbed{border:1px solid rgba(255,255,255,.7)!important;box-shadow:0 4px 16px rgba(41,51,69,.06)!important}

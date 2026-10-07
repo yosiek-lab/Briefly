@@ -189,7 +189,10 @@ export default function Home(){
  const [trafficBriefVisibility,setTrafficBriefVisibility]=useState<'mine'|'all'>('mine');
  useEffect(()=>{if(userRole(persona)==='creativeDirector')setView('linked');},[persona]);
  useEffect(()=>{setBriefDay('היום');},[persona,view,group,briefFocusSelection,accountScope,trafficScope,studioScopeChoice]);
- useEffect(()=>{if(!briefFocus||!data)return;const target=data.briefs.find(b=>b.id===briefFocus.id);if(target){const member=briefFocusSelection.kind==='person'?focusMember(data,briefFocusSelection):userMember(persona);setBriefDay(group==='deadline'?dayGroup(target.deadline):member?memberPlanDay(target,member):sharedPlanDay(target));}},[briefFocus,group]);
+ // Locating a brief opens the day tab it sits in. It runs again after the navigation it triggered (which resets the
+ // day tab), so the brief is found on any day, late briefs included.
+ useEffect(()=>{if(!briefFocus||!data)return;const target=data.briefs.find(b=>b.id===briefFocus.id);if(target)setBriefDay(group==='deadline'?dayGroup(target.deadline):planBucketRef.current?planBucketRef.current(target):sharedPlanDay(target));},[briefFocus,group,view,trafficScope,accountScope,studioScopeChoice,briefFocusSelection,persona]);
+ const planBucketRef=useRef<((b:Brief)=>string)|null>(null);
  const modal=modalLayers.at(-1)||null;
  const briefTrail=useRef<{id:number|null;panel:'briefs'|'messages';narrow:boolean;layer:number;opener:HTMLElement|null;scrolls:{node:HTMLElement;top:number}[]}[]>([]);
  function setRawModal(next:Modal){setModalLayers(layers=>[...layers.slice(0,-1),next]);}
@@ -252,7 +255,8 @@ export default function Home(){
  }
  function update(fn:(s:DemoState)=>DemoState){if(data)commit(fn(rollOverWorkPlan(refreshDemoDeadlines(data))));}
  function patch(id:number,change:Partial<Brief>,event?:string){if(!data?.briefs.some(b=>b.id===id&&canActOnBrief(data,persona,b)))return;update(s=>({...s,briefs:s.briefs.map(b=>b.id===id?{...b,...change,history:event?[...b.history,log(event)]:b.history}:b)}));}
- function navigate(v:View,owner:AccountScope=scopedAccount,trafficOwner:TrafficScope=scopedTraffic){pageTransition(()=>navigateNow(v,owner,trafficOwner));}
+ // Only a change of page animates; staying on the same page (locating a brief, a scope change) updates in place.
+ function navigate(v:View,owner:AccountScope=scopedAccount,trafficOwner:TrafficScope=scopedTraffic){if(v===view){navigateNow(v,owner,trafficOwner);return;}pageTransition(()=>navigateNow(v,owner,trafficOwner));}
  function navigateNow(v:View,owner:AccountScope=scopedAccount,trafficOwner:TrafficScope=scopedTraffic){briefTrail.current=[];setModalLayers([null]);setView(v);setSelected(null);setMobilePanel('briefs');setMobileMenuOpen(false);setMobileSearchOpen(false);setExpanded([]);setCollapsedGroups([]);setExpandedMemberGroups([]);setSearch('');setGroup('priority');setBriefFocusSelection({kind:'all'});setType('all');setStatuses(['waiting','working','done']);if(v==='pending'&&isTraffic(persona)&&data){setNewPendingIds(unreadTrafficBriefs(data,trafficOwner,persona).filter(b=>b.stage==='pending').map(b=>b.id));update(s=>markTrafficSeen(s,trafficOwner,persona,'pending'));}else setNewPendingIds([]);if(v==='pending'&&user==='account'&&data){const owners=owner==='all'?accountOwners:[owner];setNewPendingIds(owners.flatMap(account=>unreadReturnedBriefs(data,account,account===persona?persona:can('overviewAct')?persona+':'+account:account)).map(b=>b.id));update(s=>owners.filter(account=>account===persona||can('overviewAct')).reduce((next,account)=>markReturnedSeen(next,account,account===persona?persona:can('overviewAct')?persona+':'+account:account),s));}if(v==='done'&&user==='account'&&data){const owners=owner==='all'?accountOwners:[owner];setNewCompletedIds(owners.flatMap(account=>unreadCompletedBriefs(data,account,account===persona?persona:can('overviewAct')?persona+':'+account:account)).map(b=>b.id));update(s=>owners.filter(account=>account===persona||can('overviewAct')).reduce((next,account)=>markCompletedSeen(next,account,account===persona?persona:can('overviewAct')?persona+':'+account:account),s));}else setNewCompletedIds([]);}
  function switchUser(id:UserId){setTrafficBriefVisibility('mine');setExtraOverview(false);setStudioScope('all');setTrafficScope(userRole(id)==='traffic'?id:'all');if(userRole(id)==='accountManager'){setAccountScope('all');setStatuses(['waiting','working','done']);}setUser(id);setNarrow(false);setModal(null);navigate('active');setGroup('priority');}
  function setModal(next:Modal){
@@ -295,7 +299,7 @@ export default function Home(){
  const planMember=selectedWorkMember||(isStudioManager&&studioScope!=='all'?studioScope:undefined)||(isWorker?memberId:undefined);
  const planRanks=sharedPlanRanks(data);
  const isLateBrief=(b:Brief)=>b.stage==='active'&&pastDeadlineDay(b.deadline)&&(planMember?memberStatus(b,planMember):b.work)!=='done';
-const planBucket=(b:Brief)=>isLateBrief(b)?'באיחור':planMember?memberPlanDay(b,planMember):sharedPlanDay(b);
+const planBucket=(b:Brief)=>isLateBrief(b)?'באיחור':planMember?memberPlanDay(b,planMember):sharedPlanDay(b);planBucketRef.current=planBucket;
  const priorityMode=view==='active'&&group==='priority';
  const ownerGrouped=sharedTraffic&&['pending','done','closed'].includes(view);
  const dayNavigation=!ownerGrouped&&(priorityMode||(isWorker&&['active','linked'].includes(view)&&group==='priority')||(group==='deadline'&&['active','pending','linked'].includes(view)));
