@@ -109,7 +109,7 @@ export function workflowAlerts(state: DemoState, viewer: UserId, now = new Date(
   const sickGroups = new Map<string, {name:string;briefIds:number[];pending:boolean}>();
   const add = (brief: Brief, kind: WorkflowAlertKind, text: string, urgent = false, detail = '') => {
     alerts.push({key: `workflow:${kind}:${brief.id}:${brief.round}:${brief.deadline}:${brief.priorityDate || ''}:${detail}`,
-      briefId: brief.id, kind, title: `${brief.client} - ${brief.title}`, text, urgent});
+      briefId: brief.id, kind, title: `${brief.client} · ${brief.title}`, text, urgent});
   };
 
   for (const brief of state.briefs) {
