@@ -1101,3 +1101,10 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .app-shell.figma-design .inbox-message-actions .message-send:disabled{opacity:.5}
 .app-shell.figma-design .inbox-message-actions .message-resolved{background:#8B7CF6!important;color:#fff!important;border:0!important}
 .app-shell.figma-design .inbox-message-actions .message-resolved:hover{background:#7A6AEB!important}
+.pastel-icon-plus{--pastel-icon:url('/pastel-icons/plus.svg')}.pastel-icon-archive{--pastel-icon:url('/pastel-icons/archive.svg')}.pastel-icon-drag{--pastel-icon:url('/pastel-icons/drag.svg')}
+.pastel-icon-users{--pastel-icon:url('/pastel-icons/users.svg')}.pastel-icon-building{--pastel-icon:url('/pastel-icons/building.svg')}.pastel-icon-org{--pastel-icon:url('/pastel-icons/org.svg')}
+.pastel-icon-form{--pastel-icon:url('/pastel-icons/form.svg')}.pastel-icon-shield{--pastel-icon:url('/pastel-icons/shield.svg')}.pastel-icon-history-admin{--pastel-icon:url('/pastel-icons/history-admin.svg')}.pastel-icon-hourglass{--pastel-icon:url('/pastel-icons/hourglass.svg')}
+/* Statistics: every text in regular weight; bar labels and their details aligned to the right edge */
+:is(.statistics-workspace,.admin-app .statistics-workspace) :is(h1,h2,h3,h4,strong,b,th,dt,small,span,p,button,label,.stats-bar-label,.metric-horizontal-row *){font-weight:400!important}
+.statistics-workspace .stats-bar-label{text-align:right!important;justify-self:stretch!important;display:flex!important;flex-direction:column;align-items:flex-start}
+.statistics-workspace .stats-bar-label>small{display:block!important;text-align:right!important;margin:2px 0 0!important;padding:0!important;align-self:flex-start}
