@@ -768,3 +768,5 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .app-shell.figma-design .crew-row[data-status=working] .crew-bar-fill{width:calc(50% + 58px)}
 .app-shell.figma-design .crew-row:is([data-status=done],[data-status=frozen],[data-status=empty]) .crew-bar-label{right:auto;left:18px!important}
 .app-shell.figma-design .crew-row:is([data-status=frozen],[data-status=empty]) .crew-bar-label{left:50%!important;transform:translate(-50%,-50%)!important}
+/* Missing execution summary: our summary icon in red, beside the reassign icon */
+.summary-missing-icon{display:block;width:24px;height:24px;background:var(--p-late,#C9404A);-webkit-mask:url('/brief-status-icons/summary-view.svg') center/24px no-repeat;mask:url('/brief-status-icons/summary-view.svg') center/24px no-repeat}
