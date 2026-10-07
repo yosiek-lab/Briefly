@@ -2,6 +2,9 @@ import {memberPlanDay,memberQueue} from './work-planning.ts';
 import {trafficReminderVisible} from './traffic-reminders.ts';
 import {priorityBucket,userRole, type Brief, type DemoState, type Message} from './briefly.ts';
 
+// Role names as written in messages: 'קופי' rather than the team name.
+const roleWord=(r:string)=>r==='קופירייטרים'?'קופי':r==='תקציבאי/ת'?'ניהול לקוח':r;
+
 // One catalogue owns both the delivery rules and the user-facing specification.
 export const NOTIFICATION_POLICY = [
  ['submitted','שליחת בריף / סבב לאישור','{actor} שלח/ה את הבריף לאישור הטראפיק.','טראפיק אחראית','התקבל בריף מ{actor}. יש לבדוק את הפרטים ולשבץ צוות.','עד צפייה ברשימת הממתינים; תזכורת עיכוב נשארת עד טיפול'],
@@ -86,7 +89,7 @@ export function reconcileWorkflowNotifications(before:DemoState,after:DemoState,
    }else if(!transitioned&&b.priorityDate!==old.priorityDate&&['active','placement'].includes(b.stage))add('schedule',[traffic(b),...crew(b)],{detail:b.priorityDate||'היום'});
    else if(!transitioned&&!b.memberPlanDates&&(b.priority!==old.priority||b.priorityMove?.id!==old.priorityMove?.id)&&b.stage==='active')add('priority',b.priorityMove?.id!==old.priorityMove?.id?[uid(b.priorityMove!.memberId)]:crew(b));
    if(b.stage==='active'&&old.stage==='active'&&same(b.assignees,old.assignees)&&b.studioReview?.status===old.studioReview?.status&&!events.some(e=>['updated','corrections'].includes(e.type))){
-    for(const id of unique(Object.values(b.assignees))){const roles=b.roles.filter(r=>b.assignees[r]===id),changed=roles.filter(r=>status(old,r)!==status(b,r));if(changed.length){const work=changed.every(r=>status(b,r)==='done')?'work-finished':changed.some(r=>status(b,r)==='working')?'work-started':'work-paused';add(work,[traffic(b),account(b),...crew(b)],{actor:name(id),role:changed.join(', ')},id,id);}}
+    for(const id of unique(Object.values(b.assignees))){const roles=b.roles.filter(r=>b.assignees[r]===id),changed=roles.filter(r=>status(old,r)!==status(b,r));if(changed.length){const work=changed.every(r=>status(b,r)==='done')?'work-finished':changed.some(r=>status(b,r)==='working')?'work-started':'work-paused';add(work,[traffic(b),account(b),...crew(b)],{actor:name(id),role:changed.map(roleWord).join(', ')},id,id);}}
    }
   }
   const review=b.studioReview;
@@ -95,7 +98,7 @@ export function reconcileWorkflowNotifications(before:DemoState,after:DemoState,
    if(review.status==='changes')add('corrections',[traffic(b),account(b),...crew(b)],{detail:review.feedback});
    if(review.status==='approved')add('review-approved',[traffic(b),account(b),...crew(b)],{detail:review.feedback});
   }
-  for(const summary of b.memberSummaries||[]){if(summary.round!==b.round||b.assignees[summary.role]!==summary.memberId)continue;const prev=old?.memberSummaries?.find(s=>s.role===summary.role&&s.round===summary.round&&s.memberId===summary.memberId);if(summary.savedAt!==prev?.savedAt)add('summary',[traffic(b),...reviewers(b)],{actor:name(summary.memberId),role:summary.role,detail:'מה בוצע: '+summary.performed+'\nמה נשלח: '+summary.sent+(summary.links?'\nחומרים: '+summary.links:'')},summary.role);}
+  for(const summary of b.memberSummaries||[]){if(summary.round!==b.round||b.assignees[summary.role]!==summary.memberId)continue;const prev=old?.memberSummaries?.find(s=>s.role===summary.role&&s.round===summary.round&&s.memberId===summary.memberId);if(summary.savedAt!==prev?.savedAt)add('summary',[traffic(b),...reviewers(b)],{actor:name(summary.memberId),role:roleWord(summary.role),detail:'מה בוצע: '+summary.performed+'\nמה נשלח: '+summary.sent+(summary.links?'\nחומרים: '+summary.links:'')},summary.role);}
   const ready=(x:Brief)=>x.roles.length>0&&x.roles.every(r=>status(x,r)==='done'&&x.memberSummaries?.some(s=>s.round===x.round&&s.role===r&&s.memberId===x.assignees[r]));
   if(old&&b.stage==='active'&&ready(b)&&!ready(old))add('ready',[traffic(b)]);
   for(const m of b.messages)if(m.kind==='brief-assignment'&&m.resolved&&old?.messages.some(p=>p.id===m.id&&!p.resolved)&&uid(m.memberId||'')===actor)add('receipt',[traffic(b)],{},m.memberId);
@@ -115,7 +118,10 @@ export function reconcileWorkflowNotifications(before:DemoState,after:DemoState,
    const values={actor:name(actor)+(userRole(actor)==='studioManager'?' · מנהלת הסטודיו':''),round:String(b.round),role:'',detail:'',previousName:'',targetName:'',...e.values};
    const format=(text:string)=>text.replace(/\{(\w+)\}/g,(_,key)=>values[key as keyof typeof values]||'').trim();
    const eventId=crypto.randomUUID(),workflow={type:e.type,scope:e.scope,target:e.memberId,value:e.type==='updated'?b.approvedUpdate?.approvedAt:e.type==='revision-submitted'?b.revision?.submittedAt:undefined};
-   messages.push({id:eventId,author:actor,recipient:'all',system:true,kind:'info-notice',channel:'chat',workflow,round:b.round,text:format(row[2]),time,resolved:true});
+   // Work updates read in the chat as the seeded ones do: "name · role · action".
+   const workAction=e.type==='work-started'?'תחילת עבודה':e.type==='work-finished'?'סיום עבודה':e.type==='work-paused'?'החזרת המשימה להמתנה':'';
+   const chatText=workAction?[name(actor),values.role,workAction].filter(Boolean).join(' · '):format(row[2]);
+   messages.push({id:eventId,author:actor,recipient:'all',system:true,kind:'info-notice',channel:'chat',workflow,round:b.round,text:chatText,time,resolved:true});
    for(const recipient of unique(e.recipients.map(uid)).filter(id=>id&&users.some(u=>u.id===id&&u.active)&&(id!==actor||e.type==='placement'))){
     let text=format(row[4]);const worker=crew(b).includes(recipient);
     if(e.type==='member-plan'&&recipient===uid(e.memberId||''))text=values.actor+' עדכנה את שיבוץ הבריף ברשימת המשימות שלך: '+values.detail+'.';

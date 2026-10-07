@@ -976,3 +976,10 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .statistics-workspace .personal-clear{color:var(--p-select-text,#5B4BC4)!important}
 .statistics-workspace .workflow-timings>.stats-bars{grid-template-columns:fit-content(300px) minmax(35px,1fr) minmax(55px,max-content)!important;row-gap:12px!important}
 .statistics-workspace .workflow-timings .stats-bar-label small{white-space:nowrap}
+/* Empty list after a search: links to the lists where matching briefs are */
+.app-shell.figma-design .search-elsewhere{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:4px}
+.app-shell.figma-design .search-elsewhere button{height:30px;padding:0 16px;border:0;border-radius:999px;background:var(--p-select-soft,#EEEBFD);color:var(--p-select-text,#5B4BC4);font:inherit;font-size:13px;cursor:pointer}
+.app-shell.figma-design .search-elsewhere button:hover{filter:brightness(.97)}
+/* Work plan: rows of another Traffic keep their full outline (not cut at the edge) */
+.placement-dialog .placement-day-rows{padding-inline:1px}
+.placement-dialog .placement-day{margin:12px 0 14px}
