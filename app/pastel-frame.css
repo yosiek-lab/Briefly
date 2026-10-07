@@ -957,3 +957,22 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 /* The member card is the whole window: its own header (with X back to the list) replaces the window title */
 .brief-modal.staff-card-modal .modal-header{display:none!important}
 .brief-modal.staff-card-modal .staff-member-card{padding-top:4px}
+/* Statistics · process tab in the same look as the other tabs: no outlines, KPI tiles like the overview, panels in the panel fill */
+.statistics-workspace .workflow-process{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important}
+.statistics-workspace .workflow-process>header h2{font-size:20px;font-weight:400;color:var(--p-ink)}
+.statistics-workspace .workflow-process>header p{font-size:12px;color:var(--p-text-2,#666E82)}
+.statistics-workspace .workflow-types>div{background:#F3F6FA!important;border:0!important;border-radius:12px;padding:13px 12px!important;gap:6px}
+.statistics-workspace .workflow-types>div:nth-child(2n){background:#EAF2FF!important}
+.statistics-workspace .workflow-types strong{font-size:27px;font-weight:600;color:var(--p-ink)!important;line-height:1.1}
+.statistics-workspace .workflow-types span{font-size:12px;color:var(--p-text-2,#666E82)}
+.statistics-workspace .workflow-queue{background:var(--p-reminder)!important;border:0!important;border-radius:12px;padding:10px 14px;font-size:12px;color:var(--p-ink)}
+.statistics-workspace .workflow-queue strong{font-weight:500}
+.statistics-workspace .workflow-queue span{background:#fff!important;border:0!important;border-radius:999px;padding:3px 10px}
+.statistics-workspace .workflow-process :is(.workflow-chart,.workflow-timings,.workflow-clients){background:#F5F6F9!important;border:0!important;border-radius:16px!important;box-shadow:none!important;padding:19px 20px!important}
+.statistics-workspace .workflow-process :is(.workflow-chart,.workflow-timings,.workflow-clients) h3{font-size:17px;font-weight:400;color:var(--p-ink)}
+.statistics-workspace .workflow-process .workflow-columns{border:0!important;padding:0!important;background:none!important}
+/* The overview KPI tiles in the Pastel palette (no legacy lime) and the clear link in the selection colour */
+.statistics-workspace .personal-kpis article:nth-child(2){background:#E6F4EA!important}
+.statistics-workspace .personal-clear{color:var(--p-select-text,#5B4BC4)!important}
+.statistics-workspace .workflow-timings>.stats-bars{grid-template-columns:fit-content(300px) minmax(35px,1fr) minmax(55px,max-content)!important;row-gap:12px!important}
+.statistics-workspace .workflow-timings .stats-bar-label small{white-space:nowrap}
