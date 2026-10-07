@@ -161,7 +161,7 @@
 *{scrollbar-color:#aeaeb2 rgba(222,222,222,.4)!important}
 @supports selector(::-webkit-scrollbar){
  *{scrollbar-color:auto!important}
- :is(.figma-design,[data-slot=dialog-content]) *::-webkit-scrollbar,[data-slot=dialog-content]::-webkit-scrollbar{width:13px!important;height:13px!important}
+ :is(.figma-design,[data-slot=dialog-content]) *::-webkit-scrollbar,[data-slot=dialog-content]::-webkit-scrollbar{width:6px!important;height:6px!important}
  :is(.figma-design,[data-slot=dialog-content]) *::-webkit-scrollbar-track,[data-slot=dialog-content]::-webkit-scrollbar-track{background:rgba(222,222,222,.4)!important;border-radius:16px!important}
  :is(.figma-design,[data-slot=dialog-content]) *::-webkit-scrollbar-thumb,[data-slot=dialog-content]::-webkit-scrollbar-thumb{background:#aeaeb2!important;border-radius:16px!important}
  :is(.figma-design,[data-slot=dialog-content]) *::-webkit-scrollbar-button,[data-slot=dialog-content]::-webkit-scrollbar-button{display:none!important;width:0!important;height:0!important}
@@ -1007,3 +1007,25 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 /* Work plan: day headings at the size of the other window labels */
 .placement-dialog .placement-day h3{font-size:15px!important;line-height:20px!important;margin:0 0 8px!important}
 .placement-dialog .placement-queue-scroll{padding-inline-start:2px}
+/* Brief windows: section titles and icons 15% smaller, lower headers and bodies */
+.brief-modal .pastel-section-head{height:40px!important;gap:8px!important;padding:0 14px!important}
+.brief-modal .pastel-section-head h3{font-size:14.5px!important}
+.brief-modal .pastel-section-head .pastel-icon{width:23px!important;height:23px!important}
+.brief-modal .pastel-section-body{padding:12px 18px 14px!important}
+/* Crew assignment section: header bar in our light blue, its title, icon and arrow dark gray */
+.brief-modal .assign-section>.pastel-section-head{background:#E3EAFE!important;color:#3F4453!important}
+.brief-modal .assign-section>.pastel-section-head h3,.brief-modal .assign-section>.pastel-section-head .pastel-icon{color:#3F4453!important}
+.brief-modal .assign-section>.pastel-section-head .pastel-section-chev{background:#3F4453!important}
+/* Member card as in Figma 19: the status header runs edge to edge across the top of the window, boxes below it */
+.brief-modal.staff-card-modal[data-slot=dialog-content]{padding:0!important;overflow:hidden!important}
+.brief-modal.staff-card-modal .modal-scroll{margin:0!important;padding:0 0 24px!important;scrollbar-gutter:auto!important}
+.brief-modal.staff-card-modal .staff-member-card{gap:16px;padding-top:0!important}
+.brief-modal.staff-card-modal .staff-member-head{position:sticky;top:0;z-index:2;border-radius:0!important;min-height:72px;padding:12px 24px!important;gap:12px}
+.brief-modal.staff-card-modal .staff-member-head .avatar{width:48px!important;height:48px!important}
+.brief-modal.staff-card-modal .staff-member-head h3{font-size:17px}
+.brief-modal.staff-card-modal .staff-member-box{margin:0 24px}
+.brief-modal.staff-card-modal .staff-member-box.team-member-briefs{min-height:320px}
+.brief-modal.staff-card-modal .staff-member-box>header h4{font-size:16px}
+.brief-modal.staff-card-modal .team-brief-rows button.team-brief-row.waiting{background:#fff!important}
+.statistics-workspace .workflow-columns.workflow-three{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important;align-items:start}
+.statistics-workspace .personal-chart-grid>.metric-panel[data-stat-el=longest]{grid-row:span 2}

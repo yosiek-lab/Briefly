@@ -36,3 +36,6 @@ html body :is(.figma-design,.admin-app) .statistics-scroll,html body :is(.figma-
 html body :is(.figma-design,.admin-app) .chat-scroll,html body :is(.figma-design,.admin-app) .chat-scroll[data-overflow]{margin-left:-10px!important;padding-left:4px!important}
 html body :is(.figma-design,.admin-app) .statistics-insight-scroll,html body :is(.figma-design,.admin-app) .statistics-insight-scroll[data-overflow]{margin-left:-12px!important;padding-left:8px!important}
 html body :is(.modal-scroll,.staff-picker-list,.profile-settings-scroll,.admin-modal-scroll,.placement-queue-scroll),html body :is(.modal-scroll,.staff-picker-list,.profile-settings-scroll,.admin-modal-scroll,.placement-queue-scroll)[data-overflow]{padding-left:13px!important}
+html body :is(.modal-scroll,.staff-picker-list,.profile-settings-scroll,.admin-modal-scroll,.placement-queue-scroll){max-width:none!important}
+/* Boxes whose list sits inside a clipping wrapper: the wrapper reaches the bar's place too, so the bar isn't cut off */
+html body .figma-design main.main-column [data-slot=tabs]:has(>.brief-list),html body .figma-design main.main-column .office-calendar:has(.calendar-days-scroll){margin-left:-15px!important;padding-left:15px!important}
