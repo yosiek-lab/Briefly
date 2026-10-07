@@ -1029,3 +1029,4 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .brief-modal.staff-card-modal .team-brief-rows button.team-brief-row.waiting{background:#fff!important}
 .statistics-workspace .workflow-columns.workflow-three{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important;align-items:start}
 .statistics-workspace .personal-chart-grid>.metric-panel[data-stat-el=longest]{grid-row:span 2}
+.statistics-workspace .comparison-note{text-align:right!important;margin:12px 0 0!important;font-size:11px;color:var(--p-text-2,#666E82)}
