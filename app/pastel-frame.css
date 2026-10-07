@@ -750,3 +750,8 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .app-shell.figma-design .reply-thread>p{margin:2px 0 0;font-size:13px;line-height:18.2px;color:var(--p-ink);white-space:pre-wrap}
 .app-shell.figma-design .reply-thread>hr{width:100%;margin:10px 0 8px;border:0;border-top:1px solid rgba(42,47,61,.14)}
 .app-shell.figma-design .assistant-scroll>div.assistant-reminder>.assistant-dismiss>svg{width:14px!important;height:14px!important}
+/* arrow and X side by side in the top-left corner, as in the design: arrow at the edge, X right beside it */
+.app-shell.figma-design .attention-card>.attention-toggle{inset:8px auto auto 8px!important}
+.app-shell.figma-design .attention-card>.attention-dismiss{inset:8px auto auto 31px!important}
+.app-shell.figma-design .assistant-scroll>div:is(.notice-stack-card,.notice-stack-first)>.assistant-dismiss{inset:8px auto auto 31px!important}
+.app-shell.figma-design .assistant-scroll>div:is(.notice-stack-card,.notice-stack-first)>.notice-stack-close{top:8px!important;left:8px!important;transform:none!important}
