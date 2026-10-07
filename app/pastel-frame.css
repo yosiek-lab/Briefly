@@ -731,7 +731,9 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 /* Briefs that arrived since the last visit are lilac on the first entry; seen ones are green like finished work. */
 .app-shell.figma-design .brief-card.new-completed{--brief-surface:#EEEBFD!important}
 .app-shell.figma-design .brief-card.new-completed>.brief-banner{background:#EEEBFD!important}
-.app-shell.figma-design .brief-details>.done-row-actions{display:flex;justify-content:flex-start;gap:8px}
+.app-shell.figma-design .brief-details>.done-row-foot{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.app-shell.figma-design .done-row-foot .closed-by{font-size:12px;line-height:17px;color:#666E82}
+.app-shell.figma-design .done-row-foot>.done-row-actions{display:flex;gap:8px;margin:0}
 .app-shell.figma-design .done-row-actions .btn{height:30px!important;min-height:30px!important;padding:0 20px!important;border:1px solid #D5DFE4!important;border-radius:999px!important;background:#fff!important;color:#2A2F3D!important;font-size:12px!important;font-weight:400!important;box-shadow:none!important}
 .app-shell.figma-design .done-row-actions .btn.dark{border-color:#8B7CF6!important;background:#8B7CF6!important;color:#fff!important}
 
