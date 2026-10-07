@@ -32,7 +32,7 @@ export interface Brief { partApprovers?:Record<string,string[]>; partInformed?:R
 export type BriefContent=Pick<Brief,'briefNumber'|'client'|'title'|'background'|'task'|'deliverables'|'materials'|'deadline'|'department'|'roles'|'roleTasks'|'approvers'|'informed'|'customValues'>;
 export interface BriefRevision {approvalRequired?:boolean;completionRequest?:CompletionRequest;content:BriefContent; status:'draft'|'pending'|'returned'; feedback:string; submittedAt:string; notificationId?:string;}
 export interface Member { workflowValues?:Record<string,Record<string,string>>;id:string; name:string; role:string; active:boolean; reason:string; notes:string; absences:{type:string; from:string; to:string; note:string}[]; }
-export interface DemoState {demoTrafficStackExample1?:boolean;demoApproversTrimmed1?:boolean;demoTrafficAttentionExtra1?:boolean;demoStoryTimes1?:boolean;demoManagerApproversSeeded2?:boolean;demoDailyDistributionVersion?:number;demoTrafficRemindersSeeded?:boolean;demoTrafficBalanceVersion?:number;demoTrafficMessagesCurated?:boolean;workPlanSeparated?:boolean;oversightChatsSeeded?:boolean;oversightExamplesSeeded?:boolean;demoPriorityMixSeeded?:boolean;demoWorkTimesRepaired?:boolean; workloadExamplesSeeded?:boolean; reviewDemoSeeded?:boolean; returnedSeen?:Record<string,string[]>; studioExamplesSeeded?:boolean; creativeExamplesSeeded?:boolean; demoScenario?:DemoScenario; analytics?:AnalyticsStore; organization?:Organization; audit?:AuditEvent[]; dismissedAssistant?:Record<string,string[]>; demoRoundChatSeeded?:boolean; demoAttentionSeeded?:boolean; trafficSeen?:Record<string,string[]>; completedSeen?:Record<string,string[]>; memberOrders?:Record<string,number[]>; statusChatBackfilled?:boolean; deadlineRefresh?:string; demoScheduleSnapshot?:Record<string,{deadline:string;priorityDate?:string;revisionDeadline?:string;manualDeadline?:boolean;manualPriority?:boolean;manualRevision?:boolean}>; demoAbsenceSnapshot?:Record<string,{from:string;to:string;manual?:boolean}>; version:1; briefs:Brief[]; members:Member[]; nextId:number; pendingSeen:string; }
+export interface DemoState {demoTrafficSystemNotices1?:boolean;demoTrafficStackExample1?:boolean;demoTrafficStackExample2?:boolean;demoApproversTrimmed1?:boolean;demoTrafficAttentionExtra1?:boolean;demoStoryTimes1?:boolean;demoManagerApproversSeeded2?:boolean;demoDailyDistributionVersion?:number;demoTrafficRemindersSeeded?:boolean;demoTrafficBalanceVersion?:number;demoTrafficMessagesCurated?:boolean;workPlanSeparated?:boolean;oversightChatsSeeded?:boolean;oversightExamplesSeeded?:boolean;demoPriorityMixSeeded?:boolean;demoWorkTimesRepaired?:boolean; workloadExamplesSeeded?:boolean; reviewDemoSeeded?:boolean; returnedSeen?:Record<string,string[]>; studioExamplesSeeded?:boolean; creativeExamplesSeeded?:boolean; demoScenario?:DemoScenario; analytics?:AnalyticsStore; organization?:Organization; audit?:AuditEvent[]; dismissedAssistant?:Record<string,string[]>; demoRoundChatSeeded?:boolean; demoAttentionSeeded?:boolean; trafficSeen?:Record<string,string[]>; completedSeen?:Record<string,string[]>; memberOrders?:Record<string,number[]>; statusChatBackfilled?:boolean; deadlineRefresh?:string; demoScheduleSnapshot?:Record<string,{deadline:string;priorityDate?:string;revisionDeadline?:string;manualDeadline?:boolean;manualPriority?:boolean;manualRevision?:boolean}>; demoAbsenceSnapshot?:Record<string,{from:string;to:string;manual?:boolean}>; version:1; briefs:Brief[]; members:Member[]; nextId:number; pendingSeen:string; }
 export const USERS:Record<UserId,{name:string;full:string;role:string;letter:string;color:string}> = {traffic2:{name:'דנה לוין',full:'דנה לוין',role:'טראפיק',letter:'ד',color:'#b5d4ff'},trafficManager:{name:'מיכל רז',full:'מיכל רז',role:'מנהלת טראפיק',letter:'מ',color:'#e1c9ee'},account2:{name:'נועה לוי',full:'נועה לוי',role:'ניהול לקוח',letter:'נ',color:'#f5d3b5'},manager:{name:'יעל כהן',full:'יעל כהן',role:'מנהלת לקוחות',letter:'י',color:'#e1c9ee'},traffic:{name:'מאיה רוזן',full:'מאיה רוזן',role:'טראפיק',letter:'מ',color:'#d2f477'},account:{name:'רעות ברק',full:'רעות ברק',role:'ניהול לקוח',letter:'ר',color:'#b5d4ff'},art:{name:'יניב אשואל',full:'יניב אשואל',role:'ארט',letter:'י',color:'#d4bff7'},copy:{name:'דניאל גולן',full:'דניאל גולן',role:'קופירייטרים',letter:'ד',color:'#ffd5a5'}};
 export const ACCOUNTS:AccountId[]=['account','account2'];
 // Demo-only client permissions and default routing. Account portfolios may overlap.
@@ -161,7 +161,7 @@ function seedManagerApprovers(s:DemoState):DemoState{if(s.demoManagerApproversSe
  s.briefs.filter(b=>open(b)&&b.department==='studio'&&!b.approverAssignments?.['מנהלת הסטודיו']).sort((a,b)=>a.deadline.localeCompare(b.deadline)).slice(0,5).forEach(b=>pick.set(b.id,['מנהלת הסטודיו','studio-manager-demo']));
  for(const [c,t,role,id] of MANAGER_APPROVER_DEMO.filter(x=>x[2]==='מנהל קריאייטיב')){const b=s.briefs.find(b=>open(b)&&b.client===c&&b.title===t&&b.department==='creative'&&!b.approverAssignments?.[role]);if(b&&!pick.has(b.id))pick.set(b.id,[role,id]);}
  return {...s,demoManagerApproversSeeded2:true,briefs:s.briefs.map(b=>{const hit=pick.get(b.id);if(!hit)return b;return {...b,approvers:[...new Set([...(b.approvers||[]),hit[0]])],approverAssignments:{...(b.approverAssignments||{}),[hit[0]]:hit[1]}};})};}
-export function normalizeState(s:DemoState):DemoState{return ensureTrafficStackExample(trimDemoApprovers(ensureTrafficAttentionExtra(spreadSeedTimes(ensureInformedExamples(seedManagerApprovers(normalizeStateBase(s)))))));}
+export function normalizeState(s:DemoState):DemoState{return ensureTrafficSystemNotices(ensureTrafficStackExample(trimDemoApprovers(ensureTrafficAttentionExtra(spreadSeedTimes(ensureInformedExamples(seedManagerApprovers(normalizeStateBase(s))))))));}
 function normalizeStateBase(s:DemoState):DemoState{s=migrateCopywriterLabel(s) as DemoState;s={...s,organization:s.organization||createOrganization([...s.members,...EXTRA_MEMBERS.filter(m=>!s.members.some(x=>x.id===m.id))])};s.organization=upgradeOrganization(s.organization!);installOrganization(s.organization);s={...s,briefs:s.briefs.map(b=>b.demoKey==='studio-art-review'&&b.title==='התאמות קמפיין דיגיטל לאישור ארט'?{...b,title:'התאמות קמפיין דיגיטל'}:b)};s=ensureDemoFreezeRequests(s);s=ensureCompletedExamples(ensureRoundExamples(splitPendingCombined(ensureStudioReviewDemo(s))));s=ensureNoaExamples(s);s=ensurePresentationExamples(s);s=renameDemoClient(s);s=ensureTrafficOwners(s);s=ensureAttentionExamples(ensureRoundConversations(s));s=refreshDemoDeadlines(s);s=ensureStudioWorkExamples(s);s=ensureCreativeWorkExamples(s);s=ensureFourPersonStudioExample(s);s=ensurePendingRevisionExample(s);s=ensureChatMetadata(s);s=rollOverWorkPlan(s);return ensureDemoDailyDistribution(curateDemoTrafficMessages(refreshDemoDeadlines(finishDemoNormalization(ensureReviewDemo(syncOrgMembers(ensureDemoSummaries(backfillStatusChat(ensureAccounts({...s,briefs:s.briefs.map(b=>{const mapped={...b.approverAssignments};for(const entry of b.approvers||[]){if(!entry.includes(' · '))continue;const role=entry.split(' · ').at(-1)!;const name=entry.split(' · ')[0];const person=s.members.find(m=>m.name===name&&m.role===role);if(person)mapped[role]=person.id;else if(role==='תקציבאי/ת')mapped[role]='account';else if(role==='טראפיק')mapped[role]='traffic';}return normalizeRoles({...b,approverAssignments:mapped});}),members:[...s.members.map(m=>m.id==='shani'?{...m,name:'שני לביא'}:['studio-manager-demo','motion-demo','digital-ai-demo'].includes(m.id)?{...m,name:EXTRA_MEMBERS.find(x=>x.id===m.id)?.name||m.name}:m.role==='ביצועיסט'?{...m,role:'סטודיו'}:m.id.startsWith('creative-director-')&&/^מנהל קריאייטיב [1-4]$/.test(m.name)?{...m,name:EXTRA_MEMBERS.find(x=>x.id===m.id)?.name||m.name}:m),...EXTRA_MEMBERS.filter(m=>!s.members.some(x=>x.id===m.id))]})))))))));}
 
 export function dateAt(days=0,hour='16:00'){
@@ -1837,9 +1837,9 @@ function trimDemoApprovers(s:DemoState):DemoState{
 }
 
 // Demo only (approved by Yosi): each Traffic person sees one stack of work updates — the latest status of every crew
-// member of one active brief, sent to her updates panel. Added once.
+// member of one active brief, sent to her updates panel, an hour and a half back so it sits lower in the list. Added once.
 function ensureTrafficStackExample(s:DemoState,now=Date.now()):DemoState{
- if(s.demoTrafficStackExample1)return s;
+ if(s.demoTrafficStackExample2)return s;
  let briefs=s.briefs;const dismissed={...s.dismissedAssistant};
  for(const traffic of ['traffic','traffic2'] as UserId[]){
   const b=briefs.filter(b=>b.stage==='active'&&!b.frozen&&!b.splitIds?.length&&briefTraffic(b)===traffic&&Object.keys(b.assignees).length>=2&&Object.keys(b.assignees).every(r=>b.messages.some(m=>m.kind==='member-status'&&m.memberId===b.assignees[r]&&m.round===b.round))).sort((a,c)=>Object.keys(c.assignees).length-Object.keys(a.assignees).length||a.id-c.id)[0];
@@ -1847,9 +1847,35 @@ function ensureTrafficStackExample(s:DemoState,now=Date.now()):DemoState{
   const latest=new Set(Object.values(b.assignees).map(id=>b.messages.filter(m=>m.kind==='member-status'&&m.memberId===id&&m.round===b.round).at(-1)!.id));
   dismissed[traffic]=(dismissed[traffic]||[]).filter(k=>!latest.has(k.replace(/^info:/,'')));
   let k=0;const order=[...latest];
-  briefs=briefs.map(x=>x.id!==b.id?x:{...x,messages:x.messages.map(m=>latest.has(m.id)?{...m,infoRecipients:[...new Set([...(m.infoRecipients||[]),traffic])],time:new Date(officeBack(now,6+(order.length-1-order.indexOf(m.id))*9+(k++)*0)).toISOString()}:m).sort((a,c)=>Date.parse(a.time)-Date.parse(c.time))});
+  briefs=briefs.map(x=>x.id!==b.id?x:{...x,messages:x.messages.map(m=>latest.has(m.id)?{...m,infoRecipients:[...new Set([...(m.infoRecipients||[]),traffic])],time:new Date(officeBack(now,95+(order.length-1-order.indexOf(m.id))*9+(k++)*0)).toISOString()}:m).sort((a,c)=>Date.parse(a.time)-Date.parse(c.time))});
  }
- return {...s,briefs,dismissedAssistant:dismissed,demoTrafficStackExample1:true};
+ return {...s,briefs,dismissedAssistant:dismissed,demoTrafficStackExample1:true,demoTrafficStackExample2:true};
+}
+
+// Demo only (approved by Yosi): more system updates for each Traffic person — crew started/finished notices on a few
+// briefs, one brief due today whose crew has not started yet and one due today still in work. Added once.
+function ensureTrafficSystemNotices(s:DemoState,now=Date.now()):DemoState{
+ if(s.demoTrafficSystemNotices1)return s;
+ let briefs=s.briefs;const snapshots={...s.demoScheduleSnapshot};const dismissed={...s.dismissedAssistant};
+ // Due about three hours from the first opening of the demo (latest 18:00), so the start/finish checks fire right away.
+ const local=new Date(now),soon=Math.min(18*60,Math.ceil((local.getHours()*60+local.getMinutes()+180)/30)*30);
+ const today=dateAt(0,String(Math.floor(soon/60)).padStart(2,'0')+':'+String(soon%60).padStart(2,'0'));
+ for(const traffic of ['traffic','traffic2'] as UserId[]){
+  const mine=briefs.filter(b=>b.stage==='active'&&!b.frozen&&!b.splitIds?.length&&briefTraffic(b)===traffic&&!b.demoKey?.startsWith('analytics-')).sort((a,c)=>a.id-c.id);
+  const sent=new Set(briefs.flatMap(b=>b.messages.filter(m=>m.kind==='member-status'&&m.infoRecipients?.includes(traffic)).map(()=>b.id)));
+  // started / finished notices: the latest status of one crew member on four more briefs
+  const withStatus=mine.filter(b=>!sent.has(b.id)&&b.messages.some(m=>m.kind==='member-status'&&m.round===b.round)).slice(0,4);
+  withStatus.forEach((b,i)=>{const last=b.messages.filter(m=>m.kind==='member-status'&&m.round===b.round).at(-1)!;
+   dismissed[traffic]=(dismissed[traffic]||[]).filter(k=>k!=='info:'+last.id);
+   briefs=briefs.map(x=>x.id!==b.id?x:{...x,messages:x.messages.map(m=>m.id===last.id?{...m,infoRecipients:[...new Set([...(m.infoRecipients||[]),traffic])],time:new Date(officeBack(now,25+i*17)).toISOString()}:m).sort((a,c)=>Date.parse(a.time)-Date.parse(c.time))});});
+  // due today: one not started, one still in work
+  const waiting=mine.find(b=>b.work==='waiting'&&Object.keys(b.assignees).length&&Object.values(b.roleWork||{}).every(v=>v==='waiting'));
+  const working=mine.find(b=>b!==waiting&&b.work==='working'&&Object.values(b.roleWork||{}).some(v=>v==='working')&&!Object.values(b.roleWork||{}).includes('done'));
+  for(const b of [waiting,working]){if(!b)continue;const priorityDate=today.slice(0,10);
+   snapshots[String(b.id)]={...snapshots[String(b.id)],deadline:today,priorityDate,revisionDeadline:b.revision?.content.deadline,manualPriority:false};
+   briefs=briefs.map(x=>x.id===b.id?{...x,deadline:today,priorityDate,memberPlanDates:undefined}:x);}
+ }
+ return {...s,briefs,demoScheduleSnapshot:snapshots,dismissedAssistant:dismissed,demoTrafficSystemNotices1:true};
 }
 
 export function saveBriefDepartment(s:DemoState,value:BriefDepartment):DemoState{
