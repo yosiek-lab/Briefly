@@ -821,7 +821,7 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .app-shell.figma-design .dashboard-rail-tabs{gap:22px!important}
 .app-shell.figma-design .dashboard-rail-tabs button{padding:6px 2px 12px!important;border-bottom:2px solid transparent!important;font-size:14px!important;font-weight:400!important;color:#666E82!important}
 .app-shell.figma-design .dashboard-rail-tabs button[aria-selected=true]{border-bottom-color:#8B7CF6!important;color:#2A2F3D!important;font-weight:500!important}
-.app-shell.figma-design .dashboard-rail-tabbed .dashboard-rail-expand{top:16px!important;left:18px!important}
+.app-shell.figma-design .dashboard-rail-tabbed .dashboard-rail-expand{top:14px!important;left:16px!important}
 .app-shell.figma-design .dashboard-rail-tabbar{padding-left:58px!important}.app-shell.figma-design .dashboard-rail-tabs{min-width:0;overflow:hidden}.app-shell.figma-design .dashboard-rail-tabs button{white-space:nowrap}
 .app-shell.figma-design .dashboard-rail-tabs{gap:14px!important}.app-shell.figma-design .dashboard-rail-tabs button{font-size:13px!important;gap:6px!important}.app-shell.figma-design .dashboard-rail-tabbar{padding-right:18px!important;padding-left:54px!important}
 .app-shell.figma-design .dashboard-rail-tabs{overflow:visible!important}.app-shell.figma-design .dashboard-rail-tabbar{padding-top:22px!important}
@@ -1127,3 +1127,5 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .statistics-workspace .metric-horizontal-row>b{white-space:nowrap;font-weight:400!important;text-align:left}
 /* Team status: availability and Traffic-notes text aligned right with the box title */
 .app-shell .team-member-boxes .team-box>p,.app-shell .team-member-boxes .team-absences,.app-shell .team-member-boxes .team-absences>p{margin-inline:0!important;padding-inline:0!important}
+/* Rail boxes: one corner radius in both views, and the view toggle in exactly the same spot */
+.app-shell.figma-design .traffic-v2 .dashboard-rail-panels .inbox,.app-shell.figma-design .traffic-v2 .dashboard-rail-panels .assistant,.app-shell.figma-design .right-rail .inbox,.app-shell.figma-design .right-rail .assistant{border-radius:20px!important}
