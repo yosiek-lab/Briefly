@@ -26,7 +26,9 @@ export function pageTransition(update:()=>void){
  if(!doc.startViewTransition||reducedMotion()||document.visibilityState!=='visible'){update();return;}
  // A page change from a pill bar: no snapshot transition (it would freeze the sliding pill). The pill slides on the
  // compositor while the new page renders, and the new content fades in with a plain CSS animation.
- if(performance.now()-lastPillPress<400){update();requestAnimationFrame(fadeInContent);return;}
+ // A pill-bar click is replayed only after the pill has finished sliding (see enableSlidingPills); its page
+ // renders straight away and the new content fades in, with no snapshot over the bar.
+ if(replayingPill){update();requestAnimationFrame(fadeInContent);return;}
  markBars();
  try{
   const transition=doc.startViewTransition(()=>{flushSync(update);markBars();});
@@ -65,6 +67,20 @@ function placePills(){
  });
 }
 let lastPillPress=-1e9;
+const PILL_MS=380;
+let replayingPill=false;
+// A click on a tab of a pill bar waits until the pill has slid to it, then runs: the page render never stalls the slide.
+function delayPillClicks(){
+ document.addEventListener('click',e=>{
+  if(replayingPill||!(e.target instanceof Element))return;
+  const btn=e.target.closest<HTMLElement>('button');const bar=btn?.parentElement;
+  if(!btn||!bar||!bar.matches(PILL_BARS)||!bar.classList.contains('has-pill-slider'))return;
+  if(btn.matches('[aria-pressed=true],[aria-current=page],.selected'))return;
+  const wait=PILL_MS-(performance.now()-lastPillPress);if(wait<=0)return;
+  e.stopPropagation();e.preventDefault();
+  window.setTimeout(()=>{replayingPill=true;try{btn.click();}finally{replayingPill=false;}},wait);
+ },true);
+}
 function fadeInContent(){const main=document.querySelector<HTMLElement>('main.main-column, .statistics-workspace');if(!main)return;main.classList.remove('pastel-fade-in');void main.offsetWidth;main.classList.add('pastel-fade-in');window.setTimeout(()=>main.classList.remove('pastel-fade-in'),600);}
 function movePillTo(btn:HTMLElement){lastPillPress=performance.now();const bar=btn.parentElement as HTMLElement|null;const pill=bar?.querySelector<HTMLElement>(':scope>.pill-slider');if(!bar||!pill)return;const b=bar.getBoundingClientRect(),r=btn.getBoundingClientRect();pill.style.width=r.width+'px';pill.style.transform=`translate(${r.left-b.left+bar.scrollLeft-bar.clientLeft}px,${r.top-b.top-bar.clientTop}px)`;}
 export function enableSlidingPills(){
@@ -74,4 +90,5 @@ export function enableSlidingPills(){
  let queued=false;const schedule=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;placePills();});};
  new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','aria-pressed','data-state','aria-selected']});
  window.addEventListener('resize',schedule);schedule();
+ delayPillClicks();
 }
