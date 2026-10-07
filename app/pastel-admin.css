@@ -318,3 +318,5 @@
 /* Team cards: the edit pencil without the white circle behind it */
 html body .admin-app .admin-team-card>header .admin-icon-button,html body .admin-app .admin-icon-button{background:transparent!important;box-shadow:none!important;border-color:transparent!important}
 html body .admin-app .admin-team-card>header .admin-icon-button:hover,html body .admin-app .admin-icon-button:hover{background:rgba(42,47,61,.06)!important}
+/* Statistics keeps the same frame as every other admin page (no sideways jump when switching pages) */
+html body .admin-app .admin-main.admin-statistics-view{margin:0 0 24px 24px!important}
