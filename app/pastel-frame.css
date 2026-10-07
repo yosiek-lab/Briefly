@@ -726,3 +726,11 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .app-shell.figma-design .notice-stack-clear{padding:0;border:0;background:none;font:inherit;font-size:11px;color:#2A2F3D;cursor:pointer}
 .app-shell.figma-design .notice-stack-clear:hover{text-decoration:underline}
 .app-shell.figma-design .notice-stack-close{position:absolute;top:6.5px;left:50%;transform:translateX(-50%)}
+
+/* ---------- account · executed briefs (Figma 12b to 12d) ---------- */
+/* Briefs that arrived since the last visit are lilac on the first entry; seen ones are green like finished work. */
+.app-shell.figma-design .brief-card.new-completed{--brief-surface:#EEEBFD!important}
+.app-shell.figma-design .brief-card.new-completed>.brief-banner{background:#EEEBFD!important}
+.app-shell.figma-design .brief-details>.done-row-actions{display:flex;justify-content:flex-start;gap:8px}
+.app-shell.figma-design .done-row-actions .btn{height:30px!important;min-height:30px!important;padding:0 20px!important;border:1px solid #D5DFE4!important;border-radius:999px!important;background:#fff!important;color:#2A2F3D!important;font-size:12px!important;font-weight:400!important;box-shadow:none!important}
+.app-shell.figma-design .done-row-actions .btn.dark{border-color:#8B7CF6!important;background:#8B7CF6!important;color:#fff!important}
