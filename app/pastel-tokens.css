@@ -1,12 +1,13 @@
+/* Briefly uses no bold: weights 700-900 render with the semibold (600) face. */
 /* Briefly · Pastel — design tokens (source: Figma 3108:2 "00 · מערכת עיצוב") */
 @font-face{font-family:'Polin';font-weight:100;font-display:swap;src:url('/fonts/polin-100.otf') format('opentype')}
 @font-face{font-family:'Polin';font-weight:200;font-display:swap;src:url('/fonts/polin-200.otf') format('opentype')}
 @font-face{font-family:'Polin';font-weight:400;font-display:swap;src:url('/fonts/polin-400.otf') format('opentype')}
 @font-face{font-family:'Polin';font-weight:500;font-display:swap;src:url('/fonts/polin-500.otf') format('opentype')}
 @font-face{font-family:'Polin';font-weight:600;font-display:swap;src:url('/fonts/polin-600.otf') format('opentype')}
-@font-face{font-family:'Polin';font-weight:700;font-display:swap;src:url('/fonts/polin-700.otf') format('opentype')}
-@font-face{font-family:'Polin';font-weight:800;font-display:swap;src:url('/fonts/polin-800.otf') format('opentype')}
-@font-face{font-family:'Polin';font-weight:900;font-display:swap;src:url('/fonts/polin-900.otf') format('opentype')}
+@font-face{font-family:'Polin';font-weight:700;font-display:swap;src:url('/fonts/polin-600.otf') format('opentype')}
+@font-face{font-family:'Polin';font-weight:800;font-display:swap;src:url('/fonts/polin-600.otf') format('opentype')}
+@font-face{font-family:'Polin';font-weight:900;font-display:swap;src:url('/fonts/polin-600.otf') format('opentype')}
 
 :root{
   /* text & icons */
@@ -76,3 +77,4 @@ html,body,button,input,select,textarea,.v2-hover-menu [role=menuitem],
   font-family:'Polin',Arial,sans-serif;
   font-variation-settings:normal;
 }
+html,body{font-synthesis-weight:none}
