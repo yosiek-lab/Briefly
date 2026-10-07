@@ -7,7 +7,7 @@ import SingleOpenDetails from '@/components/single-open-details';
 import {summaryNeedsConfirmation,briefCompletionRequest,returnedFromCompletion,revisionNeedsApproval,overviewBrief,canActOnBrief} from '@/lib/briefly';
 import {createPortal} from 'react-dom';
 import { Activity,Fragment,Children,cloneElement,isValidElement,useCallback,useEffect,useRef,useState,createContext,useContext, type ReactNode, type MouseEvent, type FormEvent, type CSSProperties, type ComponentProps, type ReactElement } from 'react';
-import {CircleCheck,Archive,ChevronDown,ChevronUp,Eye,GripVertical,ArrowUp,ArrowDown,Plus,ArrowLeft,Send,MessageSquare,Menu,Check,X,Search,PanelRight,Maximize2,ExternalLink,Sparkles,RotateCcw,Paperclip,Settings,BarChart3} from 'lucide-react';
+import {UserPlus,CircleCheck,Archive,ChevronDown,ChevronUp,Eye,GripVertical,ArrowUp,ArrowDown,Plus,ArrowLeft,Send,MessageSquare,Menu,Check,X,Search,PanelRight,Maximize2,ExternalLink,Sparkles,RotateCcw,Paperclip,Settings,BarChart3} from 'lucide-react';
 import {Dialog,DialogContent,DialogTitle,DialogDescription} from '@/components/ui/dialog';
 import {Tabs,TabsList,TabsTrigger,TabsContent} from '@/components/ui/tabs';
 import {DropdownMenu,DropdownMenuContent,DropdownMenuItem,DropdownMenuTrigger,DropdownMenuSeparator} from '@/components/ui/dropdown-menu';
@@ -763,11 +763,14 @@ function AssignTabs({brief:b,data,tabs,current,onPick,detail,initialKey}:{brief:
  const personUser=(id:string)=>(USERS[id as UserId]?id:memberUser(id)) as UserId;
  const instructions=t.approval?'אישור התוצרים לפני המסירה ללקוח.':t.informed?INFORMED_TEXT:(b.roleTasks[t.role]||b.task);
  const extra=detail?.(t);
- return <><div className="assign-tabs" role="tablist" data-variant="line">{tabs.map(x=><button key={x.key} type="button" role="tab" aria-selected={x.key===t.key} data-assigned={!!current(x)} onClick={()=>setTab(x.key)}><span className="assign-check" aria-hidden="true"/>{x.label}</button>)}</div>
+ const head=(t.informed?'לידיעה בלבד':t.approval?t.label:'הנחיות ל'+t.label)+(id?' · '+personName(id):'');
+ // Figma "שיבוץ חדש": the roles as a vertical list on the right, the chosen role's card (photo or add button, guidance) beside it.
+ return <div className="assign-layout">
+  <div className="assign-tabs" role="tablist" aria-orientation="vertical">{tabs.map(x=><button key={x.key} type="button" role="tab" aria-selected={x.key===t.key} data-assigned={!!current(x)} onClick={()=>setTab(x.key)}><span className="assign-check" aria-hidden="true"/>{x.label}</button>)}</div>
   <div className="assign-panel" role="tabpanel">
-   <div className="assign-slot">{id?<><span className="assign-photo"><Avatar id={personUser(id)}/></span><button type="button" className="assign-swap" aria-label={'החלפת '+t.label} title={'החלפת '+t.label} onClick={()=>onPick(t)}><span className="pastel-icon pastel-icon-swap" aria-hidden="true"/></button></>:<button type="button" className="assign-add" aria-label={'שיבוץ '+t.label} title={'שיבוץ '+t.label} onClick={()=>onPick(t)}><Plus size={22}/></button>}</div>
-   <div className="assign-text"><strong>{id?personName(id)+' · '+t.label:t.informed?'לידיעה בלבד':'הנחיות ל'+t.label}</strong>{id&&<em>{t.informed?'לידיעה בלבד':'הנחיות ל'+t.label}{extra?' · '+extra:''}</em>}<p>{instructions}</p></div>
-  </div></>;
+   <div className="assign-text"><strong>{head}</strong>{extra&&<em>{extra}</em>}<p>{instructions}</p></div>
+   <div className="assign-slot">{id?<><span className="assign-photo"><Avatar id={personUser(id)}/></span><button type="button" className="assign-swap" aria-label={'החלפת '+t.label} title={'החלפת '+t.label} onClick={()=>onPick(t)}><span className="pastel-icon pastel-icon-swap" aria-hidden="true"/></button></>:<button type="button" className="assign-add" aria-label={'שיבוץ '+t.label} title={'שיבוץ '+t.label} onClick={()=>onPick(t)}><UserPlus size={34} strokeWidth={1.3}/></button>}</div>
+  </div></div>;
 }
 function AssignPicker({tab:pt,data,brief:b,allowedMemberIds,onClose,onPick}:{tab:AssignTab;data:DemoState;brief:Brief;allowedMemberIds?:string[];onClose:()=>void;onPick:(t:AssignTab,id:string)=>void}){
  if(pt.approval&&pt.role==='תקציבאי/ת')return <ModalBox workflowForm="none" title="בחירת ניהול לקוח" onClose={onClose}><div className="modal-scroll staff-picker-list">{ACCOUNTS.map(a=><div key={a} className="member-banner"><span className="member-banner-avatar"><Avatar id={a}/></span><span className="staff-name-count">{USERS[a].full}</span><button type="button" className="btn staff-assign" onClick={()=>onPick(pt,a)}>שיבוץ לבריף</button></div>)}</div></ModalBox>;

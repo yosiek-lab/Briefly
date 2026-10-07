@@ -1051,3 +1051,34 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 /* Every client logo circle: a thin gray outline */
 :is(.app-shell,.brief-modal,.admin-app,[role=dialog]) :is(.modal-client-logo,.stats-client-logo,.stats-profile-client-logo,.brief-focus-client-logo){border:1px solid #C9CDD6!important;box-sizing:border-box;overflow:hidden}
 .brief-modal .modal-client-logo,[role=dialog] .modal-client-logo{border:1px solid #C9CDD6!important}
+/* ---------- Brief windows, Figma "שיבוץ חדש" (3282:2501) ---------- */
+/* section bars: 34px, title 13.6px, icon 21.6px, arrow in a 36px slot from 8px (16px to the arrow), body 14px 29px */
+.brief-modal .pastel-section-head{height:34px!important;min-height:34px!important;padding:0 24px 0 16px!important;gap:8px!important}
+.brief-modal .pastel-section-head h3{font-size:13.6px!important;line-height:20.4px!important;letter-spacing:-.24px}
+.brief-modal .pastel-section-head .pastel-icon{width:21.6px!important;height:21.6px!important}
+.brief-modal .pastel-section-body{padding:14px 29px!important}
+.brief-modal .pastel-section-body>p,.brief-modal .pastel-section-body .pastel-links{font-size:12px!important;line-height:18px!important}
+/* crew assignment */
+.brief-modal .assign-section>.pastel-section-head{background:#CFE3FA!important}
+.brief-modal .assign-section>.pastel-section-head :is(h3,.pastel-icon){color:#4C4C4C!important}
+.brief-modal .assign-section>.pastel-section-head .pastel-section-chev{background:#4C4C4C!important}
+.brief-modal .assign-section>.pastel-section-body{padding:14px 24px 14px 29px!important}
+.brief-modal .assign-layout{display:flex;align-items:flex-start;gap:19px}
+.brief-modal .assign-layout>.assign-tabs{flex:none;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:0!important;border:0!important;padding:0!important;min-width:126px}
+.brief-modal .assign-layout>.assign-tabs>button{display:flex!important;align-items:center;gap:6px!important;min-width:0!important;height:31px!important;padding:4px 0!important;border:0!important;background:none!important;font-size:14px!important;line-height:16px;color:#888!important;white-space:nowrap}
+.brief-modal .assign-layout>.assign-tabs>button[aria-selected=true]{color:#2A2F3D!important;font-weight:500}
+.brief-modal .assign-layout>.assign-tabs>button .assign-check{order:-1;width:16px;height:16px;border:0!important;border-radius:3px;background:#888}
+.brief-modal .assign-layout>.assign-tabs>button[data-assigned=true] .assign-check{background:#8B7CF6}
+.brief-modal .assign-layout>.assign-panel{flex:1;min-width:0;display:flex;align-items:center;gap:24px;min-height:138px;padding:12px 24px 12px 20px;background:#fff;border-radius:11px}
+.brief-modal .assign-layout .assign-text{flex:1;gap:4px}
+.brief-modal .assign-layout .assign-text strong{font-size:14px;line-height:16px;font-weight:500;color:#2A2F3D}
+.brief-modal .assign-layout .assign-text em{font-size:11px;color:var(--p-text-2)}
+.brief-modal .assign-layout .assign-text p{font-size:12px;line-height:18px;color:#2A2F3D;padding-top:4px}
+.brief-modal .assign-layout .assign-slot{flex:none;width:77px;height:77px}
+.brief-modal .assign-layout .assign-photo .avatar{width:77px!important;height:77px!important;border:0!important}
+.brief-modal .assign-layout .assign-swap{top:0;left:0;width:20px;height:20px}
+.brief-modal .assign-layout .assign-add{width:77px;height:77px;margin:0;border:1px solid #2A2F3D!important;background:#fff!important;color:#2A2F3D!important}
+.brief-modal .assign-layout .assign-add:hover{background:var(--p-select-soft)!important}
+.brief-modal .pastel-section-body :is(dt,dd){font-size:12px!important;line-height:23.2px!important}
+.brief-modal .pastel-section-body dt{font-weight:500!important}
+.brief-modal .pastel-section-body .deadline-card strong,.brief-modal .pastel-section-body [class*=deadline] strong{font-size:25px!important;line-height:1.4!important;letter-spacing:-1.2px}
