@@ -44,7 +44,7 @@ export function enableMotionAfterLoad(){
 }
 
 // Pill bars: the white "selected" pill slides between tabs instead of jumping.
-const PILL_BARS='.design-top-tabs, :is(#admin-statistics-topnav,#personal-stats-topnav) .admin-stats-top-tabs, .personal-view-tabs, .calendar-top-tabs';
+const PILL_BARS='.design-top-tabs, .admin-stats-top-tabs, .personal-view-tabs, .calendar-top-tabs';
 const PILL_SELECTED=':scope>:is(button,[data-slot=tabs-trigger]):is(.selected,[aria-pressed=true],[data-state=active],[aria-selected=true])';
 function placePills(){
  document.querySelectorAll<HTMLElement>('.pill-slider').forEach(el=>{const bar=el.parentElement;if(!bar||!bar.matches(PILL_BARS)){bar?.classList.remove('has-pill-slider');el.remove();}});
@@ -59,8 +59,11 @@ function placePills(){
   if(pill.style.transition==='none')requestAnimationFrame(()=>{pill!.style.transition='';});
  });
 }
+function movePillTo(btn:HTMLElement){const bar=btn.parentElement as HTMLElement|null;const pill=bar?.querySelector<HTMLElement>(':scope>.pill-slider');if(!bar||!pill)return;const b=bar.getBoundingClientRect(),r=btn.getBoundingClientRect();pill.style.width=r.width+'px';pill.style.transform=`translate(${r.left-b.left+bar.scrollLeft-bar.clientLeft}px,${r.top-b.top-bar.clientTop}px)`;}
 export function enableSlidingPills(){
  if(typeof window==='undefined')return;
+ // Move the pill the moment a tab is pressed, before the page update (and its transition) runs.
+ document.addEventListener('pointerdown',e=>{const btn=(e.target as Element|null)?.closest?.('button,[data-slot=tabs-trigger]') as HTMLElement|null;if(btn&&btn.parentElement?.matches(PILL_BARS)&&!btn.matches(':disabled'))movePillTo(btn);},true);
  let queued=false;const schedule=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;placePills();});};
  new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','aria-pressed','data-state','aria-selected']});
  window.addEventListener('resize',schedule);schedule();
