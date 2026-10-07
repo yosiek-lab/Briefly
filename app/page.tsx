@@ -492,7 +492,11 @@ const navItemsBase:[View,string,number?][]=[['active',isWorker?'המשימות �
  const listCount=view==='active'?(isWorker?myBriefs.length:headerBriefCount(active)):view==='pending'?pending.length:view==='done'?done.length:view==='closed'?accountBriefs.filter(b=>b.stage==='closed').length:filtered.length;
  const sortOptions:[string,string][]=[['priority','עדיפות'],['deadline','מועד הגשה']];
  const chooseBriefFocus=(value:BriefFocus)=>{setBriefFocusSelection(value);setGroup('priority');setExpanded([]);setCollapsedGroups([]);setType('all');setStatuses(['waiting','working','done']);setSearch('');};
- const focusPicker=<BriefFocusPicker data={data} value={briefFocusSelection} onChange={chooseBriefFocus}/>;
+ // Clients in the people and clients filter: one's own clients on a personal dashboard, every client on a shared one.
+ const orgClients=(data.organization?.clients||[]).filter(c=>c.active);
+ const focusClients=isTraffic(persona)?(scopedTraffic==='all'||trafficBriefVisibility==='all'?undefined:orgClients.filter(c=>c.trafficId===scopedTraffic).map(c=>c.name))
+  :user==='account'?(isAccountManager&&scopedAccount==='all'?undefined:orgClients.filter(c=>c.accountIds.includes(isAccountManager?scopedAccount:persona)).map(c=>c.name)):undefined;
+ const focusPicker=<BriefFocusPicker data={data} value={briefFocusSelection} onChange={chooseBriefFocus} clients={focusClients}/>;
  const titleSwitchVisible=!(brief&&!isMobile)&&view!=='calendar';
  const titleSwitch=()=>titleSwitchVisible?<V2HoverMenu label={view.endsWith('-team')?'מעבר בין צוותים':'מעבר בין בריפים'} className="traffic-title-switch" items={titleSwitchItems}><ChevronDown size={17}/></V2HoverMenu>:null;
  const workerViewControl=null;

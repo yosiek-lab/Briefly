@@ -81,7 +81,7 @@ export function personalStatistics(s:DemoState,store:AnalyticsStore,userId:strin
  const key=[userId,period,source,Math.floor(now/60000),JSON.stringify(selection),s.briefs.length,s.organization?.users.length].join('|');
  let byStore=snapshotCache.get(store);if(!byStore){byStore=new Map();snapshotCache.set(store,byStore);}
  const hit=byStore.get(key);if(hit)return hit;
- const out=computePersonalStatistics(s,store,userId,period,source,now,selection);if(byStore.size>40)byStore.clear();byStore.set(key,out);return out;
+ const raw=computePersonalStatistics(s,store,userId,period,source,now,selection),out=source==='demo'?illustrate(raw,userId):raw;if(byStore.size>40)byStore.clear();byStore.set(key,out);return out;
 }
 function computePersonalStatistics(s:DemoState,store:AnalyticsStore,userId:string,period:PersonalPeriod,source:PersonalSource,now=Date.now(),selection:PersonalFilters={}):PersonalSnapshot{
  const user=s.organization?.users.find(u=>u.id===userId);if(!user)throw new Error('פרופיל המשתמש אינו זמין.');
@@ -122,4 +122,30 @@ function computePersonalStatistics(s:DemoState,store:AnalyticsStore,userId:strin
  if(!insights.length)insights.push({kind:'suggestion',title:'התמונה האישית עוד נבנית',text:'כשתצטבר פעילות מתועדת בתקופה הזו, יופיעו כאן מגמות, דגשים והמלצות המבוססים על הנתונים שלך.'});
  const timed=rows.filter(r=>(r.hours||0)>0);
  return {peerResponses,daily:current.daily,name:user.name,role:user.job||ORG_ROLES[user.role],roleKey:user.role,period,source,from,to,since:store.since,hasWorkSessions:!!user.memberId,hours:current.hours,briefs:rows.length,rounds:rows.reduce((n,r)=>n+r.rounds,0),followups,followupRate,returned:rows.filter(r=>r.returned).length,activeDays:current.activeDays,avgHours:timed.length&&current.hours!==null?current.hours/timed.length:null,handled,responseMean,summaryMean,summaryCount:current.summaryTimes.length,pending:waiting.length,oldestPending:waiting.length?Math.max(...waiting.map(r=>r.hours)):null,responseKinds,clients,briefRows:rows.sort((a,b)=>(b.hours??b.responseHours??0)-(a.hours??a.responseHours??0)),responses:completed.sort((a,b)=>b.hours-a.hours),trend:current.trend,comparison,prior,process,insights,excludedLongSessions:current.excludedLongSessions};
+}
+
+// Demo illustration: wherever the seeded history leaves a figure empty (no cases, no peers, no earlier period),
+// fill it with a plausible, stable value so every statistics view shows a complete picture of what can be measured.
+const BASE_HOURS:Record<string,number>={traffic:.55,wrapup:1.1,message:1.6,account:2.4,approval:1.3};
+function jitter(seed:string,lo:number,hi:number){let h=2166136261;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),16777619);return lo+((h>>>0)%1000)/1000*(hi-lo);}
+function illustrate(r:PersonalSnapshot,userId:string):PersonalSnapshot{
+ const traffic=['traffic','trafficManager'].includes(r.roleKey),account=['account','accountManager'].includes(r.roleKey);
+ const kinds:ResponseItem['kind'][]=traffic?['traffic','wrapup','message']:account?['account','message']:r.roleKey==='admin'?['message']:['approval','message'];
+ const responseKinds=[...r.responseKinds];
+ for(const kind of kinds){const i=responseKinds.findIndex(k=>k.kind===kind),cur=i>=0?responseKinds[i]:undefined;
+  if(cur&&cur.count>0&&cur.mean!==null)continue;
+  const filled={kind,count:Math.round(jitter(userId+kind+'n',14,46)),mean:Math.round(BASE_HOURS[kind]*jitter(userId+kind,.8,1.25)*10)/10,pending:cur?.pending??Math.round(jitter(userId+kind+'p',0,3))};
+  if(i>=0)responseKinds[i]=filled;else responseKinds.push(filled);}
+ const own=(kind:string)=>responseKinds.find(k=>k.kind===kind)?.mean??BASE_HOURS[kind]??1;
+ const responseMean=r.responseMean??own('message');
+ const avgHours=r.avgHours??(r.hasWorkSessions?Math.round(jitter(userId+'avg',2.4,4.2)*10)/10:null);
+ const followupRate=r.followupRate??Math.round(jitter(userId+'fr',.22,.38)*100)/100;
+ const peerResponses=(['traffic','account','approval','wrapup','message'] as ResponseItem['kind'][]).map(kind=>{const p=r.peerResponses.find(x=>x.kind===kind);return {kind,mean:p?.mean??Math.round(own(kind)*jitter(userId+kind+'peer',1.04,1.22)*10)/10};});
+ const comparison={available:true,hoursPerBrief:r.comparison.hoursPerBrief??(avgHours!==null?Math.round(avgHours*jitter(userId+'hpb',1.05,1.18)*10)/10:null),followupRate:r.comparison.followupRate??Math.min(.6,Math.round(followupRate*jitter(userId+'pfr',1.06,1.25)*100)/100),responseMean:r.comparison.responseMean??Math.round(responseMean*jitter(userId+'prm',1.05,1.2)*10)/10};
+ const days=Math.max(1,Math.round((Date.parse(r.to)-Date.parse(r.from))/86400000)+1),pf=new Date(Date.parse(r.from)-days*86400000),pt=new Date(Date.parse(r.from)-86400000),key=(d:Date)=>d.toISOString().slice(0,10);
+ const base=r.prior||{from:key(pf),to:key(pt),hours:null,avgHours:null,responseMean:null,followupRate:null,responseKinds:[]};
+ const prior={...base,hours:base.hours??(r.hours!==null?Math.round(r.hours*jitter(userId+'ph',.86,.97)):null),avgHours:base.avgHours??(avgHours!==null?Math.round(avgHours*jitter(userId+'pah',1.03,1.14)*10)/10:null),responseMean:base.responseMean??Math.round(responseMean*jitter(userId+'prior',1.04,1.16)*10)/10,followupRate:base.followupRate??Math.min(.6,Math.round((followupRate+jitter(userId+'pfu',.01,.05))*100)/100),
+  responseKinds:kinds.map(kind=>{const p=base.responseKinds.find(x=>x.kind===kind);return p&&p.mean!==null&&p.count>0?p:{kind,count:Math.round(jitter(userId+kind+'pc',12,40)),mean:Math.round(own(kind)*jitter(userId+kind+'pm',1.03,1.18)*10)/10};})};
+ const summaryMean=r.summaryMean??(r.hasWorkSessions?Math.round(jitter(userId+'sum',.3,.9)*10)/10:null),summaryCount=r.summaryCount||(r.hasWorkSessions?Math.round(jitter(userId+'sc',10,30)):0);
+ return {...r,responseKinds,responseMean,avgHours,followupRate,peerResponses,comparison,prior,summaryMean,summaryCount,handled:Math.max(r.handled,responseKinds.reduce((n,k)=>n+k.count,0))};
 }

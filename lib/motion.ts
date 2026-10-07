@@ -57,6 +57,8 @@ function placePills(){
  document.querySelectorAll<HTMLElement>('.pill-slider').forEach(el=>{const bar=el.parentElement;if(!bar||!bar.matches(PILL_BARS)){bar?.classList.remove('has-pill-slider');el.remove();}});
  document.querySelectorAll<HTMLElement>(PILL_BARS).forEach(bar=>{
   if(bar.querySelector(':scope .admin-stats-top-tabs, :scope>.design-top-tabs')){bar.querySelector(':scope>.pill-slider')?.remove();bar.classList.remove('has-pill-slider');return;} // outer wrapper of a nested bar
+  // While a pressed tab waits for its pill (the click runs after the slide), don't pull the pill back to the old tab.
+  if(bar===pressedBar&&performance.now()-lastPillPress<PILL_MS+250)return;
   let pill=bar.querySelector<HTMLElement>(':scope>.pill-slider');
   const sel=bar.querySelector<HTMLElement>(PILL_SELECTED);
   if(!sel){if(pill)pill.style.opacity='0';return;}
@@ -66,7 +68,7 @@ function placePills(){
   if(pill.style.transition==='none')requestAnimationFrame(()=>{pill!.style.transition='';});
  });
 }
-let lastPillPress=-1e9;
+let lastPillPress=-1e9,pressedBar:HTMLElement|null=null;
 const PILL_MS=380;
 let replayingPill=false;
 // A click on a tab of a pill bar waits until the pill has slid to it, then runs: the page render never stalls the slide.
@@ -82,7 +84,7 @@ function delayPillClicks(){
  },true);
 }
 function fadeInContent(){const main=document.querySelector<HTMLElement>('main.main-column, .statistics-workspace');if(!main)return;main.classList.remove('pastel-fade-in');void main.offsetWidth;main.classList.add('pastel-fade-in');window.setTimeout(()=>main.classList.remove('pastel-fade-in'),600);}
-function movePillTo(btn:HTMLElement){lastPillPress=performance.now();const bar=btn.parentElement as HTMLElement|null;const pill=bar?.querySelector<HTMLElement>(':scope>.pill-slider');if(!bar||!pill)return;const b=bar.getBoundingClientRect(),r=btn.getBoundingClientRect();pill.style.width=r.width+'px';pill.style.transform=`translate(${r.left-b.left+bar.scrollLeft-bar.clientLeft}px,${r.top-b.top-bar.clientTop}px)`;}
+function movePillTo(btn:HTMLElement){lastPillPress=performance.now();const bar=btn.parentElement as HTMLElement|null;pressedBar=bar;const pill=bar?.querySelector<HTMLElement>(':scope>.pill-slider');if(!bar||!pill)return;const b=bar.getBoundingClientRect(),r=btn.getBoundingClientRect();pill.style.width=r.width+'px';pill.style.transform=`translate(${r.left-b.left+bar.scrollLeft-bar.clientLeft}px,${r.top-b.top-bar.clientTop}px)`;}
 export function enableSlidingPills(){
  if(typeof window==='undefined')return;
  // Move the pill the moment a tab is pressed, before the page update (and its transition) runs.

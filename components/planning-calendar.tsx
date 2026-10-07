@@ -27,7 +27,8 @@ export default function PlanningBody({data,days,mode,today,month,events,rangeLab
  const startOfToday=new Date(today.getFullYear(),today.getMonth(),today.getDate());
  const people=data.members.filter(m=>m.active||m.absences.length);
  const creativePeople=people.filter(m=>CREATIVE.test(m.role)),studioPeople=people.filter(m=>!CREATIVE.test(m.role));
- const clients=[...new Set(data.briefs.filter(b=>OPEN_STAGES.has(b.stage)).map(b=>b.client))].sort((a,b)=>a.localeCompare(b,'he'));
+ // Clients of the briefs on view: one's own clients in "my briefs", every client in the shared view.
+ const clients=[...new Set(data.briefs.filter(b=>OPEN_STAGES.has(b.stage)&&(!mine||data.hideMine||data.isMine(b))).map(b=>b.client))].sort((a,b)=>a.localeCompare(b,'he'));
  const memberTokens=picked.filter(t=>t.startsWith('m:')).map(t=>t.slice(2)),accountTokens=picked.filter(t=>t.startsWith('a:')).map(t=>t.slice(2)),clientTokens=picked.filter(t=>t.startsWith('c:')).map(t=>t.slice(2));
  const anyPerson=memberTokens.length+accountTokens.length>0;
  const assignees=(b:Brief)=>[...new Set(Object.values(b.assignees).filter(Boolean))];

@@ -9,9 +9,9 @@ import type {DemoState} from '@/lib/briefly';
 const TABS:[FocusCategory,string][]=[['all','כולם'],['creative','קריאייטיב'],['studio','סטודיו'],['accounts','ניהול לקוח'],['clients','לקוחות']];
 const LABEL='אנשי צוות ולקוחות';
 
-export default function BriefFocusPicker({data,value,onChange}:{data:DemoState;value:BriefFocus;onChange:(value:BriefFocus)=>void}){
+export default function BriefFocusPicker({data,value,onChange,clients:clientNames}:{data:DemoState;value:BriefFocus;onChange:(value:BriefFocus)=>void;clients?:string[]}){
  const users=(data.organization?.users||[]).filter(u=>u.active&&['art','copy','creativeDirector','studio','studioManager','account','accountManager'].includes(u.role));
- const clients=(data.organization?.clients||[]).filter(c=>c.active).map(c=>c.name);
+ const clients=clientNames??(data.organization?.clients||[]).filter(c=>c.active).map(c=>c.name);
  const selected=value.kind==='person'?users.find(u=>u.id===value.id):undefined;
  const label=value.kind==='client'?value.name:selected?.name||'כולם';
  const [tab,setTab]=useState<FocusCategory>('all');

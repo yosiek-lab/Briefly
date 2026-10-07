@@ -74,3 +74,5 @@
 @media(prefers-reduced-motion:reduce){.app-shell.figma-design .has-pill-slider>.pill-slider{transition:none}}
 .pastel-fade-in>*:not(.design-page-heading):not(.list-toolbar){animation:pastel-in var(--dur-slow,320ms) var(--ease-out,ease) both}
 @media(prefers-reduced-motion:reduce){.pastel-fade-in>*{animation:none!important}}
+/* The bar now has the panel fill: the white pill gets a soft shadow so it stays visible while it slides */
+.app-shell.figma-design .has-pill-slider>.pill-slider,.admin-app .has-pill-slider>.pill-slider{background:#fff!important;box-shadow:0 1px 3px rgba(42,47,61,.10),0 4px 12px rgba(42,47,61,.08)}
