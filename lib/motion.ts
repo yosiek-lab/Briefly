@@ -84,7 +84,14 @@ function delayPillClicks(){
  },true);
 }
 function fadeInContent(){const main=document.querySelector<HTMLElement>('main.main-column, .statistics-workspace');if(!main)return;main.classList.remove('pastel-fade-in');void main.offsetWidth;main.classList.add('pastel-fade-in');window.setTimeout(()=>main.classList.remove('pastel-fade-in'),600);}
-function movePillTo(btn:HTMLElement){lastPillPress=performance.now();const bar=btn.parentElement as HTMLElement|null;pressedBar=bar;const pill=bar?.querySelector<HTMLElement>(':scope>.pill-slider');if(!bar||!pill)return;const b=bar.getBoundingClientRect(),r=btn.getBoundingClientRect();pill.style.width=r.width+'px';pill.style.transform=`translate(${r.left-b.left+bar.scrollLeft-bar.clientLeft}px,${r.top-b.top-bar.clientTop}px)`;}
+function movePillTo(btn:HTMLElement){lastPillPress=performance.now();const bar=btn.parentElement as HTMLElement|null;pressedBar=bar;const pill=bar?.querySelector<HTMLElement>(':scope>.pill-slider');if(!bar||!pill)return;
+ const b=bar.getBoundingClientRect(),r=btn.getBoundingClientRect(),p=pill.getBoundingClientRect();
+ const to=`translate(${r.left-b.left+bar.scrollLeft-bar.clientLeft}px,${r.top-b.top-bar.clientTop}px)`,from=`translate(${p.left-b.left+bar.scrollLeft-bar.clientLeft}px,${p.top-b.top-bar.clientTop}px)`;
+ // The slide is a Web Animation from where the pill is now: it plays whatever CSS transitions or page updates do meanwhile.
+ pill.getAnimations().forEach(a=>a.cancel());pill.style.transition='none';pill.style.width=r.width+'px';pill.style.transform=to;
+ if(Math.abs(p.left-r.left)<1&&Math.abs(p.width-r.width)<1)return;
+ pill.animate([{transform:from,width:p.width+'px'},{transform:to,width:r.width+'px'}],{duration:PILL_MS,easing:'cubic-bezier(.22,1,.36,1)'});
+}
 export function enableSlidingPills(){
  if(typeof window==='undefined')return;
  // Move the pill the moment a tab is pressed, before the page update (and its transition) runs.
