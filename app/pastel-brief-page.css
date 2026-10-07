@@ -1,5 +1,5 @@
 /* ---------- Pastel full brief page (Figma 04) ---------- */
-.app-shell.figma-design .brief-page-heading{display:flex;align-items:center;gap:14px;min-width:0}
+.app-shell.figma-design .brief-page-heading{display:flex;align-items:center;gap:16px;min-width:0;padding:10px 0 12px}
 .app-shell.figma-design .brief-page-heading .modal-client-logo{width:62px;height:62px;flex:none;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#F5F6F9}
 .app-shell.figma-design .brief-page-heading .modal-client-logo img{width:100%;height:100%;object-fit:cover}
 .app-shell.figma-design .brief-page-heading small{display:block;font-size:14px;line-height:20px;color:#666E82}
@@ -43,6 +43,18 @@
 .app-shell.figma-design .brief-page-team .crew-row{background:#fff!important;border-radius:12px}
 @media(max-width:1100px){.app-shell.figma-design .brief-page-pair,.app-shell.figma-design .brief-page-pair.brief-page-top{grid-template-columns:minmax(0,1fr)}.app-shell.figma-design .brief-page-facts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .app-shell.figma-design .brief-page-heading{flex:1}
-.app-shell.figma-design .brief-heading-actions{margin-inline-start:auto;margin-inline-end:56px;align-self:flex-end}
+.app-shell.figma-design .brief-heading-actions{margin-inline-start:auto;margin-inline-end:12px;align-self:center}
 .app-shell.figma-design .brief-heading-actions .traffic-brief-top{margin:0!important;padding:0!important}
 .app-shell.figma-design .traffic-brief-scroll .brief-page-crew{display:block!important;padding:0!important;background:none!important;border:0!important}
+/* brief and chat side by side at fixed widths (no resizing) */
+.app-shell.figma-design .pane-workspace.pane-fixed{display:grid!important;direction:rtl;gap:24px;min-height:0;height:100%}
+.app-shell.figma-design .pane-workspace.pane-fixed.pane-side{grid-template-columns:minmax(0,1fr) 390px}
+.app-shell.figma-design .pane-workspace.pane-fixed.pane-stack{grid-template-rows:minmax(0,3fr) minmax(0,2fr)}
+.app-shell.figma-design .pane-fixed>.pane-brief,.app-shell.figma-design .pane-fixed>.pane-chat{min-width:0;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.app-shell.figma-design .pane-fixed>div>.main-column,.app-shell.figma-design .pane-fixed>div>.right-rail{flex:1;height:100%;min-height:0}
+.app-shell.figma-design .main-column>.design-page-heading:has(.brief-page-heading){align-items:center!important;padding-top:14px!important;margin-bottom:12px!important;height:auto!important;min-height:0!important}
+.app-shell.figma-design .main-column>.design-page-heading:has(.brief-page-heading)>.traffic-brief-close{align-self:center!important;margin:0!important}
+/* the brief page close button is the same X as in every window */
+.app-shell.figma-design .traffic-brief-close{flex:0 0 28px!important;width:28px!important;height:28px!important;border:0!important;border-radius:14px!important;background:transparent!important;color:var(--p-icon-2)!important}
+.app-shell.figma-design .traffic-brief-close:hover{background:var(--p-st-waiting)!important}
+.app-shell.figma-design .traffic-brief-close svg{width:20px;height:20px;stroke-width:2}
