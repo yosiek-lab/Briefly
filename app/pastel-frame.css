@@ -739,9 +739,10 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .app-shell.figma-design .done-row-actions .btn.dark{border-color:#8B7CF6!important;background:#8B7CF6!important;color:#fff!important}
 
 /* A finished member's bar is one full segment: assignment on its right edge, start in its middle, finish on its left edge. */
-.app-shell.figma-design .crew-row[data-status=done] .crew-work-times .is-assigned{left:auto!important;right:0;transform:none!important}
-.app-shell.figma-design .crew-row[data-status=done] .crew-work-times .is-start{left:50%!important;transform:translateX(-50%)!important}
-.app-shell.figma-design .crew-row[data-status=done] .crew-work-times .is-finish{left:0!important;transform:none!important}
+/* Times on the bar for every status: assigned at the right edge, start centred, finish at the left edge */
+.app-shell.figma-design .crew-row .crew-work-times .is-assigned{left:auto!important;right:0;transform:none!important}
+.app-shell.figma-design .crew-row .crew-work-times .is-start{left:50%!important;transform:translateX(-50%)!important}
+.app-shell.figma-design .crew-row .crew-work-times .is-finish{left:0!important;transform:none!important}
 
 /* ---------- reply thread in messages for attention: the original message, a divider, then the reply ---------- */
 .app-shell.figma-design .attention-card.has-thread>.message-meta{display:none!important}

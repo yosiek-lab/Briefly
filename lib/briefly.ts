@@ -1789,6 +1789,8 @@ function spreadSeedTimes(s:DemoState,now=Date.now()):DemoState{
   const times:number[]=[];times[items.length-1]=t;
   for(let i=items.length-1;i>0;i--){t=officeBack(t,gap(items[i-1],items[i],i));times[i-1]=t;}
   items.forEach((it,i)=>it.set(new Date(times[i]).toISOString()));
+  // Every brief records when the account sent it, shortly before the traffic approved it.
+  {const first=x.roundApprovals?.find(r=>r.round===1)||x.roundApprovals?.[0];if(first&&!x.history.some(h=>/פתחה את הבריף|פתח את הבריף|שלחה את|נשלח לאישור/.test(h.text)))x.history=[{time:new Date(officeBack(Date.parse(first.approvedAt),12+(b.id*7)%33)).toISOString(),text:USERS[briefAccount(x)].full+' שלחה את הבריף לאישור הטראפיק'},...x.history];}
   // A follow-up round is approved only after the previous round ended and the new round was sent.
   for(const r of x.roundApprovals||[]){if(r.round<2)continue;const ap=Date.parse(r.approvedAt);
    const fix=(time:string,before:number)=>Date.parse(time)>ap-before*minute?new Date(officeBack(ap,before)).toISOString():time;
