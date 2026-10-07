@@ -58,3 +58,33 @@
 .app-shell.figma-design .traffic-brief-close{flex:0 0 28px!important;width:28px!important;height:28px!important;border:0!important;border-radius:14px!important;background:transparent!important;color:var(--p-icon-2)!important}
 .app-shell.figma-design .traffic-brief-close:hover{background:var(--p-st-waiting)!important}
 .app-shell.figma-design .traffic-brief-close svg{width:20px;height:20px;stroke-width:2}
+
+/* ---------- brief chat in the Pastel language (Figma 04) ---------- */
+.app-shell.figma-design .chat-header h2{font-size:18px!important;font-weight:400!important;line-height:28px!important;color:var(--p-ink)!important}
+.app-shell.figma-design .chat-header small{font-size:12px!important;line-height:18px;color:var(--p-text-2)!important}
+.app-shell.figma-design .chat-round-heading strong{font-size:13px!important;font-weight:500!important;color:var(--p-ink)!important}
+.app-shell.figma-design .chat-round-heading small{font-size:12px!important;color:var(--p-text-2)!important}
+.app-shell.figma-design .chat-round{display:flex;flex-direction:column;gap:12px}
+.app-shell.figma-design .chat-message{margin:0!important;padding:12px!important;border:1px solid #fff!important;border-radius:13px!important;background:rgba(245,246,249,.9)!important;box-shadow:0 2px 8px rgba(41,51,69,.04)!important;color:var(--p-ink)!important}
+.app-shell.figma-design .chat-message.system-message{background:rgba(237,242,255,.9)!important}
+.app-shell.figma-design .chat-message .message-meta{font-size:11.5px!important;line-height:18px!important;color:var(--p-text-2)!important}
+.app-shell.figma-design .chat-message .message-meta strong{font-weight:500!important;color:var(--p-ink)!important}
+.app-shell.figma-design .chat-message>p{margin:2px 0 0!important;font-size:14px!important;line-height:22px!important;color:var(--p-ink)!important}
+.app-shell.figma-design .chat-message .recipient-label{display:inline-block;margin-top:6px;padding:0 10px;border-radius:999px;background:#fff;font-size:11px;line-height:20px;color:var(--p-text-2)}
+.app-shell.figma-design .chat-composer{padding:7px!important;border:1px solid #CFDFFD!important;border-radius:13px!important;background:#fff!important;box-shadow:none!important}
+.app-shell.figma-design .chat-composer .recipient-select{font-size:11px!important;color:var(--p-text-2)!important}
+.app-shell.figma-design .chat-composer .recipient-select select{height:25px!important;padding:0 8px!important;border:1px solid #8BB1F3!important;border-radius:6px!important;background-color:#fff!important;font-size:12px!important;color:var(--p-text-2)!important}
+.app-shell.figma-design .chat-composer textarea{border:0!important;border-radius:9px!important;background:var(--p-box)!important;font-size:13px!important;color:var(--p-ink)!important}
+.app-shell.figma-design .chat-composer .send-button{width:40px!important;height:40px!important;border:0!important;border-radius:9px!important;background:var(--p-primary)!important;color:#fff!important}
+.app-shell.figma-design .chat-composer .send-button:disabled{opacity:.45}
+.app-shell.figma-design .chat-header h2{display:flex!important;align-items:center;gap:10px}
+.app-shell.figma-design .chat-header h2>svg{display:none!important}
+.app-shell.figma-design .chat-header h2::before{content:'';width:32px;height:32px;flex:none;background:var(--p-ink);-webkit-mask:url('/pastel-icons/chat.svg') center/contain no-repeat;mask:url('/pastel-icons/chat.svg') center/contain no-repeat}
+.app-shell.figma-design .chat-composer .composer-row>button:not(.send-button),.app-shell.figma-design .chat-composer .composer-row>label:has(input[type=file]){width:40px!important;height:40px!important;flex:none;display:grid!important;place-items:center;border:0!important;border-radius:9px!important;background:rgba(139,124,246,.45)!important;color:#fff!important;cursor:pointer}
+/* X in the panel's top-left corner; the actions keep their place */
+.app-shell.figma-design .main-column:has(.brief-page-heading){position:relative}
+.app-shell.figma-design .main-column>.design-page-heading:has(.brief-page-heading)>.traffic-brief-close{position:absolute!important;top:16px;left:16px;margin:0!important}
+.app-shell.figma-design .main-column>.design-page-heading:has(.brief-page-heading) .brief-heading-actions{margin-inline-end:56px}
+.app-shell.figma-design .chat-header h2>img{display:none!important}
+.app-shell.figma-design .chat-composer .chat-attachment-icon{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:9px;background:rgba(139,124,246,.45)}
+.app-shell.figma-design .chat-composer .chat-attachment-icon img,.app-shell.figma-design .chat-composer .send-button img{width:20px;height:20px;filter:brightness(0) invert(1)}
