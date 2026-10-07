@@ -760,3 +760,11 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .app-shell.figma-design .team-member-card.selected:has(.team-state.vacation),.app-shell.figma-design .team-member-card.selected:has(.team-state.away){background:#E3EAFE}
 .app-shell.figma-design .team-member-card.selected:has(.team-state.sick){background:#FBE4E7}
 .app-shell.figma-design .team-member-card.selected:has(.team-state.shoot){background:#FFF3C9}
+/* Crew bar matches the times under it: waiting at the right edge, in work at the centre, finished at the left edge.
+   The fill reaches just past its label. */
+.app-shell.figma-design .crew-row[data-status] .crew-bar-label{left:auto!important;right:18px;transform:translateY(-50%)!important}
+.app-shell.figma-design .crew-row[data-status=waiting] .crew-bar-fill{width:116px}
+.app-shell.figma-design .crew-row[data-status=working] .crew-bar-label{right:auto;left:50%!important;transform:translate(-50%,-50%)!important}
+.app-shell.figma-design .crew-row[data-status=working] .crew-bar-fill{width:calc(50% + 58px)}
+.app-shell.figma-design .crew-row:is([data-status=done],[data-status=frozen],[data-status=empty]) .crew-bar-label{right:auto;left:18px!important}
+.app-shell.figma-design .crew-row:is([data-status=frozen],[data-status=empty]) .crew-bar-label{left:50%!important;transform:translate(-50%,-50%)!important}
