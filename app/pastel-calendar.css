@@ -99,7 +99,7 @@
 
 /* planning rail */
 .app-shell.figma-design .planning-rail-slot{display:flex;flex-direction:column;height:100%;min-height:0}
-.app-shell.figma-design section.planning-rail{display:flex;flex-direction:column;flex:1;min-height:0;padding:24px 20px 20px 18px;background:rgba(255,255,255,.9)!important;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.7)!important;border-radius:16px!important;box-shadow:0 4px 16px rgba(41,51,69,.06)!important;box-sizing:border-box}
+.app-shell.figma-design section.planning-rail{display:flex;flex-direction:column;flex:1;min-height:0;padding:24px 20px 20px 18px;background:var(--p-panel)!important;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.7)!important;border-radius:16px!important;box-shadow:0 4px 16px rgba(41,51,69,.06)!important;box-sizing:border-box}
 .app-shell.figma-design .planning-rail .v2-rail-heading{display:flex;align-items:center;gap:12px;margin-bottom:20px}
 .app-shell.figma-design .planning-rail .pastel-icon-planning{width:41px;height:44px;flex:none;background:#2A2F3D;-webkit-mask:var(--pastel-icon) center/contain no-repeat;mask:var(--pastel-icon) center/contain no-repeat}
 .app-shell.figma-design .planning-rail-scroll{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding-inline-end:4px}

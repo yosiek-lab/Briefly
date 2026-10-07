@@ -54,7 +54,7 @@
 .app-shell.figma-design main.main-column,
 .app-shell.figma-design section.inbox,
 .app-shell.figma-design section.assistant{
-  background:rgba(255,255,255,.9)!important;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
+  background:var(--p-panel)!important;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
   border:1px solid rgba(255,255,255,.7)!important;border-radius:16px!important;box-shadow:0 4px 16px rgba(41,51,69,.06)!important}
 
 /* panel headings */
@@ -842,3 +842,6 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .app-shell.figma-design.dashboard-white-controls .statistics-export button{background:#fff!important}
 .app-shell.figma-design.dashboard-white-controls .calendar-toolbar{border-color:rgba(255,255,255,.18)!important}
 .app-shell.figma-design.dashboard-white-controls .statistics-data :is(.metric-panel,.metric-panel *,article,article *):not(svg *){color:#2A2F3D}.app-shell.figma-design.dashboard-white-controls .statistics-data .metric-panel :is(header p,small,.stats-note){color:#666E82!important}.app-shell.figma-design.dashboard-white-controls .statistics-data .metric-panel h3{color:#2A2F3D!important}
+/* Light look: every big panel shares the same translucent white (--p-panel) */
+.app-shell.figma-design:not(.dashboard-white-controls) :is(.dashboard-rail-tabbed,.dashboard-rail-tabbar,section.chat,.statistics-data,.statistics-insight-rail){background:var(--p-panel)!important;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+.app-shell.figma-design:not(.dashboard-white-controls) .dashboard-rail-tabbar{background:transparent!important;backdrop-filter:none}

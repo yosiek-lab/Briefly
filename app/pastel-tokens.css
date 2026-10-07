@@ -49,7 +49,7 @@
   /* background */
   --p-bg:#EEF0F8;
   /* panels */
-  --p-panel:rgba(255,255,255,.9);
+  --p-panel:rgba(255,255,255,.75);
   --p-panel-blur:24px;
   /* spacing */
   --p-gap:12px;
