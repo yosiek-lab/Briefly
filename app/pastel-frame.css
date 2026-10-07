@@ -729,8 +729,9 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 
 /* ---------- account · executed briefs (Figma 12b to 12d) ---------- */
 /* Briefs that arrived since the last visit are lilac on the first entry; seen ones are green like finished work. */
-.app-shell.figma-design .brief-card.new-completed{--brief-surface:#EEEBFD!important}
-.app-shell.figma-design .brief-card.new-completed>.brief-banner{background:#EEEBFD!important}
+/* New briefs since the last visit share one colour: pending and executed lists alike */
+.app-shell.figma-design .brief-card:is(.new-completed,.new-pending:not(.placement-pending)){--brief-surface:#EEEBFD!important}
+.app-shell.figma-design .brief-card:is(.new-completed,.new-pending:not(.placement-pending))>.brief-banner{background:#EEEBFD!important}
 .app-shell.figma-design .brief-details>.done-row-foot{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .app-shell.figma-design .done-row-foot .closed-by{font-size:12px;line-height:17px;color:#666E82}
 .app-shell.figma-design .done-row-foot>.done-row-actions{display:flex;gap:8px;margin:0}
