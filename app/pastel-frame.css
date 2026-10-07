@@ -1154,3 +1154,25 @@ html body .statistics-workspace .stats-brief-bars .stats-bar-label>:is(span,smal
 /* Statistics filter row: every control at the height of the client menu */
 html body .statistics-workspace .stats-profile-filter-row :is(input,.stats-more){height:30px!important;min-height:30px!important;padding-block:0!important}
 html body .statistics-workspace .stats-profile-filter-row{align-items:end!important}
+/* Round history: one tab per round (line tabs), the folder of the round's materials at the far side */
+.pastel-icon-folder{--pastel-icon:url('/pastel-icons/folder.svg')}
+.round-history{display:flex;flex-direction:column;gap:14px}
+.round-history-top{display:flex;align-items:flex-end;gap:16px;border-bottom:1px solid #C9CDD6}
+.round-history-tabs{display:flex;gap:4px;flex:1;min-width:0;overflow-x:auto}
+.round-history-tabs>button{position:relative;padding:6px 12px 9px;border:0;background:none;font:inherit;font-size:13px;color:#8A90A0;cursor:pointer;white-space:nowrap}
+.round-history-tabs>button[aria-selected=true]{color:var(--p-ink,#2A2F3D)}
+.round-history-tabs>button[aria-selected=true]::after{content:'';position:absolute;inset-inline:0;bottom:-1px;height:4px;border-radius:2px 2px 0 0;background:#8EA5F3}
+.round-history-folder{flex:none;width:32px;height:32px;margin-bottom:4px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:var(--p-ink,#2A2F3D)}
+.round-history-folder .pastel-icon{width:22px;height:22px}
+.round-history-folder:disabled{opacity:.45;cursor:default}
+.round-history-body{display:flex;flex-direction:column;gap:12px}
+.round-history-body section{display:flex;flex-direction:column;gap:3px}
+.round-history-body h4{margin:0;font-size:12px;line-height:18px;font-weight:600}
+.round-history-body p{margin:0;font-size:12px;line-height:18px}
+.round-history-dates{display:flex;flex-wrap:wrap;gap:4px 18px;color:#6B7280}
+.round-history-label{font-weight:600}
+.round-history-handover{color:#4C4C4C}
+.round-history .summary-links{font-size:12px;line-height:18px}
+html body .round-history{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
+html body .round-history-body h4,html body .round-history-label{font-weight:600!important;color:var(--p-ink,#2A2F3D)}
+html body .round-history-body section{background:none!important;border:0!important;padding:0!important;box-shadow:none!important}

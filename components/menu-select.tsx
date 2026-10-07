@@ -29,7 +29,7 @@ export default function MenuSelect(props:SelectHTMLAttributes<HTMLSelectElement>
  const place=()=>{const sel=ref.current;if(!sel)return;const container=(sel.closest('[data-slot=dialog-content],[role=dialog]') as HTMLElement|null)||document.body;setHost(container);
   const r=sel.getBoundingClientRect(),c=container===document.body?{top:0,left:0}:container.getBoundingClientRect(),fixed=container===document.body;
   const below=window.innerHeight-r.bottom,up=below<220&&r.top>below,max=Math.max(160,Math.min(320,(up?r.top:below)-16));
-  setPos({position:fixed?'fixed':'absolute',top:up?undefined:r.bottom-c.top+6+(fixed?0:container.scrollTop),bottom:up?(fixed?window.innerHeight-r.top+6:c.top+container.clientHeight-r.top+6):undefined,left:r.left-c.left+(fixed?0:container.scrollLeft),minWidth:r.width,maxHeight:max});};
+  setPos({position:fixed?'fixed':'absolute',right:'auto',top:up?'auto':r.bottom-c.top+6+(fixed?0:container.scrollTop),bottom:up?(fixed?window.innerHeight-r.top+6:c.top+container.clientHeight-r.top+6):undefined,left:r.left-c.left+(fixed?0:container.scrollLeft),minWidth:r.width,maxHeight:max});};
  useLayoutEffect(()=>{if(open)place();},[open]);
  useEffect(()=>{if(!open)return;
   const down=(e:MouseEvent)=>{const t=e.target as Node;if(!menuRef.current?.contains(t)&&!ref.current?.contains(t))setOpen(false);};
