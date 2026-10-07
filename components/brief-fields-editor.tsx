@@ -1,5 +1,6 @@
 'use client';
 import {useState,type FormEvent} from 'react';
+import MenuSelect from '@/components/menu-select';
 import {ChevronDown,Pencil,Plus,Trash2} from 'lucide-react';
 import {Input} from '@/components/ui/input';
 import {Textarea} from '@/components/ui/textarea';
@@ -34,7 +35,7 @@ export default function BriefFieldsEditor({data,onChange,formId='brief',title='�
    <h4>{editingId?'עריכת שדה':'שדה '+(fields.length+1)}</h4>
    <label>כותרת השדה<Input autoComplete="off" value={draft.label} onChange={e=>update({label:e.target.value})} placeholder="למשל: בקשות מיוחדות מהלקוח"/></label>
    <label>טקסט הסבר קצר<Textarea rows={2} value={draft.help||''} onChange={e=>update({help:e.target.value})} placeholder="הסבר קצר למילוי השדה"/></label>
-   <label>סוג השדה<select value={draft.type} onChange={e=>update({type:e.target.value as BriefField['type']})}>{Object.entries(types).map(([key,label])=><option value={key} key={key}>{label}</option>)}</select></label>
+   <label>סוג השדה<MenuSelect value={draft.type} onChange={e=>update({type:e.target.value as BriefField['type']})}>{Object.entries(types).map(([key,label])=><option value={key} key={key}>{label}</option>)}</MenuSelect></label>
    {draft.type==='select'&&<label>אפשרויות לבחירה - כל אפשרות בשורה<Textarea rows={3} value={draft.options.join('\n')} onChange={e=>update({options:e.target.value.split('\n')})}/></label>}
    <div className="workflow-field-row"><span>חובת מילוי</span><label className="workflow-required-check"><Checkbox checked={draft.required} onCheckedChange={v=>update({required:v===true})}/>שדה חובה</label></div>
    <div className="workflow-field-row"><span>רלוונטיות</span><Popover><PopoverTrigger asChild><button type="button" className="workflow-picker-button" aria-label="בחירת סוגי הבריפים הרלוונטיים">{!draft.departments.length?'כל הבריפים':draft.departments.map(d=>DEPTS[d]||d).join(' · ')}<ChevronDown size={16}/></button></PopoverTrigger><PopoverContent dir="rtl" align="start" className="workflow-options-popover"><strong>רלוונטיות השדה</strong><label><Checkbox checked={!draft.departments.length} onCheckedChange={v=>{if(v===true)update({departments:[]});}}/>כל הבריפים</label>{Object.entries(DEPTS).map(([key,label])=><label key={key}><Checkbox checked={draft.departments.includes(key)} onCheckedChange={v=>toggleDepartment(key,v===true)}/>{label}</label>)}</PopoverContent></Popover></div>
