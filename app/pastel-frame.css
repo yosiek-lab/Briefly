@@ -983,3 +983,15 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 /* Work plan: rows of another Traffic keep their full outline (not cut at the edge) */
 .placement-dialog .placement-day-rows{padding-inline:1px}
 .placement-dialog .placement-day{margin:12px 0 14px}
+/* ---------- Top bar and search field: the same fill as the dashboard box and the message boxes (light and dark) ---------- */
+:is(.app-shell.figma-design,.admin-app) :is(.design-top-tabs:not(:has(#personal-stats-topnav)):not(:has(.admin-stats-top-tabs)),.calendar-top-tabs,.statistics-header-nav .personal-view-tabs,.admin-stats-top-tabs){background:var(--p-panel)!important;-webkit-backdrop-filter:blur(var(--p-panel-blur));backdrop-filter:blur(var(--p-panel-blur))}
+:is(.app-shell.figma-design,.admin-app) .header-search{background:transparent!important}
+:is(.app-shell.figma-design,.admin-app) .header-search label{background:var(--p-panel)!important;-webkit-backdrop-filter:blur(var(--p-panel-blur));backdrop-filter:blur(var(--p-panel-blur))}
+:is(.app-shell.figma-design,.admin-app) .header-search input{background:transparent!important}
+.app-shell.figma-design.dashboard-white-controls :is(.design-top-tabs:not(:has(#personal-stats-topnav)):not(:has(.admin-stats-top-tabs)),.calendar-top-tabs,.statistics-header-nav .personal-view-tabs,.admin-stats-top-tabs,.header-search label){background:var(--p-dark-panel)!important}
+.app-shell.figma-design.dashboard-white-controls .header-search{background:transparent!important}
+/* Work plan window: the heading picture and title at the size of the other windows' headings (the window itself unchanged) */
+.placement-dialog .placement-person .user-avatar{width:56px!important;height:56px!important;flex:0 0 56px!important;border:1px solid #fff!important}
+.placement-dialog .placement-person [data-slot=dialog-title]{font-size:var(--p-fs-window,22px)!important;margin:0 0 2px!important}
+.placement-dialog .placement-person p{font-size:14px!important;color:var(--p-text-2,#666E82)}
+.app-shell.figma-design.dashboard-white-controls .statistics-header-nav{background:transparent!important;box-shadow:none!important}
