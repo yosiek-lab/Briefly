@@ -754,3 +754,7 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .app-shell.figma-design .attention-card>.attention-dismiss{inset:8px auto auto 31px!important}
 .app-shell.figma-design .assistant-scroll>div:is(.notice-stack-card,.notice-stack-first)>.assistant-dismiss{inset:8px auto auto 31px!important}
 .app-shell.figma-design .assistant-scroll>div:is(.notice-stack-card,.notice-stack-first)>.notice-stack-close{top:8px!important;left:8px!important;transform:none!important}
+/* Team status: the selected member takes the colour of their status */
+.app-shell.figma-design .team-member-card.selected:has(.team-state.vacation),.app-shell.figma-design .team-member-card.selected:has(.team-state.away){background:#E3EAFE}
+.app-shell.figma-design .team-member-card.selected:has(.team-state.sick){background:#FBE4E7}
+.app-shell.figma-design .team-member-card.selected:has(.team-state.shoot){background:#FFF3C9}
