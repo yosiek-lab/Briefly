@@ -104,8 +104,8 @@
 .app-shell.figma-design .inbox-scroll,.app-shell.figma-design .assistant-scroll{scrollbar-color:#aeaeb2 rgba(222,222,222,.4)}
 
 /* reply actions (Figma: send = soft lilac, resolved = white, view = ink link) */
-.app-shell.figma-design .attention-card .inbox-message-actions .message-send{background:var(--p-select-soft)!important;color:var(--p-select-text)!important}
-.app-shell.figma-design .attention-card .inbox-message-actions .message-resolved{background:#fff!important;color:var(--p-ink)!important}
+.app-shell.figma-design .attention-card .inbox-message-actions .message-send{background:#fff!important;color:#2A2F3D!important}
+.app-shell.figma-design .attention-card .inbox-message-actions .message-resolved{background:#8B7CF6!important;color:#fff!important}
 .app-shell.figma-design .attention-card .inbox-message-actions .message-view-brief{color:var(--p-ink)!important}
 
 /* ======================================================================
@@ -1095,3 +1095,9 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 /* Icon-only stage actions on brief bars: no pill outline, like the other row icons */
 .app-shell.figma-design .brief-banner .pill.row-icon:is(.brief-stage-action,.row-needs-completion){border:0!important;background:transparent!important;box-shadow:none!important;min-width:0!important;width:auto!important;padding:0!important}
 .app-shell.figma-design.traffic-v2 .brief-card .brief-banner .brief-badges>.pill.row-icon:is(.brief-stage-action,.row-needs-completion),.app-shell.figma-design .brief-card .brief-banner .brief-badges>.pill.row-icon:is(.brief-stage-action,.row-needs-completion){border:0!important;border-color:transparent!important;outline:0!important;width:32px!important;min-width:32px!important;max-width:32px!important;flex:0 0 32px!important;padding:0!important;background:transparent!important;justify-content:center!important}
+/* Message reply actions: regular weight; "send" dark on white, "handled" white on our dark lilac */
+.app-shell.figma-design .inbox-message-actions :is(.message-view-brief,.message-resolved,.message-send){font-weight:400!important}
+.app-shell.figma-design .inbox-message-actions .message-send{background:#fff!important;color:#2A2F3D!important;border:0!important}
+.app-shell.figma-design .inbox-message-actions .message-send:disabled{opacity:.5}
+.app-shell.figma-design .inbox-message-actions .message-resolved{background:#8B7CF6!important;color:#fff!important;border:0!important}
+.app-shell.figma-design .inbox-message-actions .message-resolved:hover{background:#7A6AEB!important}
