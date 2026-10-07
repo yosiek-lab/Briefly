@@ -10,6 +10,6 @@ export function processEventMetrics(rows:EventRow[]){
   const affected=new Set(rows.filter(row=>row[key]>0).map(row=>row.id)).size;
   const percentage=total?100*affected/total:null;
   const share=percentage===null?'—':percentage.toLocaleString('he-IL',{maximumFractionDigits:1})+'%';
-  return {label,value:percentage,eventCount:count,percentage,affected,total,valueLabel:affected.toLocaleString('he-IL')+' בריפים',valueDetail:total?share+' מ-'+total.toLocaleString('he-IL')+' בריפים':'אין בריפים בסינון'};
+  return {label,value:percentage,eventCount:count,percentage,affected,total,valueLabel:affected.toLocaleString('he-IL')+' בריפים'+(total?' · '+share:'')};
  });
 }

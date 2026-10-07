@@ -1108,3 +1108,14 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 :is(.statistics-workspace,.admin-app .statistics-workspace) :is(h1,h2,h3,h4,strong,b,th,dt,small,span,p,button,label,.stats-bar-label,.metric-horizontal-row *){font-weight:400!important}
 .statistics-workspace .stats-bar-label{text-align:right!important;justify-self:stretch!important;display:flex!important;flex-direction:column;align-items:flex-start}
 .statistics-workspace .stats-bar-label>small{display:block!important;text-align:right!important;margin:2px 0 0!important;padding:0!important;align-self:flex-start}
+/* Process events: label · bar · "N briefs · %" on one line, the base count under the title */
+.statistics-workspace .workflow-chart .workflow-chart-sub{margin:-6px 0 14px;font-size:12px;color:var(--p-text-2,#666E82)}
+.statistics-workspace .workflow-events .stats-bars,.statistics-workspace .workflow-chart .stats-bars{grid-template-columns:fit-content(150px) minmax(0,1fr) max-content!important;column-gap:20px!important;row-gap:16px!important}
+.statistics-workspace .workflow-events .review-stat-bar{grid-template-columns:subgrid!important;align-items:center}
+.statistics-workspace .workflow-events .review-stat-bar>b{text-align:left;white-space:nowrap}
+.statistics-workspace .workflow-chart .stats-bars>.review-stat-bar{grid-column:1/-1!important;display:grid!important;grid-template-columns:subgrid!important;margin:0!important}
+/* Statistics boxes: subtitle close under the title, everywhere */
+:is(.statistics-workspace,.admin-app) .metric-panel>header h3,:is(.statistics-workspace,.admin-app) :is(.workflow-chart,.workflow-timings,.workflow-clients)>h3,.statistics-workspace .workflow-process>header h2{margin:0!important;line-height:1.3!important}
+:is(.statistics-workspace,.admin-app) .metric-panel>header p,.statistics-workspace .workflow-chart .workflow-chart-sub,.statistics-workspace .workflow-process>header p{margin:2px 0 0!important;line-height:1.5!important}
+.statistics-workspace .workflow-chart .workflow-chart-sub{margin-bottom:14px!important}
+.statistics-workspace :is(.workflow-timings,.workflow-clients)>h3{margin-bottom:14px!important}
