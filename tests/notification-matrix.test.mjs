@@ -13,11 +13,11 @@ const get=(state,id)=>state.briefs.find(brief=>brief.id===id);
 const personal=(state,viewer,id)=>personalAttention(state.briefs,viewer).filter(row=>row.brief.id===id);
 const info=(state,id,viewer)=>get(state,id).messages.filter(message=>relevantAssistantNotice(get(state,id),message,viewer,new Date(Date.parse(message.time)+1000)));
 
-test('demo traffic inbox starts concise while live messages remain actionable',()=>{
+test('demo traffic inbox holds a handful of open messages for the demo',()=>{
  const state=seed();
- // The one-time demo balance resolves one kept fixture per Traffic owner.
- assert.equal(personalAttention(state.briefs,'traffic').length,2);
- assert.equal(personalAttention(state.briefs,'traffic2').length,1);
+ // The demo balance keeps one fixture per Traffic owner, then adds a few open messages to handle (approved by Yosi).
+ assert.equal(personalAttention(state.briefs,'traffic').length,6);
+ assert.equal(personalAttention(state.briefs,'traffic2').length,5);
 });
 
 test('new brief: account → own traffic → placement → worker → receipt → summary → account → closure',()=>{
