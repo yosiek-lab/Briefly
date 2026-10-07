@@ -17,6 +17,7 @@ import './app/pastel-motion.css';
 import './app/pastel-admin.css';
 import './app/pastel-calendar.css';
 import './app/pastel-brief-form.css';
+import './app/pastel-brief-page.css';
 import {enableMotionAfterLoad} from './lib/motion';
 const Screen=location.pathname.replace(/\/$/,'')==='/admin'?Admin:Home;
 enableMotionAfterLoad();
