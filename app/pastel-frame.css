@@ -1006,3 +1006,4 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .brief-modal.fit-modal .modal-scroll{flex:0 1 auto!important;min-height:0;overflow-y:auto}
 /* Work plan: day headings at the size of the other window labels */
 .placement-dialog .placement-day h3{font-size:15px!important;line-height:20px!important;margin:0 0 8px!important}
+.placement-dialog .placement-queue-scroll{padding-inline-start:2px}
