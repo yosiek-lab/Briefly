@@ -1151,3 +1151,6 @@ html body .statistics-workspace .metric-horizontal.stats-brief-bars .metric-hori
 html body .statistics-workspace .stats-bars.stats-brief-bars{align-content:start;grid-template-columns:minmax(0,max-content) minmax(60px,1fr) max-content!important}
 html body .statistics-workspace .stats-brief-bars .stats-bar-label{display:block!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html body .statistics-workspace .stats-brief-bars .stats-bar-label>:is(span,small){display:inline!important}
+/* Statistics filter row: every control at the height of the client menu */
+html body .statistics-workspace .stats-profile-filter-row :is(input,.stats-more){height:30px!important;min-height:30px!important;padding-block:0!important}
+html body .statistics-workspace .stats-profile-filter-row{align-items:end!important}
