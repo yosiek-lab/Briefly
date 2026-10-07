@@ -42,3 +42,26 @@ export function enableMotionAfterLoad(){
   target.style.setProperty('--fill-y',(event.clientY-r.top)+'px');
  },{passive:true});
 }
+
+// Pill bars: the white "selected" pill slides between tabs instead of jumping.
+const PILL_BARS='.design-top-tabs, :is(#admin-statistics-topnav,#personal-stats-topnav) .admin-stats-top-tabs, .personal-view-tabs, .calendar-top-tabs';
+const PILL_SELECTED=':scope>:is(button,[data-slot=tabs-trigger]):is(.selected,[aria-pressed=true],[data-state=active],[aria-selected=true])';
+function placePills(){
+ document.querySelectorAll<HTMLElement>('.pill-slider').forEach(el=>{const bar=el.parentElement;if(!bar||!bar.matches(PILL_BARS)){bar?.classList.remove('has-pill-slider');el.remove();}});
+ document.querySelectorAll<HTMLElement>(PILL_BARS).forEach(bar=>{
+  if(bar.querySelector(':scope .admin-stats-top-tabs, :scope>.design-top-tabs')){bar.querySelector(':scope>.pill-slider')?.remove();bar.classList.remove('has-pill-slider');return;} // outer wrapper of a nested bar
+  let pill=bar.querySelector<HTMLElement>(':scope>.pill-slider');
+  const sel=bar.querySelector<HTMLElement>(PILL_SELECTED);
+  if(!sel){if(pill)pill.style.opacity='0';return;}
+  if(!pill){pill=document.createElement('span');pill.className='pill-slider';pill.setAttribute('aria-hidden','true');bar.insertBefore(pill,bar.firstChild);bar.classList.add('has-pill-slider');pill.style.transition='none';}
+  const b=bar.getBoundingClientRect(),r=sel.getBoundingClientRect();
+  pill.style.opacity='1';pill.style.width=r.width+'px';pill.style.height=r.height+'px';pill.style.transform=`translate(${r.left-b.left+bar.scrollLeft-bar.clientLeft}px,${r.top-b.top-bar.clientTop}px)`;
+  if(pill.style.transition==='none')requestAnimationFrame(()=>{pill!.style.transition='';});
+ });
+}
+export function enableSlidingPills(){
+ if(typeof window==='undefined')return;
+ let queued=false;const schedule=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;placePills();});};
+ new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','aria-pressed','data-state','aria-selected']});
+ window.addEventListener('resize',schedule);schedule();
+}

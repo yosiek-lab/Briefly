@@ -845,3 +845,7 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 /* Light look: every big panel shares the same translucent white (--p-panel) */
 .app-shell.figma-design:not(.dashboard-white-controls) :is(.dashboard-rail-tabbed,.dashboard-rail-tabbar,section.chat,.statistics-data,.statistics-insight-rail){background:var(--p-panel)!important;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
 .app-shell.figma-design:not(.dashboard-white-controls) .dashboard-rail-tabbar{background:transparent!important;backdrop-filter:none}
+/* Logo: 58px, centred on the nav buttons (a touch right for the arrow), bottom close to the panels' bottom edge */
+.app-shell.figma-design .traffic-sidebar .v2-brand-reset{position:absolute!important;left:50%!important;bottom:59px!important;width:58px!important;height:58px!important;transform:translateX(calc(-50% + 6px))!important;margin:0!important}
+.admin-sidebar .admin-brand-mark,.admin-sidebar .admin-brand-mark img{width:58px!important;height:58px!important;object-fit:contain}
+.admin-sidebar .admin-brand-mark{transform:translate(6px,17px)!important}
