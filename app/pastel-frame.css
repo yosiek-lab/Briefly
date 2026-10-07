@@ -880,3 +880,9 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .app-shell.figma-design .notice-stack-foot>.notice-stack-open{display:inline-flex;align-items:center;gap:4px;padding:0;border:0;background:none;font:inherit;font-size:11px;line-height:16px;color:#666E82;cursor:pointer}
 .app-shell.figma-design .notice-stack-foot>.notice-stack-open:hover{color:#2A2F3D}
 .app-shell.figma-design .notice-stack-foot>.notice-stack-open svg{flex:none}
+/* Stack foot: count on the right, the opening arrow in the middle of the row, delete on the left */
+.app-shell.figma-design .notice-stack-foot{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center}
+.app-shell.figma-design .notice-stack-foot>span{justify-self:start}
+.app-shell.figma-design .notice-stack-foot>.notice-stack-open{justify-self:center;width:22px;height:22px;justify-content:center;border-radius:50%}
+.app-shell.figma-design .notice-stack-foot>.notice-stack-open:hover{background:rgba(42,47,61,.06)}
+.app-shell.figma-design .notice-stack-foot>.notice-stack-clear{justify-self:end}
