@@ -216,7 +216,7 @@ export function priorityBucket(b:Brief):PriorityBucket{const group=dayGroup(b.pr
 export function rollOverWorkPlan(s:DemoState,today=dateAt().slice(0,10)):DemoState{
  const carried=new Set(s.briefs.filter(b=>b.stage==='active'&&!b.splitIds?.length&&!!b.priorityDate&&b.priorityDate.slice(0,10)<today).map(b=>b.id));
  const overdue=(b:Brief,id:string)=>(b.memberPlanDates?.[id]||b.priorityDate||today).slice(0,10)<today;
- const planned=s.briefs.some(b=>b.stage==='active'&&[...Object.values(b.assignees),...Object.values(b.approverAssignments||{})].some(id=>overdue(b,id)));
+ const planned=s.briefs.some(b=>b.stage==='active'&&!b.splitIds?.length&&[...Object.values(b.assignees),...Object.values(b.approverAssignments||{})].some(id=>overdue(b,id)));
  if(!carried.size&&!planned)return s;
  const memberOrders={...s.memberOrders};
  for(const member of s.members){
