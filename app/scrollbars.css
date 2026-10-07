@@ -39,3 +39,13 @@ html body :is(.modal-scroll,.staff-picker-list,.profile-settings-scroll,.admin-m
 html body :is(.modal-scroll,.staff-picker-list,.profile-settings-scroll,.admin-modal-scroll,.placement-queue-scroll){max-width:none!important}
 /* Boxes whose list sits inside a clipping wrapper: the wrapper reaches the bar's place too, so the bar isn't cut off */
 html body .figma-design main.main-column [data-slot=tabs]:has(>.brief-list),html body .figma-design main.main-column .office-calendar:has(.calendar-days-scroll){margin-left:-15px!important;padding-left:15px!important}
+
+/* ---------- Admin: every scrollbar inside its box, 9px from the edge, clear of the rounded corners ---------- */
+html body .admin-app .admin-main:not(.admin-statistics-view)>[data-slot=tabs-content][data-state=active]{border:0!important;border-left:9px solid transparent!important;padding-left:9px!important;scrollbar-gutter:stable!important}
+/* The page bar starts under the page heading line */
+html body .admin-app .admin-main:not(.admin-statistics-view)>[data-slot=tabs-content][data-state=active]::-webkit-scrollbar-track{margin-top:96px!important;margin-bottom:24px!important}
+html body .admin-app :is(.workflow-forms-list,.workflow-catalog-editor){border-left:9px solid transparent!important;padding-left:3px!important;scrollbar-gutter:stable!important;margin-left:0!important}
+html body .admin-app :is(.workflow-forms-list,.workflow-catalog-editor,.workflow-preview-scroll,.profile-settings-scroll,.admin-modal-scroll)::-webkit-scrollbar-track{margin-block:16px!important}
+/* The icon navigation never shows a bar */
+html body .admin-app .admin-sidebar>nav{scrollbar-width:none!important}
+html body .admin-app .admin-sidebar>nav::-webkit-scrollbar{display:none!important;width:0!important}

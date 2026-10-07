@@ -315,3 +315,6 @@
 .admin-app .statistics-insight-rail button{border:0!important;background:#EAF0FE!important;border-radius:12px!important;box-shadow:none!important}
 .admin-app .statistics-data button:not([role=tab]):not(.menu-select-button):has(strong){border:0!important;background:#F5F6F9!important;border-radius:16px!important;box-shadow:none!important}
 .admin-app .admin-nav-icon{width:24px!important;height:24px!important}.app-shell.figma-design .design-archive-icon{width:24px;height:24px}
+/* Team cards: the edit pencil without the white circle behind it */
+html body .admin-app .admin-team-card>header .admin-icon-button,html body .admin-app .admin-icon-button{background:transparent!important;box-shadow:none!important;border-color:transparent!important}
+html body .admin-app .admin-team-card>header .admin-icon-button:hover,html body .admin-app .admin-icon-button:hover{background:rgba(42,47,61,.06)!important}
