@@ -13,8 +13,9 @@ test('work windows stop on freeze, resume and reassignment; snapshots and duplic
  const old=s.analytics;const noChange=collectAnalytics(s,{...s},'2026-09-03T01:00:00Z');assert.deepEqual(noChange.analytics,old);
 });
 test('one person in two roles is timed once, daily splits respect midnight and filter boundaries',()=>{
- const w={memberId:'a',name:'א',roles:['ארט'],round:1,start:'2026-09-02T23:00:00Z',end:'2026-09-03T02:00:00Z'};
- const slices=splitSession(w,1,Date.parse('2026-09-02T23:30:00Z'),Date.parse('2026-09-03T01:30:00Z'));assert.deepEqual(slices.map(s=>s.hours),[.5,1.5]);
+ // Local times (no Z): the daily split follows the office's local midnight in any timezone.
+ const w={memberId:'a',name:'א',roles:['ארט'],round:1,start:'2026-09-02T23:00:00',end:'2026-09-03T02:00:00'};
+ const slices=splitSession(w,1,Date.parse('2026-09-02T23:30:00'),Date.parse('2026-09-03T01:30:00'));assert.deepEqual(slices.map(s=>s.hours),[.5,1.5]);
  let s=setup();s=change(s,{roles:['ארט','קופירייטרים'],assignees:{'ארט':'yaniv','קופירייטרים':'yaniv'},roleWork:{'ארט':'working','קופירייטרים':'working'}},'2026-09-02T09:00:00Z');s=change(s,{roleWork:{'ארט':'done','קופירייטרים':'done'}},'2026-09-02T11:00:00Z');assert.equal(s.analytics.records[9001].sessions.length,1);assert.equal(buildAnalytics(s,s.analytics,baseFilters,end).totals.hours,2);
 });
 test('deadline changes preserve the initial known target, finishes are unique per round, returned-note edits are not returns',()=>{

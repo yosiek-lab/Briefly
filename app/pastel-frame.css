@@ -741,3 +741,10 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .app-shell.figma-design .crew-row[data-status=done] .crew-work-times .is-assigned{left:auto!important;right:0;transform:none!important}
 .app-shell.figma-design .crew-row[data-status=done] .crew-work-times .is-start{left:50%!important;transform:translateX(-50%)!important}
 .app-shell.figma-design .crew-row[data-status=done] .crew-work-times .is-finish{left:0!important;transform:none!important}
+
+/* ---------- reply thread in messages for attention: the original message, a divider, then the reply ---------- */
+.app-shell.figma-design .attention-card.has-thread>.message-meta{display:none!important}
+.app-shell.figma-design .reply-thread{display:flex;flex-direction:column;gap:2px;margin:6px 0 0}
+.app-shell.figma-design .reply-thread .thread-meta{font-size:10px;line-height:12.5px;color:var(--p-text-2)}
+.app-shell.figma-design .reply-thread>p{margin:2px 0 0;font-size:13px;line-height:18.2px;color:var(--p-ink);white-space:pre-wrap}
+.app-shell.figma-design .reply-thread>hr{width:100%;margin:10px 0 8px;border:0;border-top:1px solid rgba(42,47,61,.14)}

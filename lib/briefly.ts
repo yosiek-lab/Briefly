@@ -445,7 +445,7 @@ export function workerAlerts(s:DemoState,memberId:string,now=new Date()):WorkerA
   if(b.splitIds?.length||b.frozen||!['active','completed'].includes(b.stage))continue;
   const mine=b.roles.filter(role=>b.assignees[role]===memberId);
   for(const role of mine){
-   if(roleStatus(b,role)==='done'&&!currentMemberSummaries(b).some(c=>c.role===role))alerts.push({id:`summary:${b.id}:${role}`,briefId:b.id,kind:'summary',role,title:'חסר סיכום עבודה',detail:b.stage==='active'?'המשימה סומנה כסיימתי, אך סיכום הביצוע עדיין לא מולא.':'הבריף הועבר להמשך טיפול, אך סיכום הביצוע שלך חסר בתיעוד.'});
+   if(roleStatus(b,role)==='done'&&!currentMemberSummaries(b).some(c=>c.role===role))alerts.push({id:`summary:${b.id}:${role}`,briefId:b.id,kind:'summary',role,title:'חסר סיכום ביצוע',detail:b.stage==='active'?'המשימה סומנה כסיימתי, אך סיכום הביצוע עדיין לא מולא.':'הבריף הועבר להמשך טיפול, אך סיכום הביצוע שלך חסר בתיעוד.'});
   }
   if(b.stage!=='active')continue;
   if(mine.length&&b.updated&&!b.updateSeen?.includes(memberId)){

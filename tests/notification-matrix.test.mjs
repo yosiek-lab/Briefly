@@ -15,8 +15,9 @@ const info=(state,id,viewer)=>get(state,id).messages.filter(message=>relevantAss
 
 test('demo traffic inbox starts concise while live messages remain actionable',()=>{
  const state=seed();
- assert.equal(personalAttention(state.briefs,'traffic').length,3);
- assert.equal(personalAttention(state.briefs,'traffic2').length,2);
+ // The one-time demo balance resolves one kept fixture per Traffic owner.
+ assert.equal(personalAttention(state.briefs,'traffic').length,2);
+ assert.equal(personalAttention(state.briefs,'traffic2').length,1);
 });
 
 test('new brief: account → own traffic → placement → worker → receipt → summary → account → closure',()=>{

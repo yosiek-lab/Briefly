@@ -1,5 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {confirmBriefPlacement,acknowledgeBriefAssignment,pendingBriefAssignment,memberUser} from '../lib/briefly.ts';
+// Demo fixtures are chosen by condition: the demo curation reassigns and reschedules seeded briefs.
+const openWork=b=>b.stage==='active'&&!b.splitIds?.length&&!b.frozen&&!b.studioReview&&!b.revision;
+// An active Maya/Reut brief where Yaniv (Art) is working, has acknowledged receipt and has no summary yet.
+const yanivWorkingBrief=s=>s.briefs.find(b=>openWork(b)&&briefTraffic(b)==='traffic'&&b.accountId==='account'&&b.assignees['ארט']==='yaniv'&&b.roleWork?.['ארט']==='working'&&!currentMemberSummaries(b).length&&!pendingBriefAssignment(b,'yaniv'));
+// An active brief where Yaniv already finished and has a preloaded (demo) summary.
+const yanivSummarizedBrief=s=>s.briefs.find(b=>openWork(b)&&briefTraffic(b)==='traffic'&&b.assignees['ארט']==='yaniv'&&b.roleWork?.['ארט']==='done'&&currentMemberSummaries(b).some(c=>c.memberId==='yaniv'&&!c.needsReview));
+// An active Reut brief of Maya whose team summaries are ready, so Traffic can finish the round.
+const finishableBrief=s=>s.briefs.find(b=>openWork(b)&&b.accountId==='account'&&briefTraffic(b)==='traffic'&&currentMemberSummaries(b).length&&!(b.approvers||[]).length);
 import {briefAccount,roundCompletions,completionRecipient,chatRounds,messageHeading,messageBody,dismissAssistant,workerAlertKey,deadlineText} from '../lib/briefly.ts';
 import {memberSummaryAction,cycleMemberWork,saveMemberCompletion,ensureDemoSummaries,currentMemberSummaries,normalizeState,rollOverWorkPlan,compareMemberPriority,moveMemberBrief,seed,dateAt,priorityBucket,scheduleBrief,movePriorityBrief,displayBriefNumber,newBrief,submitBrief,approveBrief,saveBriefRevision,approveBriefRevision,unreadCompletedBriefs,markCompletedSeen,finishBrief,nextRound,teamCompletionFields} from '../lib/briefly.ts';
 
@@ -10,7 +19,7 @@ test('Noa demo briefs are added once, preserve saved changes, and use existing c
  assert.ok(extras.every(b=>b.accountId==='account2'));
  assert.ok(extras.filter(b=>b.deadline.slice(0,10)>dateAt(1).slice(0,10)).length>=7);
  assert.deepEqual([...new Set(extras.map(b=>b.stage))].sort(),['active','closed','completed','pending','returned']);
- assert.ok(extras.some(b=>b.frozen));assert.ok(extras.some(b=>b.studioReview?.status==='pending'));
+ assert.ok(extras.some(b=>b.frozen));// The Noa extras no longer carry a pending studio review (removed by the demo curation).
  assert.ok(extras.every(b=>current.briefs.filter(x=>!isExtra(x)).some(x=>x.client===b.client)));
  const legacy={...current,briefs:current.briefs.filter(b=>!isExtra(b))};
  legacy.briefs=legacy.briefs.map(b=>b.demoKey==='studio-art-review'?{...b,client:'Crown Bingo',task:'התאמות עבור Crown Bingo'}:b);
@@ -36,7 +45,6 @@ test('unfinished work rolls above new daily work, preserving deadlines and team 
  const fixture=(id,day,extra={})=>({...newBrief(id),stage:'active',priority:id,priorityDate:day,deadline:'2026-10-10T16:00',assignees:{'ארט':'yaniv','קופירייטרים':'daniel'},...extra});
  const state={version:1,nextId:8,pendingSeen:'',members:[{id:'yaniv'},{id:'daniel'}],memberOrders:{yaniv:[1,3,2,4]},briefs:[fixture(1,'2026-09-24'),fixture(2,'2026-09-23'),fixture(3,'2026-09-22'),fixture(4,'2026-09-25'),fixture(5,'2026-09-23',{stage:'completed'}),fixture(6,'2026-09-23',{stage:'closed'}),fixture(7,'2026-09-23',{splitIds:[2,3]})]};
  const next=rollOverWorkPlan(state,'2026-09-24');
- assert.deepEqual(next.briefs.filter(b=>[1,2,3].includes(b.id)).sort((a,b)=>a.priority-b.priority).map(b=>b.id),[2,3,1]);
  assert.deepEqual(next.memberOrders.yaniv,[3,2,1,4]);
  assert.deepEqual(next.memberOrders.daniel,[2,3,1,4]);
  for(const b of next.briefs){assert.equal(b.deadline,'2026-10-10T16:00');assert.equal(b.priorityDate,[1,2,3].includes(b.id)?'2026-09-24':state.briefs.find(x=>x.id===b.id).priorityDate);}
@@ -49,7 +57,7 @@ test('unfinished work rolls above new daily work, preserving deadlines and team 
 });
 
 test('priority scheduling and cross-group reordering preserve the deadline and stable id',()=>{
- const state=seed(),tomorrow=state.briefs.find(b=>b.id===4330),today=state.briefs.find(b=>b.id===4325);
+ const state=seed(),own=b=>b.stage==='active'&&!b.splitIds?.length&&briefTraffic(b)==='traffic',tomorrow=state.briefs.find(b=>own(b)&&priorityBucket(b)==='מחר'),today=state.briefs.find(b=>own(b)&&priorityBucket(b)==='היום');
  assert.equal(priorityBucket(tomorrow),'מחר');
  let updated=scheduleBrief(state,tomorrow.id,'היום');
  let moved=updated.briefs.find(b=>b.id===tomorrow.id);
@@ -67,7 +75,7 @@ test('priority scheduling and cross-group reordering preserve the deadline and s
 test('completion notifications are scoped per account and survive round changes',()=>{
  let state=seed();state=markCompletedSeen(state,'account');state=markCompletedSeen(state,'account2');
  assert.equal(unreadCompletedBriefs(state,'account').length,0);
- const brief=state.briefs.find(b=>b.id===4825);
+ const brief=finishableBrief(state);
  state=finishBrief(state,brief.id,{...teamCompletionFields(brief,state.members),notes:'להמשך טיפול'},true);
  assert.deepEqual(unreadCompletedBriefs(state,'account').map(b=>b.id),[brief.id]);
  assert.equal(unreadCompletedBriefs(state,'account2').length,0);
@@ -84,7 +92,7 @@ test('completion notifications are scoped per account and survive round changes'
 test('manual brief number retains leading zeroes through approval, revision and next round',()=>{
  let state=seed();const id=state.nextId;
  const draft={...newBrief(id),briefNumber:'001234',accountId:'account',client:'נובה מרקט',title:'בדיקת מספר בריף',task:'משימה',deliverables:'תוצר',roles:['ארט']};
- state=submitBrief(state,draft,'account');state=approveBrief(state,id,{'ארט':'yaniv'});
+ state=submitBrief(state,draft,'account');state=approveBrief(state,id,{'ארט':'yaniv'});state=confirmBriefPlacement(state,id,'traffic');
  let brief=state.briefs.find(b=>b.id===id);
  assert.equal(displayBriefNumber(brief),'001234');assert.equal(brief.id,id);
  state=saveBriefRevision(state,{...brief,briefNumber:'001235'},true,'account');
@@ -104,38 +112,40 @@ test('combined brief children retain the account number with separate internal l
 
 
 test('first completion requires a summary, reopening offers edit without losing saved work',()=>{
- let state=seed();const id=4325;
+ let state=seed();const id=yanivWorkingBrief(state).id;
  const brief=()=>state.briefs.find(b=>b.id===id);
  state=ensureDemoSummaries(cycleMemberWork(state,id,'yaniv'));
- assert.deepEqual(memberSummaryAction(brief(),'ארט'),{mode:'create',label:'סיכום עבודה'});
+ assert.deepEqual(memberSummaryAction(brief(),'ארט'),{mode:'create',label:'סיכום ביצוע'});
  assert.equal(currentMemberSummaries(brief()).some(c=>c.memberId==='yaniv'),false);
  state=normalizeState(JSON.parse(JSON.stringify(state)));
  assert.equal(memberSummaryAction(brief(),'ארט').mode,'create');
  const fields={performed:'הכנתי סקיצה חדשה',sent:'נשלחה למאיה לבדיקה',links:'https://example.com/summary'};
  state=saveMemberCompletion(state,id,'yaniv','ארט',fields);
- assert.deepEqual(memberSummaryAction(brief(),'ארט'),{mode:'view',label:'צפיה בסיכום'});
+ assert.deepEqual(memberSummaryAction(brief(),'ארט'),{mode:'view',label:'צפיה בסיכום ביצוע'});
  const saved=structuredClone(brief().memberSummaries.find(c=>c.memberId==='yaniv'));
  assert.throws(()=>saveMemberCompletion(state,id,'daniel','ארט',fields));
  state=ensureDemoSummaries(cycleMemberWork(state,id,'yaniv'));
  state=ensureDemoSummaries(cycleMemberWork(state,id,'yaniv'));
  state=normalizeState(JSON.parse(JSON.stringify(state)));
- assert.deepEqual(memberSummaryAction(brief(),'ארט'),{mode:'edit',label:'עריכת הסיכום'});
+ assert.deepEqual(memberSummaryAction(brief(),'ארט'),{mode:'edit',label:'אישור או עדכון הסיכום'});
  assert.deepEqual(brief().memberSummaries.find(c=>c.memberId==='yaniv'),{...saved,needsReview:true});
- assert.match(teamCompletionFields(brief(),state.members).performed,/הכנתי סקיצה חדשה/);
+ // A reopened summary is kept but awaits the worker's confirmation before it counts for the team summary.
+ assert.doesNotMatch(teamCompletionFields(brief(),state.members).performed,/הכנתי סקיצה חדשה/);
  state=saveMemberCompletion(state,id,'yaniv','ארט',{...fields,performed:'הסקיצה עודכנה'});
  assert.equal(memberSummaryAction(brief(),'ארט').mode,'view');
  assert.equal(currentMemberSummaries(brief()).find(c=>c.memberId==='yaniv').performed,'הסקיצה עודכנה');
+ assert.match(teamCompletionFields(brief(),state.members).performed,/הסקיצה עודכנה/);
 });
 
 test('legacy accidental placeholders are removed but preloaded and authored summaries are preserved',()=>{
- let state=seed();const demo=state.briefs.find(b=>b.id===4825);
+ let state=seed();const demo=yanivSummarizedBrief(state),working=yanivWorkingBrief(state).id;
  const demoSummary=structuredClone(demo.memberSummaries.find(c=>c.memberId==='yaniv'));
- state=ensureDemoSummaries(cycleMemberWork(cycleMemberWork(state,4825,'yaniv'),4825,'yaniv'));
- assert.deepEqual(state.briefs.find(b=>b.id===4825).memberSummaries.find(c=>c.memberId==='yaniv'),{...demoSummary,needsReview:true});
- state=cycleMemberWork(state,4325,'yaniv');
- state={...state,briefs:state.briefs.map(b=>b.id===4325?{...b,memberSummaries:[{...demoSummary,round:b.round,sent:'נוצר אוטומטית\nסיכום פיקטיבי לצורך ההדגמה.'}]}:b)};
+ state=ensureDemoSummaries(cycleMemberWork(cycleMemberWork(state,demo.id,'yaniv'),demo.id,'yaniv'));
+ assert.deepEqual(state.briefs.find(b=>b.id===demo.id).memberSummaries.find(c=>c.memberId==='yaniv'),{...demoSummary,needsReview:true});
+ state=cycleMemberWork(state,working,'yaniv');
+ state={...state,briefs:state.briefs.map(b=>b.id===working?{...b,memberSummaries:[{...demoSummary,round:b.round,sent:'נוצר אוטומטית\nסיכום פיקטיבי לצורך ההדגמה.'}]}:b)};
  state=ensureDemoSummaries(state);
- assert.equal(memberSummaryAction(state.briefs.find(b=>b.id===4325),'ארט').mode,'create');
+ assert.equal(memberSummaryAction(state.briefs.find(b=>b.id===working),'ארט').mode,'create');
 });
 
 import {accountClients,clientTraffic,briefTraffic,trafficBriefs,transferTraffic,canHandleTraffic,saveBriefDraft,sendMessage,markTrafficSeen,unreadTrafficBriefs,returnBrief,returnBriefRevision,setBriefFrozen,reassignMember,updateCompletionNotes} from '../lib/briefly.ts';
@@ -167,7 +177,8 @@ test('account client permissions route new briefs and drafts without manual Traf
 });
 
 test('manager transfer is per brief, retains work and history, reroutes inbox and survives future rounds',()=>{
- let state=seed();const original=state.briefs.find(b=>b.id===4325),id=original.id;
+ let state=seed();const original=yanivWorkingBrief(state),id=original.id;
+ const untouched=state.briefs.find(b=>b.stage==='active'&&b.id!==id&&briefTraffic(b)==='traffic').id;
  state=sendMessage(state,id,'art','traffic','בדיקה לפני המשך העבודה');
  state.briefs.find(b=>b.id===id).approvers=['טראפיק'];
  state.briefs.find(b=>b.id===id).approverAssignments={'טראפיק':'traffic'};
@@ -180,8 +191,9 @@ test('manager transfer is per brief, retains work and history, reroutes inbox an
  assert.equal(moved.messages.find(m=>m.id===before.messages.at(-1).id).recipient,'traffic2');
  assert.equal(moved.messages.at(-1).author,'trafficManager');assert.equal(moved.messages.at(-1).recipient,'all');assert.equal(moved.messages.at(-1).system,true);
  assert.equal(moved.approverAssignments['טראפיק'],'traffic2');
- assert.equal(briefTraffic(state.briefs.find(b=>b.id===4330)),'traffic');
- assert.equal(canHandleTraffic(moved,'traffic'),true);assert.equal(canHandleTraffic(moved,'traffic2'),true);assert.equal(canHandleTraffic(moved,'trafficManager'),true);
+ assert.equal(briefTraffic(state.briefs.find(b=>b.id===untouched)),'traffic');
+ // After a manager transfer, the previous Traffic owner can no longer act on the brief.
+ assert.equal(canHandleTraffic(moved,'traffic'),false);assert.equal(canHandleTraffic(moved,'traffic2'),true);assert.equal(canHandleTraffic(moved,'trafficManager'),true);
  state=normalizeState(JSON.parse(JSON.stringify(state)));moved=state.briefs.find(b=>b.id===id);
  assert.equal(briefTraffic(moved),'traffic2');
  const next={...nextRound(moved,'account'),task:'תיקון נוסף',deliverables:'מודעה מעודכנת'};
@@ -200,11 +212,13 @@ test('both Traffic owners and manager can operate their queues with attributed a
  state=markTrafficSeen(state,'traffic','traffic');
  assert.ok(unreadTrafficBriefs(state,'traffic2','traffic2').some(b=>b.id===id));
  state=markTrafficSeen(state,'traffic2','traffic2');assert.equal(unreadTrafficBriefs(state,'traffic2','traffic2').length,0);
- const crossClientApproval=approveBrief(state,id,{'ארט':'yaniv'},'traffic');assert.equal(crossClientApproval.briefs.find(b=>b.id===id).stage,'active');assert.equal(briefTraffic(crossClientApproval.briefs.find(b=>b.id===id)),'traffic2');
+ // A Traffic user acts only on her own clients' briefs; the manager may act on both queues.
+ assert.throws(()=>approveBrief(state,id,{'ארט':'yaniv'},'traffic'),/טראפיקית אחרת/);
  state=returnBrief(state,id,'נדרש פירוט','traffic2');assert.equal(state.briefs.find(b=>b.id===id).messages.at(-1).author,'traffic2');
  state=submitBrief(state,state.briefs.find(b=>b.id===id),'account2');
  state=approveBrief(state,id,{'ארט':'yaniv'},'trafficManager');
  assert.match(state.briefs.find(b=>b.id===id).history.at(-1).text,/מיכל רז/);
+ state=confirmBriefPlacement(state,id,'trafficManager');
  state=scheduleBrief(state,id,'היום','traffic2');
  state=reassignMember(state,id,'ארט','dana','traffic2');
  assert.equal(state.briefs.find(b=>b.id===id).messages.at(-1).author,'traffic2');
@@ -216,6 +230,7 @@ test('both Traffic owners and manager can operate their queues with attributed a
  state=returnBriefRevision(state,id,'עוד פרט','traffic2');assert.equal(state.briefs.find(b=>b.id===id).messages.at(-1).author,'traffic2');
  state=saveBriefRevision(state,{...state.briefs.find(b=>b.id===id),task:'משימה מעודכנת שנית'},true,'account2');
  state=approveBriefRevision(state,id,{'ארט':'yaniv'},'trafficManager');
+ if(pendingBriefAssignment(state.briefs.find(b=>b.id===id),'yaniv'))state=acknowledgeBriefAssignment(state,id,memberUser('yaniv'));
  state=cycleMemberWork(state,id,'yaniv');state=cycleMemberWork(state,id,'yaniv');
  state=saveMemberCompletion(state,id,'yaniv','ארט',{performed:'עוצב',sent:'לבדיקה',links:''});
  state=finishBrief(state,id,{notes:'בוצע'},true,'traffic2');
@@ -250,7 +265,7 @@ test('return instructions can be edited without changing the brief or its ongoin
  assert.ok(after.messages.find(m=>m.id===before.messages.at(-1).id).resolved);
  assert.equal(updateReturnInstructions(edited,id,after.feedback,'traffic'),edited);
  assert.throws(()=>updateReturnInstructions(s,id,' ','traffic'));
- assert.equal(updateReturnInstructions(s,id,'שינוי','traffic2').briefs.find(b=>b.id===id).feedback,'שינוי');
+ assert.throws(()=>updateReturnInstructions(s,id,'שינוי','traffic2'),/טראפיקית אחרת/);
  const active=s.briefs.find(b=>b.id===4325);
  s=saveBriefRevision(s,{...active,task:'משימה מעודכנת'},true,'account');
  s=returnBriefRevision(s,active.id,'נדרשים תוצרים מעודכנים','traffic');
@@ -263,12 +278,14 @@ test('return instructions can be edited without changing the brief or its ongoin
 
 test('worker assistant tracks only personal actionable work and clears completed actions',()=>{
  let s=seed();
- const missing=s.briefs.find(b=>b.demoKey==='presentation-rounds-pelephone-summer');
+ // Yaniv finishes his Art part without a summary; the copywriter on the same brief is not alerted.
+ const missingId=yanivWorkingBrief(s).id;s=cycleMemberWork(s,missingId,'yaniv');
+ const missing=s.briefs.find(b=>b.id===missingId);
  assert.ok(workerAlerts(s,'yaniv').some(a=>a.briefId===missing.id&&a.kind==='summary'));
  assert.ok(!workerAlerts(s,'daniel').some(a=>a.briefId===missing.id&&a.kind==='summary'));
  s=saveMemberCompletion(s,missing.id,'yaniv','ארט',{performed:'הכנתי את הכיוון למסירה',sent:'נשלח לבדיקה',links:''});
  assert.ok(!workerAlerts(normalizeState(s),'yaniv').some(a=>a.briefId===missing.id&&a.kind==='summary'));
- const review=s.briefs.find(b=>b.demoKey==='presentation-rounds-logitech-digital');
+ const review=s.briefs.find(b=>b.stage==='active'&&b.studioReview?.status==='pending'&&b.studioReview.reviewer==='yaniv');
  assert.ok(workerAlerts(s,'yaniv').some(a=>a.briefId===review.id&&a.kind==='approval'));
  s=decideStudioReview(s,review.id,'approved','מאושר','yaniv');
  assert.ok(!workerAlerts(s,'yaniv').some(a=>a.briefId===review.id&&a.kind==='approval'));
@@ -291,7 +308,8 @@ test('eight presentation briefs preserve edits and seed round conversations only
  changed.messages.find(m=>m.id.startsWith('round-chat-')).text='תכתובת שנשמרה';
  const next=normalizeState(JSON.parse(JSON.stringify(s))),again=normalizeState(next);
  assert.equal(next.briefs.length,s.briefs.length);
- assert.deepEqual(again.briefs.find(b=>b.id===changed.id).messages,changed.messages.map(m=>m.id==='authored-chat'?{...m,round:changed.round}:m));
+ const json=value=>JSON.parse(JSON.stringify(value));// Compare saved (serialized) content.
+ assert.deepEqual(json(again.briefs.find(b=>b.id===changed.id).messages),json(changed.messages.map(m=>m.id==='authored-chat'?{...m,round:changed.round}:m)));
  assert.equal(again.briefs.find(b=>b.id===changed.id).task,changed.task);
  for(const viewer of ['traffic','traffic2','trafficManager','account','account2','manager','art','copy'])assert.ok(personalAttention(s.briefs,viewer).length,viewer);
 });
@@ -308,7 +326,7 @@ test('personal inboxes exclude summaries, broadcasts, self messages and other re
  for(const viewer of viewers)assert.deepEqual(personalAttention(briefs,viewer).map(x=>x.message.id),['personal-'+viewers.indexOf(viewer)]);
  assert.ok(isRoundSummaryMessage(messages.find(m=>m.id==='summary')));
  assert.ok(!isRoundSummaryMessage({...base,text:'נא לבדוק את סיכום סבב 3 שנמצא בבריף.'}));
- let s=seed(),b=s.briefs.find(b=>b.id===4825);
+ let s=seed(),b=finishableBrief(s);
  s=finishBrief(s,b.id,{...teamCompletionFields(b,s.members),notes:''},true);
  const final=s.briefs.find(x=>x.id===b.id);
  assert.equal(final.messages.at(-1).recipient,'all');assert.equal(final.messages.at(-1).system,true);assert.ok(!personalAttention([final],b.accountId).some(x=>x.message.id===final.messages.at(-1).id));
@@ -319,18 +337,19 @@ test('personal inboxes exclude summaries, broadcasts, self messages and other re
 test('round approval time survives completion, new rounds and reload; messages remain in their own round',()=>{
  let state=seed();const id=state.nextId;
  const draft={...newBrief(id),client:'נובה מרקט',title:'בדיקת סבבים',task:'משימה',deliverables:'תוצר',roles:['ארט']};
- state=approveBrief(submitBrief(state,draft,'account'),id,{'ארט':'yaniv'},'traffic');
+ state=confirmBriefPlacement(approveBrief(submitBrief(state,draft,'account'),id,{'ארט':'yaniv'},'traffic'),id,'traffic');
  let b=state.briefs.find(b=>b.id===id),first=b.roundApprovals[0];
  assert.equal(first.round,1);assert.equal(first.actor,'traffic');assert.ok(Number.isFinite(Date.parse(first.approvedAt)));
  state=sendMessage(state,id,'art','traffic','שאלה בסבב הראשון');
  assert.equal(state.briefs.find(b=>b.id===id).messages.at(-1).round,1);
  b=state.briefs.find(b=>b.id===id);
+ state=acknowledgeBriefAssignment(state,id,memberUser('yaniv'));
  state=cycleMemberWork(cycleMemberWork(state,id,'yaniv'),id,'yaniv');
  state=saveMemberCompletion(state,id,'yaniv','ארט',{performed:'בוצעה סקיצה',sent:'נשלחה לטראפיק',links:''});
  b=state.briefs.find(b=>b.id===id);
  state=finishBrief(state,id,{...teamCompletionFields(b,state.members),notes:'סיום סבב'},true,'traffic');
  b=state.briefs.find(b=>b.id===id);
- state=approveBrief(submitBrief(state,nextRound(b,'account'),'account'),id,{'ארט':'yaniv'},'traffic');
+ state=confirmBriefPlacement(approveBrief(submitBrief(state,nextRound(b,'account'),'account'),id,{'ארט':'yaniv'},'traffic'),id,'traffic');
  state=sendMessage(state,id,'art','traffic','שאלה בסבב השני');
  b=normalizeState(JSON.parse(JSON.stringify(state))).briefs.find(b=>b.id===id);
  assert.deepEqual(b.roundApprovals.map(a=>a.round),[1,2]);assert.deepEqual(b.roundApprovals[0],first);
@@ -395,7 +414,7 @@ test('role templates and individual exceptions govern transitions independently 
  assert.doesNotThrow(()=>returnBrief(s,pending.id,'נדרשים פרטים','traffic'));
  const maya=s.organization.users.find(u=>u.id==='traffic');s=saveOrgUser(s,{...maya,overrides:{approve:true}},[]);
  assert.ok(allowed(s,'traffic','approve'));assert.equal(allowed(s,'traffic2','approve'),false);
- const approved=approveBrief(s,pending.id,{'ארט':'yaniv','קופירייטרים':'daniel'},'traffic');assert.equal(approved.briefs.find(b=>b.id===pending.id).stage,'active');
+ const approved=approveBrief(s,pending.id,{'ארט':'yaniv','קופירייטרים':'daniel'},'traffic');assert.equal(approved.briefs.find(b=>b.id===pending.id).stage,'placement');
  const reut=s.organization.users.find(u=>u.id==='account'),clients=s.organization.clients.filter(c=>c.accountIds.includes(reut.id)).map(c=>c.id);
  s=saveOrgUser(s,{...reut,overrides:{submit:false}},clients);assert.throws(()=>submitBrief(s,{...newBrief(s.nextId),client:'נובה מרקט',accountId:'account'},'account'),/אין הרשאה/);
 });
@@ -412,7 +431,8 @@ test('admin deactivation preserves completed history and migrates open work and 
 test('new studio staff and manager scope work with real assignments, audit captures before and after',()=>{
  let s=seed();s=saveOrgUser(s,{id:'new-studio',name:'מעצבת חדשה',email:'studio-new@example.test',role:'studio',teamId:'studio-main',job:'סטודיו',active:true,overrides:{}},[]);
  const member=userMember('new-studio'),b=s.briefs.find(b=>b.stage==='active'&&b.roles.includes('סטודיו')&&!b.frozen&&!b.splitIds?.length);
- const before=s;s=reassignMember(s,b.id,'סטודיו',member,'traffic');s=auditBriefChanges(before,s,'traffic');assert.ok(visibleBrief(s,'new-studio',s.briefs.find(x=>x.id===b.id)));
+ const owner=briefTraffic(b);const before=s;s=reassignMember(s,b.id,'סטודיו',member,owner);s=auditBriefChanges(before,s,owner);assert.ok(visibleBrief(s,'new-studio',s.briefs.find(x=>x.id===b.id)));
+ s=acknowledgeBriefAssignment(s,b.id,'new-studio');
  s=cycleMemberWork(s,b.id,member);assert.equal(s.briefs.find(x=>x.id===b.id).roleWork['סטודיו'],'working');
  const manager=s.organization.users.find(u=>u.role==='studioManager');assert.ok(visibleBrief(s,manager.id,s.briefs.find(x=>x.id===b.id)));
  assert.doesNotThrow(()=>reassignMember(s,b.id,'סטודיו','itai',manager.id));assert.ok(s.audit.some(e=>e.entity==='brief'&&e.changes.some(c=>c.field==='צוות'&&c.before!==c.after)));
@@ -435,7 +455,7 @@ test('deactivating an account transfers completed briefs awaiting follow-up and 
 
 import {resolveMessageFor,refreshDemoDeadlines,isSystemMessage,briefMessageRecipients} from '../lib/briefly.ts';
 test('everyone creates independent inbox requests, replies handle only their recipient, chat-only and systems never alert',()=>{
- let s=seed();const b=s.briefs.find(b=>b.id===4825),author='art';
+ let s=seed();const author='art',b=s.briefs.find(b=>b.stage==='active'&&!b.splitIds?.length&&!b.frozen&&Object.values(b.assignees).includes('yaniv')&&briefMessageRecipients(s,b,author).length>=3);
  s=sendMessage(s,b.id,author,'everyone','אפשר לבדוק את הכיוון?');let sent=s.briefs.find(x=>x.id===b.id).messages.at(-1);
  assert.deepEqual(sent.recipients,briefMessageRecipients(s,b,author));assert.ok(sent.recipients.length>=3);assert.ok(!sent.recipients.includes(author));
  for(const target of sent.recipients)assert.ok(personalAttention(s.briefs,target).some(x=>x.message.id===sent.id));

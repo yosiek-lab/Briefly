@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {seed,newBrief,normalizeState,saveBriefDepartment,saveBriefFields,departmentGroups,departmentMembers,briefTypeOptions,customBriefFields,customFieldText,submitBrief,approveBrief,saveBriefRevision,revisionDraft,approveBriefRevision,briefContent,briefTraffic} from '../lib/briefly.ts';
+import {seed,newBrief,normalizeState,saveBriefDepartment,saveBriefFields,departmentGroups,departmentMembers,briefTypeOptions,customBriefFields,customFieldText,submitBrief,approveBrief,saveBriefRevision,revisionDraft,approveBriefRevision,briefContent,briefTraffic,confirmBriefPlacement} from '../lib/briefly.ts';
 
 test('department and scoped fields survive reload and flow through approval and revisions',()=>{
  let s=seed();const member=s.members.find(m=>m.role==='ארט');
@@ -18,6 +18,8 @@ test('department and scoped fields survive reload and flow through approval and 
  const outsider=s.members.find(m=>m.role==='ארט'&&m.id!==member.id);
  assert.throws(()=>approveBrief(s,draft.id,{'ארט':outsider.id},'traffic'),/מחלקה/);
  s=approveBrief(s,draft.id,{'ארט':member.id},'traffic');
+ // Approval selects the team; Traffic then confirms the placement before the brief becomes active.
+ s=confirmBriefPlacement(s,draft.id,'traffic');
  let b=s.briefs.find(b=>b.id===draft.id);
  assert.equal(b.customValues['field-format'],'דפוס');
  assert.equal(customFieldText(b.customValues),'פורמט הפקה: דפוס');
