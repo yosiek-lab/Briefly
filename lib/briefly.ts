@@ -1869,8 +1869,9 @@ function ensureTrafficSystemNotices(s:DemoState,now=Date.now()):DemoState{
    dismissed[traffic]=(dismissed[traffic]||[]).filter(k=>k!=='info:'+last.id);
    briefs=briefs.map(x=>x.id!==b.id?x:{...x,messages:x.messages.map(m=>m.id===last.id?{...m,infoRecipients:[...new Set([...(m.infoRecipients||[]),traffic])],time:new Date(officeBack(now,25+i*17)).toISOString()}:m).sort((a,c)=>Date.parse(a.time)-Date.parse(c.time))});});
   // due today: one not started, one still in work
-  const waiting=mine.find(b=>b.work==='waiting'&&Object.keys(b.assignees).length&&Object.values(b.roleWork||{}).every(v=>v==='waiting'));
-  const working=mine.find(b=>b!==waiting&&b.work==='working'&&Object.values(b.roleWork||{}).some(v=>v==='working')&&!Object.values(b.roleWork||{}).includes('done'));
+  const free=mine.filter(b=>!b.demoKey?.startsWith('noa-expanded-'));
+  const waiting=free.find(b=>b.work==='waiting'&&Object.keys(b.assignees).length&&Object.values(b.roleWork||{}).every(v=>v==='waiting'));
+  const working=free.find(b=>b!==waiting&&b.work==='working'&&Object.values(b.roleWork||{}).some(v=>v==='working')&&!Object.values(b.roleWork||{}).includes('done'));
   for(const b of [waiting,working]){if(!b)continue;const priorityDate=today.slice(0,10);
    snapshots[String(b.id)]={...snapshots[String(b.id)],deadline:today,priorityDate,revisionDeadline:b.revision?.content.deadline,manualPriority:false};
    briefs=briefs.map(x=>x.id===b.id?{...x,deadline:today,priorityDate,memberPlanDates:undefined}:x);}

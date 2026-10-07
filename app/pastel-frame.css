@@ -855,3 +855,17 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 /* Dark look: empty states and their icons stay readable on the dark panels */
 .app-shell.figma-design.dashboard-white-controls :is(section.inbox,section.assistant,main.main-column,.dashboard-rail-tabbed) :is(.empty,.empty *,.assistant-empty,.assistant-empty *,.team-briefs-empty){color:#C9CDD6!important}
 .app-shell.figma-design.dashboard-white-controls :is(section.inbox,section.assistant,main.main-column) .empty :is(img,svg){filter:brightness(0) invert(.85)!important;color:#C9CDD6!important}
+/* One translucent layer only: the tab bar inside the tabbed rail and the wrapper around the statistics bar add none */
+.app-shell.figma-design .dashboard-rail-tabbed>.dashboard-rail-tabbar{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.app-shell.figma-design .statistics-header-nav{background:transparent!important;box-shadow:none!important;border:0!important}
+.app-shell.figma-design .has-pill-slider>:is(button,[data-slot=tabs-trigger]):is(.selected,[aria-pressed=true],[data-state=active],[aria-selected=true]){background:transparent!important;box-shadow:none!important}
+/* Search field: same fill as the category bar, light and dark */
+.app-shell.figma-design .header-search,.app-shell.figma-design .header-search input{background:rgba(255,255,255,.5)!important;border:0!important;box-shadow:none!important}
+.app-shell.figma-design .header-search input{background:transparent!important}
+.app-shell.figma-design.dashboard-white-controls .header-search{background:var(--p-dark-control)!important}
+/* Dark look: every pill bar (statistics topics, admin statistics, calendar tabs) matches the dashboard tab bar */
+.app-shell.figma-design.dashboard-white-controls :is(.personal-view-tabs,.admin-stats-top-tabs,.calendar-top-tabs,[aria-label="נושאי הסטטיסטיקה"]){background:var(--p-dark-control)!important}
+.app-shell.figma-design.dashboard-white-controls :is(.personal-view-tabs,.admin-stats-top-tabs,.calendar-top-tabs,[aria-label="נושאי הסטטיסטיקה"])>:is(button,[data-slot=tabs-trigger]):not(.selected):not([aria-pressed=true]):not([data-state=active]){color:#fff!important}
+.app-shell.figma-design .header-search{border-radius:999px!important;overflow:hidden}
+/* Dark look: dashboard panels have no outline */
+.app-shell.figma-design.dashboard-white-controls :is(main.main-column,section.inbox,section.assistant,.planning-rail,section.chat,.statistics-data,.statistics-insight-rail,.dashboard-rail-tabbed){border:0!important;box-shadow:none!important}

@@ -96,7 +96,16 @@ export function collectAnalytics(before:DemoState,after:DemoState,now=new Date()
 
 // A full year of deterministic, analytics-only activity. Operational briefs are never changed.
 // A shared daily schedule bounds every creative person's workload to 4–5 distinct briefs.
+// The illustrative year is rebuilt only when its inputs change (people, clients, the template brief, the day):
+// opening a statistics page reuses it instead of regenerating a year of history.
+let demoCache:{key:string;store:AnalyticsStore}|null=null;
 export function demoAnalytics(s:DemoState,now=new Date()):AnalyticsStore{
+ const template=s.demoScenario?'scenario':String(s.briefs.find(b=>!b.splitIds?.length)?.id);
+ const key=[now.toDateString(),template,JSON.stringify(s.members.map(m=>[m.id,m.role,m.active])),JSON.stringify(s.organization?.users.map(u=>[u.id,u.memberId,u.active,u.role])),JSON.stringify(s.organization?.clients.map(c=>[c.id,c.name,c.active,c.accountIds,c.trafficId])),s.demoScenario?.asOf||''].join('|');
+ if(demoCache?.key===key)return demoCache.store;
+ const store=buildDemoAnalytics(s,now);demoCache={key,store};return store;
+}
+function buildDemoAnalytics(s:DemoState,now=new Date()):AnalyticsStore{
  if(s.demoScenario){const snapshot=s.demoScenario;now=new Date(snapshot.asOf);s={...s,organization:snapshot.organization,members:snapshot.members,briefs:[snapshot.template]};}
  const anchor=new Date(now.getFullYear()-1,now.getMonth(),now.getDate(),9),today=new Date(now);today.setHours(0,0,0,0);
  const days:Date[]=[];for(const d=new Date(anchor);d<today;d.setDate(d.getDate()+1))if(![5,6].includes(d.getDay()))days.push(new Date(d));

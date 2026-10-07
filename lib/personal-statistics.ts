@@ -75,7 +75,15 @@ function scoped(s:DemoState,store:AnalyticsStore,user:OrgUser,period:PersonalPer
  }
  return {daily:dailyActivity(result.rows.filter(r=>rows.some(p=>p.id===r.brief.id)),begin,end),rows,responses,pending,hours:worker?hours:null,summaryTimes,activeDays:days.size,excludedLongSessions,trend:[...trend.values()].sort((a,b)=>a.key.localeCompare(b.key))};
 }
+// Results are reused for the same history, person, period, filters and minute, so reopening the page is instant.
+const snapshotCache=new WeakMap<AnalyticsStore,Map<string,PersonalSnapshot>>();
 export function personalStatistics(s:DemoState,store:AnalyticsStore,userId:string,period:PersonalPeriod,source:PersonalSource,now=Date.now(),selection:PersonalFilters={}):PersonalSnapshot{
+ const key=[userId,period,source,Math.floor(now/60000),JSON.stringify(selection),s.briefs.length,s.organization?.users.length].join('|');
+ let byStore=snapshotCache.get(store);if(!byStore){byStore=new Map();snapshotCache.set(store,byStore);}
+ const hit=byStore.get(key);if(hit)return hit;
+ const out=computePersonalStatistics(s,store,userId,period,source,now,selection);if(byStore.size>40)byStore.clear();byStore.set(key,out);return out;
+}
+function computePersonalStatistics(s:DemoState,store:AnalyticsStore,userId:string,period:PersonalPeriod,source:PersonalSource,now=Date.now(),selection:PersonalFilters={}):PersonalSnapshot{
  const user=s.organization?.users.find(u=>u.id===userId);if(!user)throw new Error('פרופיל המשתמש אינו זמין.');
  const synthetic=store.demoBriefs?{...s,briefs:store.demoBriefs}:s,{from,to,start,end,days}=bounds(period,new Date(now));
  const current=scoped(synthetic,store,user,period,from,to,now,selection),rows=current.rows,completed=current.responses,waiting=current.pending;
