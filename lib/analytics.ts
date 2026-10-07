@@ -101,7 +101,7 @@ export function demoAnalytics(s:DemoState,now=new Date()):AnalyticsStore{
  const anchor=new Date(now.getFullYear()-1,now.getMonth(),now.getDate(),9),today=new Date(now);today.setHours(0,0,0,0);
  const days:Date[]=[];for(const d=new Date(anchor);d<today;d.setDate(d.getDate()+1))if(![5,6].includes(d.getDay()))days.push(new Date(d));
  const active=(role:string)=>s.members.filter(m=>m.role===role&&s.organization?.users.some(u=>u.memberId===m.id&&u.active));
- const arts=active('ארט'),copies=active('קופירייטרים'),studios=['סטודיו','פוטושופ','מושיין','דיגיטל · AI'].flatMap(active);
+ const arts=active('ארט'),copies=active('קופירייטרים'),directors=active('מנהל קריאייטיב'),studios=['סטודיו','פוטושופ','מושיין','דיגיטל · AI'].flatMap(active);
  const clients=s.organization?.clients.filter(c=>c.active&&c.accountIds.length)||[];
  const template=s.briefs.find(b=>!b.splitIds?.length),records:AnalyticsStore['records']={},briefs:Brief[]=[];
  if(!template||!clients.length)return {version:1,since:anchor.toISOString(),records,demoBriefs:[]};
@@ -180,7 +180,10 @@ export function demoAnalytics(s:DemoState,now=new Date()):AnalyticsStore{
   r.events.forEach((e,i)=>{
    if(!['traffic','account','approval','wrapup'].includes(e.phase)||i>0&&r.events[i-1].phase===e.phase&&r.events[i-1].round===e.round)return;
    const exit=r.events.slice(i+1).find(x=>x.phase!==e.phase||x.round!==e.round),kind=e.phase as ResponseKind;
-   const who=kind==='account'?b.accountId!:kind==='approval'?Object.values(b.assignees)[0]||b.trafficId!:b.trafficId!;
+   // Creative work is approved by a creative director (demo, approved by Yosi); studio work by its first crew member.
+   const director=b.department==='creative'&&directors.length?directors[b.id%directors.length].id:undefined;
+   if(director&&kind==='approval'){b.approvers=['מנהל קריאייטיב'];b.approverAssignments={'מנהל קריאייטיב':director};}
+   const who=kind==='account'?b.accountId!:kind==='approval'?director||Object.values(b.assignees)[0]||b.trafficId!:b.trafficId!;
    r.responses!.push({key:'demo-flow:'+i,kind,...identity(s,who),round:e.round,start:e.at,end:exit?.at,outcome:exit?'handled':undefined,decision:exit&&['traffic','approval'].includes(kind)?exit.phase==='returned'?'returned':'approved':undefined});
   });
   const latest=r.events.filter(e=>Date.parse(e.at)<=now.getTime()).at(-1);if(latest){b.stage=latest.stage;b.round=latest.round;}

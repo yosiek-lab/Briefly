@@ -5,7 +5,7 @@ import {demoAnalytics} from '../lib/analytics.ts';
 import {studioManagerStatistics} from '../lib/manager-statistics.ts';
 import {durationBands} from '../lib/statistics-distributions.ts';
 
-test('year-long illustration covers every executor and owner, excludes creative directors and respects work capacity',()=>{
+test('year-long illustration covers every executor and owner, creative directors only approve (no work sessions) and respects work capacity',()=>{
  const state=seed(),before=JSON.stringify(state),now=new Date('2026-09-27T12:00:00Z');
  const demo=demoAnalytics(state,now),sessions=Object.values(demo.records).flatMap(record=>record.sessions);
  assert.equal(JSON.stringify(state),before);
@@ -29,7 +29,8 @@ test('year-long illustration covers every executor and owner, excludes creative 
  const responses=Object.values(demo.records).flatMap(record=>record.responses||[]);
  for(const director of directors){
   assert.ok(!sessions.some(session=>session.memberId===director.memberId));
-  assert.ok(!responses.some(response=>response.personId===director.id));
+  // Creative directors approve creative work in the demo; they never log work sessions.
+  assert.ok(responses.filter(response=>response.personId===director.id).every(response=>response.kind==='approval'));
  }
  for(const user of state.organization.users.filter(user=>user.active&&['traffic','account'].includes(user.role))){
   const own=responses.filter(response=>response.personId===user.id);

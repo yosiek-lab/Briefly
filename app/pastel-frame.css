@@ -852,3 +852,6 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 /* Tabbed rail: one translucent panel; the panels inside it add no second layer */
 .app-shell.figma-design .dashboard-rail-tab-content :is(section.inbox,section.assistant,.first-view-inbox){background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;box-shadow:none!important}
 .app-shell.figma-design .dashboard-rail-tabbed{border:1px solid rgba(255,255,255,.7)!important;box-shadow:0 4px 16px rgba(41,51,69,.06)!important}
+/* Dark look: empty states and their icons stay readable on the dark panels */
+.app-shell.figma-design.dashboard-white-controls :is(section.inbox,section.assistant,main.main-column,.dashboard-rail-tabbed) :is(.empty,.empty *,.assistant-empty,.assistant-empty *,.team-briefs-empty){color:#C9CDD6!important}
+.app-shell.figma-design.dashboard-white-controls :is(section.inbox,section.assistant,main.main-column) .empty :is(img,svg){filter:brightness(0) invert(.85)!important;color:#C9CDD6!important}
