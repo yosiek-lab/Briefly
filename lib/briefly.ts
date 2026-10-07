@@ -161,7 +161,7 @@ function seedManagerApprovers(s:DemoState):DemoState{if(s.demoManagerApproversSe
  s.briefs.filter(b=>open(b)&&b.department==='studio'&&!b.approverAssignments?.['מנהלת הסטודיו']).sort((a,b)=>a.deadline.localeCompare(b.deadline)).slice(0,5).forEach(b=>pick.set(b.id,['מנהלת הסטודיו','studio-manager-demo']));
  for(const [c,t,role,id] of MANAGER_APPROVER_DEMO.filter(x=>x[2]==='מנהל קריאייטיב')){const b=s.briefs.find(b=>open(b)&&b.client===c&&b.title===t&&b.department==='creative'&&!b.approverAssignments?.[role]);if(b&&!pick.has(b.id))pick.set(b.id,[role,id]);}
  return {...s,demoManagerApproversSeeded2:true,briefs:s.briefs.map(b=>{const hit=pick.get(b.id);if(!hit)return b;return {...b,approvers:[...new Set([...(b.approvers||[]),hit[0]])],approverAssignments:{...(b.approverAssignments||{}),[hit[0]]:hit[1]}};})};}
-export function normalizeState(s:DemoState):DemoState{return seedManagerApprovers(normalizeStateBase(s));}
+export function normalizeState(s:DemoState):DemoState{return ensureInformedExamples(seedManagerApprovers(normalizeStateBase(s)));}
 function normalizeStateBase(s:DemoState):DemoState{s=migrateCopywriterLabel(s) as DemoState;s={...s,organization:s.organization||createOrganization([...s.members,...EXTRA_MEMBERS.filter(m=>!s.members.some(x=>x.id===m.id))])};s.organization=upgradeOrganization(s.organization!);installOrganization(s.organization);s={...s,briefs:s.briefs.map(b=>b.demoKey==='studio-art-review'&&b.title==='התאמות קמפיין דיגיטל לאישור ארט'?{...b,title:'התאמות קמפיין דיגיטל'}:b)};s=ensureDemoFreezeRequests(s);s=ensureCompletedExamples(ensureRoundExamples(splitPendingCombined(ensureStudioReviewDemo(s))));s=ensureNoaExamples(s);s=ensurePresentationExamples(s);s=renameDemoClient(s);s=ensureTrafficOwners(s);s=ensureAttentionExamples(ensureRoundConversations(s));s=refreshDemoDeadlines(s);s=ensureStudioWorkExamples(s);s=ensureCreativeWorkExamples(s);s=ensureFourPersonStudioExample(s);s=ensurePendingRevisionExample(s);s=ensureChatMetadata(s);s=rollOverWorkPlan(s);return ensureDemoDailyDistribution(curateDemoTrafficMessages(refreshDemoDeadlines(finishDemoNormalization(ensureReviewDemo(syncOrgMembers(ensureDemoSummaries(backfillStatusChat(ensureAccounts({...s,briefs:s.briefs.map(b=>{const mapped={...b.approverAssignments};for(const entry of b.approvers||[]){if(!entry.includes(' · '))continue;const role=entry.split(' · ').at(-1)!;const name=entry.split(' · ')[0];const person=s.members.find(m=>m.name===name&&m.role===role);if(person)mapped[role]=person.id;else if(role==='תקציבאי/ת')mapped[role]='account';else if(role==='טראפיק')mapped[role]='traffic';}return normalizeRoles({...b,approverAssignments:mapped});}),members:[...s.members.map(m=>m.id==='shani'?{...m,name:'שני לביא'}:['studio-manager-demo','motion-demo','digital-ai-demo'].includes(m.id)?{...m,name:EXTRA_MEMBERS.find(x=>x.id===m.id)?.name||m.name}:m.role==='ביצועיסט'?{...m,role:'סטודיו'}:m.id.startsWith('creative-director-')&&/^מנהל קריאייטיב [1-4]$/.test(m.name)?{...m,name:EXTRA_MEMBERS.find(x=>x.id===m.id)?.name||m.name}:m),...EXTRA_MEMBERS.filter(m=>!s.members.some(x=>x.id===m.id))]})))))))));}
 
 export function dateAt(days=0,hour='16:00'){
@@ -1507,7 +1507,7 @@ export function visibleBrief(s:DemoState,viewer:string,b:Brief):boolean{
  if(role==='account')return briefAccount(b)===viewer&&((b.stage==='draft'&&!b.client)||!!org?.clients.some(c=>c.name===b.client&&c.accountIds.includes(viewer)));
  if(role==='accountManager')return (b.stage==='draft'&&!b.client&&managedAccounts(viewer).includes(briefAccount(b)))||!!org?.clients.some(c=>c.name===b.client&&org.teams.some(t=>t.id===c.teamId&&t.managerId===viewer));
  const member=u?.memberId||userMember(viewer);
- if(role==='studioManager'){const teamMembers=managedStudioMembers(s,viewer,true).map(m=>m.id);return Object.values(b.assignees).some(id=>teamMembers.includes(id))||Object.values(b.approverAssignments||{}).includes(member)||b.studioReview?.reviewer===member;}
+ if(role==='studioManager'){const teamMembers=managedStudioMembers(s,viewer,true).map(m=>m.id);return Object.values(b.assignees).some(id=>teamMembers.includes(id))||Object.values(b.approverAssignments||{}).includes(member)||Object.values(b.informedAssignments||{}).includes(member)||b.studioReview?.reviewer===member;}
  return Object.values(b.assignees).includes(member)||Object.values(b.approverAssignments||{}).includes(member)||Object.values(b.informedAssignments||{}).includes(member)||b.studioReview?.reviewer===member;
 }
 // Viewing a colleague's work never grants permission to act on their behalf.
@@ -1709,6 +1709,36 @@ function ensureFourPersonStudioExample(s:DemoState):DemoState{
  history:[{time:startedAt,text:'הבריף אושר ושובץ על ידי '+USERS[clientTraffic('לומינה')].full}]
  };
  return {...s,nextId:id+1,briefs:[...s.briefs,b]};
+}
+
+// Demo only (approved by Yosi): show a creative director performing, and roles that get a brief for information. Added once.
+function ensureInformedExamples(s:DemoState):DemoState{
+ if(s.briefs.some(b=>b.demoKey==='cd-performs'||b.demoKey==='studio-informed'))return s;
+ const has=(id:string,role:string)=>s.members.some(m=>m.id===id&&m.role===role&&m.active);
+ if(!has('yaniv','ארט')||!has('daniel','קופירייטרים')||!has('creative-director-3','מנהל קריאייטיב')||!has('studio-manager-demo','מנהלת הסטודיו')||!has('itai','סטודיו'))return s;
+ let id=Math.max(s.nextId,...s.briefs.map(b=>b.id+1));const at=(min:number)=>new Date(Date.now()-min*60000).toISOString();
+ const active=(b:Brief,traffic:UserId,startedAt:string,people:[string,string,string][]):Brief=>({...b,briefNumber:String(b.id),accountId:'account',trafficId:traffic,stage:'active',priority:s.briefs.length+b.id,
+  roundApprovals:[{round:1,approvedAt:startedAt,actor:traffic}],
+  messages:people.map(([memberId,name,role])=>({id:`informed-demo-start-${b.id}-${memberId}`,author:memberUser(memberId),recipient:'all',text:name+' התחיל/ה עבודה.',time:startedAt,resolved:true,system:true,kind:'member-status' as const,memberId,memberName:name,memberRole:role,round:1,workStatus:'working' as const})),
+  history:[{time:startedAt,text:'הבריף אושר ושובץ על ידי '+USERS[traffic].full}]});
+ const t1=clientTraffic('נובה מרקט'),t2=clientTraffic('לומינה');
+ const cd=normalizeRoles(active({...newBrief(id++),demoKey:'cd-performs',client:'נובה מרקט',title:'קונספט לקמפיין 10 שנים',department:'creative',roles:['ארט','מנהל קריאייטיב'],
+  background:'נובה מרקט חוגגת 10 שנים. הלקוח מבקש קונספט חגיגי שיוביל את כל מהלכי השנה.',
+  task:'לפתח שני כיווני קונספט לקמפיין העשור, עם ויזואל מוביל וכותרת לכל כיוון.',
+  deliverables:'שני כיווני קונספט, ויזואל מוביל לכל כיוון ומצגת קצרה להצגה ללקוח.',
+  roleTasks:{'ארט':'פיתוח הוויזואל המוביל לשני הכיוונים.','מנהל קריאייטיב':'הובלת הקונספט וכתיבת הכותרות לשני הכיוונים.'},
+  assignees:{'ארט':'yaniv','מנהל קריאייטיב':'creative-director-3'},roleWork:{'ארט':'working','מנהל קריאייטיב':'working'},work:'working',deadline:dateAt(1,'17:00'),
+  approvers:['תקציבאי/ת'],approverAssignments:{'תקציבאי/ת':'account'},informed:['קופירייטרים'],informedAssignments:{'קופירייטרים':'daniel'}},t1,at(50),[['yaniv','יניב אשואל','ארט'],['creative-director-3','עידו ברק','מנהל קריאייטיב']]));
+ const st=normalizeRoles(active({...newBrief(id++),demoKey:'studio-informed',client:'לומינה',title:'התאמות מודעות לעיתונות',department:'studio',roles:['סטודיו'],
+  background:'הקונספט של קולקציית התאורה אושר, ועכשיו מתאימים אותו לעיתונות המודפסת.',
+  task:'להתאים את המודעה המאושרת לשלושה גדלים של עיתונות ולהכין קבצים לדפוס.',
+  deliverables:'שלוש מודעות מוכנות לדפוס, בגדלים שנקבעו מול המדיה.',
+  roleTasks:{'סטודיו':'התאמת המודעה לשלושת הגדלים והכנת קבצי דפוס.'},
+  assignees:{'סטודיו':'itai'},roleWork:{'סטודיו':'working'},work:'working',deadline:dateAt(1,'14:00'),
+  approvers:['ארט'],approverAssignments:{'ארט':'yaniv'},informed:['מנהל קריאייטיב','מנהלת הסטודיו'],informedAssignments:{'מנהל קריאייטיב':'creative-director-3','מנהלת הסטודיו':'studio-manager-demo'}},t2,at(35),[['itai','איתי רוזן','סטודיו']]));
+ let out:DemoState={...s,nextId:id,briefs:[...s.briefs,cd,st]};
+ out=notifyInformed(out,cd.id,t1);out=notifyInformed(out,st.id,t2);
+ return out;
 }
 
 export function saveBriefDepartment(s:DemoState,value:BriefDepartment):DemoState{
