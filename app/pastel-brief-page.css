@@ -66,13 +66,13 @@
 .app-shell.figma-design .chat-round-heading small{font-size:12px!important;color:var(--p-text-2)!important}
 .app-shell.figma-design .chat-round{display:flex;flex-direction:column;gap:12px}
 .app-shell.figma-design .chat-message{margin:0!important;padding:12px!important;border:1px solid #fff!important;border-radius:13px!important;background:rgba(245,246,249,.9)!important;box-shadow:0 2px 8px rgba(41,51,69,.04)!important;color:var(--p-ink)!important}
-/* chat colors: work statuses in the status colors, other system messages gray, messages addressed to someone yellow, chat lilac */
+/* chat colors: work statuses in the status colors, other system messages gray, messages addressed to someone beige, chat lilac */
 .app-shell.figma-design .chat-message{background:rgba(242,237,251,.9)!important}
 .app-shell.figma-design .chat-message.system-message{background:rgba(236,237,242,.9)!important}
 .app-shell.figma-design .chat-message.status-working{background:rgba(227,234,254,.95)!important}
 .app-shell.figma-design .chat-message.status-done{background:rgba(223,242,229,.95)!important}
 .app-shell.figma-design .chat-message.status-waiting{background:rgba(236,237,242,.95)!important}
-.app-shell.figma-design .chat-message.private-message{background:rgba(255,243,201,.95)!important}
+.app-shell.figma-design .chat-message.private-message{background:var(--p-reminder)!important}
 .app-shell.figma-design .chat-message .message-meta{font-size:11.5px!important;line-height:18px!important;color:var(--p-text-2)!important}
 .app-shell.figma-design .chat-message .message-meta strong{font-weight:500!important;color:var(--p-ink)!important}
 .app-shell.figma-design .chat-message>p{margin:2px 0 0!important;font-size:14px!important;line-height:22px!important;color:var(--p-ink)!important}
