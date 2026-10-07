@@ -91,7 +91,7 @@
 .app-shell.figma-design .attention-card .inbox-message-actions button{height:26px;font-size:12px;border-radius:999px;box-shadow:none!important}
 
 /* "updates": pastel tones (Figma 3017:890…942) */
-.app-shell.figma-design .assistant-scroll>div.assistant-reminder{background:rgba(255,245,236,.9)!important}
+.app-shell.figma-design .assistant-scroll>div.assistant-reminder{background:var(--p-reminder)!important}
 .app-shell.figma-design .assistant-scroll>div.assistant-reminder:first-child,
 .app-shell.figma-design .assistant-scroll>div.assistant-reminder.assistant-general,
 .app-shell.figma-design .assistant-scroll>div.assistant-reminder.assistant-info{background:rgba(242,237,251,.9)!important}
