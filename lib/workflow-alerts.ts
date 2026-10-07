@@ -32,7 +32,7 @@ export type WorkflowAlertKind =
   | 'ready-to-close' | 'account-followup' | 'account-completion'
   | 'message-no-reply' | 'message-slow-reply' | 'brief-approval-delay'
   | 'account-awaiting-traffic' | 'account-awaiting-reply'
-  | 'manager-upcoming-absence' | 'sick-worker-urgent' | 'manager-sick-worker';
+  | 'manager-upcoming-absence' | 'sick-worker-urgent' | 'manager-sick-worker' | 'upcoming-absence';
 export interface WorkflowAlert {
   key: string;
   briefId: number;
@@ -251,6 +251,20 @@ export function workflowAlerts(state: DemoState, viewer: UserId, now = new Date(
     briefId:group.briefIds[0],kind:'sick-worker-urgent',title:`${group.name} · העברת טיפול`,urgent:true,
     text:`${group.name} בחופשת מחלה ויש ${group.briefIds.length===1?'בריף אחד שדורש טיפול':group.briefIds.length+' בריפים שדורשים טיפול'}${group.pending?', כולל הודעה או אישור שממתינים לתגובה':''}. כדאי להעביר את המשימות הדחופות למחליף או למחליפה.`,
   });
+  // Traffic: a general heads-up about people who are away tomorrow and still hold her open tasks.
+  if (viewerRole === 'traffic' || viewerRole === 'trafficManager' && managerOverview) for (const member of state.members) {
+    if (sickToday(member, today)) continue;
+    const absence = member.absences.find(item => item.from && item.from <= tomorrow && (!item.to || tomorrow <= item.to));
+    if (!absence) continue;
+    const assigned = state.briefs.filter(brief => brief.stage === 'active' && !brief.splitIds?.length &&
+      (briefTraffic(brief) === viewer || viewerRole === 'trafficManager') &&
+      brief.roles.some(role => brief.assignees[role] === member.id && roleStatus(brief, role) !== 'done'));
+    if (!assigned.length) continue;
+    const plannedTomorrow = assigned.filter(brief => memberPlanDate(brief, member.id) === tomorrow).length;
+    alerts.push({key:`workflow:upcoming-absence:${viewer}:${member.id}:${absence.from}:${absence.to}:${assigned.map(brief => brief.id).join(',')}`,
+      briefId:assigned[0].id,kind:'upcoming-absence',title:`${member.name} · ${absence.type === 'יום צילום' ? 'יום צילום' : absence.type || 'היעדרות'} מחר`,urgent:false,
+      text:`ל${member.name} ${assigned.length === 1 ? 'יש בריף פתוח אחד' : 'יש ' + assigned.length + ' בריפים פתוחים'}${plannedTomorrow ? `, ${plannedTomorrow === 1 ? 'אחד מהם מתוכנן' : plannedTomorrow + ' מהם מתוכננים'} למחר` : ''}. כדאי לתכנן מחליף או להקדים את העבודה.`});
+  }
   for (const team of state.organization?.teams.filter(team => team.managerId === viewer) || []) {
     for (const employee of state.organization?.users.filter(user => user.active && user.teamId === team.id && user.id !== viewer && user.memberId) || []) {
       const member = state.members.find(person => person.id === employee.memberId);
