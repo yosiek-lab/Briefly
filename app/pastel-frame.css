@@ -1176,3 +1176,5 @@ html body .statistics-workspace .stats-profile-filter-row{align-items:end!import
 html body .round-history{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
 html body .round-history-body h4,html body .round-history-label{font-weight:600!important;color:var(--p-ink,#2A2F3D)}
 html body .round-history-body section{background:none!important;border:0!important;padding:0!important;box-shadow:none!important}
+/* Chat recipient: one width for every user, room for the arrow */
+html body .chat-composer .recipient-select select{width:156px!important;min-width:156px!important;flex:none!important;padding-inline-end:30px!important}
