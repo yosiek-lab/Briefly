@@ -605,9 +605,13 @@ function BriefRoleSections({b,change,customRoles}:{b:Brief;change:(key:keyof Bri
  const combined=b.department==='combined';
  const partDept=(combined?group?.id:b.department) as Department;
  const chip=(label:string,on:boolean,toggle:()=>void)=><button type="button" key={label} className="role-chip" aria-pressed={on} onClick={toggle}>{label}{on&&<Check size={14} strokeWidth={1.8} aria-hidden="true"/>}</button>;
- const toggleIn=(key:'roles'|'approvers'|'informed',name:string)=>{const list=(b[key]||[]) as string[];change(key,list.includes(name)?list.filter(x=>x!==name):[...list,name]);};
- const approverChoices=allowedApproverRoles(partDept).filter(name=>name!=='תקציבאי/ת'&&!(directorPerforms(b)&&name==='מנהל קריאייטיב'));
- const informedChoices=informedOptions({...b,department:partDept}).filter(name=>!(b.approvers||[]).includes(name));
+ // In a combined brief, approvers and informed roles belong to the open part.
+ const partKey=(key:'approvers'|'informed')=>key==='approvers'?'partApprovers':'partInformed';
+ const listOf=(key:'roles'|'approvers'|'informed'):string[]=>key!=='roles'&&combined?(b[partKey(key)]?.[group!.id]||[]):((b[key]||[]) as string[]);
+ const toggleIn=(key:'roles'|'approvers'|'informed',name:string)=>{const list=listOf(key),next=list.includes(name)?list.filter(x=>x!==name):[...list,name];if(key!=='roles'&&combined)change(partKey(key),{...(b[partKey(key)]||{}),[group!.id]:next});else change(key,next);};
+ const partRoles=combined?b.roles.filter(r=>group!.roles.includes(r)):b.roles;
+ const approverChoices=allowedApproverRoles(partDept).filter(name=>name!=='תקציבאי/ת'&&!(partRoles.includes('מנהל קריאייטיב')&&name==='מנהל קריאייטיב'));
+ const informedChoices=informedOptions({roles:partRoles,department:partDept,approvers:listOf('approvers')});
  const missing=group&&!group.roles.some(r=>b.roles.includes(r));
  return <>
   {combined&&b.stage!=='active'&&<div className="brief-part-tabs" role="tablist" aria-label="חלקי הבריף">{groups.map(g=><button type="button" role="tab" key={g.id} aria-selected={g.id===group?.id} onClick={()=>setPart(g.id)}>חלק {g.label}</button>)}</div>}
@@ -618,8 +622,8 @@ function BriefRoleSections({b,change,customRoles}:{b:Brief;change:(key:keyof Bri
    {(combined?missing:!b.roles.length)&&<p className="error">{combined?'יש לבחור לפחות תפקיד אחד בחלק הזה.':'יש לבחור לפחות תפקיד אחד.'}</p>}
   </section>)}
   {customRoles}
-  {approverChoices.length>0&&<section className="brief-box"><h3>גורמים מאשרים</h3><small>אילו תפקידים נדרשים לאשר את הביצוע? הטראפיק תשבץ את המאשרים.</small><div className="role-chips">{approverChoices.map(name=>chip(personRole(name),(b.approvers||[]).includes(name),()=>toggleIn('approvers',name)))}</div></section>}
-  {informedChoices.length>0&&<section className="brief-box informed-roles"><h3>בעלי תפקידים לידיעה</h3><small>אילו תפקידים יקבלו את הבריף לידיעה? הטראפיק תשבץ את האנשים.</small><div className="role-chips">{informedChoices.map(name=>chip(personRole(name),(b.informed||[]).includes(name),()=>toggleIn('informed',name)))}</div></section>}
+  {approverChoices.length>0&&<section className="brief-box"><h3>גורמים מאשרים</h3><small>אילו תפקידים נדרשים לאשר את הביצוע? הטראפיק תשבץ את המאשרים.</small><div className="role-chips">{approverChoices.map(name=>chip(personRole(name),listOf('approvers').includes(name),()=>toggleIn('approvers',name)))}</div></section>}
+  {informedChoices.length>0&&<section className="brief-box informed-roles"><h3>בעלי תפקידים לידיעה</h3><small>אילו תפקידים יקבלו את הבריף לידיעה? הטראפיק תשבץ את האנשים.</small><div className="role-chips">{informedChoices.map(name=>chip(personRole(name),listOf('informed').includes(name),()=>toggleIn('informed',name)))}</div></section>}
  </>;
 }
 function ReviewForm({brief:b,data,onClose,onApprove,onReturn}:{brief:Brief;data:DemoState;onClose:()=>void;onApprove:(a:Record<string,string>,plans:TeamPlacement)=>void;onReturn:(text:string)=>void}){

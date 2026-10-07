@@ -11,6 +11,7 @@ test('a creative director can perform a creative brief: no director approval, ar
  assert.deepEqual(n.approvers,[]);
  assert.deepEqual(n.informed,['קופירייטרים']);
  assert.equal(normalizeRoles({...draft,roles:['ארט']}).informed,undefined);
+ assert.equal(normalizeRoles({...draft,informed:['ארט']}).informed,undefined,'a performing role is not offered for information');
  s=submitBrief(s,draft,'account');
  const id=s.briefs.find(b=>b.title==='קונספט לקמפיין').id;
  s=approveBrief(s,id,{'ארט':art.id,'מנהל קריאייטיב':cd.id,'informed:קופירייטרים':copy.id},'traffic');
@@ -25,10 +26,24 @@ test('a creative director can perform a creative brief: no director approval, ar
  assert.ok(notice,'the informed copywriter gets an update');
  assert.ok(relevantAssistantNotice(live,notice,'copy'));
  // An update to the active brief can change who receives it for information.
- s=saveBriefRevision(s,{...live,informed:['קופירייטרים','ארט']},true,'account');
+ s=saveBriefRevision(s,{...live,roles:['מנהל קריאייטיב'],informed:['קופירייטרים','ארט']},true,'account');
  s=approveBriefRevision(s,id,{...live.assignees,'informed:קופירייטרים':copy.id,'informed:ארט':'dana'},'traffic');
  live=s.briefs.find(x=>x.id===id);
  assert.deepEqual(live.informed,['קופירייטרים','ארט']);
  assert.equal(live.informedAssignments['ארט'],'dana');
  assert.ok(live.approvedUpdate.changes.some(c=>c.label==='בעלי תפקידים לידיעה'));
+});
+
+test('a combined brief keeps approvers and informed roles per part, and each part goes to its own brief',()=>{
+ let s=seed();
+ const draft={...newBrief(s.nextId),client:'לומינה',title:'השקה משולבת',task:'קמפיין',deliverables:'מאסטר והתאמות',briefNumber:'9002',department:'combined',roles:['ארט','מנהל קריאייטיב','סטודיו'],roleTasks:{},partApprovers:{creative:['מנהל קריאייטיב'],studio:['מנהלת הסטודיו']},partInformed:{creative:['קופירייטרים'],studio:['מנהל קריאייטיב']}};
+ const n=normalizeRoles(draft);
+ assert.deepEqual(n.partApprovers,{creative:[],studio:['מנהלת הסטודיו']},'the director performs the creative part, so no director approval there');
+ assert.deepEqual(n.partInformed,{creative:['קופירייטרים'],studio:['מנהל קריאייטיב']});
+ s=submitBrief(s,draft,'account');
+ const parent=s.briefs.find(b=>b.title==='השקה משולבת');
+ const kids=s.briefs.filter(b=>b.parentId===parent.id);
+ const creative=kids.find(k=>k.department==='creative'),studio=kids.find(k=>k.department==='studio');
+ assert.deepEqual(creative.approvers,[]);assert.deepEqual(creative.informed,['קופירייטרים']);
+ assert.deepEqual(studio.approvers,['מנהלת הסטודיו']);assert.deepEqual(studio.informed,['מנהל קריאייטיב']);
 });
