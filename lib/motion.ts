@@ -11,6 +11,8 @@ const named=new Set<HTMLElement>();
 function name(el:HTMLElement,n:string,cls:string){el.style.viewTransitionName=n;el.style.setProperty('view-transition-class',cls);named.add(el);}
 function markBars(){
  document.querySelectorAll<HTMLElement>(STILL_BARS).forEach((el,i)=>name(el,'pastel-bar-'+i,'pastel-bar'));
+ // Pill bars outside the main box stay live during a page change, so their pill keeps sliding.
+ document.querySelectorAll<HTMLElement>('.has-pill-slider').forEach((el,i)=>{if(!el.closest('main.main-column')&&el.offsetParent!==null)name(el,'pastel-pill-'+i,'pastel-bar');});
  const main=document.querySelector<HTMLElement>('main.main-column');
  if(main)[...main.children].forEach((el,i)=>{const h=el as HTMLElement;if(!h.matches(STILL_BARS)&&h.offsetParent!==null)name(h,'pastel-content-'+i,'pastel-content');});
 }
@@ -22,6 +24,9 @@ export function reducedMotion(){return typeof matchMedia==='function'&&matchMedi
 export function pageTransition(update:()=>void){
  const doc=document as ViewTransitionDoc;
  if(!doc.startViewTransition||reducedMotion()||document.visibilityState!=='visible'){update();return;}
+ // A page change from a pill bar: no snapshot transition (it would freeze the sliding pill). The pill slides on the
+ // compositor while the new page renders, and the new content fades in with a plain CSS animation.
+ if(performance.now()-lastPillPress<400){update();requestAnimationFrame(fadeInContent);return;}
  markBars();
  try{
   const transition=doc.startViewTransition(()=>{flushSync(update);markBars();});
@@ -59,7 +64,9 @@ function placePills(){
   if(pill.style.transition==='none')requestAnimationFrame(()=>{pill!.style.transition='';});
  });
 }
-function movePillTo(btn:HTMLElement){const bar=btn.parentElement as HTMLElement|null;const pill=bar?.querySelector<HTMLElement>(':scope>.pill-slider');if(!bar||!pill)return;const b=bar.getBoundingClientRect(),r=btn.getBoundingClientRect();pill.style.width=r.width+'px';pill.style.transform=`translate(${r.left-b.left+bar.scrollLeft-bar.clientLeft}px,${r.top-b.top-bar.clientTop}px)`;}
+let lastPillPress=-1e9;
+function fadeInContent(){const main=document.querySelector<HTMLElement>('main.main-column, .statistics-workspace');if(!main)return;main.classList.remove('pastel-fade-in');void main.offsetWidth;main.classList.add('pastel-fade-in');window.setTimeout(()=>main.classList.remove('pastel-fade-in'),600);}
+function movePillTo(btn:HTMLElement){lastPillPress=performance.now();const bar=btn.parentElement as HTMLElement|null;const pill=bar?.querySelector<HTMLElement>(':scope>.pill-slider');if(!bar||!pill)return;const b=bar.getBoundingClientRect(),r=btn.getBoundingClientRect();pill.style.width=r.width+'px';pill.style.transform=`translate(${r.left-b.left+bar.scrollLeft-bar.clientLeft}px,${r.top-b.top-bar.clientTop}px)`;}
 export function enableSlidingPills(){
  if(typeof window==='undefined')return;
  // Move the pill the moment a tab is pressed, before the page update (and its transition) runs.

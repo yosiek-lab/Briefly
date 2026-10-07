@@ -72,3 +72,5 @@
 .app-shell.figma-design .has-pill-slider>.pill-slider{position:absolute;top:0;left:0;z-index:0;border-radius:999px;background:#fff;pointer-events:none;transition:transform 380ms cubic-bezier(.22,1,.36,1),width 380ms cubic-bezier(.22,1,.36,1),opacity 200ms}
 .app-shell.figma-design .has-pill-slider>:is(button,[data-slot=tabs-trigger]){position:relative;z-index:1;background:transparent!important;transition:color 200ms}
 @media(prefers-reduced-motion:reduce){.app-shell.figma-design .has-pill-slider>.pill-slider{transition:none}}
+.pastel-fade-in>*:not(.design-page-heading):not(.list-toolbar){animation:pastel-in var(--dur-slow,320ms) var(--ease-out,ease) both}
+@media(prefers-reduced-motion:reduce){.pastel-fade-in>*{animation:none!important}}

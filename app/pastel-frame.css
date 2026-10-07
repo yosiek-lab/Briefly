@@ -869,3 +869,14 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .app-shell.figma-design .header-search{border-radius:999px!important;overflow:hidden}
 /* Dark look: dashboard panels have no outline */
 .app-shell.figma-design.dashboard-white-controls :is(main.main-column,section.inbox,section.assistant,.planning-rail,section.chat,.statistics-data,.statistics-insight-rail,.dashboard-rail-tabbed){border:0!important;box-shadow:none!important}
+/* Crew cards keep one fixed size everywhere (never stretched by how many people are on the brief) */
+.app-shell.figma-design .crew-status .crew-rows,.app-shell.figma-design .brief-details .crew-status .crew-rows,.app-shell.figma-design .brief-details:has(.crew-row:nth-child(3)) .crew-rows{grid-template-columns:repeat(auto-fill,min(393px,calc(50% - 6px)))!important;justify-content:start!important;grid-auto-rows:auto!important}
+/* Brief page: the work-state pill in the team header takes the same status colour as the crew bar */
+.app-shell.figma-design .brief-page-state{display:inline-flex;align-items:center;justify-content:center;height:26px!important;padding:0 24px!important;border:0!important;border-radius:999px;font-size:13px!important;font-weight:500;line-height:1;color:var(--p-ink)!important;background:var(--p-st-waiting)!important}
+.app-shell.figma-design .brief-page-state.working{background:var(--p-st-working)!important}
+.app-shell.figma-design .brief-page-state.done{background:var(--p-st-done)!important}
+.app-shell.figma-design .brief-page-state.frozen{background:var(--p-st-frozen)!important}
+/* Stack: the count opens the stack, with its arrow beside it */
+.app-shell.figma-design .notice-stack-foot>.notice-stack-open{display:inline-flex;align-items:center;gap:4px;padding:0;border:0;background:none;font:inherit;font-size:11px;line-height:16px;color:#666E82;cursor:pointer}
+.app-shell.figma-design .notice-stack-foot>.notice-stack-open:hover{color:#2A2F3D}
+.app-shell.figma-design .notice-stack-foot>.notice-stack-open svg{flex:none}
