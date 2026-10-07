@@ -1433,9 +1433,11 @@ export function chatRounds(b:Brief){
  return [...groups.entries()].sort(([a],[c])=>a-c).map(([round,messages])=>({round,approval:b.roundApprovals?.find(a=>a.round===round),messages:messages.sort((a,c)=>Date.parse(a.time)-Date.parse(c.time))}));
 }
 
+// Display label for a role: the copy role is stored as 'קופירייטרים' and shown as 'קופי'.
+export const roleLabel=(r:string)=>r==='קופירייטרים'?'קופי':r;
 function messagePerson(id:string,members:Member[]){
  const u=USERS[id as UserId],member=members.find(p=>p.id===id);
- return u?u.full+(isTraffic(id as UserId)?' ('+u.role+')':''):member?member.name+' ('+member.role+')':id;
+ return u?u.full+(isTraffic(id as UserId)?' ('+u.role+')':''):member?member.name+' ('+roleLabel(member.role)+')':id;
 }
 export function messageHeading(m:Message,members:Member[]){
  const time=new Date(m.time),date=time.toLocaleDateString('he-IL',{day:'numeric',month:'numeric'}),hour=time.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});
@@ -1446,7 +1448,7 @@ export function messageBody(m:Message){
  if(m.kind!=='member-status')return m.text;
  const action=m.workStatus==='working'?'תחילת עבודה':m.workStatus==='waiting'?'החזרת המשימה להמתנה':'סיום עבודה';
  const details=m.text.split('\n').slice(1).filter(line=>line.trim()&&line.trim()!==m.memberRole).join('\n');
- return (m.memberName||USERS[m.author].full)+(m.memberRole?' · '+m.memberRole:'')+' - '+action+(details?'\n'+details:'');
+ return (m.memberName||USERS[m.author].full)+(m.memberRole?' · '+roleLabel(m.memberRole):'')+' · '+action+(details?'\n'+details:'');
 }
 export function dismissAssistant(s:DemoState,viewer:UserId,key:string):DemoState{
  return {...s,dismissedAssistant:{...s.dismissedAssistant,[viewer]:[...new Set([...(s.dismissedAssistant?.[viewer]||[]),key])]}};
@@ -1762,6 +1764,14 @@ function spreadSeedTimes(s:DemoState,now=Date.now()):DemoState{
   if(b.demoKey?.startsWith('analytics-only')||b.splitIds?.length||b.stage==='draft')return b;
   type Item={t:number;rank:number;set:(iso:string)=>void};const items:Item[]=[];
   const x:Brief=structuredClone(b);
+  // A seeded 'finished' message must not contradict a role that is still in work.
+  if(x.stage==='active')x.messages=x.messages.filter(m=>!(m.id.startsWith('demo-status-')&&m.workStatus==='done'&&m.memberId&&x.roles.some(r=>x.assignees[r]===m.memberId&&x.roleWork?.[r]==='working')));
+  // Seeded status lines from people who were later replaced by the demo's reassignment do not belong to the brief.
+  if(['active','completed','closed'].includes(x.stage)){const ids=new Set(Object.values(x.assignees));x.messages=x.messages.filter(m=>!(m.id.startsWith('demo-status-')&&m.memberId&&!ids.has(m.memberId)));}
+  // A seeded history line names the original crew; name the crew that is actually assigned.
+  {const first=(id?:string)=>s.members.find(m=>m.id===id)?.name.split(' ')[0];const art=first(x.assignees['ארט']),copy=first(x.assignees['קופירייטרים']);if(art&&copy&&(art!=='יניב'||copy!=='דניאל'))x.history=x.history.map(h=>h.text.startsWith('יניב ודניאל ')?{...h,text:art+' ו'+copy+' '+h.text.slice('יניב ודניאל '.length)}:h);}
+  // The seeded art question belongs to the art person actually assigned to the brief.
+  const artId=x.assignees['ארט'];x.messages=x.messages.map(m=>m.id==='seed-1'&&m.author==='art'&&artId&&artId!=='yaniv'?{...m,author:memberUser(artId)}:m);
   const push=(time:string|undefined,rank:number,set:(iso:string)=>void)=>{const t=Date.parse(time||'');if(Number.isFinite(t)&&t<=now+minute)items.push({t,rank,set});};
   x.roundApprovals?.forEach(r=>push(r.approvedAt,0,v=>r.approvedAt=v));
   x.history.forEach(h=>push(h.time,1,v=>h.time=v));

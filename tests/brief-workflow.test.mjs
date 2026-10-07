@@ -364,7 +364,7 @@ test('chat metadata distinguishes personal messages from automatic status update
  assert.deepEqual(messageHeading(base,[]),['מאת יניב אשואל','אל מאיה רוזן (טראפיק)','10.5','12:35']);
  const status={...base,kind:'member-status',memberName:'יניב אשואל',memberRole:'ארט',workStatus:'done',text:'סיימתי עבודה\nסיכום הביצוע טרם מולא.'};
  assert.deepEqual(messageHeading(status,[]),['הודעת מערכת','10.5','12:35']);
- assert.equal(messageBody(status),'יניב אשואל · ארט - סיום עבודה\nסיכום הביצוע טרם מולא.');
+ assert.equal(messageBody(status),'יניב אשואל · ארט · סיום עבודה\nסיכום הביצוע טרם מולא.');
  assert.equal(messageBody(base),base.text);
 });
 
