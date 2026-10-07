@@ -888,3 +888,72 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .app-shell.figma-design .notice-stack-foot>.notice-stack-clear{justify-self:end}
 /* Open stack: the first card keeps the same foot row (arrow up in the middle) */
 .app-shell.figma-design .assistant-scroll>div.notice-stack-open-first{position:relative;padding-bottom:36px!important}
+/* Staff picker: the member card (Figma 19) that the "i" opens in place of the list */
+.brief-modal .staff-member-card{display:flex;flex-direction:column;gap:12px}
+.brief-modal .staff-member-head{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 16px;border-radius:12px;background:var(--p-st-done)}
+.brief-modal .staff-member-card[data-state=vacation] .staff-member-head,.brief-modal .staff-member-card[data-state=away] .staff-member-head{background:var(--p-ev-vacation)}
+.brief-modal .staff-member-card[data-state=sick] .staff-member-head{background:var(--p-st-missing)}
+.brief-modal .staff-member-card[data-state=shoot] .staff-member-head{background:var(--p-ev-shoot)}
+.brief-modal .staff-member-head .avatar{width:36px!important;height:36px!important;border:1px solid #fff!important}
+.brief-modal .staff-member-head h3{flex:1;margin:0;font-size:16px;font-weight:400;color:var(--p-ink)}
+.brief-modal .staff-member-head .team-state{min-width:100px;height:26px;font-size:12px;background:#fff!important}
+.brief-modal .staff-member-head .staff-assign{width:100px;height:26px;padding:0;background:var(--p-primary)!important;color:#fff!important;border:0!important;border-radius:999px!important;font-size:12px;font-weight:500}
+.brief-modal .staff-member-back{display:grid;place-items:center;width:26px;height:26px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--p-ink);cursor:pointer}
+.brief-modal .staff-member-back:hover{background:rgba(42,47,61,.06)}
+.brief-modal .staff-member-box{padding:14px 16px;border-radius:12px;background:var(--p-box)}
+.brief-modal .staff-member-box>header{display:flex;align-items:center;gap:8px;min-height:28px;margin-bottom:10px}
+.brief-modal .staff-member-box>header h4{flex:1;margin:0;font-size:15px;font-weight:400;color:var(--p-ink)}
+.brief-modal .staff-member-fold{display:grid;place-items:center;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--p-ink);cursor:pointer}
+.brief-modal .staff-member-box .team-edit{display:grid;place-items:center;width:26px;height:26px;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer}
+.brief-modal .staff-member-info{display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--p-ink)}
+.brief-modal .staff-member-info p{margin:0}
+.brief-modal .staff-member-absences{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.brief-modal .staff-member-absence{display:inline-flex;align-items:center;gap:8px}
+.brief-modal .staff-member-label{font-weight:500}
+.brief-modal .staff-member-box.team-member-briefs{display:flex;flex-direction:column;gap:10px;min-height:260px}
+.brief-modal .staff-member-box.team-member-briefs>header{margin-bottom:0}
+
+/* The member card is in a modal (outside the app shell): the same team-status tabs, filter and rows */
+.brief-modal .staff-member-card .team-state{display:inline-flex;align-items:center;justify-content:center;min-width:76px;height:28px;padding:0 12px;border-radius:14px;border:0;background:#DFF2E5;color:#2A2F3D;font-size:12px;font-family:inherit;flex:none}
+.brief-modal .staff-member-card .team-state.vacation,.brief-modal .staff-member-card .team-state.away{background:#E3EAFE}
+.brief-modal .staff-member-card .team-state.sick{background:#FBE4E7}
+.brief-modal .staff-member-card .team-state.shoot{background:#FFF3C9}
+.brief-modal .staff-member-card .team-member-card.selected .team-state{background:#fff}
+.brief-modal .staff-member-card button.team-state{cursor:pointer}
+.brief-modal .staff-member-card .team-briefs-top{display:flex;align-items:center;justify-content:space-between;gap:17px}
+.brief-modal .staff-member-card .team-day-tabs{display:flex;gap:3px;flex:1;overflow-x:auto}
+.brief-modal .staff-member-card .team-day-tabs button{flex:1;white-space:nowrap;height:38px;padding:0 8px;border:0;border-bottom:1px solid #E3E5EC;background:none;font-size:13px;color:#666E82;font-family:inherit;cursor:pointer}
+.brief-modal .staff-member-card .team-day-tabs button[aria-pressed=true]{color:#5B4BC4;border-bottom:2px solid #8B7CF6}
+.brief-modal .staff-member-card .team-briefs-filter{display:flex;gap:2px;padding:3px 0;flex:none}
+.brief-modal .staff-member-card .team-briefs-filter button{height:24px;padding:0 12px;border-radius:12px;border:0;background:none;font-size:12px;color:#2A2F3D;font-family:inherit;cursor:pointer}
+.brief-modal .staff-member-card .team-briefs-filter button[aria-pressed=true]{background:#EEEBFD;color:#5B4BC4}
+.brief-modal .staff-member-card .team-brief-rows{display:flex;flex-direction:column;gap:4px}
+.brief-modal .staff-member-card .team-brief-row{display:flex;align-items:center;gap:8px;min-height:36px;padding:6px 9px;border:0;border-radius:4px;background:#ECEDF2;font-size:13px;color:#2A2F3D;text-align:right;font-family:inherit;cursor:pointer}
+.brief-modal .staff-member-card .team-brief-row.working{background:#E3EAFE}
+.brief-modal .staff-member-card .team-brief-row.done{background:#DFF2E5}
+.brief-modal .staff-member-card .team-brief-index{width:16px;flex:none;text-align:center}
+.brief-modal .staff-member-card .team-brief-title{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brief-modal .staff-member-card .team-brief-end{display:inline-flex;align-items:center;gap:8px;flex:none;font-size:13px}
+.brief-modal .staff-member-card .team-brief-end .pastel-icon{width:18px;height:18px;color:#2A2F3D}
+.brief-modal .staff-member-card .team-brief-row.late .team-brief-end .pastel-icon{color:#C9404A}
+.brief-modal .staff-member-card .team-briefs-empty,.brief-modal .staff-member-card .team-status-empty{font-size:13px;color:#666E82;margin:12px 0}
+.brief-modal .staff-member-card .team-briefs-top{flex-wrap:wrap-reverse;row-gap:6px}
+.brief-modal .staff-member-card .team-day-tabs{flex:1 1 520px;overflow:visible;flex-wrap:nowrap}
+.brief-modal .staff-member-card .team-day-tabs button{font-size:12px;padding:0 4px;min-width:0}
+.brief-modal .staff-member-card .team-briefs-filter{margin-inline-start:auto}
+.brief-modal .staff-member-card .team-brief-rows button.team-brief-row{background:#ECEDF2!important;color:#2A2F3D!important}
+.brief-modal .staff-member-card .team-brief-rows button.team-brief-row.working{background:#E3EAFE!important}
+.brief-modal .staff-member-card .team-brief-rows button.team-brief-row.done{background:#DFF2E5!important}
+.brief-modal .staff-member-card .team-brief-rows button.team-brief-row:hover{filter:brightness(.98)}
+.brief-modal .staff-member-card .team-day-tabs{padding:0!important}
+.brief-modal .staff-member-card .team-state{font-weight:400}
+.brief-modal .staff-member-card .pastel-icon-clock{display:inline-block}
+.brief-modal .staff-member-box .team-edit .pastel-icon{width:18px;height:18px;color:var(--p-ink)}
+
+.brief-modal .staff-member-absence .absence-tag{display:inline-flex;align-items:center;height:24px;padding:0 12px;border-radius:12px;font-size:12px;background:#E3EAFE;color:#2A2F3D}
+.brief-modal .staff-member-absence .absence-tag.sick{background:#FBE4E7}
+.brief-modal .staff-member-absence .absence-tag.shoot{background:#EEEBFD}
+.brief-modal .staff-member-card .team-day-tabs{flex:none!important}
+/* The member card is the whole window: its own header (with X back to the list) replaces the window title */
+.brief-modal.staff-card-modal .modal-header{display:none!important}
+.brief-modal.staff-card-modal .staff-member-card{padding-top:4px}

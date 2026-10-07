@@ -94,3 +94,5 @@
 .app-shell.figma-design .chat-header h2>img{display:none!important}
 .app-shell.figma-design .chat-composer .chat-attachment-icon{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:9px;background:rgba(139,124,246,.45)}
 .app-shell.figma-design .chat-composer .chat-attachment-icon img,.app-shell.figma-design .chat-composer .send-button img{width:20px;height:20px;filter:brightness(0) invert(1)}
+/* The page heading lets clicks through to the page, but the brief heading and its actions must stay clickable */
+.app-shell.figma-design .design-page-heading .brief-page-heading,.app-shell.figma-design .design-page-heading .brief-heading-actions,.app-shell.figma-design .design-page-heading .brief-heading-actions *{pointer-events:auto}
