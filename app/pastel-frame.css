@@ -1001,3 +1001,6 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 /* Crew and approver cards: height follows the content, with a bottom margin close to the top one */
 .app-shell.figma-design .crew-row,.app-shell.figma-design .brief-details .crew-status .crew-row{min-height:0!important;height:auto!important;padding:13px 17px 16px!important}
 .app-shell.figma-design .brief-details .crew-status .crew-rows{grid-auto-rows:auto!important;align-items:start!important}
+/* A read-only window grows with its text up to the usual window height, then scrolls inside */
+.brief-modal.fit-modal[data-slot=dialog-content]{height:auto!important;max-height:min(780px,calc(100dvh - 48px))!important}
+.brief-modal.fit-modal .modal-scroll{flex:0 1 auto!important;min-height:0;overflow-y:auto}
