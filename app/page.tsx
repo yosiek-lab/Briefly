@@ -758,20 +758,22 @@ function DeadlineCard({value}:{value:string}){const d=new Date(value);const ok=!
 function AssignTabs({brief:b,data,tabs,current,onPick,detail,initialKey}:{brief:Brief;data:DemoState;tabs:AssignTab[];current:(t:AssignTab)=>string|undefined;onPick:(t:AssignTab)=>void;detail?:(t:AssignTab)=>string|undefined;initialKey?:string}){
  const [tab,setTab]=useState(initialKey||(tabs.find(t=>!current(t))||tabs[0])?.key);
  const t=tabs.find(x=>x.key===tab)||tabs[0];if(!t)return null;
- const id=current(t);
  const personName=(id:string)=>data.members.find(m=>m.id===id)?.name||USERS[id as UserId]?.full||'';
  const personUser=(id:string)=>(USERS[id as UserId]?id:memberUser(id)) as UserId;
- const instructions=t.approval?'אישור התוצרים לפני המסירה ללקוח.':t.informed?INFORMED_TEXT:(b.roleTasks[t.role]||b.task);
- const extra=detail?.(t);
- const head=(t.informed?'לידיעה בלבד':t.approval?t.label:'הנחיות ל'+t.label)+(id?' · '+personName(id):'');
- // Figma "שיבוץ חדש": the roles as a vertical list on the right, the chosen role's card (photo or add button, guidance) beside it.
+ // Every role's card is laid in the same grid cell; only the chosen one shows. The card is as tall as the longest one,
+ // so switching roles never resizes the window. Title and photo sit at the top; the guidance runs down below them.
+ const card=(x:AssignTab)=>{const id=current(x);const instructions=x.approval?'אישור התוצרים לפני המסירה ללקוח.':x.informed?INFORMED_TEXT:(b.roleTasks[x.role]||b.task);const extra=detail?.(x);const on=x.key===t.key;
+  const head=(x.informed?'לידיעה בלבד':x.approval?x.label:'הנחיות ל'+x.label)+(id?' · '+personName(id):'');
+  return <div key={x.key} className="assign-panel" role="tabpanel" aria-hidden={!on} data-active={on||undefined}>
+   <div className="assign-text"><strong>{head}</strong>{extra&&<em>{extra}</em>}<p>{instructions}</p></div>
+   <div className="assign-slot">{id?<><span className="assign-photo"><Avatar id={personUser(id)}/></span><button type="button" tabIndex={on?0:-1} className="assign-swap" aria-label={'החלפת '+x.label} title={'החלפת '+x.label} onClick={()=>onPick(x)}><span className="pastel-icon pastel-icon-swap" aria-hidden="true"/></button></>:<button type="button" tabIndex={on?0:-1} className="assign-add" aria-label={'שיבוץ '+x.label} title={'שיבוץ '+x.label} onClick={()=>onPick(x)}><UserPlus size={34} strokeWidth={1.3}/></button>}</div>
+  </div>;};
+ // Figma "שיבוץ חדש": the roles as a vertical list on the right, the chosen role's card beside it.
  return <div className="assign-layout">
   <div className="assign-tabs" role="tablist" aria-orientation="vertical">{tabs.map(x=><button key={x.key} type="button" role="tab" aria-selected={x.key===t.key} data-assigned={!!current(x)} onClick={()=>setTab(x.key)}><span className="assign-check" aria-hidden="true"/>{x.label}</button>)}</div>
-  <div className="assign-panel" role="tabpanel">
-   <div className="assign-text"><strong>{head}</strong>{extra&&<em>{extra}</em>}<p>{instructions}</p></div>
-   <div className="assign-slot">{id?<><span className="assign-photo"><Avatar id={personUser(id)}/></span><button type="button" className="assign-swap" aria-label={'החלפת '+t.label} title={'החלפת '+t.label} onClick={()=>onPick(t)}><span className="pastel-icon pastel-icon-swap" aria-hidden="true"/></button></>:<button type="button" className="assign-add" aria-label={'שיבוץ '+t.label} title={'שיבוץ '+t.label} onClick={()=>onPick(t)}><UserPlus size={34} strokeWidth={1.3}/></button>}</div>
-  </div></div>;
+  <div className="assign-cards">{tabs.map(card)}</div></div>;
 }
+
 function AssignPicker({tab:pt,data,brief:b,allowedMemberIds,onClose,onPick}:{tab:AssignTab;data:DemoState;brief:Brief;allowedMemberIds?:string[];onClose:()=>void;onPick:(t:AssignTab,id:string)=>void}){
  if(pt.approval&&pt.role==='תקציבאי/ת')return <ModalBox workflowForm="none" title="בחירת ניהול לקוח" onClose={onClose}><div className="modal-scroll staff-picker-list">{ACCOUNTS.map(a=><div key={a} className="member-banner"><span className="member-banner-avatar"><Avatar id={a}/></span><span className="staff-name-count">{USERS[a].full}</span><button type="button" className="btn staff-assign" onClick={()=>onPick(pt,a)}>שיבוץ לבריף</button></div>)}</div></ModalBox>;
  return <StaffPicker role={pt.role} data={data} deadline={b.deadline} allowedMemberIds={pt.approval||pt.informed?undefined:(allowedMemberIds||departmentMembers(b.department))} onClose={onClose} onSelect={mid=>onPick(pt,mid)}/>;

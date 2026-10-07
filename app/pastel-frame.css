@@ -1082,3 +1082,8 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .brief-modal .pastel-section-body :is(dt,dd){font-size:12px!important;line-height:23.2px!important}
 .brief-modal .pastel-section-body dt{font-weight:500!important}
 .brief-modal .pastel-section-body .deadline-card strong,.brief-modal .pastel-section-body [class*=deadline] strong{font-size:25px!important;line-height:1.4!important;letter-spacing:-1.2px}
+/* Role cards share one cell: the card keeps the height of the longest guidance; title and photo at the top */
+.brief-modal .assign-layout>.assign-cards{flex:1;min-width:0;display:grid}
+.brief-modal .assign-layout>.assign-cards>.assign-panel{grid-area:1/1;align-items:flex-start!important;visibility:hidden}
+.brief-modal .assign-layout>.assign-cards>.assign-panel[data-active]{visibility:visible}
+.brief-modal .assign-layout .assign-cards>.assign-panel{flex:1;min-width:0;display:flex;gap:24px;min-height:138px;padding:16px 24px 16px 20px;background:#fff;border-radius:11px}
