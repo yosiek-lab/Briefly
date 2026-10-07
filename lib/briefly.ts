@@ -32,7 +32,7 @@ export interface Brief { partApprovers?:Record<string,string[]>; partInformed?:R
 export type BriefContent=Pick<Brief,'briefNumber'|'client'|'title'|'background'|'task'|'deliverables'|'materials'|'deadline'|'department'|'roles'|'roleTasks'|'approvers'|'informed'|'customValues'>;
 export interface BriefRevision {approvalRequired?:boolean;completionRequest?:CompletionRequest;content:BriefContent; status:'draft'|'pending'|'returned'; feedback:string; submittedAt:string; notificationId?:string;}
 export interface Member { workflowValues?:Record<string,Record<string,string>>;id:string; name:string; role:string; active:boolean; reason:string; notes:string; absences:{type:string; from:string; to:string; note:string}[]; }
-export interface DemoState {demoManagerApproversSeeded2?:boolean;demoDailyDistributionVersion?:number;demoTrafficRemindersSeeded?:boolean;demoTrafficBalanceVersion?:number;demoTrafficMessagesCurated?:boolean;workPlanSeparated?:boolean;oversightChatsSeeded?:boolean;oversightExamplesSeeded?:boolean;demoPriorityMixSeeded?:boolean;demoWorkTimesRepaired?:boolean; workloadExamplesSeeded?:boolean; reviewDemoSeeded?:boolean; returnedSeen?:Record<string,string[]>; studioExamplesSeeded?:boolean; creativeExamplesSeeded?:boolean; demoScenario?:DemoScenario; analytics?:AnalyticsStore; organization?:Organization; audit?:AuditEvent[]; dismissedAssistant?:Record<string,string[]>; demoRoundChatSeeded?:boolean; demoAttentionSeeded?:boolean; trafficSeen?:Record<string,string[]>; completedSeen?:Record<string,string[]>; memberOrders?:Record<string,number[]>; statusChatBackfilled?:boolean; deadlineRefresh?:string; demoScheduleSnapshot?:Record<string,{deadline:string;priorityDate?:string;revisionDeadline?:string;manualDeadline?:boolean;manualPriority?:boolean;manualRevision?:boolean}>; demoAbsenceSnapshot?:Record<string,{from:string;to:string;manual?:boolean}>; version:1; briefs:Brief[]; members:Member[]; nextId:number; pendingSeen:string; }
+export interface DemoState {demoStoryTimes1?:boolean;demoManagerApproversSeeded2?:boolean;demoDailyDistributionVersion?:number;demoTrafficRemindersSeeded?:boolean;demoTrafficBalanceVersion?:number;demoTrafficMessagesCurated?:boolean;workPlanSeparated?:boolean;oversightChatsSeeded?:boolean;oversightExamplesSeeded?:boolean;demoPriorityMixSeeded?:boolean;demoWorkTimesRepaired?:boolean; workloadExamplesSeeded?:boolean; reviewDemoSeeded?:boolean; returnedSeen?:Record<string,string[]>; studioExamplesSeeded?:boolean; creativeExamplesSeeded?:boolean; demoScenario?:DemoScenario; analytics?:AnalyticsStore; organization?:Organization; audit?:AuditEvent[]; dismissedAssistant?:Record<string,string[]>; demoRoundChatSeeded?:boolean; demoAttentionSeeded?:boolean; trafficSeen?:Record<string,string[]>; completedSeen?:Record<string,string[]>; memberOrders?:Record<string,number[]>; statusChatBackfilled?:boolean; deadlineRefresh?:string; demoScheduleSnapshot?:Record<string,{deadline:string;priorityDate?:string;revisionDeadline?:string;manualDeadline?:boolean;manualPriority?:boolean;manualRevision?:boolean}>; demoAbsenceSnapshot?:Record<string,{from:string;to:string;manual?:boolean}>; version:1; briefs:Brief[]; members:Member[]; nextId:number; pendingSeen:string; }
 export const USERS:Record<UserId,{name:string;full:string;role:string;letter:string;color:string}> = {traffic2:{name:'דנה לוין',full:'דנה לוין',role:'טראפיק',letter:'ד',color:'#b5d4ff'},trafficManager:{name:'מיכל רז',full:'מיכל רז',role:'מנהלת טראפיק',letter:'מ',color:'#e1c9ee'},account2:{name:'נועה לוי',full:'נועה לוי',role:'ניהול לקוח',letter:'נ',color:'#f5d3b5'},manager:{name:'יעל כהן',full:'יעל כהן',role:'מנהלת לקוחות',letter:'י',color:'#e1c9ee'},traffic:{name:'מאיה רוזן',full:'מאיה רוזן',role:'טראפיק',letter:'מ',color:'#d2f477'},account:{name:'רעות ברק',full:'רעות ברק',role:'ניהול לקוח',letter:'ר',color:'#b5d4ff'},art:{name:'יניב אשואל',full:'יניב אשואל',role:'ארט',letter:'י',color:'#d4bff7'},copy:{name:'דניאל גולן',full:'דניאל גולן',role:'קופירייטרים',letter:'ד',color:'#ffd5a5'}};
 export const ACCOUNTS:AccountId[]=['account','account2'];
 // Demo-only client permissions and default routing. Account portfolios may overlap.
@@ -161,7 +161,7 @@ function seedManagerApprovers(s:DemoState):DemoState{if(s.demoManagerApproversSe
  s.briefs.filter(b=>open(b)&&b.department==='studio'&&!b.approverAssignments?.['מנהלת הסטודיו']).sort((a,b)=>a.deadline.localeCompare(b.deadline)).slice(0,5).forEach(b=>pick.set(b.id,['מנהלת הסטודיו','studio-manager-demo']));
  for(const [c,t,role,id] of MANAGER_APPROVER_DEMO.filter(x=>x[2]==='מנהל קריאייטיב')){const b=s.briefs.find(b=>open(b)&&b.client===c&&b.title===t&&b.department==='creative'&&!b.approverAssignments?.[role]);if(b&&!pick.has(b.id))pick.set(b.id,[role,id]);}
  return {...s,demoManagerApproversSeeded2:true,briefs:s.briefs.map(b=>{const hit=pick.get(b.id);if(!hit)return b;return {...b,approvers:[...new Set([...(b.approvers||[]),hit[0]])],approverAssignments:{...(b.approverAssignments||{}),[hit[0]]:hit[1]}};})};}
-export function normalizeState(s:DemoState):DemoState{return ensureInformedExamples(seedManagerApprovers(normalizeStateBase(s)));}
+export function normalizeState(s:DemoState):DemoState{return spreadSeedTimes(ensureInformedExamples(seedManagerApprovers(normalizeStateBase(s))));}
 function normalizeStateBase(s:DemoState):DemoState{s=migrateCopywriterLabel(s) as DemoState;s={...s,organization:s.organization||createOrganization([...s.members,...EXTRA_MEMBERS.filter(m=>!s.members.some(x=>x.id===m.id))])};s.organization=upgradeOrganization(s.organization!);installOrganization(s.organization);s={...s,briefs:s.briefs.map(b=>b.demoKey==='studio-art-review'&&b.title==='התאמות קמפיין דיגיטל לאישור ארט'?{...b,title:'התאמות קמפיין דיגיטל'}:b)};s=ensureDemoFreezeRequests(s);s=ensureCompletedExamples(ensureRoundExamples(splitPendingCombined(ensureStudioReviewDemo(s))));s=ensureNoaExamples(s);s=ensurePresentationExamples(s);s=renameDemoClient(s);s=ensureTrafficOwners(s);s=ensureAttentionExamples(ensureRoundConversations(s));s=refreshDemoDeadlines(s);s=ensureStudioWorkExamples(s);s=ensureCreativeWorkExamples(s);s=ensureFourPersonStudioExample(s);s=ensurePendingRevisionExample(s);s=ensureChatMetadata(s);s=rollOverWorkPlan(s);return ensureDemoDailyDistribution(curateDemoTrafficMessages(refreshDemoDeadlines(finishDemoNormalization(ensureReviewDemo(syncOrgMembers(ensureDemoSummaries(backfillStatusChat(ensureAccounts({...s,briefs:s.briefs.map(b=>{const mapped={...b.approverAssignments};for(const entry of b.approvers||[]){if(!entry.includes(' · '))continue;const role=entry.split(' · ').at(-1)!;const name=entry.split(' · ')[0];const person=s.members.find(m=>m.name===name&&m.role===role);if(person)mapped[role]=person.id;else if(role==='תקציבאי/ת')mapped[role]='account';else if(role==='טראפיק')mapped[role]='traffic';}return normalizeRoles({...b,approverAssignments:mapped});}),members:[...s.members.map(m=>m.id==='shani'?{...m,name:'שני לביא'}:['studio-manager-demo','motion-demo','digital-ai-demo'].includes(m.id)?{...m,name:EXTRA_MEMBERS.find(x=>x.id===m.id)?.name||m.name}:m.role==='ביצועיסט'?{...m,role:'סטודיו'}:m.id.startsWith('creative-director-')&&/^מנהל קריאייטיב [1-4]$/.test(m.name)?{...m,name:EXTRA_MEMBERS.find(x=>x.id===m.id)?.name||m.name}:m),...EXTRA_MEMBERS.filter(m=>!s.members.some(x=>x.id===m.id))]})))))))));}
 
 export function dateAt(days=0,hour='16:00'){
@@ -934,34 +934,35 @@ function personalizeDemoMessage(b:Brief,m:Message):Message{
 
 // One-time demo curation: 25 today, 25 tomorrow, remaining open work later.
 // Keep each brief on the same day in every assigned worker's shared queue.
+// Demo only (approved by Yosi): a realistic spread over the day bar. Today and tomorrow hold most of the live and
+// finished work; further out there is less finished and more waiting; 'later' is mostly waiting, a little in work,
+// nothing finished.
+function demoWorkDates(){const out=[dateAt(0).slice(0,10)];for(let i=1;out.length<8&&i<20;i++){const d=dateAt(i).slice(0,10),wd=new Date(d+'T12:00:00').getDay();if(wd!==5&&wd!==6)out.push(d);}return out;}
 function ensureDemoDailyDistribution(s:DemoState):DemoState{
- if(s.demoDailyDistributionVersion===2)return s;
+ if(s.demoDailyDistributionVersion===3)return s;
+ const dates=demoWorkDates();
  const active=s.briefs.filter(b=>b.stage==='active'&&!b.splitIds?.length);
  const assigned=new Map<number,number>();
- const done=(b:Brief)=>b.work==='done'||Object.values(b.roleWork||{}).includes('done');
- for(const [owner,todayCount,tomorrowCount] of [['traffic',13,12],['traffic2',12,13]] as const){
-  const queue=active.filter(b=>briefTraffic(b)===owner).sort((a,b)=>Number(done(b))-Number(done(a))||a.deadline.localeCompare(b.deadline)||a.priority-b.priority||a.id-b.id);
-  // Only two completed briefs per Traffic owner today, with a useful mix of live work.
-  const today:Brief[]=[];
-  const take=(predicate:(b:Brief)=>boolean,count:number)=>{today.push(...queue.filter(b=>!today.includes(b)&&predicate(b)).slice(0,count));};
-  take(b=>b.work==='done',2);
-  take(b=>b.work==='waiting'&&!done(b),todayCount-7);
-  take(b=>b.work==='working'&&!done(b),5);
-  take(b=>b.work!=='done',todayCount-today.length);
-  const rest=queue.filter(b=>!today.includes(b));
-  today.forEach(b=>assigned.set(b.id,0));
-  rest.forEach((b,index)=>assigned.set(b.id,index<tomorrowCount?1:3+(index-tomorrowCount)%3));
+ const state=(b:Brief):'done'|'working'|'waiting'=>b.work==='done'||b.roles.length>0&&b.roles.every(r=>b.roleWork?.[r]==='done')?'done':b.work==='working'||Object.values(b.roleWork||{}).some(v=>v==='working'||v==='done')?'working':'waiting';
+ // Per Traffic owner: [done, working, waiting] for today and the next three workdays; the rest goes 'later'.
+ const plan:[number,number,number][]=[[4,6,2],[3,5,3],[2,3,3],[0,2,3]];
+ for(const owner of ['traffic','traffic2'] as const){
+  const mine=active.filter(b=>briefTraffic(b)===owner).sort((a,b)=>a.deadline.localeCompare(b.deadline)||a.priority-b.priority||a.id-b.id);
+  const pools={done:mine.filter(b=>state(b)==='done'),working:mine.filter(b=>state(b)==='working'),waiting:mine.filter(b=>state(b)==='waiting')};
+  plan.forEach((counts,day)=>(['done','working','waiting'] as const).forEach((k,i)=>pools[k].splice(0,counts[i]).forEach(b=>assigned.set(b.id,day))));
+  // Leftovers: finished work stays near (today), live work tomorrow, waiting work spreads over the later days.
+  pools.done.forEach(b=>assigned.set(b.id,0));pools.working.forEach((b,i)=>assigned.set(b.id,i%3===2?4:1));pools.waiting.forEach((b,i)=>assigned.set(b.id,i%3===0?4:5+i%3));
  }
  const snapshots={...s.demoScheduleSnapshot};
  const briefs=s.briefs.map(b=>{
   const offset=assigned.get(b.id);if(offset===undefined)return b;
-  const priorityDate=dateAt(offset).slice(0,10);
-  // A demonstration deadline must not precede the newly planned work day.
+  const priorityDate=dates[Math.min(offset,dates.length-1)];
+  // A demonstration deadline must not precede the planned work day.
   const deadline=b.deadline.slice(0,10)<priorityDate?priorityDate+b.deadline.slice(10):b.deadline;
   snapshots[String(b.id)]={...snapshots[String(b.id)],deadline,priorityDate,revisionDeadline:b.revision?.content.deadline,manualPriority:false};
   return {...b,priorityDate,deadline,memberPlanDates:undefined};
  });
- return {...s,briefs,demoScheduleSnapshot:snapshots,demoDailyDistributionVersion:2};
+ return {...s,briefs,demoScheduleSnapshot:snapshots,demoDailyDistributionVersion:3};
 }
 
 function finishDemoNormalization(s:DemoState):DemoState{
@@ -1739,6 +1740,47 @@ function ensureInformedExamples(s:DemoState):DemoState{
  let out:DemoState={...s,nextId:id,briefs:[...s.briefs,cd,st]};
  out=notifyInformed(out,cd.id,t1);out=notifyInformed(out,st.id,t2);
  return out;
+}
+
+// Demo only (approved by Yosi): seeded timelines were stamped relative to the moment the demo was first opened, so
+// approvals, starts and finishes could share one minute or fall at night. Re-time each live brief once, keeping the
+// order of its events: walking back from its latest event, every gap counts office time only (Sun-Thu, 08:45-18:00),
+// and events that shared a minute get believable gaps (start 10-35 min after approval, one to two and a half hours of
+// work, minutes between wrap-up steps). Later activity is untouched.
+const OFFICE_START=8*60+45,OFFICE_END=18*60;
+function officeBack(t:number,minutes:number):number{
+ const minute=60000;let d=new Date(t);
+ const clamp=()=>{for(let i=0;i<10;i++){const wd=d.getDay(),m=d.getHours()*60+d.getMinutes();if(wd===5||wd===6||m<OFFICE_START){d.setDate(d.getDate()-1);d.setHours(18,0,0,0);continue;}if(m>OFFICE_END){d.setHours(18,0,0,0);}break;}};
+ clamp();let left=minutes;
+ for(let i=0;left>0&&i<60;i++){const m=d.getHours()*60+d.getMinutes(),room=m-OFFICE_START;if(left<=room){d=new Date(d.getTime()-left*minute);left=0;}else{left-=room;d.setDate(d.getDate()-1);d.setHours(18,0,0,0);clamp();}}
+ return d.getTime();
+}
+function spreadSeedTimes(s:DemoState,now=Date.now()):DemoState{
+ if(s.demoStoryTimes1)return s;
+ const minute=60000;
+ const briefs=s.briefs.map(b=>{
+  if(b.demoKey?.startsWith('analytics-only')||b.splitIds?.length||b.stage==='draft')return b;
+  type Item={t:number;rank:number;set:(iso:string)=>void};const items:Item[]=[];
+  const x:Brief=structuredClone(b);
+  const push=(time:string|undefined,rank:number,set:(iso:string)=>void)=>{const t=Date.parse(time||'');if(Number.isFinite(t)&&t<=now+minute)items.push({t,rank,set});};
+  x.roundApprovals?.forEach(r=>push(r.approvedAt,0,v=>r.approvedAt=v));
+  x.history.forEach(h=>push(h.time,1,v=>h.time=v));
+  x.messages.forEach(m=>push(m.time,m.kind==='member-status'?(m.workStatus==='done'?4:2):3,v=>m.time=v));
+  x.memberSummaries?.forEach(c=>push(c.savedAt,5,v=>c.savedAt=v));
+  x.completionHistory?.forEach(c=>push(c.finishedAt,6,v=>c.finishedAt=v));
+  if(x.completion)push(x.completion.finishedAt,6,v=>x.completion!.finishedAt=v);
+  if(items.length<2)return b;
+  items.sort((a,c)=>a.t-c.t||a.rank-c.rank);
+  const gap=(prev:Item,it:Item,i:number)=>{const g=(it.t-prev.t)/minute;if(g>=2)return Math.min(g,9*60);
+   return it.rank===2?(prev.rank===2?4+(i*7+b.id)%9:10+(b.id*3+i)%25):it.rank===4?(prev.rank===4?6+(i*5+b.id)%15:60+(b.id*11+i*13)%90):4+(i*3+b.id)%9;};
+  const last=items.at(-1)!;let t=officeBack(Math.min(last.t,now-(5+b.id%7)*minute),0);
+  const times:number[]=[];times[items.length-1]=t;
+  for(let i=items.length-1;i>0;i--){t=officeBack(t,gap(items[i-1],items[i],i));times[i-1]=t;}
+  items.forEach((it,i)=>it.set(new Date(times[i]).toISOString()));
+  x.messages.sort((a,c)=>Date.parse(a.time)-Date.parse(c.time));x.history.sort((a,c)=>Date.parse(a.time)-Date.parse(c.time));
+  return x;
+ });
+ return {...s,briefs,demoStoryTimes1:true};
 }
 
 export function saveBriefDepartment(s:DemoState,value:BriefDepartment):DemoState{
