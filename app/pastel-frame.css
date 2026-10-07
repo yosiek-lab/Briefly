@@ -546,7 +546,7 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .brief-modal.is-compact[data-slot=dialog-content],.pastel-review-modal.is-compact{height:auto!important}
 .field-counter{align-self:flex-end;font-size:11px;color:var(--p-text-2);margin-top:2px}
 .brief-modal .modal-header .modal-subtitle{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(min-width:1101px){.app-shell.figma-design.traffic-v2 .brief-card .brief-banner .brief-badges>.pill.brief-deadline,.app-shell.figma-design .brief-card .brief-banner .brief-badges>.pill.brief-deadline{width:158px!important;min-width:158px!important;max-width:158px!important}}
+@media(min-width:1101px){.app-shell.figma-design.traffic-v2 .brief-card .brief-banner .brief-badges>.pill.brief-deadline,.app-shell.figma-design .brief-card .brief-banner .brief-badges>.pill.brief-deadline{width:118px!important;min-width:118px!important;max-width:118px!important}}
 .brief-modal .reminder-recipient{display:flex;align-items:center;gap:10px}
 .brief-modal .reminder-recipient .avatar{width:28px!important;height:28px!important}
 .brief-modal .reminder-recipient small{margin-inline-start:auto;font-size:12px;color:var(--p-text-2)}
@@ -1042,3 +1042,12 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 /* Window header actions sit at the left edge, under the X */
 .brief-modal .modal-header:has(.modal-header-actions){padding-left:0!important;min-height:68px;align-items:flex-start}
 .brief-modal .modal-header:has(.modal-header-actions)>.modal-header-actions{align-self:flex-end!important;margin:0!important;margin-inline-start:auto!important}
+/* Brief bars: the deadline, its clock and the icons after it move left as one group; the date starts just after the
+   open arrow (same line in every list), the clock stays at the end of its column */
+.app-shell.figma-design .brief-banner>.brief-badges{margin-left:3px}
+.app-shell.figma-design .brief-banner .brief-deadline.row-text-pill>span:first-child:empty{display:none}
+/* Open/close arrows sit 16px from the left edge everywhere, as on the brief bars */
+:is(.app-shell.figma-design,.brief-modal) .pastel-section-head{padding-left:16px!important}
+/* Every client logo circle: a thin gray outline */
+:is(.app-shell,.brief-modal,.admin-app,[role=dialog]) :is(.modal-client-logo,.stats-client-logo,.stats-profile-client-logo,.brief-focus-client-logo){border:1px solid #C9CDD6!important;box-sizing:border-box;overflow:hidden}
+.brief-modal .modal-client-logo,[role=dialog] .modal-client-logo{border:1px solid #C9CDD6!important}
