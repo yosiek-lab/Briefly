@@ -1039,3 +1039,6 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 /* Client logos fill their circle edge to edge: no light ring between the logo and the gray outline */
 :is(.app-shell,.brief-modal) .modal-client-logo{background:transparent!important}
 :is(.app-shell,.brief-modal) .modal-client-logo img{display:block;width:100%!important;height:100%!important;object-fit:cover;border-radius:50%;transform:scale(1.045)}
+/* Window header actions sit at the left edge, under the X */
+.brief-modal .modal-header:has(.modal-header-actions){padding-left:0!important;min-height:68px;align-items:flex-start}
+.brief-modal .modal-header:has(.modal-header-actions)>.modal-header-actions{align-self:flex-end!important;margin:0!important;margin-inline-start:auto!important}
