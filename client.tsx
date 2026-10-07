@@ -19,6 +19,7 @@ import './app/pastel-admin.css';
 import './app/pastel-calendar.css';
 import './app/pastel-brief-form.css';
 import './app/pastel-brief-page.css';
+import './app/pastel-profile.css';
 import {enableMotionAfterLoad} from './lib/motion';
 const Screen=isAdminRoute()?Admin:Home;
 if(HASH_ROUTES)window.addEventListener('hashchange',()=>window.location.reload());

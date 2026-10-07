@@ -55,8 +55,8 @@ export default function BriefFocusPicker({data,value,onChange}:{data:DemoState;v
  const selected=value.kind==='person'?users.find(u=>u.id===value.id):undefined;
  const label=value.kind==='client'?value.name:selected?.name||'כולם';
  const candidates=users.filter(u=>focusCategory(u)===category);
- const roleLabel=(u:typeof users[number])=>u.role==='art'?'ארטים':u.role==='copy'?'קופירייטרים':u.role==='creativeDirector'?'מנהלי קריאייטיב':u.role==='accountManager'?'מנהלות לקוחות':u.role==='account'?'אנשי ניהול לקוח':u.job||ORG_ROLES[u.role];
- const roleOrder=category==='creative'?['ארטים','קופירייטרים','מנהלי קריאייטיב']:category==='accounts'?['מנהלות לקוחות','אנשי ניהול לקוח']:['מנהלת הסטודיו','סטודיו','פוטושופ','מושיין','דיגיטל · AI'];
+ const roleLabel=(u:typeof users[number])=>u.role==='art'?'ארטים':u.role==='copy'?'קופי':u.role==='creativeDirector'?'מנהלי קריאייטיב':u.role==='accountManager'?'מנהלות לקוחות':u.role==='account'?'אנשי ניהול לקוח':u.job||ORG_ROLES[u.role];
+ const roleOrder=category==='creative'?['ארטים','קופי','מנהלי קריאייטיב']:category==='accounts'?['מנהלות לקוחות','אנשי ניהול לקוח']:['מנהלת הסטודיו','סטודיו','פוטושופ','מושיין','דיגיטל · AI'];
  const roles=[...new Set(candidates.map(roleLabel))].sort((a,b)=>{const rank=(v:string)=>roleOrder.includes(v)?roleOrder.indexOf(v):roleOrder.length;return rank(a)-rank(b);});
  const clients=(data.organization?.clients||[]).filter(c=>c.active);
  const studioPeople=[...candidates.filter(u=>u.role==='studioManager'),...roles.flatMap(role=>candidates.filter(u=>u.role!=='studioManager'&&roleLabel(u)===role))];
@@ -66,7 +66,7 @@ export default function BriefFocusPicker({data,value,onChange}:{data:DemoState;v
   <Popover open={open} onOpenChange={next=>{setOpen(next);gesture.current=null;if(next){setBounds(null);setCategory(value.kind==='client'?'clients':focusCategory(selected));}}}>
    <PopoverTrigger asChild><button type="button" className="v2-filter-trigger brief-focus-trigger" aria-label={'מיון לפי אנשי צוות: '+label}><span>מיון לפי אנשי צוות: <b>{label}</b></span><ChevronDown size={17}/></button></PopoverTrigger>
    <PopoverContent ref={panelRef} data-detached={bounds?'true':undefined} style={bounds?{position:'fixed',left:bounds.left,top:bounds.top,width:bounds.width,height:bounds.height,maxHeight:'calc(100dvh - 28px)'}:undefined} className="brief-focus-popover" align="start" side="bottom" sideOffset={16} collisionPadding={14} dir="rtl" aria-label="מיון לפי אנשי צוות">
-    <header title="גרירת החלון" onPointerDown={event=>startGesture(event,'move')} onPointerMove={moveGesture} onPointerUp={stopGesture} onPointerCancel={stopGesture} onLostPointerCapture={stopGesture}><h2>מיון לפי אנשי צוות</h2><button type="button" aria-label="סגירת בחירת אנשי צוות" onClick={()=>setOpen(false)}><X size={21}/></button></header>
+    <header title="גרירת החלון" onPointerDown={event=>startGesture(event,'move')} onPointerMove={moveGesture} onPointerUp={stopGesture} onPointerCancel={stopGesture} onLostPointerCapture={stopGesture}><h2>סינון לפי אנשים ולקוחות</h2><button type="button" aria-label="סגירת בחירת אנשי צוות" onClick={()=>setOpen(false)}><X size={21}/></button></header>
     <Tabs value={category} onValueChange={tab=>{setCategory(tab as FocusCategory);if(tab==='all'){onChange({kind:'all'});setOpen(false);}}} dir="rtl">
      <TabsList className="brief-focus-tabs">{([['all','כולם'],['creative','קריאייטיב'],['studio','סטודיו'],['accounts','ניהול לקוח'],['clients','לקוחות']] as const).map(([id,title])=><TabsTrigger key={id} value={id} onClick={()=>{if(id==='all'&&category==='all'){onChange({kind:'all'});setOpen(false);}}}>{title}</TabsTrigger>)}</TabsList>
     </Tabs>

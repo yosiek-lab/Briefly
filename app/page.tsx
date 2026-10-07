@@ -212,8 +212,11 @@ export default function Home(){
  const accountOwners=isAccountManager?managedAccounts(persona):ACCOUNTS;
  useEffect(()=>{setExpandedMemberGroups([]);},[group,persona,view]);
  useEffect(()=>{try{const saved=localStorage.getItem(STORE);const parsed=saved?JSON.parse(saved):null;const loaded=parsed?.version===1&&Array.isArray(parsed.briefs)&&Array.isArray(parsed.members)?normalizeState(parsed):seed();setData(loaded);const params=routeParams(),id=params.get('user');if(id&&loaded.organization?.users.some(u=>u.id===id&&u.active)){if(userRole(id)==='admin'){window.location.href=adminHref();return;}setUser(id);setTrafficScope(userRole(id)==='traffic'?id:'all');setGroup('priority');setStarted(true);}}catch{setData(seed());setStorageError(true);}},[]);
- useEffect(()=>{if(data)try{localStorage.setItem(STORE,JSON.stringify(data));setStorageError(false);}catch{setStorageError(true);}},[data]);
- useEffect(()=>{const listener=(e:StorageEvent)=>{if(e.key===STORE&&e.newValue)try{const d=JSON.parse(e.newValue);if(d.version===1)setData(normalizeState(d));}catch{}};window.addEventListener('storage',listener);return()=>window.removeEventListener('storage',listener);},[]);
+ // A state that arrived from another open copy of the demo (another tab or frame) is not written back:
+ // writing it back made two open copies echo each other's saves, and the screen kept redrawing.
+ const fromOtherCopy=useRef<DemoState|null>(null);
+ useEffect(()=>{if(!data)return;if(fromOtherCopy.current===data){fromOtherCopy.current=null;return;}try{const text=JSON.stringify(data);if(localStorage.getItem(STORE)!==text)localStorage.setItem(STORE,text);setStorageError(false);}catch{setStorageError(true);}},[data]);
+ useEffect(()=>{const listener=(e:StorageEvent)=>{if(e.key===STORE&&e.newValue)try{const d=JSON.parse(e.newValue);if(d.version===1){const next=normalizeState(d);fromOtherCopy.current=next;setData(next);}}catch{}};window.addEventListener('storage',listener);return()=>window.removeEventListener('storage',listener);},[]);
  useEffect(()=>{
   const refresh=()=>setData(s=>{
    if(!s)return s;
