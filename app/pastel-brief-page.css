@@ -115,3 +115,5 @@
 .app-shell.figma-design .traffic-brief-scroll .pastel-section-body :is(dt,dd){line-height:23.2px!important}
 .app-shell.figma-design .traffic-brief-scroll .pastel-section-body dt{font-weight:500!important}
 .app-shell.figma-design .traffic-brief-scroll .brief-page-state{height:22px!important;font-size:12px!important}
+/* Team status bar (Figma 04): the work-state pill is clear on the status colour, with a dark outline */
+.app-shell.figma-design .brief-page-state,.app-shell.figma-design .brief-page-state:is(.working,.done,.waiting,.frozen),.app-shell.figma-design .traffic-brief-scroll .brief-page-state{background:transparent!important;border:1px solid #2A2F3D!important;color:#2A2F3D!important;height:22px!important;padding:0 28px!important;font-size:12px!important;font-weight:400!important;border-radius:999px!important}
