@@ -1129,3 +1129,25 @@ p.personal-private,.personal-private{padding:22px 24px!important;background:var(
 .app-shell .team-member-boxes .team-box>p,.app-shell .team-member-boxes .team-absences,.app-shell .team-member-boxes .team-absences>p{margin-inline:0!important;padding-inline:0!important}
 /* Rail boxes: one corner radius in both views, and the view toggle in exactly the same spot */
 .app-shell.figma-design .traffic-v2 .dashboard-rail-panels .inbox,.app-shell.figma-design .traffic-v2 .dashboard-rail-panels .assistant,.app-shell.figma-design .right-rail .inbox,.app-shell.figma-design .right-rail .assistant{border-radius:20px!important}
+/* Admin statistics: name · detail on one line at one size; boxes in a row share one height (no holes in the grid) */
+.statistics-workspace .stats-brief-bars .stats-bar-label>small,.statistics-workspace .stats-brief-bars .metric-horizontal-row>div>small{font-size:inherit!important;color:inherit!important;margin-inline-start:6px!important}
+.statistics-workspace .stats-brief-bars .stats-bar-label>small::before,.statistics-workspace .stats-brief-bars .metric-horizontal-row>div>small::before{margin-inline-end:6px!important}
+.statistics-workspace .stats-brief-bars .stats-bar-label{white-space:nowrap}
+.statistics-workspace .stats-grid{align-items:stretch!important}
+.statistics-workspace .stats-grid>.stats-panel{display:flex;flex-direction:column;height:auto!important}
+.statistics-workspace .stats-grid>.stats-panel>.stats-chart{flex:1 1 auto;min-height:220px;height:auto!important}
+html body .statistics-workspace .stats-grid .stats-brief-bars .stats-bar-label{display:block!important;white-space:nowrap}
+html body .statistics-workspace .stats-grid .stats-brief-bars .stats-bar-label>:is(span,small){display:inline!important}
+html body .statistics-workspace .stats-grid .stats-bars.stats-brief-bars{align-content:start;row-gap:6px!important;grid-template-columns:max-content minmax(60px,1fr) max-content!important}
+/* Rounds donut legend: each row on one line - dot, round, count and share */
+html body .statistics-workspace .metric-donut .metric-donut-legend{flex:0 0 auto!important;width:auto!important;max-width:none!important;min-width:0!important}
+html body .statistics-workspace .metric-donut-legend>div{display:grid!important;grid-template-columns:10px max-content max-content!important;column-gap:10px!important;white-space:nowrap}
+html body .statistics-workspace .metric-donut-legend>div>span{white-space:nowrap}
+/* Compact (top-N) charts: one-line labels; the bar column gives way first */
+html body .statistics-workspace .metric-horizontal.stats-brief-bars{grid-template-columns:minmax(0,max-content) minmax(60px,1fr) max-content!important;align-content:start}
+html body .statistics-workspace .metric-horizontal.stats-brief-bars .metric-horizontal-row>div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .statistics-workspace .metric-horizontal.stats-brief-bars .metric-horizontal-row>div>small{font-size:inherit!important;color:var(--p-muted,#6b7280)!important}
+/* Compact brief lists everywhere in statistics: name · detail on one line */
+html body .statistics-workspace .stats-bars.stats-brief-bars{align-content:start;grid-template-columns:minmax(0,max-content) minmax(60px,1fr) max-content!important}
+html body .statistics-workspace .stats-brief-bars .stats-bar-label{display:block!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .statistics-workspace .stats-brief-bars .stats-bar-label>:is(span,small){display:inline!important}
