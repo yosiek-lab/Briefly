@@ -19,7 +19,7 @@ export default function BriefFocusPicker({data,value,onChange,clients:clientName
  const people=byName(users.filter(u=>tab==='all'||focusCategory(u)===tab),u=>u.name);
  const isPicked=(kind:'person'|'client',key:string)=>kind==='person'?value.kind==='person'&&value.id===key:value.kind==='client'&&value.name===key;
  const option=(kind:'person'|'client',key:string,text:string,close:()=>void)=><label key={kind+key} className="planning-option"><input type="radio" name="brief-focus-person" checked={isPicked(kind,key)} onClick={()=>{onChange(isPicked(kind,key)?{kind:'all'}:kind==='person'?{kind:'person',id:key}:{kind:'client',name:key});close();}} onChange={()=>{}}/><span>{text}</span></label>;
- const sizes=[`${LABEL}: כולם`,...users.map(u=>`${LABEL}: ${u.name}`),...clients.map(c=>`${LABEL}: ${c}`)];
+ const sizes=[`${LABEL}: כולם`,...users.map(u=>`${LABEL}: ${u.name}`),...(data.organization?.clients||[]).filter(c=>c.active).map(c=>`${LABEL}: ${c.name}`)];
  return <div className="brief-focus-control">
   <PillPopover className="planning-people brief-focus-pill" label="סינון לפי אנשי צוות ולקוחות" text={`${LABEL}: ${label}`} sizes={sizes}>{close=><div className="planning-people-menu" onMouseDown={()=>{if(tab==='all'&&value.kind==='client')setTab('clients');}}>
    <nav className="planning-people-tabs" aria-label="קבוצה">{TABS.map(([v,l])=><button type="button" key={v} aria-pressed={tab===v} onClick={()=>setTab(v)}>{l}</button>)}</nav>
