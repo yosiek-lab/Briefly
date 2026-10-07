@@ -1,5 +1,6 @@
 'use client';
 import {PLAN_DAYS,dateForPlanDay,planDay,memberPlanDay,memberPlanDate,memberQueue,sharedPlanDay,sharedPlanRanks,compareSharedPlan,canPlanMember,placeMemberBrief,approveWithMemberPlans,type PlanDay,type TeamPlacement,type MemberPlacement} from '@/lib/work-planning';
+import {routeParams,adminHref} from '@/lib/app-routes';
 import MemberPlacementDialog from '@/components/member-placement-dialog';
 import SingleOpenDetails from '@/components/single-open-details';
 import {summaryNeedsConfirmation,briefCompletionRequest,returnedFromCompletion,revisionNeedsApproval,overviewBrief,canActOnBrief} from '@/lib/briefly';
@@ -210,7 +211,7 @@ export default function Home(){
  const scopedAccount:AccountScope=isAccountManager?(!canOverview&&accountScope==='all'?managedAccounts(persona)[0]||persona:accountScope):persona;
  const accountOwners=isAccountManager?managedAccounts(persona):ACCOUNTS;
  useEffect(()=>{setExpandedMemberGroups([]);},[group,persona,view]);
- useEffect(()=>{try{const saved=localStorage.getItem(STORE);const parsed=saved?JSON.parse(saved):null;const loaded=parsed?.version===1&&Array.isArray(parsed.briefs)&&Array.isArray(parsed.members)?normalizeState(parsed):seed();setData(loaded);const params=new URLSearchParams(window.location.search),id=params.get('user');if(id&&loaded.organization?.users.some(u=>u.id===id&&u.active)){if(userRole(id)==='admin'){window.location.href='/admin';return;}setUser(id);setTrafficScope(userRole(id)==='traffic'?id:'all');setGroup('priority');setStarted(true);}}catch{setData(seed());setStorageError(true);}},[]);
+ useEffect(()=>{try{const saved=localStorage.getItem(STORE);const parsed=saved?JSON.parse(saved):null;const loaded=parsed?.version===1&&Array.isArray(parsed.briefs)&&Array.isArray(parsed.members)?normalizeState(parsed):seed();setData(loaded);const params=routeParams(),id=params.get('user');if(id&&loaded.organization?.users.some(u=>u.id===id&&u.active)){if(userRole(id)==='admin'){window.location.href=adminHref();return;}setUser(id);setTrafficScope(userRole(id)==='traffic'?id:'all');setGroup('priority');setStarted(true);}}catch{setData(seed());setStorageError(true);}},[]);
  useEffect(()=>{if(data)try{localStorage.setItem(STORE,JSON.stringify(data));setStorageError(false);}catch{setStorageError(true);}},[data]);
  useEffect(()=>{const listener=(e:StorageEvent)=>{if(e.key===STORE&&e.newValue)try{const d=JSON.parse(e.newValue);if(d.version===1)setData(normalizeState(d));}catch{}};window.addEventListener('storage',listener);return()=>window.removeEventListener('storage',listener);},[]);
  useEffect(()=>{
@@ -258,7 +259,7 @@ export default function Home(){
  }
  function toast(t:string){setNotice(t);}
  if(!data)return <div className="opening"><Logo/><p>טוען את סביבת העבודה…</p></div>;
- if(!userActive(persona))return <div className="opening" dir="rtl"><p>המשתמש אינו פעיל.</p><a className="btn" href="/admin">חזרה לניהול המערכת</a></div>;
+ if(!userActive(persona))return <div className="opening" dir="rtl"><p>המשתמש אינו פעיל.</p><a className="btn" href={adminHref()}>חזרה לניהול המערכת</a></div>;
  const can=(p:Permission)=>allowed(data,persona,p);
  const canBrief=(b:Brief,p:Permission)=>can(p)&&canActOnBrief(data,persona,b);
  const canReadOnly=(b:Brief)=>!canActOnBrief(data,persona,b);

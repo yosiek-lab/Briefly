@@ -1,5 +1,6 @@
 'use client';
 import type {ReactNode} from 'react';
+import {adminHref} from '@/lib/app-routes';
 import {Check} from 'lucide-react';
 import UserAvatar from './user-avatar';
 import {DropdownMenu,DropdownMenuContent,DropdownMenuItem,DropdownMenuTrigger,DropdownMenuSeparator,DropdownMenuLabel} from '@/components/ui/dropdown-menu';
@@ -15,6 +16,6 @@ export default function UserSwitcher({organization,current,onSelect,children}:{o
     <div className={group.manager?'org-reports':''}>{group.users.map(u=>person(u))}</div>
    </div>)}
   </div>)}
-  <DropdownMenuSeparator/><DropdownMenuItem asChild className="org-admin"><a href="/admin"><UserAvatar id="admin" name={organization.users.find(u=>u.id==='admin')?.name||'מנהל המערכת'} className="org-user-avatar"/><strong>אדמין מערכת</strong>{current==='admin'&&<Check size={15}/>}</a></DropdownMenuItem>
+  <DropdownMenuSeparator/><DropdownMenuItem asChild className="org-admin"><a href={adminHref()}><UserAvatar id="admin" name={organization.users.find(u=>u.id==='admin')?.name||'מנהל המערכת'} className="org-user-avatar"/><strong>אדמין מערכת</strong>{current==='admin'&&<Check size={15}/>}</a></DropdownMenuItem>
  </DropdownMenuContent></DropdownMenu>;
 }

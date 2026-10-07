@@ -1,4 +1,5 @@
 import React from 'react';
+import {isAdminRoute,HASH_ROUTES} from './lib/app-routes';
 import {createRoot} from 'react-dom/client';
 import Home from './app/page';
 import Admin from './app/admin/page';
@@ -19,6 +20,7 @@ import './app/pastel-calendar.css';
 import './app/pastel-brief-form.css';
 import './app/pastel-brief-page.css';
 import {enableMotionAfterLoad} from './lib/motion';
-const Screen=location.pathname.replace(/\/$/,'')==='/admin'?Admin:Home;
+const Screen=isAdminRoute()?Admin:Home;
+if(HASH_ROUTES)window.addEventListener('hashchange',()=>window.location.reload());
 enableMotionAfterLoad();
 createRoot(document.getElementById('root')!).render(<Screen/>);
