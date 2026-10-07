@@ -92,10 +92,9 @@
 
 /* "updates": pastel tones (Figma 3017:890…942) */
 .app-shell.figma-design .assistant-scroll>div.assistant-reminder{background:var(--p-reminder)!important}
-.app-shell.figma-design .assistant-scroll>div.assistant-reminder:first-child,
 .app-shell.figma-design .assistant-scroll>div.assistant-reminder.assistant-general,
 .app-shell.figma-design .assistant-scroll>div.assistant-reminder.assistant-info{background:rgba(242,237,251,.9)!important}
-.app-shell.figma-design .assistant-scroll>div.assistant-reminder.assistant-traffic-reminder{background:rgba(251,228,231,.9)!important}
+.app-shell.figma-design .assistant-scroll>div.assistant-reminder.assistant-traffic-reminder{background:var(--p-reminder)!important;border:0!important}
 .app-shell.figma-design .assistant-scroll .assistant-time{font-size:10px;line-height:12.5px;color:var(--p-text-2)}
 .app-shell.figma-design .assistant-scroll .assistant-brief-title,
 .app-shell.figma-design .assistant-scroll .assistant-info-heading{font-size:13.5px;line-height:18.9px;font-weight:500;color:var(--p-ink)}

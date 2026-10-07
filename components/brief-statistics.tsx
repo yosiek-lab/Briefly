@@ -26,11 +26,11 @@ const pct=(n:number|null)=>n===null?'—':Math.round(n*100)+'%';
 const hours=(n:number)=>n>0&&n<.1?'<0.1':num(n);
 const elapsed=(n:number)=>n<1?(n>0&&n*60<1?'פחות מדקה':Math.round(n*60)+' דקות'):num(n)+' שעות';
 const date=(v:string|number)=>new Date(v).toLocaleDateString('he-IL',{day:'numeric',month:'numeric'});
-const stamp=(v:string)=>new Date(v).toLocaleString('he-IL',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
+const stamp=(v:string)=>{const d=new Date(v);return d.toLocaleDateString('he-IL',{day:'numeric',month:'numeric'})+' · '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});};
 const shiftDay=(n:number,now=new Date())=>{const d=new Date(now);d.setDate(d.getDate()+n);return dayKey(d);};
 const headings=[['overview','תמונת מצב'],['individual','פרטני'],['clients','לקוחות וסבבים'],['people','אנשים ותפוקה'],['process','תהליך ועיכובים'],['response','זמני תגובה'],['briefs','משאבים לבריף'],['trends','מגמות']];
 const colors=['#8EA5F3','#A8DDBE','#aac5f8','#2e2e2e','#ffd477','#A593F2','#f39cb7','#86caca'];
-const title=(r:BriefMetric)=>r.brief.client+' - '+r.brief.title;
+const title=(r:BriefMetric)=>r.brief.client+' · '+r.brief.title;
 function Panel({title,note,children,wide=false,className=''}:{title:string;note?:string;children:ReactNode;wide?:boolean;className?:string}){return <section className={'stats-panel '+(wide?'stats-wide ':'')+className}><header><h3>{title}</h3>{note&&<p>{note}</p>}</header>{children}</section>;}
 function Empty({text='אין נתונים לפי הבחירה הזו.'}:{text?:string}){return <p className="stats-empty">{text}</p>;}
 function StatsTable({headers,children}:{headers:string[];children:ReactNode}){return <div className="stats-table"><Table><TableHeader><TableRow>{headers.map(h=><TableHead key={h}>{h}</TableHead>)}</TableRow></TableHeader><TableBody>{children}</TableBody></Table></div>;}
