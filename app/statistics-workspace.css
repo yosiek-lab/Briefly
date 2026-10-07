@@ -195,3 +195,10 @@ html:has(.admin-app),body:has(.admin-app){height:100%;overflow:hidden}
 .statistics-workspace .stats-profile>.stats-kpis .stats-profile-kpi small{line-height:1.4}
 @media(max-width:1250px){.statistics-workspace .stats-profile>.stats-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:800px){.statistics-workspace .stats-profile>.stats-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Daily activity: one metric at a time */
+.daily-metric-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 6px}
+.daily-metric-head .daily-metric-switch{margin:0}
+.daily-metric-switch button{padding:6px 12px!important;font-size:12px!important}
+.daily-metric-total{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--p-text-2,#666E82)}
+.daily-metric-total i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.daily-metric-total b{font-weight:500;color:var(--p-ink,#2A2F3D)}
