@@ -1593,3 +1593,5 @@ html body .app-shell.figma-design .recipient-picker-menu [data-slot=checkbox],ht
 html body .app-shell.figma-design .chat-composer .recipient-picker-menu>label.is-current:hover{background:#D3D6DE!important}
 html body .app-shell.figma-design .chat-composer .recipient-picker-menu>label,html body .app-shell.figma-design .chat-composer .recipient-picker-menu>label.is-current{background:#ECEDF2!important}
 html body .app-shell.figma-design .chat-composer .recipient-picker-menu>label:hover,html body .app-shell.figma-design .chat-composer .recipient-picker-menu>label.is-current:hover{background:#E6E8EE!important}
+.app-shell.figma-design .recipient-picker-menu .picker-box{width:16px;height:16px;flex:none;border-radius:4px;background:#fff;display:grid;place-items:center;color:#2A2F3D}
+.app-shell.figma-design .recipient-picker-menu .picker-box svg{color:#2A2F3D;stroke:#2A2F3D}
