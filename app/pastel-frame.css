@@ -1489,3 +1489,20 @@ html body .app-shell.figma-design .chat-composer .recipient-select select{border
 .app-shell.figma-design .note-text .note-first{font-weight:600;color:#2A2F3D}
 html body .app-shell.figma-design .inbox .message-view-brief.is-summary-link,html body .app-shell.figma-design .attention-card .message-view-brief.is-summary-link{color:#0088FF!important}
 html body .app-shell.figma-design div.assistant-reminder.summary-notice,html body .app-shell.figma-design .assistant-scroll>div.assistant-reminder.summary-notice{background:#E3F3E8!important}
+/* ===== Traffic handover · Figma 3306:571 + 3343:22637 ===== */
+.brief-modal.handover-figma .modal-form{display:flex;flex-direction:column;gap:14px;min-height:0}
+.brief-modal.handover-figma .modal-scroll{display:flex;flex-direction:column;gap:9px;max-height:min(560px,calc(100vh - 250px));overflow:auto}
+.brief-modal.handover-figma .handover-member{display:flex;gap:13px;align-items:flex-start;background:#F5F6F9;border-radius:11px;padding:13px 15px}
+.brief-modal.handover-figma .handover-member-avatar .user-avatar{width:48px!important;height:48px!important;min-width:48px;border-radius:50%;border:.4px solid #fff;box-sizing:border-box}
+.brief-modal.handover-figma .handover-member-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.brief-modal.handover-figma .handover-member-body h4{margin:0 0 -2px;font-size:14px;line-height:21.7px;font-weight:600;letter-spacing:-.3px;color:#8B7CF6}
+.brief-modal.handover-figma .handover-item strong{display:block;font-size:12px;line-height:20px;font-weight:600;letter-spacing:-.3px;color:#2A2F3D}
+.brief-modal.handover-figma .handover-item p{margin:0;font-size:12px;line-height:20px;letter-spacing:-.3px;color:#2A2F3D;white-space:pre-line}
+.brief-modal.handover-figma .handover-item .summary-files{margin-top:4px}
+.brief-modal.handover-figma .handover-missing{margin:0;font-size:12px;line-height:20px;color:#C9545B}
+.brief-modal.handover-figma .handover-member.is-notes textarea{min-height:0!important;border:0!important;box-shadow:none!important;outline:none!important;padding:0!important;background:transparent!important;resize:none;font-size:12px!important;line-height:20px!important;letter-spacing:-.3px;color:#2A2F3D!important;field-sizing:content;min-height:40px!important}
+.brief-modal.handover-figma .summary-approval-line{padding:4px 0}
+.brief-modal.handover-figma .handover-actions{display:flex;justify-content:flex-end;padding-top:7px}
+.brief-modal.handover-figma .handover-submit{height:30px;padding:0 20px;border:0;border-radius:999px;background:#8B7CF6;color:#fff;font:inherit;font-size:12px;line-height:20px;letter-spacing:-.3px;cursor:pointer}
+.brief-modal.handover-figma .handover-submit:disabled{opacity:.5;cursor:default}
+.brief-modal.handover-figma .handover-member-body h4{font-weight:600!important;font-size:14px!important;color:#8B7CF6!important}

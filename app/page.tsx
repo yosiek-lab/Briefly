@@ -1229,22 +1229,27 @@ function CompletionForm({brief:b,members,onClose,onFinish}:{brief:Brief;members:
  const summaries=currentMemberSummaries(b),missing=b.roles.filter(r=>!summaries.some(c=>c.role===r));
  const waitingApproval=!b.studioReview&&approvalRoles(b).some(r=>b.approvals?.[r])?approvalsPending(b):[];
  const blocked=waitingApproval.length?'הביצוע ממתין לאישור: '+waitingApproval.map(r=>'אישור '+personRole(r)).join(' · ')+'. המסירה תתאפשר אחרי שכל הגורמים המאשרים יאשרו.':b.studioReview&&b.studioReview.status!=='approved'?'הביצוע ממתין לאישור ארט. יש לקבל אישור לפני המסירה לניהול הלקוח.':b.frozen?'הבריף מוקפא. יש להסיר את ההקפאה לפני סיום הביצוע.':b.revision?'קיים עדכון שטרם הושלם. יש להשלים את הטיפול בו לפני סיום הביצוע.':!summaries.length?'טרם הוגשו סיכומי ביצוע. יש לקבל סיכום מהצוות לפני המסירה. החוסר יצוין גם בסיכום שיועבר לניהול הלקוח.':'';
- return <><ModalBox workflowForm="none" className="task-card-modal handover-modal" title="סיום ביצוע ומסירה לניהול לקוח" subtitle={'ניהול לקוח: '+(USERS[briefAccount(b)]?.full||'לא הוגדר')} leading={<ClientLogoBadge client={b.client} logo={CLIENT_LOGOS[b.client]}/>} onClose={onClose}>
+ const traffic=briefTraffic(b),account=USERS[briefAccount(b)]?.full.split(' ')[0]||'';
+ const fileList=(links:string)=><ul className="summary-files">{links.split('\n').filter(Boolean).map((link,i)=>{const text=summaryFileLabel(link),isLink=text!==summaryFileName(link),href=/^(https?:)?\/\//.test(link)||link.startsWith('/')?link:undefined;return <li key={i} title={link}><SummaryFileIcon link={link}/>{href?<a className={'summary-file-name'+(isLink?' is-link':'')} href={href} target="_blank" rel="noreferrer">{text}</a>:<span className="summary-file-name">{text}</span>}</li>;})}</ul>;
+ // Figma 3306:571 + 3343:22637: one card per member, then the traffic notes card, the approval line and the handover button.
+ return <><ModalBox workflowForm="none" className="task-card-modal summary-view-modal handover-figma" title={'סיכום ביצוע · '+USERS[traffic].full+' · טראפיק'} subtitle={[displayBriefNumber(b),b.client,b.title,'סבב '+b.round].join('  ·  ')} leading={<span className="summary-view-avatar"><Avatar id={traffic}/></span>} onClose={onClose}>
   <form className="modal-form completion-form" onSubmit={e=>{e.preventDefault();onFinish({...teamCompletionFields(b,members),notes},confirmed||missing.length===0);}}>
    <div className="modal-scroll">
     {blocked&&<div className="task-notice is-missing"><span className="pastel-icon pastel-icon-info" aria-hidden="true"/>{blocked}</div>}
-    <div className="pastel-field"><span className="pastel-field-label">הבריף</span><div className="pastel-field-box">{[displayBriefNumber(b),b.client,b.title,'סבב '+b.round].join('  ·  ')}</div></div>
     {b.roles.map(role=>{const c=summaries.find(c=>c.role===role),id=b.assignees[role];const name=members.find(m=>m.id===id)?.name||'טרם שובץ';
      const why=!c?(summaryNeedsConfirmation(b,role)?'נדרש אישור או עדכון הסיכום':memberSummaryFor(b,role)?.approval?.status==='pending'?'הסיכום ממתין לאישור':roleStatus(b,role)==='done'?'סומן סיימתי, אך טרם הוגש סיכום ביצוע':'טרם הוגש סיכום ביצוע'):'';
-     return <section className="handover-card summary-member-card" key={role}><header>{id&&<Avatar id={memberUser(id) as UserId}/>}<strong>{name} · {personRole(role)}</strong>{c&&<button type="button" className="crew-icon-button" aria-label={'צפייה בסיכום · '+name} title={'צפייה בסיכום · '+name} onClick={()=>setViewing(role)}><BriefStatusIcon asset="summary-view"/></button>}</header>
-      {c?<SummaryBoxes brief={b} summary={c} members={members} hideApproval/>:<div className="task-notice is-missing"><span className="pastel-icon pastel-icon-info" aria-hidden="true"/>{why}</div>}
-     </section>;})}
+     return <section className="handover-member" key={role}>{id&&<span className="handover-member-avatar"><Avatar id={memberUser(id) as UserId}/></span>}<div className="handover-member-body">
+      <h4>סיכום ביצוע של {name} · {personRole(role)}</h4>
+      {c?<><div className="handover-item"><strong>מה בוצע?</strong><p>{c.performed}</p></div>
+       <div className="handover-item"><strong>מה נשלח, למי ומתי?</strong><p>{c.sent&&<>{c.sent}<br/></>}{c.sentAt||!c.approval?'נשלח ל'+account+', ניהול לקוח  ·  '+summaryStamp(c.sentAt||c.savedAt).replace(' · ',' ·  '):'טרם נשלח'}</p></div>
+       {c.links&&<div className="handover-item"><strong>חומרים מצורפים ולינקים</strong>{fileList(c.links)}</div>}</>:<p className="handover-missing">{why}</p>}
+     </div></section>;})}
     {missing.length>0&&summaries.length>0&&<div className="task-notice is-missing"><span className="pastel-icon pastel-icon-info" aria-hidden="true"/>חסר סיכום: {missing.map(personRole).join(' · ')}. החוסר יצוין גם בסיכום שיועבר לניהול הלקוח.</div>}
-    <section className="handover-card traffic-notes-card"><header><Avatar id={briefTraffic(b)}/><strong>הערות טראפיק · {USERS[briefTraffic(b)].full}</strong></header><Textarea aria-label="הערות טראפיק" rows={2} placeholder="הערות להמשך טיפול לניהול הלקוח…" value={notes} onChange={e=>setNotes(e.target.value)}/></section>
+    <section className="handover-member is-notes"><span className="handover-member-avatar"><Avatar id={traffic}/></span><div className="handover-member-body"><h4>הערות טראפיק · {USERS[traffic].full}</h4><Textarea aria-label="הערות טראפיק" rows={2} placeholder="הערות להמשך טיפול לניהול הלקוח…" value={notes} onChange={e=>setNotes(e.target.value)}/></div></section>
     {[...new Map(summaries.filter(c=>c.approval?.status==='approved').map(c=>[c.approval!.role+'|'+c.approval!.reviewer,c])).values()].map(c=><SummaryApprovalLine key={c.approval!.role} summary={c} members={members}/>)}
     {missing.length>0&&<label className="completion-confirm"><Checkbox checked={confirmed} onCheckedChange={v=>setConfirmed(v===true)}/><span>בדקתי את הסיכומים ואת החוסרים ואני מאשרת סיום ביצוע ומסירה לניהול הלקוח</span></label>}
    </div>
-   <div className="task-footer"><div className="task-footer-actions"><button type="submit" className="btn green" disabled={!!blocked||missing.length>0&&!confirmed}>סיום ביצוע והעברה לניהול לקוח</button></div></div>
+   <div className="handover-actions"><button type="submit" className="handover-submit" disabled={!!blocked||missing.length>0&&!confirmed}>סיום ביצוע והעברה לניהול לקוח</button></div>
   </form>
  </ModalBox>
  {viewing&&<MemberCompletionView brief={b} role={viewing} members={members} onEdit={()=>setViewing(null)} onClose={()=>setViewing(null)}/>}
