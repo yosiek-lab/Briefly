@@ -1571,3 +1571,9 @@ html body .app-shell.figma-design .chat .chat-scroll .chat-message.awaiting-me{b
 html body .app-shell.figma-design .chat-composer .recipient-picker-menu>button,html body .app-shell.figma-design .chat-composer .recipient-picker-menu>label{width:auto!important;height:auto!important;background:transparent!important;color:#2A2F3D!important;border-radius:10px!important;box-shadow:none!important}
 html body .app-shell.figma-design .chat-composer .recipient-picker-menu>button:hover,html body .app-shell.figma-design .chat-composer .recipient-picker-menu>label:hover{background:#F5F6F9!important}
 html body .app-shell.figma-design .chat-composer .recipient-picker-menu>.is-current{background:var(--p-select-soft,#EEEBFD)!important;color:var(--p-select-text,#5B4BC4)!important}
+/* Recipient menu: colour tells the kind (chat only blue, everyone and people green, like their messages) */
+html body .app-shell.figma-design .chat-composer .recipient-picker-menu>button.is-chat{background:#E3EAFE!important;color:#2A2F3D!important}
+html body .app-shell.figma-design .chat-composer .recipient-picker-menu>button.is-everyone{background:#DFF2E5!important;color:#2A2F3D!important}
+html body .app-shell.figma-design .chat-composer .recipient-picker-menu>button.is-chat.is-current{background:#CBD8FC!important}
+html body .app-shell.figma-design .chat-composer .recipient-picker-menu>button.is-everyone.is-current,html body .app-shell.figma-design .chat-composer .recipient-picker-menu>label.is-current{background:#C9E8D3!important;color:#2A2F3D!important}
+html body .app-shell.figma-design .chat-composer .recipient-picker-menu>label:hover{background:#EEF8F1!important}

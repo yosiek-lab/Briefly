@@ -654,9 +654,8 @@ function RecipientPicker({value,options,onChange}:{value:string;options:{id:stri
  const toggle=(id:string)=>set(ids.includes(id)?ids.filter(x=>x!==id):[...ids,id]);
  return <div className="recipient-picker" ref={root} onKeyDown={e=>{if(open&&e.key==='Escape'){e.stopPropagation();setOpen(false);}}}><button type="button" className="recipient-picker-trigger" aria-haspopup="true" aria-expanded={open} aria-label={'נמענים להתייחסות: '+label} onClick={()=>setOpen(v=>!v)}><span>{label}</span><ChevronDown size={14} strokeWidth={1.8}/></button>
   {open&&<div className="recipient-picker-menu" role="menu">
-   <button type="button" role="menuitemradio" aria-checked={value==='all'} className={value==='all'?'is-current':''} onClick={()=>{onChange('all');setOpen(false);}}>צ׳אט בלבד</button>
-   <button type="button" role="menuitemradio" aria-checked={value==='everyone'} className={value==='everyone'?'is-current':''} onClick={()=>{onChange('everyone');setOpen(false);}}>לכולם</button>
-   <hr/>
+   <button type="button" role="menuitemradio" aria-checked={value==='all'} className={'is-chat'+(value==='all'?' is-current':'')} onClick={()=>{onChange('all');setOpen(false);}}>צ׳אט בלבד</button>
+   <button type="button" role="menuitemradio" aria-checked={value==='everyone'} className={'is-everyone'+(value==='everyone'?' is-current':'')} onClick={()=>{onChange('everyone');setOpen(false);}}>לכולם</button>
    {options.map(o=><label key={o.id} className={ids.includes(o.id)?'is-current':''}><Checkbox checked={ids.includes(o.id)} onCheckedChange={()=>toggle(o.id)}/><span>{recipientLabel(o.name,o.role)}</span></label>)}
   </div>}
  </div>;
