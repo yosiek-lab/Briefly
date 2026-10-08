@@ -1182,3 +1182,11 @@ html body .chat-composer .recipient-select select{width:156px!important;min-widt
 html body .menu-select-menu.recipient-menu{padding:4px!important}
 html body .menu-select-menu.recipient-menu ul{gap:0!important}
 html body .menu-select-menu.recipient-menu [role=option]{padding:5px 12px!important;line-height:18px!important;min-height:0!important}
+/* Worker status bar: three cells over the progress fill; the current state is the label at the fill's edge */
+.app-shell.figma-design .crew-bar.status-switch{display:grid;grid-template-columns:repeat(3,1fr);direction:rtl;height:36px;overflow:hidden}
+.app-shell.figma-design .status-switch .crew-bar-fill{z-index:0}
+.app-shell.figma-design .status-switch-cell{position:relative;z-index:1;display:grid;place-items:center;border:0;background:none;padding:0;font:inherit;font-size:14px;font-weight:600;line-height:20px;color:var(--p-ink);white-space:nowrap}
+.app-shell.figma-design button.status-switch-cell:not(:disabled){cursor:pointer}
+.app-shell.figma-design button.status-switch-cell:not(:disabled):hover{text-decoration:underline;text-underline-offset:3px}
+.app-shell.figma-design button.status-switch-cell:disabled{cursor:default;opacity:1}
+.app-shell.figma-design .crew-row:has(.status-switch) .crew-work-times .crew-time{color:#888}

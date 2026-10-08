@@ -600,7 +600,9 @@ export function memberSummaryAction(b:Brief,role:string):{mode:'create'|'view'|'
  return !summary?{mode:'create',label:'סיכום ביצוע'}:summary.needsReview?{mode:'edit',label:'אישור או עדכון הסיכום'}:{mode:'view',label:'צפיה בסיכום ביצוע'};
 }
 export function saveMemberCompletion(s:DemoState,id:number,memberId:string,role:string,fields:Pick<MemberCompletion,'performed'|'sent'|'links'>):DemoState{
- requirePermission(s,memberUser(memberId),'summarize');const b=s.briefs.find(b=>b.id===id),person=s.members.find(m=>m.id===memberId);
+ requirePermission(s,memberUser(memberId),'summarize');
+ {const w=s.briefs.find(b=>b.id===id);if(w&&w.roles.includes(role)&&w.assignees[role]===memberId&&roleStatus(w,role)==='working')s=setMemberWorkStatus(s,id,memberId,'done');}
+ const b=s.briefs.find(b=>b.id===id),person=s.members.find(m=>m.id===memberId);
  if(!b||!person||b.stage!=='active'||b.frozen||b.splitIds?.length||!b.roles.includes(role)||b.assignees[role]!==memberId||roleStatus(b,role)!=='done')throw new Error('ניתן לסכם רק משימה שלך שסומנה כסיימתי בבריף פעיל.');
  if(!fields.performed.trim()||!fields.sent.trim())throw new Error('יש למלא מה בוצע ומה נשלח.');
  const summary:MemberCompletion={memberId,name:person.name,role,round:b.round,performed:fields.performed.trim(),sent:fields.sent.trim(),links:fields.links.trim(),savedAt:new Date().toISOString()};
