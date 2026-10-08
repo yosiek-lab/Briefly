@@ -1281,14 +1281,14 @@ function SummaryComposer({brief:b,data,memberId,role,onCancel,onSend,initial,rev
  const infoMenu=<div className="summary-recipient is-info"><small>לידיעה</small><button type="button" aria-expanded={menu} aria-haspopup="true" onClick={()=>setMenu(v=>!v)}><span className="summary-recipient-value">{chosen.length?chosen[0].name+'  ·  '+personRole(chosen[0].role)+(chosen.length>1?' +'+(chosen.length-1):''):'הוספה מהצ׳אט'}</span>{chevron}</button>
   {menu&&<div className="summary-info-menu" role="menu">{others.map(o=><label key={o.id}><Checkbox checked={info.has(o.id)} onCheckedChange={v=>setInfo(s=>{const n=new Set(s);if(v===true)n.add(o.id);else n.delete(o.id);return n;})}/><span>{o.name}  ·  {personRole(o.role)}</span></label>)}{!others.length&&<small className="summary-info-empty">אין משתתפים נוספים בצ׳אט</small>}</div>}
  </div>;
- return <form ref={formRef} onPointerDown={dragCard} style={box?{'--cmp-x':box.x+'px','--cmp-y':box.y+'px','--cmp-w':box.w+'px','--cmp-h':box.h+'px'} as CSSProperties:undefined} className={'summary-composer'+(sending?' is-sending':'')+(box?' is-placed':'')} role="dialog" aria-label="סיכום ביצוע בריף" onSubmit={submit} onKeyDown={e=>{if(e.key==='Escape'){e.stopPropagation();onCancel();}}}>
+ return <form ref={formRef} onPointerDown={dragCard} style={box?{'--cmp-x':box.x+'px','--cmp-y':box.y+'px','--cmp-w':box.w+'px','--cmp-h':box.h+'px'} as CSSProperties:undefined} className={'summary-composer'+(review?' is-review':'')+(sending?' is-sending':'')+(box?' is-placed':'')} role="dialog" aria-label="סיכום ביצוע בריף" onSubmit={submit} onKeyDown={e=>{if(e.key==='Escape'){e.stopPropagation();onCancel();}}}>
   <button type="button" className="summary-composer-close" aria-label="סגירת סיכום הביצוע" onClick={onCancel}><AnimatedIcon name="x" size={20} stroke={1.45}/></button>
   <span className="summary-composer-resize is-left" data-cresize="left" aria-hidden="true"/><span className="summary-composer-resize is-right" data-cresize="right" aria-hidden="true"/>
   <h3 className="summary-composer-title">סיכום ביצוע בריף</h3>{review&&<p className="summary-composer-subtitle">{isFemaleName(USERS[memberUser(memberId)]?.full||'')?'את יכולה':'אתה יכול'} לערוך כאן את הפרטים, אם {isFemaleName(USERS[memberUser(memberId)]?.full||'')?'תרצי':'תרצה'}</p>}
   <div className="summary-composer-body">
-   <label className="summary-box is-note"><Textarea aria-label="הודעה אישית" rows={3} placeholder="הודעה אישית שתופיע בהודעה (לא בטופס הסיכום)…" value={note} onChange={e=>setNote(e.target.value)}/></label>
-   <label className="summary-box"><span>מה עשיתי?</span><Textarea required rows={2} placeholder="מה הוכן, מה השתנה ומה חשוב לדעת…" value={performed} onChange={e=>setPerformed(e.target.value)}/></label>
-   <label className="summary-box"><span>מה שלחתי?</span><Textarea rows={1} placeholder="תיאור התוצרים המצורפים…" value={sent} onChange={e=>setSent(e.target.value)}/></label>
+   <label className="summary-box is-note"><Textarea aria-label="הודעה אישית" rows={3} placeholder={review?"היי, כמה מילים אישיות…":"הודעה אישית שתופיע בהודעה (לא בטופס הסיכום)…"} value={note} onChange={e=>setNote(e.target.value)}/></label>
+   <label className="summary-box"><span>מה עשיתי?</span><Textarea required={!review} rows={2} placeholder={review?"רק כמה מילים, לא מגילה.":"מה הוכן, מה השתנה ומה חשוב לדעת…"} value={performed} onChange={e=>setPerformed(e.target.value)}/></label>
+   <label className="summary-box"><span>מה שלחתי?</span><Textarea rows={1} placeholder={review?"רק הסבר קטן על מה שנשלח.":"תיאור התוצרים המצורפים…"} value={sent} onChange={e=>setSent(e.target.value)}/></label>
    <div className="summary-box is-files"><div className="summary-files-main"><span>קבצים ולינקים מצורפים</span>
      {links.length>0&&<ul className="summary-files">{links.map((link,i)=><li key={i} title={link}><SummaryFileIcon link={link}/><span className={'summary-file-name'+(summaryFileLabel(link)!==summaryFileName(link)?' is-link':'')}>{summaryFileLabel(link)}</span><button type="button" aria-label={'הסרת '+summaryFileLabel(link)} onClick={()=>setLinks(l=>l.filter((_,j)=>j!==i))}><AnimatedIcon name="x" size={10}/></button></li>)}</ul>}
      {(adding||!links.length)&&<input className="summary-file-input" aria-label="קישור לקובץ או לתיקייה" placeholder="הדבקת קישור לקובץ או לתיקייה ואנטר" value={draft} autoFocus={adding} onChange={e=>setDraft(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();addLink();}}}/>}
@@ -1324,17 +1324,18 @@ function SummaryWizard({brief:b,data,memberId,role,onCancel,onSend}:{brief:Brief
  const accountName=full(account),trafficName=full(traffic);
  const others=[...new Map(chatMembers(data,b).map(m=>[memberUser(m.id),{id:memberUser(m.id),name:m.name,role:m.role}])).values()].filter(p=>p.id!==author&&p.id!==account&&p.id!==traffic&&p.id!==approver?.user);
  const greeting='היי '+first(accountName);
- const initialNote=(existing?.note||'').replace(new RegExp('^'+greeting+'\\s*'),'');
+ void existing;
+ // The wizard always starts clean: the boxes show friendly grey prompts, not earlier or demo text.
  const [step,setStep]=useState<WizardStep>('intro'),[dir,setDir]=useState<1|-1>(1);
- const [note,setNote]=useState(initialNote),[performed,setPerformed]=useState(existing?.performed||''),[sent,setSent]=useState(existing?.sent&&!existing.sent.startsWith('נשלח ל')?existing.sent:'');
- const [links,setLinks]=useState<string[]>(existing?.links?existing.links.split('\n').filter(Boolean):[]),[draft,setDraft]=useState(''),[adding,setAdding]=useState(false);
+ const [note,setNote]=useState(''),[performed,setPerformed]=useState(''),[sent,setSent]=useState('');
+ const [links,setLinks]=useState<string[]>([]),[draft,setDraft]=useState(''),[adding,setAdding]=useState(false);
  const [info,setInfo]=useState<Set<UserId>>(()=>new Set((existing?.info||[]).filter(id=>others.some(o=>o.id===id)))),[menu,setMenu]=useState(false);
  const cardRef=useRef<HTMLDivElement>(null);
  const go=(next:WizardStep)=>{setDir(WIZARD_ORDER.indexOf(next)>=WIZARD_ORDER.indexOf(step)?1:-1);setMenu(false);setStep(next);};
  const back=(to:WizardStep)=>{setDir(-1);setMenu(false);setStep(to);};
  const addLink=()=>{const v=draft.trim();if(!v)return;setLinks(l=>[...l,v]);setDraft('');setAdding(false);};
- const fields=():SummaryFields=>{const all=draft.trim()?[...links,draft.trim()]:links;const body=note.trim();
-  return {note:body?greeting+'\n'+body:'',performed:performed.trim()||(all.length?'מצורפים הקבצים והקישורים.':'המשימה הושלמה.'),sent,links:all.join('\n'),info:[traffic,...info]};};
+ const fields=(raw=false):SummaryFields=>{const all=draft.trim()?[...links,draft.trim()]:links;const body=note.trim();
+  return {note:body?greeting+'\n'+body:'',performed:raw?performed:performed.trim()||(all.length?'מצורפים הקבצים והקישורים.':'המשימה הושלמה.'),sent,links:all.join('\n'),info:[traffic,...info]};};
  // Send: the rocket takes off, then the card folds into the new green message at the bottom of the chat.
  const launch=()=>{const f=fields();go('sent');
   const reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -1351,18 +1352,18 @@ function SummaryWizard({brief:b,data,memberId,role,onCancel,onSend}:{brief:Brief
  const names=(list:typeof chosen)=>list.map(o=>o.name+', '+(definiteRoleTitle(o.role))).join(' ו');
  const btn=(label:string,onClick:()=>void,kind:'main'|'soft'='soft',extra:Record<string,unknown>={})=><button type="button" className={'wz-btn is-'+kind} onClick={onClick} {...extra}>{label}</button>;
  const title=(a:string,bLine:string,size:'lg'|'md'='lg')=><h2 className={'wz-title is-'+size}><span>{a}</span><span className="wz-title-accent">{bLine}</span></h2>;
- if(step==='edit')return <SummaryComposer brief={b} data={data} memberId={memberId} role={role} review initial={fields()} onCancel={()=>back('review')} onSend={f=>{setNote(f.note.replace(new RegExp('^'+greeting+'\\s*'),''));setPerformed(f.performed);setSent(f.sent);setLinks(f.links.split('\n').filter(Boolean));setDraft('');back('review');}}/>;
+ if(step==='edit')return <SummaryComposer brief={b} data={data} memberId={memberId} role={role} review initial={fields(true)} onCancel={()=>back('review')} onSend={f=>{setNote(f.note.replace(new RegExp('^'+greeting+'\\s*'),''));setPerformed(f.performed);setSent(f.sent);setLinks(f.links.split('\n').filter(Boolean));setDraft('');back('review');}}/>;
  let body:ReactNode;
  switch(step){
   case 'intro':body=<><div className="wz-art is-msg"><PrizeIcon/></div>{title(`מעולה, ${first(me)}. סיימת את המשימה!`,`${g('תרצה','תרצי')} לשלוח סיכום ביצוע לניהול לקוח?`)}<div className="wz-actions is-msg">{btn('לא עכשיו',onCancel)}{btn('כן, יאללה',()=>go('note'),'main')}</div></>;break;
-  case 'note':body=<><div className="wz-art"><NoteIcon/></div>{title('יאללה מתחילים...',`${g('תרצה','תרצי')} לכתוב ל${first(accountName)} כמה מילים?`,'md')}<label className="wz-box"><strong>{greeting}</strong><textarea aria-label={'הודעה אישית ל'+accountName} value={note} placeholder={`כמה מילים אישיות ל${first(accountName)}…`} onChange={e=>setNote(e.target.value)} autoFocus/></label><div className="wz-actions">{btn('אפשר לוותר',()=>{setNote('');go('did');})}{btn('אפשר להמשיך',()=>go('did'),'main')}</div></>;break;
-  case 'did':body=<><div className="wz-art"><IdeaIcon/></div>{title('אחלה, ממשיכים.',`בא לך לספר בכמה מילים מה ${g('עשית','עשית')}...`,'md')}<label className="wz-box"><textarea aria-label="מה עשיתי?" value={performed} placeholder="מה הוכן, מה השתנה ומה חשוב לדעת…" onChange={e=>setPerformed(e.target.value)} autoFocus/></label><div className="wz-actions">{btn('רגע, בוא נחזור',()=>back('note'))}{btn('אין צורך',()=>go('files'))}{btn(g('סיפרתי, קדימה','סיפרתי, קדימה'),()=>go('files'),'main')}</div></>;break;
-  case 'files':body=<><div className="wz-art"><FolderIcon/></div>{title('הנה המשכנו, כבר מסיימים',`${g('תרצה','תרצי')} לצרף קבצים ולהסביר מה ${g('אתה שולח','את שולחת')}?`,'md')}<div className="wz-split">
-    <label className="wz-box is-half"><textarea aria-label="מה שלחתי?" value={sent} placeholder="תיאור התוצרים המצורפים…" onChange={e=>setSent(e.target.value)} autoFocus/></label>
-    <div className="wz-box is-half is-files"><strong className="wz-files-title">קבצים ולינקים מצורפים</strong>
+  case 'note':body=<><div className="wz-art"><NoteIcon/></div>{title('יאללה מתחילים...',`${g('תרצה','תרצי')} לכתוב ל${first(accountName)} כמה מילים?`,'md')}<label className="wz-box"><strong>{greeting}</strong><textarea aria-label={'הודעה אישית ל'+accountName} value={note} placeholder={`ברור ש${g('אתה רוצה','את רוצה')}. קדימה...`} onChange={e=>setNote(e.target.value)}/></label><div className="wz-actions">{btn('אפשר לוותר',()=>{setNote('');go('did');})}{btn('אפשר להמשיך',()=>go('did'),'main')}</div></>;break;
+  case 'did':body=<><div className="wz-art"><IdeaIcon/></div>{title('אחלה, ממשיכים.','בא לך לספר בכמה מילים מה עשית?','md')}<label className="wz-box"><textarea aria-label="מה עשיתי?" value={performed} placeholder="רק כמה מילים, לא מגילה." onChange={e=>setPerformed(e.target.value)}/></label><div className="wz-actions">{btn('רגע, בוא נחזור',()=>back('note'))}{btn('אין צורך',()=>go('files'))}{btn(g('סיפרתי, קדימה','סיפרתי, קדימה'),()=>go('files'),'main')}</div></>;break;
+  case 'files':body=<><div className="wz-art"><FolderIcon/></div>{title('הנה המשכנו, כבר מסיימים.',`${g('תרצה','תרצי')} לצרף קבצים ולהסביר מה ${g('אתה שולח','את שולחת')}?`,'md')}<div className="wz-split">
+    <label className="wz-box is-half"><textarea aria-label="מה שלחתי?" value={sent} placeholder={`רק הסבר קטן על מה ש${g('אתה שולח','את שולחת')}.`} onChange={e=>setSent(e.target.value)}/></label>
+    <div className="wz-box is-half is-files"><strong className="wz-files-title">קבצים ולינקים מצורפים</strong><div className="wz-files-scroll">
      {links.length>0&&<ul className="summary-files">{links.map((link,i)=><li key={i} title={link}><SummaryFileIcon link={link}/><span className={'summary-file-name'+(summaryFileLabel(link)!==summaryFileName(link)?' is-link':'')}>{summaryFileLabel(link)}</span><button type="button" aria-label={'הסרת '+summaryFileLabel(link)} onClick={()=>setLinks(l=>l.filter((_,j)=>j!==i))}><AnimatedIcon name="x" size={10}/></button></li>)}</ul>}
      {(adding||!links.length)&&<input className="wz-file-input" aria-label="קישור לקובץ או לתיקייה" placeholder="הדבקת קישור ואנטר" value={draft} autoFocus={adding} onChange={e=>setDraft(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();addLink();}}}/>}
-     <button type="button" className="wz-attach" aria-label="צירוף קובץ או לינק" onClick={()=>{if(draft.trim())addLink();else setAdding(true);}}><AnimatedIcon name="attach" size={14}/></button>
+     </div><button type="button" className="wz-attach" aria-label="צירוף קובץ או לינק" onClick={()=>{if(draft.trim())addLink();else setAdding(true);}}><AnimatedIcon name="attach" size={14}/></button>
     </div></div><div className="wz-actions">{btn('רגע, בוא נחזור',()=>back('did'))}{btn('אין צורך',()=>go('review'))}{btn('אפשר להתקדם',()=>{addLink();go('review');},'main')}</div></>;break;
   case 'review':body=<><div className="wz-art is-msg"><DocCheckIcon/></div>{title(`זהו, ${first(me)}. סיימנו.`,`${g('תן','תני')} אישור ונשלח את ההודעה.`)}
    <p className="wz-text">{approver?<>הסיכום יישלח קודם ל{approver.name} לאישור ולידיעת {trafficName} הטראפיק</>:<>הסיכום יישלח ל{accountName} מניהול לקוח ולידיעת {trafficName} הטראפיק</>}<br/>{chosen.length?<span className="wz-text-accent">ועכשיו גם לידיעת {names(chosen)}</span>:others.length?<>אם בא לך לכתב עוד אנשים לידיעה מקבוצת הצ׳אט... {g('אתה מוזמן','את מוזמנת')}</>:null}</p>

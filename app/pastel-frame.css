@@ -1763,3 +1763,5 @@ html body .app-shell.figma-design .reset-link .anim-icon-settings>div>svg{flex:n
 .app-title-tip-arrow{position:absolute;top:100%;width:10px;height:5px;margin-left:-5px;background:#2E2E2E;clip-path:polygon(0 0,100% 0,50% 100%)}
 .app-title-tip.is-below .app-title-tip-arrow{top:auto;bottom:100%;clip-path:polygon(50% 0,100% 100%,0 100%)}
 html body [data-tip]:hover::after{background:#2E2E2E!important;color:#E9ECFD!important;border-radius:10px!important;font-size:12px!important;line-height:16px!important;padding:6px 12px!important;font-weight:400!important}
+/* row pills: Polin sits high in its line box — nudge the label down so it reads optically centred */
+html body .app-shell.figma-design .brief-card .brief-banner .brief-deadline .deadline-label,html body .app-shell.figma-design .brief-card .brief-banner .row-status-trigger>span{padding-top:2px;line-height:1}
