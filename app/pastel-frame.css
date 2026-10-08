@@ -1628,3 +1628,21 @@ html body .app-shell.figma-design .chat-composer .recipient-picker-menu>label:ho
 .app-shell.figma-design .summary-composer .summary-box.is-note textarea{flex:1 1 auto;height:auto!important}
 .app-shell.figma-design .summary-composer .summary-recipient>span,.app-shell.figma-design .summary-composer .summary-recipient.is-info>button{height:36px!important;padding:0 12px!important}
 .brief-modal.summary-view-modal{background:#fff!important}
+.brief-modal.handover-figma .handover-notes-text{margin:0;font-size:12px;line-height:20px;letter-spacing:-.3px;color:#2A2F3D;white-space:pre-line}
+.brief-modal.handover-figma .handover-closed-line{margin:4px 0 0;font-size:12px;line-height:20px;color:#666E82;white-space:pre}
+/* Member cards open and close from the arrow at their top left */
+.brief-modal.handover-figma .handover-member{position:relative}
+.brief-modal.handover-figma .handover-member-toggle{position:absolute;top:10px;left:12px;width:26px;height:26px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;color:#2A2F3D;cursor:pointer}
+.brief-modal.handover-figma .handover-member-toggle:hover{background:rgba(42,47,61,.06)}
+.brief-modal.handover-figma .handover-member.is-collapsed{align-items:center}
+.brief-modal.handover-figma .handover-member.is-collapsed .handover-member-body h4{margin:0}
+/* Chat popup heading: the client's round logo, title and participants aligned beside it */
+.app-shell.figma-design .chat-popup .chat-popup-header{align-items:center!important;gap:12px!important}
+.app-shell.figma-design .chat-popup .chat-popup-header h2::before{display:none!important;content:none!important}
+.app-shell.figma-design .chat-popup .chat-popup-logo{flex:none;display:grid}
+.app-shell.figma-design .chat-popup .chat-popup-logo .modal-client-logo{width:48px!important;height:48px!important;margin:0!important}
+.app-shell.figma-design .chat-popup .chat-popup-heading{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.app-shell.figma-design .chat-popup .chat-popup-heading h2{display:block!important;margin:0!important;text-align:start}
+.app-shell.figma-design .chat-popup .chat-popup-heading small{display:block;text-align:start;margin:0!important;padding:0!important}
+.app-shell.figma-design .chat-popup .chat-popup-close{align-self:flex-start}
+.brief-modal.handover-figma .handover-member.is-collapsed .handover-member-toggle{top:50%;transform:translateY(-50%)}
