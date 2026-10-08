@@ -1321,3 +1321,9 @@ html body .menu-select-menu.recipient-menu [role=option]{padding:5px 12px!import
 .app-shell.figma-design .row-status-trigger>svg{flex:none}
 .app-shell.figma-design .row-status-trigger{justify-content:center;padding:0 12px;gap:6px}
 .app-shell.figma-design .row-status-trigger>span{flex:none;text-align:start}
+/* Equal inner spacing on both sides: the arrow's own inset is taken into account */
+.app-shell.figma-design .row-status-trigger{width:auto;padding:0 12px 0 9px;gap:4px}
+/* One width for every row (the widest label), content centred so both sides stay equal */
+.app-shell.figma-design .row-status-trigger{width:110px;padding:0 13px 0 9px;justify-content:center}
+/* The row's badge strip is laid out LTR; the pill itself reads RTL: label on the right, arrow on the left */
+.app-shell.figma-design .row-status-trigger{direction:rtl;padding:0 12px 0 9px}
