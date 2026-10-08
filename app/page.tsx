@@ -42,7 +42,7 @@ import {CLIENT_LOGOS} from '@/lib/client-logos';
 import {markAssistantSurfaceSeen,type AssistantReadSurface} from '@/lib/assistant-seen';
 import {approvalWaitTime,freezeEvent} from '@/lib/brief-event-meta';
 import {relevantAssistantNotice} from '@/lib/assistant-notice-rules';
-import {AnimatedIcon} from '@/components/AnimatedIcon';
+import {AnimatedIcon,type AnimatedIconName} from '@/components/AnimatedIcon';
 const STORE='briefly-figma-design-copy';
 type View='active'|'pending'|'done'|'closed'|'creative-team'|'copy-team'|'studio-team'|'director-team'|'linked'|'calendar'|'statistics';
 type AccountScope=AccountId|'all';
@@ -69,11 +69,12 @@ function TrafficMobileTopbar({profile,name,role,attentionCount,briefUnreadCount=
 }
 type StateIconKind='assign'|'returned'|'update'|'pause'|'approval'|'summary'|'summary-view'|'revision-alert'|'finish'|'info';
 const statusIconAssets:Record<StateIconKind,string>={assign:'assign',returned:'returned',update:'notice',pause:'pause',approval:'approval',summary:'summary','summary-view':'summary-view','revision-alert':'notice',finish:'confirm',info:'info'};
-function BriefStatusIcon({asset}:{asset:string}){return <img className="brief-status-symbol" src={'/brief-status-icons/'+asset+'.svg'} alt="" aria-hidden="true"/>;}
+const STATUS_ANIM:Record<string,[AnimatedIconName,string]>={approval:['hourglass','ink'],returned:['hourglass','red'],assign:['user-plus','ink'],confirm:['circle-check','ink'],info:['info-circle','ink'],notice:['alert-circle','ink'],'revision-approval':['alert-circle','red'],pause:['pause-circle','gray'],summary:['pencil','ink'],'summary-view':['clipboard-check','ink']};
+function BriefStatusIcon({asset}:{asset:string}){const a=STATUS_ANIM[asset];if(a)return <AnimatedIcon name={a[0]} className={'brief-status-symbol status-anim status-anim-'+a[1]}/>;return <img className="brief-status-symbol" src={'/brief-status-icons/'+asset+'.svg'} alt="" aria-hidden="true"/>;}
 function V2StateIcon({kind}:{kind:StateIconKind}){return <BriefStatusIcon asset={statusIconAssets[kind]}/>;}
 type V2IconKind='briefs'|'team'|'calendar'|'archive'|'bell';
 function V2Icon({kind}:{kind:V2IconKind}){if(kind==='bell')return <AnimatedIcon name="bell" className="refresh-icon rail-heading-icon rail-bell-icon"/>;if(kind==='archive')return <AnimatedIcon name="archive" className="pastel-icon-archive design-archive-icon"/>;const k=kind==='briefs'||kind==='team'||kind==='calendar'?kind:'settings';return <AnimatedIcon name={k} className={'pastel-icon-'+k}/>;}
-function AssistantIcon(){return <img className="refresh-icon rail-heading-icon rail-info-icon" src="/pastel-icons/rail-info.svg" alt="" aria-hidden="true"/>;}
+function AssistantIcon(){return <AnimatedIcon name="info" className="refresh-icon rail-heading-icon rail-info-icon"/>;}
 function SharedDashboardIcon({size=29}:{size?:number}){return <img className="shared-dashboard-icon" src="/design-icons/shared-dashboard.svg" width={size} height={size} alt="" aria-hidden="true" draggable={false}/>;}
 type V2MenuItem={value:string;label:string;avatarId?:string;overview?:boolean;shared?:boolean;selected?:boolean;unread?:boolean;onSelect:()=>void};
 function V2HoverMenu({label,items,children,className='',side='bottom',notificationCount=0,onTriggerSelect}:{label:string;items:V2MenuItem[];children:ReactNode;className?:string;side?:'bottom'|'right';notificationCount?:number;onTriggerSelect?:()=>void}){

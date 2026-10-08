@@ -1,0 +1,82 @@
+"use client";
+
+import type { Variants } from "motion/react";
+import { motion, useAnimation } from "motion/react";
+import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef, useImperativeHandle } from "react";
+
+/* Briefly-made animated icons in the lucide-animated style, for glyphs the library doesn't ship.
+   Same contract: forwardRef handle {startAnimation, stopAnimation}, `size` prop. */
+
+type Handle = { startAnimation: () => void; stopAnimation: () => void };
+type Props = HTMLAttributes<HTMLDivElement> & { size?: number };
+
+function make(name: string, render: (controls: ReturnType<typeof useAnimation>) => ReactNode) {
+  const Icon = forwardRef<Handle, Props>(({ className, size = 28, ...props }, ref) => {
+    const controls = useAnimation();
+    useImperativeHandle(ref, () => ({
+      startAnimation: () => controls.start("animate"),
+      stopAnimation: () => controls.start("normal"),
+    }));
+    return (
+      <div className={className} {...props}>
+        <svg fill="none" height={size} width={size} viewBox="0 0 24 24" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" style={{ overflow: "visible" }} xmlns="http://www.w3.org/2000/svg">
+          {render(controls)}
+        </svg>
+      </div>
+    );
+  });
+  Icon.displayName = name;
+  return Icon;
+}
+
+const SWING: Variants = { normal: { rotate: 0 }, animate: { rotate: [0, -10, 10, -10, 0], transition: { duration: 0.5, ease: "easeInOut" } } };
+const POP: Variants = { normal: { scale: 1, y: 0 }, animate: { scale: [1, 1.18, 1], y: [0, -1, 0], transition: { duration: 0.45, ease: "easeInOut" } } };
+
+export const InfoCircleIcon = make("InfoCircleIcon", c => (
+  <>
+    <circle cx="12" cy="12" r="10" />
+    <motion.g animate={c} variants={SWING} style={{ originX: "50%", originY: "50%" }}>
+      <path d="M12 16v-4" />
+      <path d="M12 8h.01" />
+    </motion.g>
+  </>
+));
+
+export const AlertCircleIcon = make("AlertCircleIcon", c => (
+  <>
+    <circle cx="12" cy="12" r="10" />
+    <motion.g animate={c} variants={POP} style={{ originX: "50%", originY: "50%" }}>
+      <path d="M12 8v4" />
+      <path d="M12 16h.01" />
+    </motion.g>
+  </>
+));
+
+const BAR: Variants = { normal: { scaleY: 1 }, animate: { scaleY: [1, 0.55, 1, 0.55, 1], transition: { duration: 0.7, ease: "easeInOut" } } };
+export const PauseCircleIcon = make("PauseCircleIcon", c => (
+  <>
+    <circle cx="12" cy="12" r="10" />
+    <motion.line animate={c} variants={BAR} x1="10" x2="10" y1="15" y2="9" style={{ originY: "50%" }} />
+    <motion.line animate={c} variants={{ ...BAR, animate: { ...(BAR.animate as object), transition: { duration: 0.7, ease: "easeInOut", delay: 0.12 } } }} x1="14" x2="14" y1="15" y2="9" style={{ originY: "50%" }} />
+  </>
+));
+
+const PEN: Variants = { normal: { rotate: 0, x: 0, y: 0 }, animate: { rotate: [0, -6, 4, -2, 0], x: [0, -1, 1.5, 0], y: [0, 1.5, -1, 0], transition: { duration: 0.6, ease: "easeInOut" } } };
+export const PencilIcon = make("PencilIcon", c => (
+  <motion.g animate={c} variants={PEN} style={{ originX: "20%", originY: "80%" }}>
+    <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
+    <path d="m15 5 4 4" />
+  </motion.g>
+));
+
+const WINDOW: Variants = { normal: { opacity: 1 }, animate: (i: number) => ({ opacity: [1, 0.15, 1], transition: { duration: 0.5, delay: i * 0.07 } }) };
+export const BuildingIcon = make("BuildingIcon", c => (
+  <>
+    <rect width="16" height="20" x="4" y="2" rx="2" ry="2" />
+    <path d="M9 22v-4h6v4" />
+    {[["8", "6"], ["12", "6"], ["16", "6"], ["8", "10"], ["12", "10"], ["16", "10"], ["8", "14"], ["12", "14"], ["16", "14"]].map(([x, y], i) => (
+      <motion.path key={x + y} animate={c} custom={i} variants={WINDOW} d={`M${x} ${y}h.01`} />
+    ))}
+  </>
+));

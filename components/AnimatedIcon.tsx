@@ -14,18 +14,29 @@ import { SendIcon } from "./icons/send";
 import { SlidersHorizontalIcon } from "./icons/sliders-horizontal";
 import { UsersIcon } from "./icons/users";
 import { XIcon } from "./icons/x";
+import { BadgeAlertIcon } from "./icons/badge-alert";
+import { ShieldCheckIcon } from "./icons/shield-check";
+import { HistoryIcon } from "./icons/history";
+import { UserPlusIcon } from "./icons/user-plus";
+import { CircleCheckIcon } from "./icons/circle-check";
+import { ClipboardCheckIcon } from "./icons/clipboard-check";
+import { WorkflowIcon } from "./icons/workflow";
+import { InfoCircleIcon, AlertCircleIcon, PauseCircleIcon, PencilIcon, BuildingIcon } from "./icons/custom";
 
 type Handle = { startAnimation: () => void; stopAnimation: () => void };
 type IconComp = ForwardRefExoticComponent<HTMLAttributes<HTMLDivElement> & { size?: number } & RefAttributes<Handle>>;
 
 const ICONS = {
-  briefs: FileTextIcon, team: UsersIcon, calendar: CalendarDaysIcon, archive: ArchiveIcon,
+  briefs: FileTextIcon, team: UsersIcon, users: UsersIcon, calendar: CalendarDaysIcon, archive: ArchiveIcon,
   stats: ChartColumnIncreasingIcon, settings: SlidersHorizontalIcon, plus: PlusIcon, bell: BellIcon,
   expand: Maximize2Icon, clock: ClockIcon, chat: MessageSquareIcon, hourglass: HourglassIcon,
-  x: XIcon, send: SendIcon, attach: AttachFileIcon,
+  x: XIcon, send: SendIcon, attach: AttachFileIcon, info: BadgeAlertIcon,
+  shield: ShieldCheckIcon, history: HistoryIcon, "user-plus": UserPlusIcon, "circle-check": CircleCheckIcon,
+  "clipboard-check": ClipboardCheckIcon, workflow: WorkflowIcon, "info-circle": InfoCircleIcon,
+  "alert-circle": AlertCircleIcon, "pause-circle": PauseCircleIcon, pencil: PencilIcon, building: BuildingIcon,
 } as unknown as Record<string, IconComp>;
 
-export type AnimatedIconName = keyof typeof ICONS | "briefs" | "team" | "calendar" | "archive" | "stats" | "settings" | "plus" | "bell" | "expand" | "clock" | "chat" | "hourglass" | "x" | "send" | "attach";
+export type AnimatedIconName = "users" | "shield" | "history" | "user-plus" | "circle-check" | "clipboard-check" | "workflow" | "info-circle" | "alert-circle" | "pause-circle" | "pencil" | "building" | "briefs" | "team" | "calendar" | "archive" | "stats" | "settings" | "plus" | "bell" | "expand" | "clock" | "chat" | "hourglass" | "x" | "send" | "attach" | "info";
 
 /** Animated (lucide-animated) icon that plays when its nearest button/link is hovered or focused. */
 export function AnimatedIcon({ name, className = "", dot = false, size, stroke }: { name: AnimatedIconName; className?: string; dot?: boolean; size?: number; stroke?: number }) {
