@@ -136,3 +136,8 @@ select[data-menu-open]{outline:2px solid #CFC6FA!important;outline-offset:0}
 /* team members' "תכנון בריפים": no filters row and no legend, tighter header */
 .app-shell.figma-design .pastel-calendar.is-compact .calendar-toolbar{margin-bottom:0}
 .app-shell.figma-design .pastel-calendar.is-compact .planning-toolbar,.app-shell.figma-design .pastel-calendar.is-compact .planning-filters{display:none!important}
+/* keep the first day's border inside the scroll area (RTL gutter is on the left) */
+html body .app-shell.figma-design .pastel-calendar .calendar-days-scroll{padding-right:3px!important;padding-left:3px!important}
+/* the legend wraps instead of running off the panel on narrow screens */
+html body .app-shell.figma-design .pastel-calendar .calendar-toolbar{flex-wrap:wrap!important}
+html body .app-shell.figma-design .pastel-calendar .calendar-toolbar .calendar-legend{flex-wrap:wrap!important;min-width:0;max-width:100%}

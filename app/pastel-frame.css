@@ -1769,3 +1769,13 @@ html body [data-slot=dialog-overlay].profile-appearance-overlay{background:trans
 /* light-on-dark mode: animated icons on the dark page follow the white ink like the old image icons */
 html body :is(.app-shell.figma-design,.admin-app).dashboard-white-controls :is(.v2-rail-heading,.v2-bell,.v2-rail-assistant-icon,.dashboard-tab-icon,.statistics-insight-icon,.chat-header,.planning-rail .v2-rail-heading) .anim-icon{color:#fff!important}
 html body :is(.app-shell.figma-design,.admin-app).dashboard-white-controls :is(.v2-rail-heading,.v2-bell,.v2-rail-assistant-icon,.dashboard-tab-icon,.statistics-insight-icon,.chat-header) .anim-icon svg,html body :is(.app-shell.figma-design,.admin-app).dashboard-white-controls :is(.v2-rail-heading,.v2-bell,.v2-rail-assistant-icon,.dashboard-tab-icon,.statistics-insight-icon,.chat-header) .anim-icon svg *{stroke:#fff!important;color:#fff!important}
+/* statistics in light-on-dark mode: headings and notes that sit straight on the dark panel */
+html body .app-shell.figma-design.dashboard-white-controls .statistics-data :is(.workflow-process>header h2,.workflow-process>header h3){color:#fff!important}
+html body .app-shell.figma-design.dashboard-white-controls .statistics-data :is(.workflow-process>header p,.statistics-scroll>.stats-note,.statistics-scroll>p.stats-note){color:rgba(255,255,255,.72)!important}
+html body .app-shell.figma-design.dashboard-white-controls .personal-clear{color:#D9D2FF!important}
+html body .app-shell.figma-design.dashboard-white-controls .personal-period{background:#fff!important}
+/* "ניקוי" keeps its own room beside the filters instead of hugging the edge */
+html body .app-shell.figma-design .personal-filter-row .personal-clear{flex:none;padding:0 6px;margin-inline-start:4px;white-space:nowrap}
+/* the queue strip hugs its chips instead of stretching as an empty bar */
+html body .app-shell.figma-design .workflow-process .workflow-queue{width:fit-content;max-width:100%}
+html body .app-shell.figma-design.dashboard-white-controls .personal-clear:disabled{color:rgba(217,210,255,.6)!important}
