@@ -26,15 +26,17 @@ export type CalendarTab='office'|'planning';
 export default function OfficeCalendar({person,team,title,members=[],planning}:{person?:{name:string;team:string};team?:{name:string;team:string}[];title?:string;members?:Member[];planning?:PlanningData}={}){
  const [who,setWho]=useState('all');const focus=person||team?.find(t=>t.name===who);
  const [today]=useState(()=>new Date());
- const [cursor,setCursor]=useState(()=>new Date());
+ // The office works Sunday to Thursday; Friday and Saturday are never shown.
+ const workday=(d:Date)=>{const x=new Date(d);while(x.getDay()===5||x.getDay()===6)x.setDate(x.getDate()+1);return x;};
+ const [cursor,setCursor]=useState(()=>workday(new Date()));
  const [mode,setMode]=useState<'day'|'week'|'month'>('week');
  const [selected,setSelected]=useState<CalendarEvent|null>(null);
  const [events]=useState<CalendarEvent[]>(()=>samples.map(([offset,time,title,kind,place,people,note],id)=>({id,date:addDays(weekStart(new Date()),offset),time,title,kind,place,people,note})));
  const shown=events.filter(e=>!focus||concerns(e.people,focus));
  const monthFirst=new Date(cursor.getFullYear(),cursor.getMonth(),1);
  const monthLast=new Date(cursor.getFullYear(),cursor.getMonth()+1,0);
- const days=mode==='day'?[new Date(cursor.getFullYear(),cursor.getMonth(),cursor.getDate())]:mode==='week'?Array.from({length:7},(_,i)=>addDays(weekStart(cursor),i)):Array.from({length:Math.ceil((monthFirst.getDay()+monthLast.getDate())/7)*7},(_,i)=>addDays(weekStart(monthFirst),i));
- const move=(n:number)=>setCursor(d=>mode==='day'?addDays(d,n):mode==='week'?addDays(d,7*n):new Date(d.getFullYear(),d.getMonth()+n,1));
+ const days=(mode==='day'?[new Date(cursor.getFullYear(),cursor.getMonth(),cursor.getDate())]:mode==='week'?Array.from({length:7},(_,i)=>addDays(weekStart(cursor),i)):Array.from({length:Math.ceil((monthFirst.getDay()+monthLast.getDate())/7)*7},(_,i)=>addDays(weekStart(monthFirst),i))).filter(d=>d.getDay()<5);
+ const move=(n:number)=>setCursor(d=>mode==='day'?(()=>{let x=addDays(d,n);while(x.getDay()===5||x.getDay()===6)x=addDays(x,n);return x;})():mode==='week'?addDays(d,7*n):new Date(d.getFullYear(),d.getMonth()+n,1));
  const rangeLabel=mode==='day'?`${dayNames[cursor.getDay()]} ${shortDayMonth(cursor)}`:mode==='week'?`${dayNames[days[0].getDay()]} ${shortDayMonth(days[0])} עד ${dayNames[days.at(-1)!.getDay()]} ${shortDayMonth(days.at(-1)!)}`:cursor.toLocaleDateString('he-IL',{month:'long',year:'numeric'});
  const unit=mode==='day'?'ליום':mode==='week'?'לשבוע':'לחודש';
  const absent=(date:Date)=>members.flatMap(m=>m.absences.filter(a=>absenceDays(a,today).has(dayKey(date))).map(a=>({member:m,type:a.type}))).filter(x=>!focus||x.member.name===focus.name);
@@ -45,7 +47,7 @@ export default function OfficeCalendar({person,team,title,members=[],planning}:{
   <div className="calendar-period-controls">
    <PillSelect label="תצוגה" value={mode} options={[{value:'day',label:'יום'},{value:'week',label:'שבוע'},{value:'month',label:'חודש'}]} onChange={v=>setMode(v as typeof mode)}/>
    <div className="calendar-date-nav" role="group" aria-label="ניווט בתאריכים"><button type="button" aria-label={unit+' הקודם'} onClick={()=>move(-1)}><ChevronRight size={14}/></button><span id="calendar-period-title" aria-live="polite">{rangeLabel}</span><button type="button" aria-label={unit+' הבא'} onClick={()=>move(1)}><ChevronLeft size={14}/></button></div>
-   <button type="button" className="calendar-today" onClick={()=>setCursor(new Date())}>היום</button>
+   <button type="button" className="calendar-today" onClick={()=>setCursor(workday(new Date()))}>היום</button>
   </div>
   <div className="calendar-legend">{LEGEND.map(([kind,cls])=><span key={kind} className={'calendar-legend-item '+cls}>{kind}</span>)}</div>
  </header>

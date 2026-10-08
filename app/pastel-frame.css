@@ -1685,3 +1685,4 @@ html body [data-slot=alert-dialog-content][data-state=open]{animation:popup-in .
 .anim-icon.status-anim-ink{color:#2A2F3D}
 .anim-icon.status-anim-red{color:#C9404A}
 .anim-icon.status-anim-gray{color:#888888}
+.weekend-deadline-error{display:block;margin-top:4px;color:#C9404A;font-size:12px;font-weight:400}

@@ -40,7 +40,7 @@ export default function PlanningBody({data,days,mode,today,month,events,rangeLab
  const eventOk=(e:CalendarEvent)=>!anyPerson||/(^|[\s,])כל /.test(e.people)||pickedNames.some(n=>e.people.includes(n));
  const absencesOn=(date:Date)=>people.filter(memberOk).flatMap(m=>m.absences.filter(a=>absenceDays(a,today).has(dayKey(date))).map(a=>({member:m,type:a.type})));
  const byDay=(date:Date)=>briefs.filter(b=>dayKey(new Date(b.deadline))===dayKey(date));
- const workdays=days.filter(d=>d.getDay()<6);
+ const workdays=days.filter(d=>d.getDay()<5);
  const counts=workdays.map(d=>byDay(d).length).filter(Boolean);
  const average=counts.length?counts.reduce((a,b)=>a+b,0)/counts.length:0;
  const overloadAt=Math.max(5,Math.ceil(average*1.25));
@@ -63,7 +63,7 @@ export default function PlanningBody({data,days,mode,today,month,events,rangeLab
   }
   // 2. Briefs are due while the person working on them is away. 3. Time away the working day before a deadline leaves a short window.
   const due=briefs.filter(b=>new Date(b.deadline)>=startOfToday);
-  const dayBefore=(d:Date)=>{let prev=addDays(new Date(d.getFullYear(),d.getMonth(),d.getDate()),-1);if(prev.getDay()===6)prev=addDays(prev,-1);return prev;};
+  const dayBefore=(d:Date)=>{let prev=addDays(new Date(d.getFullYear(),d.getMonth(),d.getDate()),-1);while(prev.getDay()===5||prev.getDay()===6)prev=addDays(prev,-1);return prev;};
   const ids=[...new Set(due.flatMap(assignees))];
   const listText=(list:Brief[])=>list.length===1?`"${list[0].title}" מתוכנן להגשה ביום ${dayNames[new Date(list[0].deadline).getDay()]} ב־${timeOf(new Date(list[0].deadline))}`:`${list.length} בריפים מתוכננים להגשה (${list.map(b=>`"${b.title}"`).join(', ')})`;
   for(const id of ids){const n=memberName(id);const mineList=due.filter(b=>assignees(b).includes(id));
@@ -121,9 +121,7 @@ export default function PlanningBody({data,days,mode,today,month,events,rangeLab
   </div>
   <div className="calendar-days-scroll">
    <div className={'pc-grid planning '+mode} role="group" aria-labelledby="calendar-period-title">{days.map(date=>{const {list,ev,av}=rows(date);
-    // The planning week shows Sunday to Friday; Saturday appears only when something falls on it.
-    if(mode==='week'&&date.getDay()===6&&!list.length&&!ev.length&&!av.length)return null;
-    const heavy=date.getDay()<6&&overloaded(date);return <section key={dayKey(date)} className={'pc-day '+(dayKey(date)===dayKey(today)?'today ':'')+(heavy?'overloaded ':'')+(mode==='month'&&date.getMonth()!==month?'outside':'')}>
+    const heavy=overloaded(date);return <section key={dayKey(date)} className={'pc-day '+(dayKey(date)===dayKey(today)?'today ':'')+(heavy?'overloaded ':'')+(mode==='month'&&date.getMonth()!==month?'outside':'')}>
     <div className="pc-day-head"><h3>{dayNames[date.getDay()]} · {fullDate(date)}{dayKey(date)===dayKey(today)&&<small>היום</small>}</h3>{list.length>0&&<span className="pc-count">{list.length} בריפים{heavy?' · עומס חריג':''}</span>}</div>
     {list.map(b=>{const names=assignees(b).map(memberName).filter(Boolean);const other=!data.hideMine&&!mine&&!data.isMine(b);return <button type="button" key={b.id} className={'pc-brief '+(other?'not-mine':b.work)} onClick={()=>data.onLocate(b.id)} title="למיקום הבריף ברשימה"><span>{timeOf(new Date(b.deadline))} · {b.client} · {b.title}{names.length?' · '+names[0]+(names.length>1?` +${names.length-1}`:''):''}</span></button>;})}
     {ev.length>0&&<><p className="pc-section">אירועים</p>{ev.map(e=><button type="button" key={e.id} className={'pc-row '+kindClass(e.kind)} onClick={()=>onEvent(e)}><span><bdi dir="ltr">{e.time}</bdi> · {e.title.replace(' - ',' · ')} · {e.place}</span></button>)}</>}

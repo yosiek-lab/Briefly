@@ -162,7 +162,13 @@ function seedManagerApprovers(s:DemoState):DemoState{if(s.demoManagerApproversSe
  s.briefs.filter(b=>open(b)&&b.department==='studio'&&!b.approverAssignments?.['מנהלת הסטודיו']).sort((a,b)=>a.deadline.localeCompare(b.deadline)).slice(0,5).forEach(b=>pick.set(b.id,['מנהלת הסטודיו','studio-manager-demo']));
  for(const [c,t,role,id] of MANAGER_APPROVER_DEMO.filter(x=>x[2]==='מנהל קריאייטיב')){const b=s.briefs.find(b=>open(b)&&b.client===c&&b.title===t&&b.department==='creative'&&!b.approverAssignments?.[role]);if(b&&!pick.has(b.id))pick.set(b.id,[role,id]);}
  return {...s,demoManagerApproversSeeded2:true,briefs:s.briefs.map(b=>{const hit=pick.get(b.id);if(!hit)return b;return {...b,approvers:[...new Set([...(b.approvers||[]),hit[0]])],approverAssignments:{...(b.approverAssignments||{}),[hit[0]]:hit[1]}};})};}
-export function normalizeState(s:DemoState):DemoState{return enrichDemoSummaries(ensureTrafficSystemNotices(ensureTrafficStackExample(trimDemoApprovers(ensureTrafficAttentionExtra(spreadSeedTimes(ensureInformedExamples(seedManagerApprovers(normalizeStateBase(s)))))))));}
+
+// The office works Sunday to Thursday: no open brief is due on Friday or Saturday. Such dates move to the following Sunday, same hour.
+export function isWeekendDate(value:string){if(!value)return false;const wd=new Date(value.slice(0,10)+'T12:00:00Z').getUTCDay();return wd===5||wd===6;}
+export function nextWorkday(value:string){if(!isWeekendDate(value))return value;const d=new Date(value.slice(0,10)+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+(d.getUTCDay()===5?2:1));return d.toISOString().slice(0,10)+value.slice(10);}
+export const WEEKEND_DEADLINE_ERROR='מועד ההגשה נופל ביום שישי או שבת. יש לבחור יום בין ראשון לחמישי.';
+function skipWeekendDeadlines(state:DemoState):DemoState{let changed=false;const briefs=state.briefs.map(b=>{if(b.stage==='closed'||b.stage==='completed')return b;const deadline=nextWorkday(b.deadline),priorityDate=b.priorityDate&&nextWorkday(b.priorityDate);if(deadline===b.deadline&&priorityDate===b.priorityDate)return b;changed=true;return {...b,deadline,...(b.priorityDate?{priorityDate}:{})};});return changed?{...state,briefs}:state;}
+export function normalizeState(s:DemoState):DemoState{return skipWeekendDeadlines(enrichDemoSummaries(ensureTrafficSystemNotices(ensureTrafficStackExample(trimDemoApprovers(ensureTrafficAttentionExtra(spreadSeedTimes(ensureInformedExamples(seedManagerApprovers(normalizeStateBase(s))))))))));}
 function normalizeStateBase(s:DemoState):DemoState{s=migrateCopywriterLabel(s) as DemoState;s={...s,organization:s.organization||createOrganization([...s.members,...EXTRA_MEMBERS.filter(m=>!s.members.some(x=>x.id===m.id))])};s.organization=upgradeOrganization(s.organization!);installOrganization(s.organization);s={...s,briefs:s.briefs.map(b=>b.demoKey==='studio-art-review'&&b.title==='התאמות קמפיין דיגיטל לאישור ארט'?{...b,title:'התאמות קמפיין דיגיטל'}:b)};s=ensureDemoFreezeRequests(s);s=ensureCompletedExamples(ensureRoundExamples(splitPendingCombined(ensureStudioReviewDemo(s))));s=ensureNoaExamples(s);s=ensurePresentationExamples(s);s=renameDemoClient(s);s=ensureTrafficOwners(s);s=ensureAttentionExamples(ensureRoundConversations(s));s=refreshDemoDeadlines(s);s=ensureStudioWorkExamples(s);s=ensureCreativeWorkExamples(s);s=ensureFourPersonStudioExample(s);s=ensurePendingRevisionExample(s);s=ensureChatMetadata(s);s=rollOverWorkPlan(s);return ensureDemoDailyDistribution(curateDemoTrafficMessages(refreshDemoDeadlines(finishDemoNormalization(ensureReviewDemo(syncOrgMembers(ensureDemoSummaries(backfillStatusChat(ensureAccounts({...s,briefs:s.briefs.map(b=>{const mapped={...b.approverAssignments};for(const entry of b.approvers||[]){if(!entry.includes(' · '))continue;const role=entry.split(' · ').at(-1)!;const name=entry.split(' · ')[0];const person=s.members.find(m=>m.name===name&&m.role===role);if(person)mapped[role]=person.id;else if(role==='תקציבאי/ת')mapped[role]='account';else if(role==='טראפיק')mapped[role]='traffic';}return normalizeRoles({...b,approverAssignments:mapped});}),members:[...s.members.map(m=>m.id==='shani'?{...m,name:'שני לביא'}:['studio-manager-demo','motion-demo','digital-ai-demo'].includes(m.id)?{...m,name:EXTRA_MEMBERS.find(x=>x.id===m.id)?.name||m.name}:m.role==='ביצועיסט'?{...m,role:'סטודיו'}:m.id.startsWith('creative-director-')&&/^מנהל קריאייטיב [1-4]$/.test(m.name)?{...m,name:EXTRA_MEMBERS.find(x=>x.id===m.id)?.name||m.name}:m),...EXTRA_MEMBERS.filter(m=>!s.members.some(x=>x.id===m.id))]})))))))));}
 
 export function dateAt(days=0,hour='16:00'){
@@ -216,7 +222,9 @@ export function refreshDemoDeadlines(state:DemoState,today=dateAt().slice(0,10))
 export function dayGroup(deadline:string){const today=dateAt().slice(0,10),tomorrow=dateAt(1).slice(0,10),day=deadline.slice(0,10);return day<today?'באיחור':day===today?'היום':day===tomorrow?'מחר':'בהמשך';}
 export const PRIORITY_BUCKETS=['היום','מחר','בהמשך'] as const;
 export type PriorityBucket=typeof PRIORITY_BUCKETS[number];
-export function priorityBucket(b:Brief):PriorityBucket{const group=dayGroup(b.priorityDate||dateAt().slice(0,10));return group==='באיחור'?'היום':group;}
+// Planning buckets count office days: on Thursday the next bucket ('מחר') is Sunday.
+export function workdayAt(n:number){let d=dateAt().slice(0,10);for(let i=0;i<n;i++){d=nextWorkday(new Date(Date.parse(d+'T12:00:00Z')+86400000).toISOString().slice(0,10));}return d;}
+export function priorityBucket(b:Brief):PriorityBucket{const day=nextWorkday((b.priorityDate||dateAt()).slice(0,10)),today=dateAt().slice(0,10);return day<=today?'היום':day===workdayAt(1)?'מחר':'בהמשך';}
 // Carry open work to the front once per day, then let Traffic reorder it normally.
 export function rollOverWorkPlan(s:DemoState,today=dateAt().slice(0,10)):DemoState{
  const carried=new Set(s.briefs.filter(b=>b.stage==='active'&&!b.splitIds?.length&&!!b.priorityDate&&b.priorityDate.slice(0,10)<today).map(b=>b.id));
@@ -234,7 +242,7 @@ export function rollOverWorkPlan(s:DemoState,today=dateAt().slice(0,10)):DemoSta
 export function scheduleBrief(s:DemoState,id:number,bucket:PriorityBucket,actor:UserId='traffic'):DemoState{
  requireTraffic(s,id,actor);requirePermission(s,actor,'priority');
  const b=s.briefs.find(b=>b.id===id);if(!b||!['active','placement'].includes(b.stage)||b.splitIds?.length||!PRIORITY_BUCKETS.includes(bucket))return s;
- const priorityDate=dateAt(bucket==='היום'?0:bucket==='מחר'?1:2).slice(0,10);
+ const priorityDate=workdayAt(bucket==='היום'?0:bucket==='מחר'?1:2);
  const priority=Math.max(0,...s.briefs.filter(x=>x.id!==id&&priorityBucket(x)===bucket).map(x=>x.priority))+0.5;
  return {...s,briefs:s.briefs.map(x=>x.id===id?{...x,priorityDate,priority,placementNoticeDismissed:x.stage==='placement'?true:x.placementNoticeDismissed}:x)};
 }
@@ -249,7 +257,7 @@ export function movePriorityBrief(s:DemoState,from:number,to:number,actor?:UserI
 }
 export function deadlineText(value:string){if(!value)return 'לא נקבע';const group=dayGroup(value);return `${group==='בהמשך'?`${Number(value.slice(8,10))}.${Number(value.slice(5,7))}`:group}, ${value.slice(11,16)}`;}
 export function log(text:string):History{return {time:new Date().toISOString(),text};}
-export function newBrief(id:number):Brief{return {id,client:'',title:'',background:'',task:'',deliverables:'',materials:'',deadline:dateAt(1),department:'creative',roles:['ארט','קופירייטרים'],roleTasks:{},assignees:{},stage:'draft',work:'waiting',frozen:false,updated:false,round:1,request:'בריף חדש',previousSummary:'',feedback:'',priority:id,messages:[],history:[]};}
+export function newBrief(id:number):Brief{return {id,client:'',title:'',background:'',task:'',deliverables:'',materials:'',deadline:nextWorkday(dateAt(1)),department:'creative',roles:['ארט','קופירייטרים'],roleTasks:{},assignees:{},stage:'draft',work:'waiting',frozen:false,updated:false,round:1,request:'בריף חדש',previousSummary:'',feedback:'',priority:id,messages:[],history:[]};}
 export function seed():DemoState{installOrganization(createOrganization([]));
  const titles=[['נובה מרקט','קולקציית החורף'],['נובה מרקט','מבצעי סוף השבוע'],['בזק','מהלך סיבים לבית'],['שטראוס','קמפיין חטיפים חדשים'],['לומינה','השקת קולקציית תאורה לבית'],['לומינה','קמפיין כלי בית'],['נובה מרקט','מועדון לקוחות'],['דיסקונט','ריטוש תמונה של עדן'],['לומינה','סדרת טיפוח לבית'],['נובה מרקט','ארוחות למשרד'],['פלאפון','קמפיין השקה לאייפון'],['לוגיטק פתרונות','פריסת גדלים לבאנרים']];
  const ids=[4330,4325,4323,4321,4825,4328,4329,4322,4331,4334,4320,4741];

@@ -58,7 +58,7 @@
 /* day grid, shared by both calendars */
 .app-shell.figma-design .pastel-calendar .pc-grid{display:grid;gap:10px;align-items:stretch}
 .app-shell.figma-design .pastel-calendar .pc-grid.week{grid-template-columns:repeat(3,minmax(0,1fr))}
-.app-shell.figma-design .pastel-calendar .pc-grid.month{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.app-shell.figma-design .pastel-calendar .pc-grid.month{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .app-shell.figma-design .pastel-calendar .pc-grid.day{grid-template-columns:minmax(0,1fr)}
 .app-shell.figma-design .pastel-calendar .pc-day{display:flex;flex-direction:column;gap:6px;min-width:0;min-height:140px;padding:14px;border:1px solid transparent;border-radius:12px;background:#F5F6F9;box-sizing:border-box}
 .app-shell.figma-design .pastel-calendar .pc-grid.month .pc-day{min-height:110px;padding:10px;gap:4px}
