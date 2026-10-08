@@ -1327,3 +1327,5 @@ html body .menu-select-menu.recipient-menu [role=option]{padding:5px 12px!import
 .app-shell.figma-design .row-status-trigger{width:110px;padding:0 13px 0 9px;justify-content:center}
 /* The row's badge strip is laid out LTR; the pill itself reads RTL: label on the right, arrow on the left */
 .app-shell.figma-design .row-status-trigger{direction:rtl;padding:0 12px 0 9px}
+/* Arrow at the same spot in every row (left), label from the right */
+.app-shell.figma-design .row-status-trigger{justify-content:space-between;padding:0 16px 0 12px;width:118px}
