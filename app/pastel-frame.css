@@ -1529,3 +1529,14 @@ html body .chat-thread-toggle svg{color:#0088FF}
 html body :is(textarea,input):focus::placeholder{color:transparent!important;opacity:0!important}
 /* Mainly taller: width back to the title-driven size, height up */
 .app-shell.figma-design .chat-popup-wrap{min-width:min(558px,calc(100% - 32px))!important;height:min(720px,calc(100% - 128px))!important}
+/* Moved / resized chat popup */
+.app-shell.figma-design .chat-popup-wrap.is-placed{left:var(--pop-x)!important;top:var(--pop-y)!important;width:var(--pop-w)!important;height:var(--pop-h)!important;min-width:0!important;max-width:none!important;transform:none!important}
+.app-shell.figma-design .chat-popup-wrap .chat-popup-header{cursor:grab}
+.app-shell.figma-design .chat-popup-wrap .chat-popup-header button{cursor:pointer}
+.app-shell.figma-design .chat-popup-resize{position:absolute;bottom:0;width:18px;height:18px;z-index:6;touch-action:none}
+.app-shell.figma-design .chat-popup-resize.is-left{left:0;cursor:nesw-resize}
+.app-shell.figma-design .chat-popup-resize.is-right{right:0;cursor:nwse-resize}
+.app-shell.figma-design .chat-popup-resize::after{content:'';position:absolute;bottom:6px;width:8px;height:8px;border-bottom:1.5px solid #B8BDC9;opacity:.8}
+.app-shell.figma-design .chat-popup-resize.is-left::after{left:6px;border-left:1.5px solid #B8BDC9;border-bottom-left-radius:3px}
+.app-shell.figma-design .chat-popup-resize.is-right::after{right:6px;border-right:1.5px solid #B8BDC9;border-bottom-right-radius:3px}
+.app-shell.figma-design .chat-popup-wrap.is-composing .chat-popup-resize{display:none}
