@@ -1646,3 +1646,7 @@ html body .app-shell.figma-design .chat-composer .recipient-picker-menu>label:ho
 .app-shell.figma-design .chat-popup .chat-popup-heading small{display:block;text-align:start;margin:0!important;padding:0!important}
 .app-shell.figma-design .chat-popup .chat-popup-close{align-self:flex-start}
 .brief-modal.handover-figma .handover-member.is-collapsed .handover-member-toggle{top:50%;transform:translateY(-50%)}
+.app-shell.figma-design .chat-popup-wrap.is-placed{position:fixed!important;z-index:120}
+/* Floating chat popup (portaled into the app shell) */
+.app-shell.figma-design .chat-popup-wrap.is-floating{position:fixed!important;z-index:120;top:var(--anchor-top,196px);left:var(--anchor-cx,50%);transform:translateX(-50%);height:min(720px,var(--anchor-h,calc(100vh - 220px)))!important}
+.app-shell.figma-design .chat-popup-wrap.is-floating.is-placed{left:var(--pop-x)!important;top:var(--pop-y)!important;width:var(--pop-w)!important;height:var(--pop-h)!important;transform:none!important}
