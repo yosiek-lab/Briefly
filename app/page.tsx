@@ -1214,7 +1214,7 @@ function SummaryComposer({brief:b,data,memberId,role,onCancel,onSend}:{brief:Bri
   <div className="summary-composer-body">
    <label className="summary-box is-note"><Textarea aria-label="הודעה אישית" rows={3} placeholder="הודעה אישית שתופיע בהודעה (לא בטופס הסיכום)…" value={note} onChange={e=>setNote(e.target.value)}/></label>
    <label className="summary-box"><span>מה עשיתי?</span><Textarea required rows={2} placeholder="מה הוכן, מה השתנה ומה חשוב לדעת…" value={performed} onChange={e=>setPerformed(e.target.value)}/></label>
-   <label className="summary-box"><span>מה אני שולח?</span><Textarea rows={1} placeholder="אילו קבצים ובאיזה פורמט…" value={sent} onChange={e=>setSent(e.target.value)}/></label>
+   <label className="summary-box"><span>מה שלחתי?</span><Textarea rows={1} placeholder="אילו קבצים ובאיזה פורמט…" value={sent} onChange={e=>setSent(e.target.value)}/></label>
    <div className="summary-box is-files"><div className="summary-files-main"><span>קבצים ולינקים מצורפים</span>
      {links.length>0&&<ul className="summary-files">{links.map((link,i)=><li key={i} title={link}><SummaryFileIcon link={link}/><span className={'summary-file-name'+(summaryFileLabel(link)!==summaryFileName(link)?' is-link':'')}>{summaryFileLabel(link)}</span><button type="button" aria-label={'הסרת '+summaryFileLabel(link)} onClick={()=>setLinks(l=>l.filter((_,j)=>j!==i))}><X size={10}/></button></li>)}</ul>}
      {(adding||!links.length)&&<input className="summary-file-input" aria-label="קישור לקובץ או לתיקייה" placeholder="הדבקת קישור לקובץ או לתיקייה ואנטר" value={draft} autoFocus={adding} onChange={e=>setDraft(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();addLink();}}}/>}
