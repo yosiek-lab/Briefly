@@ -1688,3 +1688,13 @@ html body [data-slot=alert-dialog-content][data-state=open]{animation:popup-in .
 .weekend-deadline-error{display:block;margin-top:4px;color:#C9404A;font-size:12px;font-weight:400}
 /* team status cards: up to three columns that fill the box (two when a card would drop below 300px) */
 .app-shell.figma-design .crew-status .crew-rows,.app-shell.figma-design .brief-details .crew-status .crew-rows,.app-shell.figma-design .brief-details:has(.crew-row:nth-child(3)) .crew-rows{grid-template-columns:repeat(auto-fill,minmax(max(300px,calc((100% - 24px)/3)),1fr))!important;justify-content:stretch!important}
+.app-shell.figma-design .brief-card .v2-action-icon .anim-icon svg{width:100%!important;height:100%!important}
+.anim-icon.chat-waiting-icon svg path+path{stroke:#E5636A;stroke-width:2.6}
+/* row icon buttons: the animated icon is the hover feedback, no background chip behind it */
+.app-shell.figma-design .row-chat-button:is(:hover,:focus-visible,:active),.app-shell.figma-design .row-task-card:is(:hover,:focus-visible,:active),.app-shell.figma-design .brief-card .brief-badges>.pill.row-icon:is(:hover,:focus-visible,:active){background:transparent!important;box-shadow:none!important}
+/* summary view + traffic summary: body text 14px */
+.brief-modal:is(.summary-view-modal,.handover-figma) :is(.summary-view-box h4,.summary-view-box p,.summary-sent-line,.summary-view-note p,.summary-approval-line,.handover-item strong,.handover-item p,.handover-missing,.handover-notes-text,.handover-closed-line,.handover-member.is-notes textarea){font-size:14px!important;line-height:22px!important}
+.brief-modal:is(.summary-view-modal,.handover-figma) .summary-files li{font-size:13px!important;line-height:24px!important}
+.brief-modal:is(.summary-view-modal,.handover-figma) .summary-view-box h4 img,.brief-modal:is(.summary-view-modal,.handover-figma) .summary-view-box h4 .pastel-icon{width:16px;height:16px}
+/* summary texts: no negative tracking */
+.brief-modal:is(.summary-view-modal,.handover-figma),.brief-modal:is(.summary-view-modal,.handover-figma) *,.app-shell.figma-design .summary-composer,.app-shell.figma-design .summary-composer *{letter-spacing:normal!important}
