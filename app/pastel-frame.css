@@ -1686,3 +1686,5 @@ html body [data-slot=alert-dialog-content][data-state=open]{animation:popup-in .
 .anim-icon.status-anim-red{color:#C9404A}
 .anim-icon.status-anim-gray{color:#888888}
 .weekend-deadline-error{display:block;margin-top:4px;color:#C9404A;font-size:12px;font-weight:400}
+/* team status cards: up to three columns that fill the box (two when a card would drop below 300px) */
+.app-shell.figma-design .crew-status .crew-rows,.app-shell.figma-design .brief-details .crew-status .crew-rows,.app-shell.figma-design .brief-details:has(.crew-row:nth-child(3)) .crew-rows{grid-template-columns:repeat(auto-fill,minmax(max(300px,calc((100% - 24px)/3)),1fr))!important;justify-content:stretch!important}
