@@ -1513,3 +1513,8 @@ html body .app-shell.figma-design div.assistant-reminder.summary-notice,html bod
 @keyframes summary-arrive{0%{opacity:.4;transform:scale(.98);box-shadow:0 0 0 0 rgba(138,205,160,.55)}60%{opacity:1;box-shadow:0 0 0 6px rgba(138,205,160,.18)}100%{transform:none;box-shadow:0 0 0 0 rgba(138,205,160,0)}}
 @media (prefers-reduced-motion: reduce){.app-shell.figma-design .chat-message.just-arrived{animation:none}}
 .app-shell.figma-design .note-text .note-first{font-weight:inherit!important;color:inherit!important}
+/* Clickable words are blue without underline, everywhere (brief titles used as headings keep their look) */
+html body :is(.app-shell,.brief-modal,.admin-app,[role=dialog]) :is(.text-link,.material-link,.summary-link,.message-view-brief,.reset-link,a.summary-file-name,.summary-file-name.is-link,.chat-thread-toggle,.task-links a,.summary-links a,.team-summary-links a,.pastel-links a,.detail-brief-links a),
+html body :is(.app-shell,.brief-modal,.admin-app,[role=dialog]) :is(.text-link,.material-link,.summary-link,.message-view-brief,.reset-link,a.summary-file-name,.chat-thread-toggle):is(:hover,:focus-visible){color:#0088FF!important;text-decoration:none!important}
+html body :is(.app-shell,.brief-modal,.admin-app,[role=dialog]) :is(.text-link,.material-link,.summary-link,.message-view-brief,.reset-link,a.summary-file-name,.chat-thread-toggle):hover{opacity:.8}
+html body .chat-thread-toggle svg{color:#0088FF}
