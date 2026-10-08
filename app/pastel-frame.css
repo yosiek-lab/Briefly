@@ -1622,3 +1622,7 @@ html body .app-shell.figma-design .chat-composer .recipient-picker-menu>label:ho
 .app-shell.figma-design .summary-composer-resize.is-left::after{left:6px;border-left:1.5px solid #8ACDA0;border-bottom-left-radius:3px}
 .app-shell.figma-design .summary-composer-resize.is-right::after{right:6px;border-right:1.5px solid #8ACDA0;border-bottom-right-radius:3px}
 .app-shell.figma-design .summary-composer .summary-file-input{border:0!important;border-bottom:0!important}
+/* A taller card gives its extra height to the personal note */
+.app-shell.figma-design .summary-composer .summary-composer-body{flex:1 1 auto;min-height:0}
+.app-shell.figma-design .summary-composer .summary-box.is-note{flex:1 0 auto;display:flex;flex-direction:column}
+.app-shell.figma-design .summary-composer .summary-box.is-note textarea{flex:1 1 auto;height:auto!important}
