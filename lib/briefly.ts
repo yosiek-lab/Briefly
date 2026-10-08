@@ -162,7 +162,7 @@ function seedManagerApprovers(s:DemoState):DemoState{if(s.demoManagerApproversSe
  s.briefs.filter(b=>open(b)&&b.department==='studio'&&!b.approverAssignments?.['מנהלת הסטודיו']).sort((a,b)=>a.deadline.localeCompare(b.deadline)).slice(0,5).forEach(b=>pick.set(b.id,['מנהלת הסטודיו','studio-manager-demo']));
  for(const [c,t,role,id] of MANAGER_APPROVER_DEMO.filter(x=>x[2]==='מנהל קריאייטיב')){const b=s.briefs.find(b=>open(b)&&b.client===c&&b.title===t&&b.department==='creative'&&!b.approverAssignments?.[role]);if(b&&!pick.has(b.id))pick.set(b.id,[role,id]);}
  return {...s,demoManagerApproversSeeded2:true,briefs:s.briefs.map(b=>{const hit=pick.get(b.id);if(!hit)return b;return {...b,approvers:[...new Set([...(b.approvers||[]),hit[0]])],approverAssignments:{...(b.approverAssignments||{}),[hit[0]]:hit[1]}};})};}
-export function normalizeState(s:DemoState):DemoState{return ensureTrafficSystemNotices(ensureTrafficStackExample(trimDemoApprovers(ensureTrafficAttentionExtra(spreadSeedTimes(ensureInformedExamples(seedManagerApprovers(normalizeStateBase(s))))))));}
+export function normalizeState(s:DemoState):DemoState{return enrichDemoSummaries(ensureTrafficSystemNotices(ensureTrafficStackExample(trimDemoApprovers(ensureTrafficAttentionExtra(spreadSeedTimes(ensureInformedExamples(seedManagerApprovers(normalizeStateBase(s)))))))));}
 function normalizeStateBase(s:DemoState):DemoState{s=migrateCopywriterLabel(s) as DemoState;s={...s,organization:s.organization||createOrganization([...s.members,...EXTRA_MEMBERS.filter(m=>!s.members.some(x=>x.id===m.id))])};s.organization=upgradeOrganization(s.organization!);installOrganization(s.organization);s={...s,briefs:s.briefs.map(b=>b.demoKey==='studio-art-review'&&b.title==='התאמות קמפיין דיגיטל לאישור ארט'?{...b,title:'התאמות קמפיין דיגיטל'}:b)};s=ensureDemoFreezeRequests(s);s=ensureCompletedExamples(ensureRoundExamples(splitPendingCombined(ensureStudioReviewDemo(s))));s=ensureNoaExamples(s);s=ensurePresentationExamples(s);s=renameDemoClient(s);s=ensureTrafficOwners(s);s=ensureAttentionExamples(ensureRoundConversations(s));s=refreshDemoDeadlines(s);s=ensureStudioWorkExamples(s);s=ensureCreativeWorkExamples(s);s=ensureFourPersonStudioExample(s);s=ensurePendingRevisionExample(s);s=ensureChatMetadata(s);s=rollOverWorkPlan(s);return ensureDemoDailyDistribution(curateDemoTrafficMessages(refreshDemoDeadlines(finishDemoNormalization(ensureReviewDemo(syncOrgMembers(ensureDemoSummaries(backfillStatusChat(ensureAccounts({...s,briefs:s.briefs.map(b=>{const mapped={...b.approverAssignments};for(const entry of b.approvers||[]){if(!entry.includes(' · '))continue;const role=entry.split(' · ').at(-1)!;const name=entry.split(' · ')[0];const person=s.members.find(m=>m.name===name&&m.role===role);if(person)mapped[role]=person.id;else if(role==='תקציבאי/ת')mapped[role]='account';else if(role==='טראפיק')mapped[role]='traffic';}return normalizeRoles({...b,approverAssignments:mapped});}),members:[...s.members.map(m=>m.id==='shani'?{...m,name:'שני לביא'}:['studio-manager-demo','motion-demo','digital-ai-demo'].includes(m.id)?{...m,name:EXTRA_MEMBERS.find(x=>x.id===m.id)?.name||m.name}:m.role==='ביצועיסט'?{...m,role:'סטודיו'}:m.id.startsWith('creative-director-')&&/^מנהל קריאייטיב [1-4]$/.test(m.name)?{...m,name:EXTRA_MEMBERS.find(x=>x.id===m.id)?.name||m.name}:m),...EXTRA_MEMBERS.filter(m=>!s.members.some(x=>x.id===m.id))]})))))))));}
 
 export function dateAt(days=0,hour='16:00'){
@@ -990,6 +990,72 @@ export function ensureDemoSummaries(s:DemoState):DemoState {
   }
   return {...b,memberSummaries:summaries};
  })};
+}
+
+// ---------- Demo summaries with full details ----------
+// Seeded and older saved summaries get a personal note, attached files, the send time and (when the brief has an
+// approver and is finished) the approval, so every summary in the demo shows the whole picture.
+const DEMO_FICTIVE='\nסיכום פיקטיבי לצורך ההדגמה.';
+const CLIENT_SLUG:Record<string,string>={'בזק':'Bezeq','לומינה':'Lumina','נובה מרקט':'Nova','פלאפון':'Pelephone','שטראוס':'Strauss','דיסקונט':'Discount','לוגיטק':'Logitech','פרונטו קפה':'Pronto','פרונטו':'Pronto','לוגיטק פתרונות':'Logitech'};
+function demoFiles(client:string,role:string,id:number):string{
+ const c=CLIENT_SLUG[client]||'Brief',base='https://drive.briefly.demo/'+c+'_'+id+'/';
+ const sets:Record<string,string[]>={
+  'ארט':[c+'_KV_v2.pdf',c+'_Banner_1080x1080.jpg',c+'_Story_1080x1920.png','https://www.figma.com/design/'+c+'-'+id],
+  'קופירייטרים':[c+'_Copy_v3.docx',c+'_Headlines.pdf'],
+  'סטודיו':[c+'_Adapts.zip',c+'_Print_Ready.pdf',c+'_Preview.jpg'],
+  'פוטושופ':[c+'_Retouch.psd',c+'_Final.jpg'],
+  'מושיין':[c+'_Motion_15s.mp4',c+'_Motion_Project.zip'],
+  'דיגיטל · AI':[c+'_AI_Variations.zip',c+'_Selected.png'],
+  'מנהל קריאייטיב':[c+'_Concept_Deck.pdf'],
+  'מנהלת הסטודיו':[c+'_Delivery_List.xlsx'],
+ };
+ return (sets[role]||[c+'_Delivery.pdf']).map(f=>/^https?:/.test(f)?f:base+f).join('\n');
+}
+function demoNote(account:string,role:string):string{
+ const first=(account||'').split(' ')[0];
+ const notes:Record<string,string>={
+  'ארט':'היי '+first+', מצרף את הכיוון החזותי והסקיצות. אשמח שתעברי ותגידי אם יש משהו שהלקוח יאהב יותר, ואז אפתח אותו.',
+  'קופירייטרים':'היי '+first+', הטקסטים מוכנים בשתי חלופות. אם הלקוח מעדיף טון אחר אשמח לדעת לפני שאני ממשיך.',
+  'סטודיו':'היי '+first+', כל ההתאמות מוכנות ובדוקות לפי המאסטר. הקבצים הפתוחים בתיקייה.',
+  'פוטושופ':'היי '+first+', הריטושים מוכנים. יש גם גרסה עם רקע בהיר אם תרצו.',
+  'מושיין':'היי '+first+', האנימציה מוכנה בגרסת 15 שניות. אפשר לקצר ל-6 שניות אם צריך.',
+  'דיגיטל · AI':'היי '+first+', בחרתי את הווריאציות החזקות והתאמתי אותן לפורמטים של הדיגיטל.',
+ };
+ return notes[role]||'היי '+first+', העבודה הושלמה והחומרים מצורפים.';
+}
+function enrichSummary(b:Brief,c:MemberCompletion,s:DemoState,finished:boolean):MemberCompletion{
+ // Only demo content is filled in; a summary someone wrote in the demo stays exactly as written.
+ const authored=!c.sent.endsWith(DEMO_FICTIVE)&&(!!c.info||b.history.some(h=>h.text.startsWith(c.name+' שמר/ה סיכום ביצוע')||h.text.startsWith(c.name+' שלח/ה סיכום ביצוע')));
+ if(authored)return c;
+ const account=USERS[briefAccount(b)]?.full||'';
+ let next=c;
+ if(c.sent.endsWith(DEMO_FICTIVE))next={...next,sent:c.sent.slice(0,-DEMO_FICTIVE.length)};
+ if(!next.note)next={...next,note:demoNote(account,c.role)};
+ if(!next.links)next={...next,links:demoFiles(b.client,c.role,b.id)};
+ if(!next.approval&&finished){const role=approvalRoles(b)[0],reviewer=role&&b.approverAssignments?.[role];if(role&&reviewer&&reviewer!==c.memberId&&s.members.some(m=>m.id===reviewer)){const at=new Date(Date.parse(c.savedAt)+60*60000).toISOString();next={...next,approval:{role,reviewer,status:'approved',sentAt:c.savedAt,decidedAt:at},sentAt:next.sentAt||new Date(Date.parse(at)+5*60000).toISOString()};}}
+ if(!next.sentAt&&!next.approval)next={...next,sentAt:next.savedAt};
+ return next;
+}
+export function enrichDemoSummaries(s:DemoState):DemoState{
+ let changed=false;
+ const briefs=s.briefs.map(b=>{
+  const finished=['completed','closed'].includes(b.stage);
+  const sums=(b.memberSummaries||[]).map(c=>{const n=enrichSummary(b,c,s,finished||c.round<b.round);if(n!==c)changed=true;return n;});
+  const fixCompletion=(c:Completion):Completion=>{
+   let rows=c.memberSummaries;
+   if(!rows?.length){rows=b.roles.map(role=>{const m=s.members.find(x=>x.id===b.assignees[role]);return m?{memberId:m.id,name:m.name,role,round:c.round,performed:'',sent:'',links:'',savedAt:c.finishedAt}:null;}).filter(Boolean) as MemberCompletion[];
+    const fromBrief=(role:string)=>sums.find(x=>x.role===role&&x.round===c.round);
+    rows=rows.map(r=>{const f=fromBrief(r.role);return f||{...r,performed:c.performed.split('\n').filter(Boolean)[0]||'העבודה הושלמה לפי הבריף.',sent:(c.sent||'התוצרים').split('\n').filter(Boolean)[0]};});}
+   const enriched=rows.map(r=>enrichSummary(b,r,s,true));
+   const notes=c.notes&&c.notes!=='סבב לדוגמה למצגת.'?c.notes:'החומרים הועברו לניהול הלקוח לבדיקה מול הלקוח. אם נדרש סבב נוסף אשמח לקבל את ההערות עד סוף השבוע.';
+   if(JSON.stringify(enriched)!==JSON.stringify(c.memberSummaries)||notes!==c.notes){changed=true;return {...c,memberSummaries:enriched,notes};}
+   return c;
+  };
+  const completion=b.completion?fixCompletion(b.completion):b.completion;
+  const history=b.completionHistory?.map(fixCompletion);
+  return {...b,memberSummaries:b.memberSummaries?sums:b.memberSummaries,completion,completionHistory:history};
+ });
+ return changed?{...s,briefs}:s;
 }
 
 // Fill missing freeze instructions in both fresh and previously saved demo data.
