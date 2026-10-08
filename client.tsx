@@ -14,6 +14,7 @@ import './app/dashboard-refinements.css';
 import './app/pastel-tokens.css';
 import './app/pastel-status-remap.css';
 import './app/pastel-frame.css';
+import './app/summary-wizard.css';
 import './app/pastel-motion.css';
 import './app/pastel-admin.css';
 import './app/pastel-calendar.css';
