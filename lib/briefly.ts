@@ -9,7 +9,7 @@ export type UserId = string;
 export type WorkStatus = 'waiting' | 'working' | 'done';
 export type Stage = 'draft' | 'pending' | 'returned' | 'placement' | 'active' | 'completed' | 'closed';
 export type Department = string;
-export interface Message { assistantSeenBy?:UserId[]; channel?:'chat'|'assistant'|'internal'; workflow?:{type:string;scope?:string;target?:string;value?:string};  summaryRef?:{memberId:string;role:string;round:number;chatId?:string;approval?:boolean}; noticeContext?:{type:'assignment'|'traffic'|'account'|'freeze'|'revision'|'studio-correction'|'brief-approval'|'member-summary'|'summary-approval';role?:string;target?:string;frozen?:boolean;submittedAt?:string}; infoRecipients?:UserId[]; replyRecipient?:string; originalRecipient?:string; originalRecipients?:string[]; recipients?:string[]; resolutions?:Record<string,string>; replyTo?:string; resolvedBy?:UserId; resolvedAt?:string; system?:boolean; kind?:'round-summary'|'brief-return'|'work-notice'|'revision-return'|'member-status'|'brief-assignment'|'brief-receipt'|'info-notice'|'member-summary'; memberId?:string; memberName?:string; memberRole?:string; round?:number; workStatus?:WorkStatus; id:string; author:UserId; recipient:string; text:string; time:string; resolved:boolean; }
+export interface Message { recipientGroup?:boolean; assistantSeenBy?:UserId[]; channel?:'chat'|'assistant'|'internal'; workflow?:{type:string;scope?:string;target?:string;value?:string};  summaryRef?:{memberId:string;role:string;round:number;chatId?:string;approval?:boolean}; noticeContext?:{type:'assignment'|'traffic'|'account'|'freeze'|'revision'|'studio-correction'|'brief-approval'|'member-summary'|'summary-approval';role?:string;target?:string;frozen?:boolean;submittedAt?:string}; infoRecipients?:UserId[]; replyRecipient?:string; originalRecipient?:string; originalRecipients?:string[]; recipients?:string[]; resolutions?:Record<string,string>; replyTo?:string; resolvedBy?:UserId; resolvedAt?:string; system?:boolean; kind?:'round-summary'|'brief-return'|'work-notice'|'revision-return'|'member-status'|'brief-assignment'|'brief-receipt'|'info-notice'|'member-summary'; memberId?:string; memberName?:string; memberRole?:string; round?:number; workStatus?:WorkStatus; id:string; author:UserId; recipient:string; text:string; time:string; resolved:boolean; }
 // Round summaries live in the brief. Recognize old generated summary messages too.
 export function personalAttention(briefs:Brief[],viewer:UserId){
  const aliases=[viewer,userMember(viewer)].filter(Boolean);
@@ -316,8 +316,10 @@ function appendMessage(state:DemoState,briefId:number,author:UserId,recipient:st
  const repliedTo=replyTo?owner.messages.find(m=>m.id===replyTo):undefined;
  if(repliedTo&&recipient===repliedTo.author&&repliedTo.replyRecipient)recipient=repliedTo.replyRecipient;
  if(recipient==='account')recipient=briefAccount(owner);if(recipient==='traffic')recipient=briefTraffic(owner);
- const time=new Date().toISOString(),recipients=recipient==='everyone'?briefMessageRecipients(state,owner,author):undefined;
- return {...state,briefs:state.briefs.map(b=>b.id!==briefId?b:{...b,messages:[...b.messages.map(m=>m.id===replyTo?resolveMessageFor(m,author,time):m),{id:messageId(),author,recipient,recipients,replyTo,system:false,round:b.round,text:text.trim(),time,resolved:false}]})};
+ // Several chosen people: one message for attention of each of them ('group:id,id').
+ let group:string[]|undefined;if(recipient.startsWith('group:')){group=[...new Set(recipient.slice(6).split(',').filter(id=>id&&id!==author))];if(group.length===1){recipient=group[0];group=undefined;}else recipient='everyone';}
+ const time=new Date().toISOString(),recipients=group||(recipient==='everyone'?briefMessageRecipients(state,owner,author):undefined);
+ return {...state,briefs:state.briefs.map(b=>b.id!==briefId?b:{...b,messages:[...b.messages.map(m=>m.id===replyTo?resolveMessageFor(m,author,time):m),{id:messageId(),author,recipient,recipients,recipientGroup:group?true:undefined,replyTo,system:false,round:b.round,text:text.trim(),time,resolved:false}]})};
 }
 function sendSystemMessage(state:DemoState,id:number,author:UserId,_recipient:string,text:string):DemoState{
  const next=appendMessage(state,id,author,'all',text);
@@ -1522,7 +1524,7 @@ function messagePerson(id:string,members:Member[]){
 export function messageHeading(m:Message,members:Member[]){
  const time=new Date(m.time),date=time.toLocaleDateString('he-IL',{day:'numeric',month:'numeric'}),hour=time.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});
  const recipient=m.originalRecipient||m.recipient,forwarded=recipient!==m.recipient?' (לטיפול '+messagePerson(m.recipient,members)+')':'';
- return [...((isSystemMessage(m)||m.kind==='brief-return'||m.kind==='revision-return'||m.noticeContext?.type==='brief-approval'||m.noticeContext?.type==='studio-correction')?['הודעת מערכת']:['מאת '+(m.memberName||messagePerson(m.author,members)),recipient==='all'?'צ׳אט בלבד':recipient==='everyone'?'לכולם':'אל '+messagePerson(recipient,members)+forwarded]),date,hour];
+ return [...((isSystemMessage(m)||m.kind==='brief-return'||m.kind==='revision-return'||m.noticeContext?.type==='brief-approval'||m.noticeContext?.type==='studio-correction')?['הודעת מערכת']:['מאת '+(m.memberName||messagePerson(m.author,members)),recipient==='all'?'צ׳אט בלבד':recipient==='everyone'?(m.recipientGroup&&m.recipients?.length?'אל '+messagePerson(m.recipients[0],members)+' +'+(m.recipients.length-1):'לכולם'):'אל '+messagePerson(recipient,members)+forwarded]),date,hour];
 }
 export function messageBody(m:Message){
  if(m.kind!=='member-status')return m.text;
