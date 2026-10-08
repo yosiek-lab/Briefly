@@ -1721,5 +1721,5 @@ html body .app-shell.figma-design .v2-rail-heading :is(.rail-bell-icon,.rail-inf
 .admin-app .admin-nav-icon.anim-icon-settings>div>svg{flex:none;width:21.5px!important;height:21.5px!important;max-width:none!important;stroke-width:1.95!important}
 /* side rail buttons: hover takes the lilac of the soft action buttons */
 html body :is(.app-shell.figma-design,.app-shell.figma-design.dashboard-white-controls) :is(.v2-nav-icons>button,.v2-nav-icons>.v2-menu-wrap>button,.traffic-sidebar .reset-link):not(.selected):is(:hover,:focus-visible),
-html body .admin-app .admin-sidebar :is(nav button,.admin-side-tabs button,.admin-personal-settings):not(.selected):not([data-state=active]):is(:hover,:focus-visible){background:#E4DFFD!important;color:#5B4BC4!important;border-color:#E4DFFD!important}
+html body .admin-app .admin-sidebar :is(nav button,.admin-side-tabs button,.admin-personal-settings):not(.selected):not([data-state=active]):is(:hover,:focus-visible){background:#E4DFFD!important;color:#5B4BC4!important}
 html body :is(.app-shell.figma-design,.admin-app) :is(.v2-nav-icons,.traffic-sidebar,.admin-sidebar) :is(button,.reset-link):not(.selected):not([data-state=active]):is(:hover,:focus-visible) .anim-icon{color:#5B4BC4!important}
