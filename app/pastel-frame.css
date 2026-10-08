@@ -1747,3 +1747,10 @@ html body .app-shell.figma-design.dashboard-white-controls .chat-header.chat-hea
 html body .app-shell.figma-design .chat-header.chat-header-anim .chat-header-icon svg,html body .app-shell.figma-design .chat-header.chat-header-anim .chat-header-icon svg *{stroke:#2A2F3D!important;color:#2A2F3D!important}
 html body .app-shell.figma-design.dashboard-white-controls .chat-header.chat-header-anim .chat-header-icon svg,html body .app-shell.figma-design.dashboard-white-controls .chat-header.chat-header-anim .chat-header-icon svg *{stroke:#fff!important}
 html body .app-shell.figma-design .brief-page-state,html body .app-shell.figma-design .brief-page-state:is(.working,.done,.waiting,.frozen),html body .app-shell.figma-design .traffic-brief-scroll .brief-page-state{background:#fff!important;border:0!important;box-shadow:none!important;font-weight:400!important;color:var(--p-ink,#2A2F3D)!important}
+/* brief rows: everything in regular weight; title and meta share one baseline */
+html body .app-shell.figma-design .brief-card .brief-banner,html body .app-shell.figma-design .brief-card .brief-banner *{font-weight:400!important}
+html body .app-shell.figma-design .brief-card .brief-banner .brief-name{align-items:baseline!important}
+html body .app-shell.figma-design .brief-card .brief-banner .brief-name .brief-title-text{align-items:baseline!important}
+html body .app-shell.figma-design .brief-card .brief-banner .brief-name .brief-title-text>img{align-self:center}
+html body .app-shell.figma-design .brief-card .brief-banner .brief-name .v2-row-meta{align-items:baseline!important}
+html body .app-shell.figma-design .brief-card .brief-banner .brief-name .v2-row-meta>img{align-self:center;transform:translateY(1px)}
