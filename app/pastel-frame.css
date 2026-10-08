@@ -1202,3 +1202,41 @@ html body .menu-select-menu.recipient-menu [role=option]{padding:5px 12px!import
 .app-shell.figma-design .row-status-item:not(.is-current){color:#6B7080}
 .app-shell.figma-design .row-status-item:not(.is-current):hover{filter:brightness(.97);color:var(--p-ink,#2A2F3D)}
 .app-shell.figma-design .brief-badges>.row-status-menu{order:-1000!important}
+/* ---------- Quick chat from the row ---------- */
+.pastel-icon-chat-dot{-webkit-mask:none!important;mask:none!important;background:url('/pastel-icons/chat-dot.svg') center/contain no-repeat!important}
+.app-shell.figma-design .row-chat-button{flex:none;display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--p-ink,#2A2F3D);cursor:pointer}
+.app-shell.figma-design .row-chat-button .pastel-icon{width:27px;height:27px}
+.app-shell.figma-design .row-chat-button:hover{background:rgba(255,255,255,.5)}
+.app-shell.figma-design .main-column{position:relative}
+.app-shell.figma-design .chat-popup-wrap{position:absolute;top:104px;left:50%;transform:translateX(-50%);z-index:80;width:min(558px,calc(100% - 32px));height:min(572px,calc(100% - 128px));display:flex}
+.app-shell.figma-design .chat-popup-wrap>.chat.chat-popup{flex:1;min-width:0;display:flex;flex-direction:column;background:#fff;border:1px solid #DDE7EF;border-radius:22px;box-shadow:0 18px 50px rgba(41,51,69,.16);padding:18px 18px 16px;overflow:hidden;animation:pastel-in var(--dur-slow,320ms) var(--ease-out,ease) both}
+.app-shell.figma-design .chat-popup .chat-popup-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:0 6px 12px;border-bottom:0}
+.app-shell.figma-design .chat-popup .chat-popup-header h2{font-size:18px!important;line-height:26px!important}
+.app-shell.figma-design .chat-popup .chat-popup-header h2::before{order:-1}
+.app-shell.figma-design .chat-popup .chat-popup-close{flex:none;width:28px;height:28px;color:#6B7080}
+.app-shell.figma-design .chat-popup .chat-scroll{flex:1;min-height:0}
+/* A message that waits for the viewer, inside the chat */
+.app-shell.figma-design .chat-message.awaiting-me{background:#E8F5EC!important}
+.app-shell.figma-design .chat-message-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.app-shell.figma-design .chat-message-actions .message-view-brief{border:0;background:none;padding:0;font:inherit;font-size:12px;color:var(--p-ink,#2A2F3D);cursor:pointer}
+.app-shell.figma-design .chat-message-buttons{display:flex;gap:8px}
+.app-shell.figma-design .chat-message-buttons button{height:26px;padding:0 14px;border:0;border-radius:999px;font:inherit;font-size:12px;font-weight:400;cursor:pointer}
+.app-shell.figma-design .chat-message-buttons .message-resolved{background:#fff;color:var(--p-ink,#2A2F3D)}
+.app-shell.figma-design .chat-message-buttons .message-reply{background:var(--p-select-soft,#EEEBFD);color:var(--p-select-text,#5B4BC4)}
+.app-shell.figma-design .chat-message-buttons .message-reply:disabled{background:#CDEBD6;color:#fff;cursor:default}
+/* Reply mode: the composer turns green */
+.app-shell.figma-design .chat-composer.is-reply{border-color:#B9E0C4!important}
+.app-shell.figma-design .chat-reply-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;line-height:16px;color:#5DB076;padding:0 2px 6px}
+.app-shell.figma-design .chat-reply-bar button{border:0;background:none;padding:0;color:#6B7080;cursor:pointer;display:grid;place-items:center}
+.app-shell.figma-design .chat-composer.is-reply .message-textarea{border-color:#B9E0C4!important}
+.app-shell.figma-design .chat-composer.is-reply .send-button{background:#86CC9A!important}
+.app-shell.figma-design .chat-composer.is-reply .chat-attachment-icon{background:#CDEBD6!important}
+/* Threads */
+.app-shell.figma-design .chat-thread{display:flex;flex-direction:column;gap:6px}
+.app-shell.figma-design .chat-thread-toggle{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin-inline-start:14px;border:0;background:none;padding:0;font:inherit;font-size:11px;line-height:16px;color:#6B7080;cursor:pointer}
+.app-shell.figma-design .chat-thread-replies{display:flex;flex-direction:column;gap:6px;margin-inline-start:22px;padding-inline-start:10px;border-inline-start:2px solid #E4E7EE}
+.app-shell.figma-design .brief-badges>.row-chat-button{order:5!important;margin-inline-start:4px}
+.app-shell.figma-design .chat-popup .chat-popup-close{color:#8A90A0!important}
+.app-shell.figma-design .chat-popup .chat-message.awaiting-me,.app-shell.figma-design .chat .chat-scroll .chat-message.awaiting-me{background:#E8F5EC!important;border-color:transparent!important}
+.app-shell.figma-design .chat-popup .chat-popup-close,.app-shell.figma-design .chat-popup .chat-popup-close svg{color:#8A90A0!important;stroke:#8A90A0!important}
+.app-shell.figma-design .chat-composer.is-reply .message-textarea:focus,.app-shell.figma-design .chat-composer.is-reply .message-textarea:focus-visible{border-color:#86CC9A!important;box-shadow:0 0 0 2px rgba(134,204,154,.25)!important;outline:none!important}
