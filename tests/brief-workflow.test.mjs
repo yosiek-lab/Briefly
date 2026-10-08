@@ -473,17 +473,16 @@ test('everyone creates independent inbox requests, replies handle only their rec
  for(const target of before.recipients)assert.ok(!personalAttention(s.briefs,target).some(x=>x.message.id===migrated.id));
  assert.deepEqual(normalizeState(s).briefs.find(x=>x.id===b.id).messages,s.briefs.find(x=>x.id===b.id).messages);
 });
-test('presentation deadline refresh removes overdue dates once, preserves schedule offsets and later manual edits',()=>{
+test('presentation deadline refresh moves the whole demo with the day, including manual edits and briefs created in the demo',()=>{
  const s=seed();s.deadlineRefresh='old';s.demoScheduleSnapshot=undefined;s.briefs=[
   {...newBrief(4330),stage:'active',deadline:'2026-09-20T14:00',priorityDate:'2026-09-20'},
   {...newBrief(4325),stage:'active',deadline:'2026-09-21T16:00',priorityDate:'2026-09-22'},
   {...newBrief(99999),stage:'active',deadline:'2026-09-21T18:00',priorityDate:'2026-09-22'}
  ];
- const next=refreshDemoDeadlines(s,'2026-09-24');assert.deepEqual(next.briefs.map(b=>b.deadline),['2026-09-24T14:00','2026-09-25T16:00','2026-09-21T18:00']);assert.equal(next.briefs[0].priorityDate,'2026-09-24');
+ const next=refreshDemoDeadlines(s,'2026-09-24');assert.deepEqual(next.briefs.map(b=>b.deadline),['2026-09-24T14:00','2026-09-25T16:00','2026-09-25T18:00']);assert.equal(next.briefs[0].priorityDate,'2026-09-24');
  assert.equal(refreshDemoDeadlines(next,'2026-09-24'),next);
  const tomorrow=refreshDemoDeadlines(next,'2026-09-25');assert.equal(tomorrow.briefs[0].deadline,'2026-09-25T14:00');assert.equal(tomorrow.briefs[1].deadline,'2026-09-26T16:00');assert.equal(tomorrow.briefs[1].priorityDate,'2026-09-27');
  const manuallyEdited={...tomorrow,briefs:tomorrow.briefs.map(b=>b.id===4330?{...b,deadline:'2026-10-03T10:00',priorityDate:'2026-10-04'}:b)};
- const following=refreshDemoDeadlines(manuallyEdited,'2026-09-26');assert.equal(following.briefs[0].deadline,'2026-10-03T10:00');assert.equal(following.briefs[0].priorityDate,'2026-10-04');assert.equal(following.briefs[1].deadline,'2026-09-27T16:00');
- const later=refreshDemoDeadlines(following,'2026-09-27');assert.equal(later.briefs[0].deadline,'2026-10-03T10:00');
+ const following=refreshDemoDeadlines(manuallyEdited,'2026-09-26');assert.equal(following.briefs[0].deadline,'2026-10-04T10:00');assert.equal(following.briefs[0].priorityDate,'2026-10-05');assert.equal(following.briefs[1].deadline,'2026-09-27T16:00');
  const fresh=seed();assert.ok(fresh.briefs.filter(b=>!['closed','completed'].includes(b.stage)).every(b=>b.deadline.slice(0,10)>=dateAt().slice(0,10)));
 });

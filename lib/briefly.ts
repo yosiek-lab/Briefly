@@ -169,11 +169,12 @@ export function dateAt(days=0,hour='16:00'){
  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Jerusalem',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(part=>[part.type,part.value]));
  return new Date(Date.UTC(Number(parts.year),Number(parts.month)-1,Number(parts.day)+days)).toISOString().slice(0,10)+'T'+hour;
 }
-// Keep seeded scenarios relative to the office day while preserving manual changes.
+// The whole demo moves with the office day: every open brief, seeded or created in the demo and also after manual
+// edits, shifts by the days that passed, so the picture stays as it was and nothing piles up as overdue.
 export function refreshDemoDeadlines(state:DemoState,today=dateAt().slice(0,10)):DemoState{
  const refresh='demo-day:'+today;
  const originalIds=new Set([4330,4325,4323,4321,4825,4328,4329,4322,4331,4334,4320,4741,4822]);
- const open=(b:Brief)=>b.stage!=='closed'&&b.stage!=='completed'&&(!!b.demoKey||originalIds.has(b.id));
+ const open=(b:Brief)=>b.stage!=='closed'&&b.stage!=='completed';void originalIds;
  const dayNumber=(value:string)=>Date.parse(value.slice(0,10)+'T00:00:00Z')/86400000;
  const days=state.briefs.filter(open).map(b=>dayNumber(b.deadline)).filter(Number.isFinite);
  const previous=state.deadlineRefresh?.match(/^demo-day:(\d{4}-\d\d-\d\d)$/)?.[1];
@@ -185,11 +186,12 @@ export function refreshDemoDeadlines(state:DemoState,today=dateAt().slice(0,10))
  const briefs=state.briefs.map(b=>{
   if(!open(b))return b;
   const key=String(b.id),old=snapshots[key];
-  const manualDeadline=!!old?.manualDeadline||!!old&&old.deadline!==b.deadline;
-  const manualPriority=!!old?.manualPriority||!!old&&old.priorityDate!==b.priorityDate;
+  const manualDeadline=false,manualPriority=false;void old;
   const currentRevision=b.revision?.content.deadline;
-  const manualRevision=!!old?.manualRevision||!!old&&old.revisionDeadline!==currentRevision;
-  const deadline=shift&&!manualDeadline?move(b.deadline):b.deadline;
+  const manualRevision=false;
+  // Anything still before today (from an older save) comes to today at the same hour.
+  const shifted=shift&&!manualDeadline?move(b.deadline):b.deadline;
+  const deadline=shifted&&shifted.slice(0,10)<today&&/^\d{4}-\d\d-\d\d/.test(shifted)?today+shifted.slice(10):shifted;
   const priorityDate=b.priorityDate&&shift&&!manualPriority?move(b.priorityDate):b.priorityDate;
   const revisionDeadline=currentRevision&&shift&&!manualRevision?move(currentRevision):currentRevision;
   const snapshot={deadline,priorityDate,revisionDeadline,manualDeadline,manualPriority,manualRevision};
