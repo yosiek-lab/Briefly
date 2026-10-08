@@ -1757,3 +1757,9 @@ html body .app-shell.figma-design .brief-card .brief-banner .brief-name .v2-row-
 /* side rail settings: same visual size and stroke as the other rail icons */
 html body .app-shell.figma-design .reset-link .anim-icon-settings{width:26px!important;height:26px!important}
 html body .app-shell.figma-design .reset-link .anim-icon-settings>div>svg{flex:none;width:23.4px!important;height:23.4px!important;max-width:none!important;stroke-width:1.95!important}
+/* app-wide tooltip for native titles: same look as the dark Radix tooltip */
+.app-title-tip{position:fixed;z-index:2147483000;pointer-events:none;max-width:280px;padding:6px 12px;border-radius:10px;background:#2E2E2E;color:#E9ECFD;font-family:Polin,system-ui,sans-serif;font-size:12px;line-height:16px;font-weight:400;text-align:center;white-space:pre-line;opacity:0;transform:translateY(2px) scale(.96);transition:opacity .12s ease,transform .12s ease;display:none}
+.app-title-tip.is-on{opacity:1;transform:none}
+.app-title-tip-arrow{position:absolute;top:100%;width:10px;height:5px;margin-left:-5px;background:#2E2E2E;clip-path:polygon(0 0,100% 0,50% 100%)}
+.app-title-tip.is-below .app-title-tip-arrow{top:auto;bottom:100%;clip-path:polygon(50% 0,100% 100%,0 100%)}
+html body [data-tip]:hover::after{background:#2E2E2E!important;color:#E9ECFD!important;border-radius:10px!important;font-size:12px!important;line-height:16px!important;padding:6px 12px!important;font-weight:400!important}
