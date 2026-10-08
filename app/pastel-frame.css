@@ -1729,3 +1729,4 @@ html body :is(.app-shell.figma-design,.admin-app) :is(.v2-nav-icons,.traffic-sid
 .deferred-mount-loading{flex:1;min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#6B7080;font-size:14px}
 .deferred-mount-loading .deferred-mount-icon{width:44px!important;height:44px!important;color:#8B7CF6}
 .deferred-mount-loading .deferred-mount-icon>div>svg{width:44px!important;height:44px!important;stroke-width:1.5!important}
+.statistics-workspace .statistics-insight-icon .statistics-insight-anim svg,.statistics-workspace .statistics-insight-icon .statistics-insight-anim svg *{stroke:#2A2F3D!important;color:#2A2F3D!important}
