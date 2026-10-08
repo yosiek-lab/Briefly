@@ -1627,3 +1627,4 @@ html body .app-shell.figma-design .chat-composer .recipient-picker-menu>label:ho
 .app-shell.figma-design .summary-composer .summary-box.is-note{flex:1 0 auto;display:flex;flex-direction:column}
 .app-shell.figma-design .summary-composer .summary-box.is-note textarea{flex:1 1 auto;height:auto!important}
 .app-shell.figma-design .summary-composer .summary-recipient>span,.app-shell.figma-design .summary-composer .summary-recipient.is-info>button{height:36px!important;padding:0 12px!important}
+.brief-modal.summary-view-modal{background:#fff!important}
