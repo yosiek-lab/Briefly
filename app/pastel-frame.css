@@ -1333,3 +1333,20 @@ html body .menu-select-menu.recipient-menu [role=option]{padding:5px 12px!import
 .app-shell.figma-design .row-status-trigger{background:rgba(255,255,255,.6);border-color:transparent}
 .app-shell.figma-design .row-status-trigger:hover,.app-shell.figma-design .row-status-trigger[aria-expanded=true]{background:rgba(255,255,255,.85)}
 .app-shell.figma-design .row-status-trigger{font-size:15px;line-height:19px}
+/* ---------- Chat popup refinements ---------- */
+/* The popup is as wide as its title needs (min 558), so the heading stays on one line */
+.app-shell.figma-design .chat-popup-wrap{width:max-content!important;min-width:min(558px,calc(100% - 32px));max-width:calc(100% - 32px)}
+.app-shell.figma-design .chat-popup .chat-popup-header h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app-shell.figma-design .chat-popup .chat-popup-header>div{min-width:0}
+.app-shell.figma-design .chat-popup :is(.chat-scroll,.chat-composer,.summary-composer-layer){width:0;min-width:100%;box-sizing:border-box}
+.app-shell.figma-design .chat-popup .chat-popup-header small{display:block;white-space:normal}
+/* Room between the scrollbar and the messages */
+.app-shell.figma-design .chat .chat-scroll{padding-inline-end:12px!important;scrollbar-gutter:stable}
+/* Composer: attachment beside the send button; the recipient as a soft oval without an outline */
+.app-shell.figma-design .chat-composer .composer-row>.chat-attachment-icon{order:2}
+.app-shell.figma-design .chat-composer .composer-row>.message-textarea,.app-shell.figma-design .chat-composer .composer-row>textarea{order:1}
+.app-shell.figma-design .chat-composer .composer-row>.send-button{order:3}
+html body .app-shell.figma-design .chat-composer .recipient-select select{border:0!important;border-radius:999px!important;background-color:var(--p-select-soft,#EEEBFD)!important;color:var(--p-select-text,#5B4BC4)!important;height:26px!important;padding-inline-start:12px!important}
+.app-shell.figma-design .chat-composer .recipient-select .menu-select-button,.app-shell.figma-design .chat-composer .recipient-select button{border:0!important;border-radius:999px!important;background:var(--p-select-soft,#EEEBFD)!important;color:var(--p-select-text,#5B4BC4)!important;box-shadow:none!important}
+/* Send keeps the primary colour; an empty message only blocks the click */
+.app-shell.figma-design .chat-composer .send-button:disabled{opacity:1!important;cursor:default}
