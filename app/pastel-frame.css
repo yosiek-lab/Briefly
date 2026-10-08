@@ -1313,3 +1313,11 @@ html body .menu-select-menu.recipient-menu [role=option]{padding:5px 12px!import
 :is(.app-shell.figma-design,.brief-modal) .summary-member-card .summary-view-box{background:#fff}
 :is(.app-shell.figma-design,.brief-modal) .traffic-notes-card header{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 :is(.app-shell.figma-design,.brief-modal) .traffic-notes-card header strong{font-weight:600}
+/* Worker rows (right to left): deadline, task card, chat, then any status icons */
+.app-shell.figma-design .brief-badges>.row-task-card{order:3!important}
+/* Row status pill: same type size as the deadline beside it; snug, equal width in every row */
+.app-shell.figma-design .row-status-trigger{height:32px;padding:0 16px 0 12px;gap:8px;font-size:16px;line-height:20px;color:#2E2E2E;min-width:0;width:116px;justify-content:space-between}
+.app-shell.figma-design .row-status-trigger>span{flex:1;text-align:center}
+.app-shell.figma-design .row-status-trigger>svg{flex:none}
+.app-shell.figma-design .row-status-trigger{justify-content:center;padding:0 12px;gap:6px}
+.app-shell.figma-design .row-status-trigger>span{flex:none;text-align:start}
