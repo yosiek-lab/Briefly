@@ -64,6 +64,8 @@ export function reconcileWorkflowNotifications(before:DemoState,after:DemoState,
   if(old){const ids=new Set(b.messages.map(m=>m.id));b={...b,messages:[...old.messages.filter(m=>!ids.has(m.id)),...b.messages]};}
   const add=(type:NotificationType,recipients:string[],values:Record<string,string>={},scope='',memberId?:string)=>events.push({type,recipients,values,scope,memberId});
   if(b.splitIds?.length)return b;
+  // A summary sent from the chat carries its own messages; it replaces the generic finish and summary notices.
+  const summarySenders=new Set(b.messages.filter(m=>(m.summaryRef||m.noticeContext?.type==='summary-approval')&&!old?.messages.some(x=>x.id===m.id)).map(m=>m.summaryRef?.memberId||m.noticeContext!.target||''));
   const transitioned=!old||old.stage!==b.stage||old.round!==b.round;
   if(b.stage==='pending'&&(transitioned||b.messages.some(m=>m.noticeContext?.type==='brief-approval'&&!old?.messages.some(x=>x.id===m.id))))add('submitted',[traffic(b)]);
   if(b.stage==='placement'&&old?.stage!=='placement')add('placement',[traffic(b)]);
@@ -89,7 +91,7 @@ export function reconcileWorkflowNotifications(before:DemoState,after:DemoState,
    }else if(!transitioned&&b.priorityDate!==old.priorityDate&&['active','placement'].includes(b.stage))add('schedule',[traffic(b),...crew(b)],{detail:b.priorityDate||'היום'});
    else if(!transitioned&&!b.memberPlanDates&&(b.priority!==old.priority||b.priorityMove?.id!==old.priorityMove?.id)&&b.stage==='active')add('priority',b.priorityMove?.id!==old.priorityMove?.id?[uid(b.priorityMove!.memberId)]:crew(b));
    if(b.stage==='active'&&old.stage==='active'&&same(b.assignees,old.assignees)&&b.studioReview?.status===old.studioReview?.status&&!events.some(e=>['updated','corrections'].includes(e.type))){
-    for(const id of unique(Object.values(b.assignees))){const roles=b.roles.filter(r=>b.assignees[r]===id),changed=roles.filter(r=>status(old,r)!==status(b,r));if(changed.length){const work=changed.every(r=>status(b,r)==='done')?'work-finished':changed.some(r=>status(b,r)==='working')?'work-started':'work-paused';add(work,[traffic(b),account(b),...crew(b)],{actor:name(id),role:changed.map(roleWord).join(', ')},id,id);}}
+    for(const id of unique(Object.values(b.assignees))){const roles=b.roles.filter(r=>b.assignees[r]===id&&!summarySenders.has(id)),changed=roles.filter(r=>status(old,r)!==status(b,r));if(changed.length){const work=changed.every(r=>status(b,r)==='done')?'work-finished':changed.some(r=>status(b,r)==='working')?'work-started':'work-paused';add(work,[traffic(b),account(b),...crew(b)],{actor:name(id),role:changed.map(roleWord).join(', ')},id,id);}}
    }
   }
   const review=b.studioReview;
@@ -98,8 +100,8 @@ export function reconcileWorkflowNotifications(before:DemoState,after:DemoState,
    if(review.status==='changes')add('corrections',[traffic(b),account(b),...crew(b)],{detail:review.feedback});
    if(review.status==='approved')add('review-approved',[traffic(b),account(b),...crew(b)],{detail:review.feedback});
   }
-  for(const summary of b.memberSummaries||[]){if(summary.round!==b.round||b.assignees[summary.role]!==summary.memberId)continue;const prev=old?.memberSummaries?.find(s=>s.role===summary.role&&s.round===summary.round&&s.memberId===summary.memberId);if(summary.savedAt!==prev?.savedAt)add('summary',[traffic(b),...reviewers(b)],{actor:name(summary.memberId),role:roleWord(summary.role),detail:'מה בוצע: '+summary.performed+'\nמה נשלח: '+summary.sent+(summary.links?'\nחומרים: '+summary.links:'')},summary.role);}
-  const ready=(x:Brief)=>x.roles.length>0&&x.roles.every(r=>status(x,r)==='done'&&x.memberSummaries?.some(s=>s.round===x.round&&s.role===r&&s.memberId===x.assignees[r]));
+  for(const summary of b.memberSummaries||[]){if(summary.round!==b.round||b.assignees[summary.role]!==summary.memberId||summarySenders.has(summary.memberId))continue;const prev=old?.memberSummaries?.find(s=>s.role===summary.role&&s.round===summary.round&&s.memberId===summary.memberId);if(summary.savedAt!==prev?.savedAt)add('summary',[traffic(b),...reviewers(b)],{actor:name(summary.memberId),role:roleWord(summary.role),detail:'מה בוצע: '+summary.performed+'\nמה נשלח: '+summary.sent+(summary.links?'\nחומרים: '+summary.links:'')},summary.role);}
+  const ready=(x:Brief)=>x.roles.length>0&&x.roles.every(r=>status(x,r)==='done'&&x.memberSummaries?.some(s=>s.round===x.round&&s.role===r&&s.memberId===x.assignees[r]&&!s.needsReview&&(!s.approval||s.approval.status==='approved')));
   if(old&&b.stage==='active'&&ready(b)&&!ready(old))add('ready',[traffic(b)]);
   for(const m of b.messages)if(m.kind==='brief-assignment'&&m.resolved&&old?.messages.some(p=>p.id===m.id&&!p.resolved)&&uid(m.memberId||'')===actor)add('receipt',[traffic(b)],{},m.memberId);
   for(const id of unique([...Object.values(b.assignees),...Object.values(b.approverAssignments||{})])){
@@ -112,7 +114,7 @@ export function reconcileWorkflowNotifications(before:DemoState,after:DemoState,
   if(!events.length)return b;
   const oldIds=new Set(old?.messages.map(m=>m.id));
   // Preserve human conversations and internal acknowledgements, but render only one system entry per event.
-  const messages=b.messages.map(m=>!oldIds.has(m.id)&&(m.system||m.kind||m.noticeContext)?{...m,channel:'internal' as const}:m);
+  const messages=b.messages.map(m=>!oldIds.has(m.id)&&!m.summaryRef&&m.noticeContext?.type!=='summary-approval'&&(m.system||m.kind||m.noticeContext)?{...m,channel:'internal' as const}:m);
   for(const e of events){
    const row=NOTIFICATION_POLICY.find(r=>r[0]===e.type)!;
    const values={actor:name(actor)+(userRole(actor)==='studioManager'?' · מנהלת הסטודיו':''),round:String(b.round),role:'',detail:'',previousName:'',targetName:'',...e.values};

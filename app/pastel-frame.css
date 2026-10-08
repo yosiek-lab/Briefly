@@ -1240,3 +1240,76 @@ html body .menu-select-menu.recipient-menu [role=option]{padding:5px 12px!import
 .app-shell.figma-design .chat-popup .chat-message.awaiting-me,.app-shell.figma-design .chat .chat-scroll .chat-message.awaiting-me{background:#E8F5EC!important;border-color:transparent!important}
 .app-shell.figma-design .chat-popup .chat-popup-close,.app-shell.figma-design .chat-popup .chat-popup-close svg{color:#8A90A0!important;stroke:#8A90A0!important}
 .app-shell.figma-design .chat-composer.is-reply .message-textarea:focus,.app-shell.figma-design .chat-composer.is-reply .message-textarea:focus-visible{border-color:#86CC9A!important;box-shadow:0 0 0 2px rgba(134,204,154,.25)!important;outline:none!important}
+/* ---------- Execution summary as a chat message ---------- */
+.app-shell.figma-design .chat-popup{position:relative}
+.app-shell.figma-design .chat .chat-message.system-message.summary-message,.app-shell.figma-design .chat-message.summary-message{background:var(--p-st-done,#DFF2E5)!important;border-color:transparent!important}
+.app-shell.figma-design .chat-message .summary-link,.app-shell.figma-design .assistant-reminder .summary-link{border:0;background:none;padding:0;font:inherit;font-size:inherit;color:#3E9B5C;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.app-shell.figma-design .assistant-reminder .summary-link{align-self:flex-start;font-size:12px;margin-top:4px}
+.app-shell.figma-design .summary-notice-meta{display:block;font-size:11px;line-height:16px;color:#6B7080}
+.app-shell.figma-design .summary-notice-label{color:#3E9B5C}
+/* Composer over the chat */
+.app-shell.figma-design .summary-composer-layer{position:absolute;inset:0;z-index:3;display:flex;align-items:flex-end;justify-content:center;padding:62px 12px 12px;background:rgba(255,255,255,.55);border-radius:22px}
+.app-shell.figma-design .summary-composer{width:100%;max-height:100%;display:flex;flex-direction:column;background:#F3FAF5;border:1px solid #B9E0C4;border-radius:20px;box-shadow:0 14px 40px rgba(41,51,69,.16);padding:16px 16px 14px;overflow:hidden;transform-origin:50% 100%}
+.app-shell.figma-design .summary-composer.is-sending{animation:summary-fly .46s cubic-bezier(.55,0,.75,.35) forwards;pointer-events:none}
+@keyframes summary-fly{0%{transform:none;opacity:1}55%{opacity:1}100%{transform:translateY(30%) scale(.12,.08);opacity:0}}
+.app-shell.figma-design .summary-composer-head{display:flex;align-items:center;gap:10px;padding:0 2px 12px}
+.app-shell.figma-design .summary-composer-head>div{flex:1;min-width:0}
+.app-shell.figma-design .summary-composer-head h3{margin:0;font-size:16px;line-height:22px;font-weight:600;color:var(--p-ink,#2A2F3D)}
+.app-shell.figma-design .summary-composer-head small{display:block;font-size:12px;line-height:18px;color:#6B7080;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app-shell.figma-design .summary-composer-close{flex:none;width:28px;height:28px;color:#8A90A0}
+.app-shell.figma-design .summary-composer-body{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:2px}
+.app-shell.figma-design .summary-composer .summary-note{min-height:52px;border-radius:14px!important;border:1px solid #B9E0C4!important;background:#fff!important}
+.app-shell.figma-design .summary-box{display:flex;flex-direction:column;gap:4px;background:#fff;border-radius:14px;padding:10px 12px}
+.app-shell.figma-design .summary-box>span{font-size:13px;line-height:18px;font-weight:600;color:var(--p-ink,#2A2F3D)}
+.app-shell.figma-design .summary-box textarea{min-height:0;border:0!important;box-shadow:none!important;padding:0!important;background:transparent!important;resize:none;font-size:13px;line-height:20px}
+:is(.app-shell.figma-design,.brief-modal) .summary-attachments{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+:is(.app-shell.figma-design,.brief-modal) .summary-attachments li{display:flex;align-items:center;gap:6px;font-size:13px;line-height:20px;min-width:0}
+:is(.app-shell.figma-design,.brief-modal) .summary-attachments li>a,:is(.app-shell.figma-design,.brief-modal) .summary-attachments li>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:is(.app-shell.figma-design,.brief-modal) .summary-attachments li>svg{flex:none;color:#6B7080}
+:is(.app-shell.figma-design,.brief-modal) .summary-attachments li>button{flex:none;border:0;background:none;padding:2px;color:#8A90A0;cursor:pointer;display:grid;place-items:center}
+.app-shell.figma-design .summary-attach-add{display:flex;align-items:center;gap:6px}
+.app-shell.figma-design .summary-attach-add input{flex:1;min-width:0;height:30px;border:1px dashed #C9CFDA;border-radius:10px;padding:0 10px;font:inherit;font-size:12px;background:#fff;color:var(--p-ink,#2A2F3D)}
+.app-shell.figma-design .summary-attach-add input:focus{outline:none;border-color:#86CC9A}
+.app-shell.figma-design .summary-attach-add button{flex:none;width:30px;height:30px;border:0;border-radius:10px;background:#DFF2E5;color:#3E9B5C;display:grid;place-items:center;cursor:pointer}
+.app-shell.figma-design .summary-attach-add button:disabled{opacity:.5;cursor:default}
+.app-shell.figma-design .summary-recipients{display:flex;align-items:stretch;gap:6px;padding-top:12px;flex-wrap:wrap}
+.app-shell.figma-design .summary-recipient{position:relative;display:flex;flex-direction:column;justify-content:center;min-width:0;height:44px;padding:0 12px;border-radius:12px;background:#fff;border:1px solid #DDE7EF}
+.app-shell.figma-design .summary-recipient small{font-size:11px;line-height:14px;color:#6B7080}
+.app-shell.figma-design .summary-recipient span{font-size:13px;line-height:18px;color:var(--p-ink,#2A2F3D);white-space:nowrap}
+.app-shell.figma-design .summary-recipient.is-approval{border-color:#B9E0C4;background:#E8F5EC}
+.app-shell.figma-design .summary-recipient.is-info{padding:0}
+.app-shell.figma-design .summary-recipient.is-info>button{height:100%;display:flex;align-items:center;gap:4px;border:0;background:none;padding:0 12px;font:inherit;cursor:pointer;color:var(--p-ink,#2A2F3D)}
+.app-shell.figma-design .summary-recipient.is-info>button small{font-size:13px;line-height:18px;color:var(--p-ink,#2A2F3D)}
+.app-shell.figma-design .summary-recipient.is-info>button svg{color:#6B7080}
+.app-shell.figma-design .summary-info-menu{position:absolute;bottom:calc(100% + 6px);right:0;z-index:5;min-width:190px;display:flex;flex-direction:column;gap:2px;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(41,51,69,.16);padding:6px}
+.app-shell.figma-design .summary-info-menu label{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;font-size:13px;line-height:18px;cursor:pointer;white-space:nowrap}
+.app-shell.figma-design .summary-info-menu label:hover{background:#F3FAF5}
+.app-shell.figma-design .summary-info-menu label.is-fixed{cursor:default;color:#6B7080}
+.app-shell.figma-design .summary-info-empty{padding:6px 8px;font-size:12px;color:#8A90A0}
+.app-shell.figma-design .summary-send{margin-inline-start:auto;height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 18px;border:0;border-radius:12px;background:#86CC9A;color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.app-shell.figma-design .summary-send img{width:18px;height:18px;filter:brightness(0) invert(1)}
+.app-shell.figma-design .summary-send:disabled{background:#CDEBD6;cursor:default}
+.app-shell.figma-design .summary-composer-preview{position:relative;width:min(560px,92vw);height:640px;margin:auto}
+/* Summary view */
+:is(.app-shell.figma-design,.brief-modal) .summary-view-modal .modal-scroll{display:flex;flex-direction:column;gap:10px}
+:is(.app-shell.figma-design,.brief-modal) .summary-boxes{display:flex;flex-direction:column;gap:8px}
+:is(.app-shell.figma-design,.brief-modal) .summary-view-box{background:#F6F8FB;border-radius:14px;padding:12px 14px}
+:is(.app-shell.figma-design,.brief-modal) .summary-view-box h4{margin:0 0 4px;font-size:13px;line-height:18px;font-weight:600;color:var(--p-ink,#2A2F3D)}
+:is(.app-shell.figma-design,.brief-modal) .summary-view-box p{margin:0;font-size:13px;line-height:20px;white-space:pre-line;color:var(--p-ink,#2A2F3D)}
+:is(.app-shell.figma-design,.brief-modal) .summary-view-box .summary-sent-line{color:#3E9B5C;margin-bottom:2px}
+:is(.app-shell.figma-design,.brief-modal) .summary-view-box .summary-empty{color:#8A90A0}
+:is(.app-shell.figma-design,.brief-modal) .summary-view-note{background:#E8F5EC;border-radius:14px;padding:10px 14px}
+:is(.app-shell.figma-design,.brief-modal) .summary-view-note small{font-size:12px;color:#3E9B5C}
+:is(.app-shell.figma-design,.brief-modal) .summary-view-note p{margin:2px 0 0;font-size:13px;line-height:20px;white-space:pre-line}
+:is(.app-shell.figma-design,.brief-modal) .summary-view-note.is-changes{background:#FDEDEE}
+:is(.app-shell.figma-design,.brief-modal) .summary-view-note.is-changes small{color:#C9545B}
+:is(.app-shell.figma-design,.brief-modal) .summary-approval-line{display:flex;align-items:center;gap:8px;font-size:13px;line-height:20px;color:#3E9B5C;padding:2px 4px}
+:is(.app-shell.figma-design,.brief-modal) .summary-approval-line.is-pending{color:#6B7080}
+:is(.app-shell.figma-design,.brief-modal) .summary-approval-line.is-changes{color:#C9545B}
+:is(.app-shell.figma-design,.brief-modal) .summary-approval-line .pastel-icon{width:18px;height:18px}
+:is(.app-shell.figma-design,.brief-modal) .summary-member-card header{display:flex;align-items:center;gap:8px}
+:is(.app-shell.figma-design,.brief-modal) .summary-member-card header strong{flex:1;font-weight:600}
+:is(.app-shell.figma-design,.brief-modal) .summary-member-card .summary-boxes{margin-top:8px}
+:is(.app-shell.figma-design,.brief-modal) .summary-member-card .summary-view-box{background:#fff}
+:is(.app-shell.figma-design,.brief-modal) .traffic-notes-card header{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+:is(.app-shell.figma-design,.brief-modal) .traffic-notes-card header strong{font-weight:600}

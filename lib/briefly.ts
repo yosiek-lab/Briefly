@@ -9,7 +9,7 @@ export type UserId = string;
 export type WorkStatus = 'waiting' | 'working' | 'done';
 export type Stage = 'draft' | 'pending' | 'returned' | 'placement' | 'active' | 'completed' | 'closed';
 export type Department = string;
-export interface Message { assistantSeenBy?:UserId[]; channel?:'chat'|'assistant'|'internal'; workflow?:{type:string;scope?:string;target?:string;value?:string};  noticeContext?:{type:'assignment'|'traffic'|'account'|'freeze'|'revision'|'studio-correction'|'brief-approval';role?:string;target?:string;frozen?:boolean;submittedAt?:string}; infoRecipients?:UserId[]; replyRecipient?:string; originalRecipient?:string; originalRecipients?:string[]; recipients?:string[]; resolutions?:Record<string,string>; replyTo?:string; resolvedBy?:UserId; resolvedAt?:string; system?:boolean; kind?:'round-summary'|'brief-return'|'work-notice'|'revision-return'|'member-status'|'brief-assignment'|'brief-receipt'|'info-notice'; memberId?:string; memberName?:string; memberRole?:string; round?:number; workStatus?:WorkStatus; id:string; author:UserId; recipient:string; text:string; time:string; resolved:boolean; }
+export interface Message { assistantSeenBy?:UserId[]; channel?:'chat'|'assistant'|'internal'; workflow?:{type:string;scope?:string;target?:string;value?:string};  summaryRef?:{memberId:string;role:string;round:number;chatId?:string;approval?:boolean}; noticeContext?:{type:'assignment'|'traffic'|'account'|'freeze'|'revision'|'studio-correction'|'brief-approval'|'member-summary'|'summary-approval';role?:string;target?:string;frozen?:boolean;submittedAt?:string}; infoRecipients?:UserId[]; replyRecipient?:string; originalRecipient?:string; originalRecipients?:string[]; recipients?:string[]; resolutions?:Record<string,string>; replyTo?:string; resolvedBy?:UserId; resolvedAt?:string; system?:boolean; kind?:'round-summary'|'brief-return'|'work-notice'|'revision-return'|'member-status'|'brief-assignment'|'brief-receipt'|'info-notice'|'member-summary'; memberId?:string; memberName?:string; memberRole?:string; round?:number; workStatus?:WorkStatus; id:string; author:UserId; recipient:string; text:string; time:string; resolved:boolean; }
 // Round summaries live in the brief. Recognize old generated summary messages too.
 export function personalAttention(briefs:Brief[],viewer:UserId){
  const aliases=[viewer,userMember(viewer)].filter(Boolean);
@@ -20,7 +20,8 @@ export function resolveMessageFor(m:Message,viewer:UserId,time=new Date().toISOS
  return target?resolveMessageRecipient(m,target,time):m;
 }
 export interface History { time:string; text:string; }
-export interface MemberCompletion {needsReview?:boolean;memberId:string;name:string;role:string;round:number;performed:string;sent:string;links:string;savedAt:string;}
+export interface SummaryApproval {role:string;reviewer:string;status:'pending'|'approved'|'changes';sentAt:string;decidedAt?:string;note?:string;}
+export interface MemberCompletion {note?:string;info?:UserId[];approval?:SummaryApproval;sentAt?:string;needsReview?:boolean;memberId:string;name:string;role:string;round:number;performed:string;sent:string;links:string;savedAt:string;}
 export interface Completion {recipientName?:string;authorId?:UserId;memberSummaries?:MemberCompletion[];round:number;team:string;performed:string;sent:string;links:string;notes:string;finishedAt:string;}
 export interface ApprovalState {status:'pending'|'changes'|'approved';reviewer:string;sentAt:string;changesAt?:string;approvedAt?:string;note?:string;targets?:string[];}
 export interface StudioReview {status:'pending'|'changes'|'approved';reviewer:string;performed:string;materials:string;attachments:{name:string;url:string}[];feedback:string;submittedAt:string;decisionAt?:string;}
@@ -592,7 +593,7 @@ function recordMemberStatus(s:DemoState,id:number,memberId:string,status:WorkSta
  })};
 }
 // A summary kept after returning to work (needsReview) counts again only once the member confirms or updates it.
-export function currentMemberSummaries(b:Brief):MemberCompletion[]{return (b.memberSummaries||[]).filter(c=>c.round===b.round&&b.roles.includes(c.role)&&b.assignees[c.role]===c.memberId&&roleStatus(b,c.role)==='done'&&!c.needsReview);}
+export function currentMemberSummaries(b:Brief):MemberCompletion[]{return (b.memberSummaries||[]).filter(c=>c.round===b.round&&b.roles.includes(c.role)&&b.assignees[c.role]===c.memberId&&roleStatus(b,c.role)==='done'&&!c.needsReview&&(!c.approval||c.approval.status==='approved'));}
 export function summaryNeedsConfirmation(b:Brief,role:string):boolean{return (b.memberSummaries||[]).some(c=>c.round===b.round&&c.role===role&&b.assignees[role]===c.memberId&&!!c.needsReview);}
 export function memberSummaryAction(b:Brief,role:string):{mode:'create'|'view'|'edit';label:string}{
  const summary=(b.memberSummaries||[]).find(c=>c.round===b.round&&c.role===role&&c.memberId===b.assignees[role]);
@@ -862,6 +863,81 @@ export function decideApproval(s:DemoState,id:number,role:string,decision:'appro
   next={...next,briefs:next.briefs.map(x=>x.id===id?{...x,messages:x.messages.map((m,i)=>i===x.messages.length-1?{...m,noticeContext:{type:'studio-correction',target:memberId}}:m)}:x)};
  }
  return sendInfoNotice(next,id,actor,[briefTraffic(b)],name+' שלח/ה הערות לתיקון ל'+members.map(m=>s.members.find(x=>x.id===m)?.name||m).join(' ול')+'.');
+}
+
+// ---------- Execution summary as a chat message ----------
+// A member sends the summary from the chat: account management gets it for attention, traffic (and any chosen chat
+// participants) for information. When the brief has an approver, the summary first goes only to the approver; the
+// brief's traffic gets one update that is removed when the approver decides. After approval the regular routing runs.
+const FEMALE_FIRST_NAMES=new Set(['דנה','מיכל','נועה','יעל','מאיה','רעות','ליה','תמר','שירה','שני','נגה','עדי','הילה','רונית','קרן','ענבל','אורית','גלית','שרון','ליאת']);
+export function isFemaleName(name:string){return FEMALE_FIRST_NAMES.has((name||'').trim().split(' ')[0]);}
+export function pastVerb(name:string,male:string,female:string){return isFemaleName(name)?female:male;}
+// 'מנהל קריאייטיב' → 'מנהל הקריאייטיב'
+export function definiteRole(role:string){return role.replace(/^(מנהל|מנהלת)\s+(?!ה)/,'$1 ה');}
+export function summaryApprover(s:DemoState,b:Brief,memberId:string):{role:string;reviewer:string;user:UserId;name:string}|undefined{
+ for(const role of approvalRoles(b)){const reviewer=b.approverAssignments![role];if(!reviewer||reviewer===memberId)continue;const user=approverUser(role,reviewer);if(!userActive(user))continue;
+  return {role,reviewer,user,name:s.members.find(m=>m.id===reviewer)?.name||USERS[user]?.full||reviewer};}
+ return undefined;
+}
+export function memberSummaryFor(b:Brief,role:string):MemberCompletion|undefined{return (b.memberSummaries||[]).find(c=>c.round===b.round&&c.role===role&&c.memberId===b.assignees[role]);}
+export function pendingSummaryApprovals(b:Brief,viewer:UserId):MemberCompletion[]{return (b.memberSummaries||[]).filter(c=>c.round===b.round&&c.approval?.status==='pending'&&approverUser(c.approval.role,c.approval.reviewer)===viewer&&b.assignees[c.role]===c.memberId);}
+function pushMessages(s:DemoState,id:number,messages:Message[]):DemoState{return {...s,briefs:s.briefs.map(x=>x.id===id?{...x,messages:[...x.messages,...messages]}:x)};}
+export function sendMemberSummary(s:DemoState,id:number,memberId:string,role:string,fields:{note:string;performed:string;sent:string;links:string;info:UserId[]}):DemoState{
+ const author=memberUser(memberId);requirePermission(s,author,'summarize');
+ const b=s.briefs.find(x=>x.id===id),person=s.members.find(m=>m.id===memberId);
+ if(!b||!person||b.stage!=='active'||b.frozen||b.splitIds?.length||!b.roles.includes(role)||b.assignees[role]!==memberId||roleStatus(b,role)==='waiting')throw new Error('ניתן לשלוח סיכום רק למשימה שלך שנמצאת בעבודה בבריף פעיל.');
+ if(!fields.performed.trim())throw new Error('יש לפרט מה עשית.');
+ const now=new Date().toISOString(),approver=summaryApprover(s,b,memberId);
+ const info=[...new Set([briefTraffic(b),...fields.info])].filter(u=>u!==author&&u!==briefAccount(b)&&userActive(u));
+ const summary:MemberCompletion={memberId,name:person.name,role,round:b.round,note:fields.note.trim(),performed:fields.performed.trim(),sent:fields.sent.trim(),links:fields.links.trim(),info,savedAt:now,approval:approver?{role:approver.role,reviewer:approver.reviewer,status:'pending',sentAt:now}:undefined};
+ const roleWork=Object.fromEntries(b.roles.map(r=>[r,r===role?'done':roleStatus(b,r)])) as Record<string,WorkStatus>;
+ const work:WorkStatus=b.roles.every(r=>b.assignees[r]&&roleWork[r]==='done')?'done':Object.values(roleWork).some(v=>v!=='waiting')?'working':'waiting';
+ // Earlier approval requests and correction notes for this summary are settled by the new send.
+ const settled=(m:Message)=>(m.summaryRef?.role===role&&m.summaryRef.round===b.round&&!m.system&&!m.resolved)||(m.noticeContext?.type==='studio-correction'&&m.recipient===author&&m.round===b.round&&!m.resolved)||(!!m.replyTo&&m.recipient===author&&!m.resolved&&b.messages.some(o=>o.id===m.replyTo&&o.summaryRef?.role===role&&o.summaryRef.round===b.round));
+ let next:DemoState={...s,briefs:s.briefs.map(x=>x.id!==id?x:{...x,roleWork,work,memberSummaries:[...(x.memberSummaries||[]).filter(c=>!(c.role===role&&c.round===b.round)),summary],messages:x.messages.filter(m=>!(m.noticeContext?.type==='summary-approval'&&m.noticeContext.role===role&&m.noticeContext.target===memberId)).map(m=>settled(m)?{...m,resolved:true,resolvedBy:author,resolvedAt:now}:m),history:[...x.history,log(person.name+(approver?' שלח/ה סיכום ביצוע לאישור '+approver.name:' שלח/ה סיכום ביצוע')+' · סבב '+b.round)]})};
+ if(!approver)return routeMemberSummary(next,id,role);
+ const chatId=messageId(),ref={memberId,role,round:b.round,approval:true};
+ const short=approvalShortRole(approver.role);
+ next=pushMessages(next,id,[
+  {id:chatId,author,recipient:'all',system:true,kind:'member-summary',summaryRef:ref,memberId,memberName:person.name,memberRole:role,round:b.round,text:person.name+' '+pastVerb(person.name,'שלח','שלחה')+' סיכום ביצוע בריף לאישור '+approver.name+' · '+short,time:now,resolved:true},
+  {id:messageId(),author,recipient:approver.user,system:false,summaryRef:{...ref,chatId},memberId,memberName:person.name,memberRole:role,round:b.round,text:summary.note||'מצורף סיכום הביצוע שלי לאישורך.',time:now,resolved:false},
+ ]);
+ return sendInfoNotice(next,id,author,[briefTraffic(b)],person.name+' · '+roleLabel(role)+' '+pastVerb(person.name,'שלח','שלחה')+' את סיכום הבריף לאישור '+approver.name+', '+definiteRole(approver.role),{type:'summary-approval',role,target:memberId});
+}
+function approvalShortRole(role:string){return role.replace(/^(מנהל|מנהלת)\s+(ה)?/,'מ. ');}
+// Regular routing: a green chat message with the summary link, account management for attention, the rest for information.
+function routeMemberSummary(s:DemoState,id:number,role:string):DemoState{
+ const b=s.briefs.find(x=>x.id===id);const c=b&&memberSummaryFor(b,role);if(!b||!c)return s;
+ const author=memberUser(c.memberId),now=new Date().toISOString(),chatId=messageId(),ref={memberId:c.memberId,role,round:b.round};
+ let next:DemoState={...s,briefs:s.briefs.map(x=>x.id===id?{...x,memberSummaries:(x.memberSummaries||[]).map(m=>m===c?{...m,sentAt:now}:m)}:x)};
+ next=pushMessages(next,id,[
+  {id:chatId,author,recipient:'all',system:true,kind:'member-summary',summaryRef:ref,memberId:c.memberId,memberName:c.name,memberRole:role,round:b.round,text:c.name+' '+pastVerb(c.name,'שלח','שלחה')+' סיכום ביצוע בריף',time:now,resolved:true},
+  {id:messageId(),author,recipient:briefAccount(b),system:false,summaryRef:{...ref,chatId},memberId:c.memberId,memberName:c.name,memberRole:role,round:b.round,text:c.note||'סיכום הביצוע שלי מוכן.',time:now,resolved:false},
+ ]);
+ const info=(c.info||[briefTraffic(b)]).filter(u=>u!==author);
+ if(info.length)next=pushMessages(next,id,[{id:messageId(),author,recipient:briefAccount(b),kind:'info-notice',system:true,infoRecipients:info,noticeContext:{type:'member-summary',role,target:c.memberId},summaryRef:ref,memberId:c.memberId,memberName:c.name,memberRole:role,round:b.round,text:c.note||'',time:now,resolved:true}]);
+ // 'All summaries are in' is announced by the notification policy (ready).
+ return next;
+}
+export function decideMemberSummary(s:DemoState,id:number,role:string,decision:'approved'|'changes',note:string,actor:UserId):DemoState{
+ const b=s.briefs.find(x=>x.id===id);const c=b&&memberSummaryFor(b,role);const a=c?.approval;
+ if(!b||!c||!a||a.status!=='pending'||b.stage!=='active'||b.frozen||approverUser(a.role,a.reviewer)!==actor)throw new Error('הסיכום אינו ממתין לאישורך כרגע.');
+ const now=new Date().toISOString(),approverName=s.members.find(m=>m.id===a.reviewer)?.name||USERS[actor]?.full||'הגורם המאשר';
+ const request=b.messages.findLast(m=>m.summaryRef?.approval&&m.summaryRef.role===role&&m.summaryRef.round===b.round&&!m.system);
+ // The traffic update about the pending approval is replaced by what happens next.
+ const base=(x:Brief,approval:SummaryApproval,extra:Partial<MemberCompletion>={})=>({...x,memberSummaries:(x.memberSummaries||[]).map(m=>m===c?{...m,...extra,approval}:m),messages:x.messages.filter(m=>!(m.noticeContext?.type==='summary-approval'&&m.noticeContext.role===role&&m.noticeContext.target===c.memberId)).map(m=>m.id===request?.id?{...m,resolved:true,resolvedBy:actor,resolvedAt:now}:m)});
+ if(decision==='approved'){
+  let next:DemoState={...s,briefs:s.briefs.map(x=>{if(x.id!==id)return x;const y=base(x,{...a,status:'approved',decidedAt:now});
+   const all=y.roles.filter(r=>y.assignees[r]&&y.assignees[r]!==a.reviewer).every(r=>memberSummaryFor(y,r)?.approval?.role===a.role&&memberSummaryFor(y,r)?.approval?.status==='approved');
+   return {...y,approvals:all?{...y.approvals,[a.role]:{status:'approved',reviewer:a.reviewer,sentAt:a.sentAt,approvedAt:now}}:y.approvals,history:[...y.history,log(approverName+' אישר/ה את סיכום הביצוע של '+c.name)]};})};
+  next=pushMessages(next,id,[{id:messageId(),author:actor,recipient:'all',system:true,kind:'member-summary',summaryRef:{memberId:c.memberId,role,round:b.round,approval:true},memberId:c.memberId,memberName:c.name,memberRole:role,round:b.round,text:definiteRole(a.role)+' '+pastVerb(approverName,'אישר','אישרה')+' את סיכום הביצוע של '+c.name.split(' ')[0]+' · '+roleLabel(role),time:now,resolved:true}]);
+  return routeMemberSummary(next,id,role);
+ }
+ if(!note.trim())throw new Error('יש לפרט מה צריך לתקן.');
+ const roleWork=Object.fromEntries(b.roles.map(r=>[r,r===role?'working':roleStatus(b,r)])) as Record<string,WorkStatus>;
+ let next:DemoState={...s,briefs:s.briefs.map(x=>x.id!==id?x:{...base(x,{...a,status:'changes',decidedAt:now,note:note.trim()},{needsReview:true}),roleWork,work:'working' as WorkStatus,history:[...x.history,log(approverName+' החזיר/ה את סיכום הביצוע של '+c.name+' לתיקונים')]})};
+ next=appendMessage(next,id,actor,memberUser(c.memberId),note.trim(),request?.id);
+ return sendInfoNotice(next,id,actor,[briefTraffic(b)],approverName+' '+pastVerb(approverName,'החזיר','החזירה')+' את סיכום הביצוע של '+c.name+' · '+roleLabel(role)+' עם הערות לתיקון.',{type:'summary-approval',role,target:c.memberId});
 }
 
 export function restoreCompletedBrief(s:DemoState,id:number,actor:UserId=briefAccount(s.briefs.find(b=>b.id===id)!)):DemoState{requirePermission(s,actor,'close');
@@ -1429,7 +1505,7 @@ function ensureChatMetadata(s:DemoState):DemoState{return {...s,briefs:s.briefs.
 })};}
 export function chatRounds(b:Brief){
  const groups=new Map<number,Message[]>();
- for(const m of b.messages.filter(m=>m.channel!=='assistant'&&m.channel!=='internal'&&!isRoundSummaryMessage(m)&&m.kind!=='brief-assignment'&&!(m.kind==='info-notice'&&m.text.startsWith('קיבלת בריף חדש')))){const round=inferredMessageRound(b,m);groups.set(round,[...(groups.get(round)||[]),m]);}
+ for(const m of b.messages.filter(m=>m.channel!=='assistant'&&m.channel!=='internal'&&!isRoundSummaryMessage(m)&&m.kind!=='brief-assignment'&&!(m.summaryRef&&!m.system)&&!(m.kind==='info-notice'&&(m.text.startsWith('קיבלת בריף חדש')||m.noticeContext?.type==='member-summary'||m.noticeContext?.type==='summary-approval')))){const round=inferredMessageRound(b,m);groups.set(round,[...(groups.get(round)||[]),m]);}
  for(const approval of b.roundApprovals||[])if(!groups.has(approval.round))groups.set(approval.round,[]);
  if(!groups.has(b.round))groups.set(b.round,[]);
  return [...groups.entries()].sort(([a],[c])=>a-c).map(([round,messages])=>({round,approval:b.roundApprovals?.find(a=>a.round===round),messages:messages.sort((a,c)=>Date.parse(a.time)-Date.parse(c.time))}));
