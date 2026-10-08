@@ -1329,3 +1329,6 @@ html body .menu-select-menu.recipient-menu [role=option]{padding:5px 12px!import
 .app-shell.figma-design .row-status-trigger{direction:rtl;padding:0 12px 0 9px}
 /* Arrow at the same spot in every row (left), label from the right */
 .app-shell.figma-design .row-status-trigger{justify-content:space-between;padding:0 16px 0 12px;width:118px}
+/* Row status pill: white at 60%, no outline */
+.app-shell.figma-design .row-status-trigger{background:rgba(255,255,255,.6);border-color:transparent}
+.app-shell.figma-design .row-status-trigger:hover,.app-shell.figma-design .row-status-trigger[aria-expanded=true]{background:rgba(255,255,255,.85)}
