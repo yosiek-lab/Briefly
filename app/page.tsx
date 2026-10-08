@@ -1226,6 +1226,22 @@ function SummaryComposer({brief:b,data,memberId,role,onCancel,onSend}:{brief:Bri
  const [info,setInfo]=useState<Set<UserId>>(()=>new Set((existing?.info||[]).filter(id=>others.some(o=>o.id===id)))),[menu,setMenu]=useState(false),[sending,setSending]=useState(false);
  const addLink=()=>{const v=draft.trim();if(!v)return;setLinks(l=>[...l,v]);setDraft('');setAdding(false);};
  const formRef=useRef<HTMLFormElement>(null);
+ // The card can be moved by its title and resized from its lower corners, within the dashboard frame.
+ const [box,setBox]=useState<{x:number;y:number;w:number;h:number}|null>(null);
+ const dragCard=(e:React.PointerEvent<HTMLFormElement>)=>{
+  const el=e.currentTarget,target=e.target as HTMLElement,corner=target.closest<HTMLElement>('[data-cresize]')?.dataset.cresize;
+  if(!corner&&!target.closest('.summary-composer-title'))return;
+  const wrap=el.offsetParent as HTMLElement|null,frame=wrap?.offsetParent as HTMLElement|null;if(!wrap)return;e.preventDefault();e.stopPropagation();
+  const wr=wrap.getBoundingClientRect(),fr=(frame||wrap).getBoundingClientRect(),r=el.getBoundingClientRect();
+  const start={x:r.left-wr.left,y:r.top-wr.top,w:r.width,h:r.height},sx=e.clientX,sy=e.clientY;
+  const minX=fr.left-wr.left+8,maxX=fr.right-wr.left-8,minY=fr.top-wr.top+8,maxY=fr.bottom-wr.top-8;
+  const clamp=(v:number,a:number,b:number)=>Math.min(Math.max(v,a),Math.max(a,b));
+  const move=(ev:PointerEvent)=>{const dx=ev.clientX-sx,dy=ev.clientY-sy;
+   if(!corner)setBox({...start,x:clamp(start.x+dx,minX,maxX-start.w),y:clamp(start.y+dy,minY,maxY-80)});
+   else{const h=clamp(start.h+dy,360,maxY-start.y);if(corner==='left'){const w=clamp(start.w-dx,520,start.x+start.w-minX);setBox({...start,x:start.x+start.w-w,w,h});}else{const w=clamp(start.w+dx,520,maxX-start.x);setBox({...start,w,h});}}};
+  const up=()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);document.body.style.userSelect='';};
+  document.body.style.userSelect='none';window.addEventListener('pointermove',move);window.addEventListener('pointerup',up);
+ };
  // Send: the card shrinks into the place of the new chat message (bottom of the chat) and turns into it.
  const submit=(e:FormEvent)=>{e.preventDefault();if(!performed.trim()||sending)return;const all=draft.trim()?[...links,draft.trim()]:links;setSending(true);
   const done=()=>onSend({note,performed,sent,links:all.join('\n'),info:[traffic,...info]});
@@ -1244,8 +1260,9 @@ function SummaryComposer({brief:b,data,memberId,role,onCancel,onSend}:{brief:Bri
  const infoMenu=<div className="summary-recipient is-info"><small>לידיעה</small><button type="button" aria-expanded={menu} aria-haspopup="true" onClick={()=>setMenu(v=>!v)}><span className="summary-recipient-value">{chosen.length?chosen[0].name+'  ·  '+personRole(chosen[0].role)+(chosen.length>1?' +'+(chosen.length-1):''):'הוספה מהצ׳אט'}</span>{chevron}</button>
   {menu&&<div className="summary-info-menu" role="menu">{others.map(o=><label key={o.id}><Checkbox checked={info.has(o.id)} onCheckedChange={v=>setInfo(s=>{const n=new Set(s);if(v===true)n.add(o.id);else n.delete(o.id);return n;})}/><span>{o.name}  ·  {personRole(o.role)}</span></label>)}{!others.length&&<small className="summary-info-empty">אין משתתפים נוספים בצ׳אט</small>}</div>}
  </div>;
- return <form ref={formRef} className={'summary-composer'+(sending?' is-sending':'')} role="dialog" aria-label="סיכום ביצוע בריף" onSubmit={submit} onKeyDown={e=>{if(e.key==='Escape'){e.stopPropagation();onCancel();}}}>
+ return <form ref={formRef} onPointerDown={dragCard} style={box?{'--cmp-x':box.x+'px','--cmp-y':box.y+'px','--cmp-w':box.w+'px','--cmp-h':box.h+'px'} as CSSProperties:undefined} className={'summary-composer'+(sending?' is-sending':'')+(box?' is-placed':'')} role="dialog" aria-label="סיכום ביצוע בריף" onSubmit={submit} onKeyDown={e=>{if(e.key==='Escape'){e.stopPropagation();onCancel();}}}>
   <button type="button" className="summary-composer-close" aria-label="סגירת סיכום הביצוע" onClick={onCancel}><img src="/summary-icons/composer-close.svg" alt=""/></button>
+  <span className="summary-composer-resize is-left" data-cresize="left" aria-hidden="true"/><span className="summary-composer-resize is-right" data-cresize="right" aria-hidden="true"/>
   <h3 className="summary-composer-title">סיכום ביצוע בריף</h3>
   <div className="summary-composer-body">
    <label className="summary-box is-note"><Textarea aria-label="הודעה אישית" rows={3} placeholder="הודעה אישית שתופיע בהודעה (לא בטופס הסיכום)…" value={note} onChange={e=>setNote(e.target.value)}/></label>
