@@ -60,7 +60,7 @@ export default function BriefStatistics({data:sourceData,initialPerson,managerSc
  useEffect(()=>{const t=setInterval(()=>setClock(Date.now()),60000);return()=>clearInterval(t);},[]);
  const calendarDay=dayKey(clock),store=useMemo(()=>{const full=mode==='demo'?demoAnalytics(sourceData,new Date(calendarDay+'T12:00:00')):initializeAnalytics(data).analytics!;return managerScope&&full.demoBriefs?{...full,demoBriefs:full.demoBriefs.filter(withinScope)}:full;},[data,sourceData,mode,calendarDay,scopeKey,managerScope?.trafficIds?.join(','),managerScope?.accountIds?.join(','),managerScope?.memberIds?.join(',')]);
  const result=useMemo(()=>buildAnalytics(data,store,f,clock),[data,store,f,clock]),{rows,totals,people,clients,phases}=result;
- const allClientResult=useMemo(()=>buildAnalytics(data,store,{...f,client:'all'},clock),[data,store,f,clock]);
+ const allClientResult=useMemo(()=>f.client==='all'?result:buildAnalytics(data,store,{...f,client:'all'},clock),[data,store,f,clock,result]);
  const set=(key:keyof AnalyticsFilters,value:string)=>setF(old=>({...old,[key]:value}));
  const org=data.organization!,allClients=[...new Set(data.briefs.map(b=>b.client).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'he'));
  const selectPeriod=(value:string)=>{setPeriod(value);const now=new Date(clock),today=dayKey(now);let from='',to=today;if(value==='7'||value==='30'||value==='90'||value==='365')from=shiftDay(1-Number(value),now);else if(value==='today')from=today;else if(value==='month')from=today.slice(0,7)+'-01';else if(value==='previous'){const d=new Date(now.getFullYear(),now.getMonth(),0);to=dayKey(d);from=to.slice(0,7)+'-01';}else if(value==='custom')return;setF(old=>({...old,from,to}));};

@@ -1,5 +1,8 @@
 import type {Brief,DemoState,Stage,Organization,Member} from './briefly';
 import {messageTargets,messageResolvedFor} from './message-rules.ts';
+// Statistics parse the same ISO timestamps millions of times; parse each string once.
+const PARSED=new Map<string,number>();
+export function parseTime(value:string|undefined|null):number{if(typeof value!=='string')return Date.parse(value as unknown as string);let t=PARSED.get(value);if(t===undefined){t=Date.parse(value);if(PARSED.size>400000)PARSED.clear();PARSED.set(value,t);}return t;}
 
 // Analytics is a demo-local ledger. It never infers historical work from chat text.
 export type Phase='draft'|'traffic'|'returned'|'execution'|'approval'|'wrapup'|'account'|'frozen'|'closed';
@@ -168,7 +171,7 @@ function buildDemoAnalytics(s:DemoState,now=new Date()):AnalyticsStore{
     b.messages.push({id:'demo-done:'+round+':'+w.memberId,author,recipient:'all',system:true,kind:'member-status',memberId:w.memberId,memberName:w.name,memberRole:role,round,workStatus:'done',text:w.name+' סיים/ה את המשימה.',time:w.end!,resolved:true});
     b.memberSummaries!.push({memberId:w.memberId,name:w.name,role,round,performed:'סיכום ביצוע פיקטיבי',sent:'תוצרים פיקטיביים',links:'',savedAt:iso(approved+3*60000)});
    }
-   if(code%13===0){const changed=deadline+5*hour;add(teamEnd-60000,'active','execution',{deadline:iso(changed),deadlineChanged:true});r.events.filter(e=>e.round===round&&Date.parse(e.at)>teamEnd-60000).forEach(e=>e.deadline=iso(changed));b.deadline=iso(changed);}
+   if(code%13===0){const changed=deadline+5*hour;add(teamEnd-60000,'active','execution',{deadline:iso(changed),deadlineChanged:true});r.events.filter(e=>e.round===round&&parseTime(e.at)>teamEnd-60000).forEach(e=>e.deadline=iso(changed));b.deadline=iso(changed);}
    add(delivered,'completed','account',{deadline:b.deadline,finished:true});
    // Illustrative elapsed times, not an industry benchmark: mostly 10–45 minutes,
    // with occasional coordination/client waits. Recorded measurements stay untouched.
@@ -185,7 +188,7 @@ function buildDemoAnalytics(s:DemoState,now=new Date()):AnalyticsStore{
  // within the sample. End the account phase at that action, not at future execution.
  for(const job of queues.flat())if(job.nextDraft!==undefined)job.record.events.push({at:iso(job.nextDraft),round:job.brief.round+1,stage:'draft',phase:'draft',deadline:job.brief.deadline,kind:'change'});
  for(const b of briefs){
-  const r=records[b.id];r.events.sort((a,c)=>Date.parse(a.at)-Date.parse(c.at));
+  const r=records[b.id];r.events.sort((a,c)=>parseTime(a.at)-parseTime(c.at));
   r.events.forEach((e,i)=>{
    if(!['traffic','account','approval','wrapup'].includes(e.phase)||i>0&&r.events[i-1].phase===e.phase&&r.events[i-1].round===e.round)return;
    const exit=r.events.slice(i+1).find(x=>x.phase!==e.phase||x.round!==e.round),kind=e.phase as ResponseKind;
@@ -195,7 +198,7 @@ function buildDemoAnalytics(s:DemoState,now=new Date()):AnalyticsStore{
    const who=kind==='account'?b.accountId!:kind==='approval'?director||Object.values(b.assignees)[0]||b.trafficId!:b.trafficId!;
    r.responses!.push({key:'demo-flow:'+i,kind,...identity(s,who),round:e.round,start:e.at,end:exit?.at,outcome:exit?'handled':undefined,decision:exit&&['traffic','approval'].includes(kind)?exit.phase==='returned'?'returned':'approved':undefined});
   });
-  const latest=r.events.filter(e=>Date.parse(e.at)<=now.getTime()).at(-1);if(latest){b.stage=latest.stage;b.round=latest.round;}
+  const latest=r.events.filter(e=>parseTime(e.at)<=now.getTime()).at(-1);if(latest){b.stage=latest.stage;b.round=latest.round;}
  }
  // A small current backlog complements completed history. These are separate
  // analytics-only briefs: no completed response is rewritten as an open one.
@@ -223,7 +226,7 @@ export interface SessionSlice extends WorkSession {briefId:number;hours:number;d
 export interface BriefMetric {brief:Brief;record:MetricRecord;state:FlowPoint;hours:number;roundHours:number;returns:number;finishes:FlowPoint[];lateFinishes:FlowPoint[];originalLate:number;overdue:boolean;deadlineChanges:number;freezeCount:number;phaseHours:Record<Phase,number>;slices:SessionSlice[];}
 export interface PersonMetric {id:string;name:string;role:string;hours:number;briefs:number;rounds:number;active:number;daily:Record<string,number>;monthly:Record<string,number>;activeDays:number;briefsPerDay:number;averageHours:number;medianHours:number;averageRounds:number;followupHours:number;}
 export function splitSession(w:WorkSession,briefId:number,start:number,end:number):SessionSlice[]{
- const out:SessionSlice[]=[];let cursor=Math.max(start,Date.parse(w.start));const finish=Math.min(end,w.end?Date.parse(w.end):end);
+ const out:SessionSlice[]=[];let cursor=Math.max(start,parseTime(w.start));const finish=Math.min(end,w.end?parseTime(w.end):end);
  if(!Number.isFinite(cursor)||!Number.isFinite(finish)||finish<=cursor)return out;
  while(cursor<finish){const tomorrow=new Date(cursor);tomorrow.setHours(0,0,0,0);tomorrow.setDate(tomorrow.getDate()+1);const until=Math.min(finish,tomorrow.getTime());out.push({...w,briefId,day:dayKey(cursor),hours:(until-cursor)/hour});cursor=until;}
  return out;
@@ -236,19 +239,19 @@ export function buildAnalytics(s:DemoState,store:AnalyticsStore,f:AnalyticsFilte
  if(valid&&end>start)for(const brief of store.demoBriefs||s.briefs){
   if(brief.splitIds?.length||f.client!=='all'&&brief.client!==f.client||f.department!=='all'&&brief.department!==f.department||f.traffic!=='all'&&(brief.trafficId||'traffic')!==f.traffic||f.account!=='all'&&(brief.accountId||'account')!==f.account)continue;
   const record=store.records[brief.id];if(!record)continue;
-  const events=record.events.filter(e=>Date.parse(e.at)<end).sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));if(!events.length)continue;
+  const events=record.events.filter(e=>parseTime(e.at)<end).sort((a,b)=>parseTime(a.at)-parseTime(b.at));if(!events.length)continue;
   const participants=new Set([...record.sessions.map(w=>w.memberId),...Object.values(brief.assignees)]);
   if((f.member!=='all'||f.team!=='all')&&![...participants].some(allowedMember))continue;
   const slices=record.sessions.filter(w=>allowedMember(w.memberId)).flatMap(w=>splitSession(w,brief.id,start,end));
   if(f.workedOnly&&!slices.length)continue;
   const phaseHours=emptyPhases();let activeInPeriod=false;
-  events.forEach((e,i)=>{const left=Math.max(start,Date.parse(e.at)),right=Math.min(end,i+1<events.length?Date.parse(events[i+1].at):end);if(right>left){phaseHours[e.phase]+=(right-left)/hour;if(e.phase!=='closed')activeInPeriod=true;}});
-  const inRange=(e:FlowPoint)=>Date.parse(e.at)>=start&&Date.parse(e.at)<end;
-  if(!activeInPeriod&&!slices.length&&!events.some(e=>e.kind!=='baseline'&&inRange(e))&&!(record.responses||[]).some(r=>Date.parse(r.start)<end&&(!r.end||Date.parse(r.end)>=start)))continue;
+  events.forEach((e,i)=>{const left=Math.max(start,parseTime(e.at)),right=Math.min(end,i+1<events.length?parseTime(events[i+1].at):end);if(right>left){phaseHours[e.phase]+=(right-left)/hour;if(e.phase!=='closed')activeInPeriod=true;}});
+  const inRange=(e:FlowPoint)=>parseTime(e.at)>=start&&parseTime(e.at)<end;
+  if(!activeInPeriod&&!slices.length&&!events.some(e=>e.kind!=='baseline'&&inRange(e))&&!(record.responses||[]).some(r=>parseTime(r.start)<end&&(!r.end||parseTime(r.end)>=start)))continue;
   const latestFinishes=new Map<number,FlowPoint>();events.filter(e=>e.finished).forEach(e=>latestFinishes.set(e.round,e));
-  const finishes=[...latestFinishes.values()].filter(inRange),lateFinishes=finishes.filter(e=>Number.isFinite(Date.parse(e.deadline))&&Date.parse(e.at)>Date.parse(e.deadline));
-  const originalLate=finishes.filter(e=>{const first=events.find(x=>x.round===e.round&&x.stage==='active'&&x.deadline)||events.find(x=>x.round===e.round&&x.deadline);return first&&Date.parse(e.at)>Date.parse(first.deadline);}).length;
-  const state=events.at(-1)!,overdue=['active','pending','returned'].includes(state.stage)&&Number.isFinite(Date.parse(state.deadline))&&Date.parse(state.deadline)<end;
+  const finishes=[...latestFinishes.values()].filter(inRange),lateFinishes=finishes.filter(e=>Number.isFinite(parseTime(e.deadline))&&parseTime(e.at)>parseTime(e.deadline));
+  const originalLate=finishes.filter(e=>{const first=events.find(x=>x.round===e.round&&x.stage==='active'&&x.deadline)||events.find(x=>x.round===e.round&&x.deadline);return first&&parseTime(e.at)>parseTime(first.deadline);}).length;
+  const state=events.at(-1)!,overdue=['active','pending','returned'].includes(state.stage)&&Number.isFinite(parseTime(state.deadline))&&parseTime(state.deadline)<end;
   const metric={brief,record,state,slices,hours:slices.reduce((n,w)=>n+w.hours,0),roundHours:slices.filter(w=>w.round>1).reduce((n,w)=>n+w.hours,0),returns:events.filter(e=>e.returned&&inRange(e)).length,finishes,lateFinishes,originalLate,overdue,deadlineChanges:events.filter(e=>e.deadlineChanged&&inRange(e)).length,freezeCount:events.filter(e=>e.frozenStarted&&inRange(e)).length,phaseHours};
   if(f.focus&&f.focus!=='all'&&!(f.focus==='late'&&(metric.overdue||metric.lateFinishes.length)||f.focus==='returned'&&metric.returns>0||f.focus==='followup'&&metric.state.round>1||f.focus==='frozen'&&metric.freezeCount>0))continue;
   rows.push(metric);
@@ -263,19 +266,19 @@ export function buildAnalytics(s:DemoState,store:AnalyticsStore,f:AnalyticsFilte
  }
  people.sort((a,b)=>a.name.localeCompare(b.name,'he'));
  const clients=[...new Set(rows.map(r=>r.brief.client))].map(name=>{const items=rows.filter(r=>r.brief.client===name);return {name,count:items.length,hours:items.reduce((n,r)=>n+r.hours,0),rounds:items.reduce((n,r)=>n+r.state.round,0)/items.length,one:items.filter(r=>r.state.round===1).length,two:items.filter(r=>r.state.round===2).length,three:items.filter(r=>r.state.round>=3).length,returned:items.filter(r=>r.returns).length,late:items.filter(r=>r.overdue||r.lateFinishes.length).length};}).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,'he'));
- const sessions=rows.flatMap(r=>r.record.sessions.filter(w=>allowedMember(w.memberId)&&Date.parse(w.start)<end&&(!w.end||Date.parse(w.end)>start)).map(w=>({...w,briefId:r.brief.id})));
+ const sessions=rows.flatMap(r=>r.record.sessions.filter(w=>allowedMember(w.memberId)&&parseTime(w.start)<end&&(!w.end||parseTime(w.end)>start)).map(w=>({...w,briefId:r.brief.id})));
  const byMember=new Map<string,typeof sessions>();for(const w of sessions){const group=byMember.get(w.memberId)||[];group.push(w);byMember.set(w.memberId,group);}
- let overlaps=0;for(const group of byMember.values()){group.sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));let ends:number[]=[];for(const w of group){const left=Math.max(start,Date.parse(w.start)),right=Math.min(end,w.end?Date.parse(w.end):end);ends=ends.filter(until=>until>left);overlaps+=ends.length;ends.push(right);}}
+ let overlaps=0;for(const group of byMember.values()){group.sort((a,b)=>parseTime(a.start)-parseTime(b.start));let ends:number[]=[];for(const w of group){const left=Math.max(start,parseTime(w.start)),right=Math.min(end,w.end?parseTime(w.end):end);ends=ends.filter(until=>until>left);overlaps+=ends.length;ends.push(right);}}
 
- const hours=slices.reduce((n,w)=>n+w.hours,0),finishes=rows.flatMap(r=>r.finishes),measurable=finishes.filter(e=>Number.isFinite(Date.parse(e.deadline))),lateFinishes=rows.reduce((n,r)=>n+r.lateFinishes.length,0);
- const totals={briefs:rows.length,hours,delivered:finishes.length,closed:rows.filter(r=>r.record.events.some(e=>e.closed&&Date.parse(e.at)>=start&&Date.parse(e.at)<end)).length,late:rows.filter(r=>r.overdue||r.lateFinishes.length).length,overdue:rows.filter(r=>r.overdue).length,returned:rows.filter(r=>r.returns).length,returns:rows.reduce((n,r)=>n+r.returns,0),onTime:measurable.length?(measurable.length-lateFinishes)/measurable.length:null,measurable:measurable.length,lateFinishes,originalLate:rows.reduce((n,r)=>n+r.originalLate,0),roundHours:rows.reduce((n,r)=>n+r.roundHours,0),rounds:rows.length?rows.reduce((n,r)=>n+r.state.round,0)/rows.length:0};
+ const hours=slices.reduce((n,w)=>n+w.hours,0),finishes=rows.flatMap(r=>r.finishes),measurable=finishes.filter(e=>Number.isFinite(parseTime(e.deadline))),lateFinishes=rows.reduce((n,r)=>n+r.lateFinishes.length,0);
+ const totals={briefs:rows.length,hours,delivered:finishes.length,closed:rows.filter(r=>r.record.events.some(e=>e.closed&&parseTime(e.at)>=start&&parseTime(e.at)<end)).length,late:rows.filter(r=>r.overdue||r.lateFinishes.length).length,overdue:rows.filter(r=>r.overdue).length,returned:rows.filter(r=>r.returns).length,returns:rows.reduce((n,r)=>n+r.returns,0),onTime:measurable.length?(measurable.length-lateFinishes)/measurable.length:null,measurable:measurable.length,lateFinishes,originalLate:rows.reduce((n,r)=>n+r.originalLate,0),roundHours:rows.reduce((n,r)=>n+r.roundHours,0),rounds:rows.length?rows.reduce((n,r)=>n+r.state.round,0)/rows.length:0};
  const phases=(Object.keys(PHASES) as Phase[]).filter(p=>!['closed','draft'].includes(p)).map(phase=>{const items=rows.filter(r=>r.phaseHours[phase]>0),hours=items.reduce((n,r)=>n+r.phaseHours[phase],0);return {phase,label:PHASES[phase],hours,count:items.length,average:items.length?hours/items.length:0};});
  const buckets=new Map<string,{date:string;hours:number;delivered:number;returns:number}>();
  const bucket=(date:string)=>{if(!buckets.has(date))buckets.set(date,{date,hours:0,delivered:0,returns:0});return buckets.get(date)!;};
- const floor=valid?Math.max(start,Date.parse(store.since)):end;
+ const floor=valid?Math.max(start,parseTime(store.since)):end;
  if(Number.isFinite(floor)&&end>floor){const d=new Date(floor);d.setHours(0,0,0,0);for(let n=0;d.getTime()<end&&n<3700;n++,d.setDate(d.getDate()+1))bucket(dayKey(d));}
- slices.forEach(w=>bucket(w.day).hours+=w.hours);rows.forEach(r=>{r.finishes.forEach(e=>bucket(dayKey(e.at)).delivered++);r.record.events.filter(e=>e.returned&&Date.parse(e.at)>=start&&Date.parse(e.at)<end).forEach(e=>bucket(dayKey(e.at)).returns++);});
- const missingHistory=rows.filter(r=>r.record.events[0]?.kind==='baseline').length,longSessions=sessions.filter(w=>(Math.min(end,w.end?Date.parse(w.end):end)-Math.max(start,Date.parse(w.start)))/hour>12).length;
+ slices.forEach(w=>bucket(w.day).hours+=w.hours);rows.forEach(r=>{r.finishes.forEach(e=>bucket(dayKey(e.at)).delivered++);r.record.events.filter(e=>e.returned&&parseTime(e.at)>=start&&parseTime(e.at)<end).forEach(e=>bucket(dayKey(e.at)).returns++);});
+ const missingHistory=rows.filter(r=>r.record.events[0]?.kind==='baseline').length,longSessions=sessions.filter(w=>(Math.min(end,w.end?parseTime(w.end):end)-Math.max(start,parseTime(w.start)))/hour>12).length;
  return {rows,people,clients,totals,phases,trend:[...buckets.values()].sort((a,b)=>a.date.localeCompare(b.date)),quality:{missingHistory,overlaps,longSessions,openSessions:sessions.filter(w=>!w.end).length,withoutTime:rows.filter(r=>!r.slices.length).length,missingDeadline:rows.filter(r=>!r.state.deadline).length},start,end,valid};
 }
 export type AnalyticsResult=ReturnType<typeof buildAnalytics>;
@@ -304,10 +307,10 @@ export function distribution(values:number[]){const a=values.filter(n=>Number.is
 export function analyzeResponses(result:AnalyticsResult,kind:ResponseKind|'all'='all',person='all',threshold=24){
  const {start,end}=result;
  const all=result.rows.flatMap(row=>(row.record.responses||[]).map(item=>({...item,briefId:row.brief.id,brief:row.brief})));
- const relevant=all.filter(r=>(kind==='all'||r.kind===kind)&&(person==='all'||r.personId===person)&&Date.parse(r.start)<end&&(!r.end||Date.parse(r.end)>=start));
- const completed=relevant.filter(r=>r.end&&Date.parse(r.end)<end&&r.outcome==='handled'&&!r.baseline).map(r=>({...r,hours:(Date.parse(r.end!)-Date.parse(r.start))/hour}));
- const pending=relevant.filter(r=>!r.end||Date.parse(r.end)>=end).map(r=>({...r,hours:(end-Date.parse(r.start))/hour}));
+ const relevant=all.filter(r=>(kind==='all'||r.kind===kind)&&(person==='all'||r.personId===person)&&parseTime(r.start)<end&&(!r.end||parseTime(r.end)>=start));
+ const completed=relevant.filter(r=>r.end&&parseTime(r.end)<end&&r.outcome==='handled'&&!r.baseline).map(r=>({...r,hours:(parseTime(r.end!)-parseTime(r.start))/hour}));
+ const pending=relevant.filter(r=>!r.end||parseTime(r.end)>=end).map(r=>({...r,hours:(end-parseTime(r.start))/hour}));
  const groups=[...new Set(relevant.map(r=>r.kind+'|'+r.personId))].map(key=>{const example=relevant.find(r=>r.kind+'|'+r.personId===key)!,done=completed.filter(r=>r.kind===example.kind&&r.personId===example.personId),open=pending.filter(r=>r.kind===example.kind&&r.personId===example.personId);return {key,kind:example.kind,personId:example.personId,name:example.name,role:example.role,stats:distribution(done.map(r=>r.hours)),pending:open.length,oldest:Math.max(0,...open.map(r=>r.hours)),returned:done.filter(r=>r.decision==='returned').length};}).sort((a,b)=>a.kind.localeCompare(b.kind)||a.name.localeCompare(b.name,'he'));
- const lifecycle=result.rows.flatMap(r=>{const first=r.record.events.find(e=>e.kind==='created'),closed=r.record.events.filter(e=>e.closed&&Date.parse(e.at)>=start&&Date.parse(e.at)<end).at(-1);return first&&closed?[{briefId:r.brief.id,title:r.brief.client+' · '+r.brief.title,hours:(Date.parse(closed.at)-Date.parse(first.at))/hour}]:[];});
- return {completed,pending,groups,stats:distribution(completed.map(r=>r.hours)),late:pending.filter(r=>r.hours>threshold),lifecycle,lifecycleStats:distribution(lifecycle.map(r=>r.hours)),unknown:relevant.filter(r=>r.baseline&&r.end&&Date.parse(r.end)<end).length};
+ const lifecycle=result.rows.flatMap(r=>{const first=r.record.events.find(e=>e.kind==='created'),closed=r.record.events.filter(e=>e.closed&&parseTime(e.at)>=start&&parseTime(e.at)<end).at(-1);return first&&closed?[{briefId:r.brief.id,title:r.brief.client+' · '+r.brief.title,hours:(parseTime(closed.at)-parseTime(first.at))/hour}]:[];});
+ return {completed,pending,groups,stats:distribution(completed.map(r=>r.hours)),late:pending.filter(r=>r.hours>threshold),lifecycle,lifecycleStats:distribution(lifecycle.map(r=>r.hours)),unknown:relevant.filter(r=>r.baseline&&r.end&&parseTime(r.end)<end).length};
 }

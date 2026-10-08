@@ -2,6 +2,7 @@ import {collectPersonalProcess,summarizeProcess} from './personal-process.ts';
 import {dailyActivity} from './statistics-metrics.ts';
 import {briefAccount,briefTraffic,type DemoState} from './briefly.ts';
 import {analyzeResponses,buildAnalytics,dayKey,distribution,type AnalyticsFilters,type AnalyticsStore,type ResponseKind} from './analytics.ts';
+import {parseTime} from './analytics.ts';
 
 export function managementTeam(data:DemoState,managerId:string){
  const org=data.organization,manager=org?.users.find(u=>u.id===managerId);
@@ -35,15 +36,15 @@ export function managerStatistics(data:DemoState,store:AnalyticsStore,managerId:
  const processRows=selected.flatMap(user=>collectPersonalProcess({...data,briefs},scopedStore,user,filters.from,filters.to,now)).filter(r=>selectedBriefIds.has(r.id));
  const process={rows:processRows,totals:summarizeProcess(processRows)};
  const followupIds=new Set(rows.filter(r=>{
-  const entries=(r.record.responses||[]).filter(item=>Date.parse(item.start)<base.end);
+  const entries=(r.record.responses||[]).filter(item=>parseTime(item.start)<base.end);
   const first=Math.min(...entries.map(item=>item.round).filter(round=>round>0));
-  return Number.isFinite(first)&&r.record.events.some(e=>e.round>first&&e.kind!=='baseline'&&Date.parse(e.at)>=base.start&&Date.parse(e.at)<base.end);
+  return Number.isFinite(first)&&r.record.events.some(e=>e.round>first&&e.kind!=='baseline'&&parseTime(e.at)>=base.start&&parseTime(e.at)<base.end);
  }).map(r=>r.brief.id));
  const clients=[...new Set(rows.map(r=>r.brief.client))].map(name=>({name,briefs:rows.filter(r=>r.brief.client===name).length,followups:rows.filter(r=>r.brief.client===name&&followupIds.has(r.brief.id)).length,handled:responses.completed.filter(r=>r.brief.client===name).length,pending:responses.pending.filter(r=>r.brief.client===name).length}));
  const timeline=new Map<string,{date:string;handled:number;received:number}>();
  const bucket=(at:string)=>{const date=dayKey(at);if(!timeline.has(date))timeline.set(date,{date,handled:0,received:0});return timeline.get(date)!;};
  for(const item of responses.completed)bucket(item.end!).handled++;
- for(const row of rows)for(const item of row.record.responses||[])if(!item.baseline&&Date.parse(item.start)>=base.start&&Date.parse(item.start)<base.end)bucket(item.start).received++;
+ for(const row of rows)for(const item of row.record.responses||[])if(!item.baseline&&parseTime(item.start)>=base.start&&parseTime(item.start)<base.end)bucket(item.start).received++;
  return {process,followups:followupIds.size,daily:dailyActivity(rows,base.start,base.end),kind:team.kind,people:team.people,selected,rows,responses,comparison,metrics,clients,trend:[...timeline.values()].sort((a,b)=>a.date.localeCompare(b.date)),valid:base.valid,
   briefCount:rows.length,open:rows.filter(r=>r.state.stage!=='closed').length,
   approved:responses.completed.filter(r=>r.kind==='traffic'&&r.decision==='approved').length,

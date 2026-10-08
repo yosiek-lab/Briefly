@@ -2,6 +2,7 @@ import {dailyActivity,lifecycle,matchesFocus,mean,type DailyActivity} from './st
 import {roundCompletions,ORG_ROLES,type DemoState,type OrgUser,type OrgRole} from './briefly';
 import {buildAnalytics,dayKey,distribution,splitSession,type AnalyticsStore,type ResponseItem} from './analytics';
 import {collectPersonalProcess,summarizeProcess,type ProcessBrief,type ProcessTotals} from './personal-process';
+import {parseTime} from './analytics';
 
 export type PersonalPeriod='day'|'week'|'month'|'year';
 export type PersonalSource='demo'|'recorded';
@@ -35,8 +36,14 @@ function bounds(period:PersonalPeriod,now:Date){
  return {from:dayKey(from),to,start:from.getTime(),end:now.getTime(),days:Math.round((today.getTime()-from.getTime())/86400000)+1};
 }
 type Scoped={rows:PersonalBriefRow[];responses:PersonalResponse[];pending:{kind:ResponseItem['kind'];hours:number;briefId:number;client:string;title:string}[];hours:number|null;summaryTimes:number[];activeDays:number;excludedLongSessions:number;trend:PersonalSnapshot['trend'];daily:DailyActivity[]};
+// The same analytics base serves the viewer and every peer in the comparison; build it once per scope.
+const analyticsCache=new WeakMap<AnalyticsStore,Map<string,ReturnType<typeof buildAnalytics>>>();
+function cachedAnalytics(s:DemoState,store:AnalyticsStore,start:string,to:string,client:string,department:string,now:number){
+ const key=[start,to,client,department,now,s.briefs.length].join('|');let m=analyticsCache.get(store);if(!m){m=new Map();analyticsCache.set(store,m);}
+ const hit=m.get(key);if(hit)return hit;const out=buildAnalytics(s,store,{...filters(start,to),client,department},now);if(m.size>24)m.clear();m.set(key,out);return out;
+}
 function scoped(s:DemoState,store:AnalyticsStore,user:OrgUser,period:PersonalPeriod,start:string,to:string,now:number,selection:PersonalFilters={}):Scoped{
- const base=buildAnalytics(s,store,{...filters(start,to),client:selection.client||'all',department:selection.department||'all'},now),result={...base,rows:base.rows.filter(r=>matchesFocus(r,selection.focus||'all'))},{start:begin,end}=result;
+ const base=cachedAnalytics(s,store,start,to,selection.client||'all',selection.department||'all',now),result={...base,rows:base.rows.filter(r=>matchesFocus(r,selection.focus||'all'))},{start:begin,end}=result;
  const worker=!!user.memberId,trend=new Map<string,PersonalSnapshot['trend'][number]>();
  const keyFor=(at:number)=>period==='year'?dayKey(at).slice(0,7):period==='day'?new Date(at).getHours().toString().padStart(2,'0'):dayKey(at);
  const labels=(key:string)=>period==='year'?key.slice(5)+'/'+key.slice(2,4):period==='day'?key+':00':key.slice(8,10)+'.'+key.slice(5,7);
@@ -47,30 +54,30 @@ function scoped(s:DemoState,store:AnalyticsStore,user:OrgUser,period:PersonalPer
  let hours=0,excludedLongSessions=0;const summaryTimes:number[]=[];const completedByBrief=new Map<number,number>();
  for(const row of result.rows){
   const entries=(row.record.responses||[]).filter(r=>r.personId===user.id);
-  const myResponses=entries.filter(r=>r.outcome==='handled'&&r.end&&Date.parse(r.end)>=begin&&Date.parse(r.end)<end&&!r.baseline);
-  const open=entries.filter(r=>(!r.end||Date.parse(r.end)>=end)&&Date.parse(r.start)<end);
-  for(const r of myResponses){const time=(Date.parse(r.end!)-Date.parse(r.start))/hour;if(time<0||!Number.isFinite(time))continue;responses.push({decision:r.decision,start:r.start,end:r.end!,kind:r.kind,hours:time,briefId:row.brief.id,client:row.brief.client,title:row.brief.title});const key=keyFor(Date.parse(r.end!));if(trend.has(key))trend.get(key)!.handled++;completedByBrief.set(row.brief.id,(completedByBrief.get(row.brief.id)||0)+time);}
-  for(const r of open)pending.push({kind:r.kind,hours:Math.max(0,(end-Date.parse(r.start))/hour),briefId:row.brief.id,client:row.brief.client,title:row.brief.title});
-  const mine=row.record.sessions.filter(w=>worker&&w.memberId===user.memberId&&Date.parse(w.start)<end&&(!w.end||Date.parse(w.end)>begin));
-  const safe=mine.filter(w=>{if(!w.end&&(end-Date.parse(w.start))/hour>12){excludedLongSessions++;return false;}return true;});
+  const myResponses=entries.filter(r=>r.outcome==='handled'&&r.end&&parseTime(r.end)>=begin&&parseTime(r.end)<end&&!r.baseline);
+  const open=entries.filter(r=>(!r.end||parseTime(r.end)>=end)&&parseTime(r.start)<end);
+  for(const r of myResponses){const time=(parseTime(r.end!)-parseTime(r.start))/hour;if(time<0||!Number.isFinite(time))continue;responses.push({decision:r.decision,start:r.start,end:r.end!,kind:r.kind,hours:time,briefId:row.brief.id,client:row.brief.client,title:row.brief.title});const key=keyFor(parseTime(r.end!));if(trend.has(key))trend.get(key)!.handled++;completedByBrief.set(row.brief.id,(completedByBrief.get(row.brief.id)||0)+time);}
+  for(const r of open)pending.push({kind:r.kind,hours:Math.max(0,(end-parseTime(r.start))/hour),briefId:row.brief.id,client:row.brief.client,title:row.brief.title});
+  const mine=row.record.sessions.filter(w=>worker&&w.memberId===user.memberId&&parseTime(w.start)<end&&(!w.end||parseTime(w.end)>begin));
+  const safe=mine.filter(w=>{if(!w.end&&(end-parseTime(w.start))/hour>12){excludedLongSessions++;return false;}return true;});
   const slices=safe.flatMap(w=>splitSession(w,row.brief.id,begin,end)),personalHours=slices.reduce((n,w)=>n+w.hours,0);
-  for(const slice of slices){hours+=slice.hours;days.add(slice.day);const key=keyFor(Date.parse(slice.start)>Date.parse(slice.day+'T00:00:00')?Date.parse(slice.start):Date.parse(slice.day+'T12:00:00'));if(period==='day'){const left=Math.max(begin,Date.parse(slice.start)),right=Math.min(end,Date.parse(slice.end||new Date(end).toISOString()));for(let t=left;t<right;){const edge=new Date(t);edge.setMinutes(0,0,0);edge.setHours(edge.getHours()+1);const next=Math.min(right,edge.getTime());const k=keyFor(t);if(trend.has(k))trend.get(k)!.hours+=(next-t)/hour;t=next;}}else if(trend.has(key))trend.get(key)!.hours+=slice.hours;}
+  for(const slice of slices){hours+=slice.hours;days.add(slice.day);const key=keyFor(parseTime(slice.start)>parseTime(slice.day+'T00:00:00')?parseTime(slice.start):parseTime(slice.day+'T12:00:00'));if(period==='day'){const left=Math.max(begin,parseTime(slice.start)),right=Math.min(end,parseTime(slice.end||new Date(end).toISOString()));for(let t=left;t<right;){const edge=new Date(t);edge.setMinutes(0,0,0);edge.setHours(edge.getHours()+1);const next=Math.min(right,edge.getTime());const k=keyFor(t);if(trend.has(k))trend.get(k)!.hours+=(next-t)/hour;t=next;}}else if(trend.has(key))trend.get(key)!.hours+=slice.hours;}
   const summaries=[...(row.brief.memberSummaries||[]),...roundCompletions(row.brief).flatMap(c=>c.memberSummaries||[])].filter((v,i,a)=>a.findIndex(x=>x.memberId===v.memberId&&x.role===v.role&&x.round===v.round&&x.savedAt===v.savedAt)===i);
   for(const summary of summaries){
-   if(summary.memberId!==user.memberId||Date.parse(summary.savedAt)<begin||Date.parse(summary.savedAt)>=end)continue;
-   const finished=row.brief.messages.filter(m=>m.memberId===user.memberId&&m.memberRole===summary.role&&m.round===summary.round&&m.workStatus==='done'&&Date.parse(m.time)<=Date.parse(summary.savedAt)).at(-1);
-   if(finished)summaryTimes.push((Date.parse(summary.savedAt)-Date.parse(finished.time))/hour);
+   if(summary.memberId!==user.memberId||parseTime(summary.savedAt)<begin||parseTime(summary.savedAt)>=end)continue;
+   const finished=row.brief.messages.filter(m=>m.memberId===user.memberId&&m.memberRole===summary.role&&m.round===summary.round&&m.workStatus==='done'&&parseTime(m.time)<=parseTime(summary.savedAt)).at(-1);
+   if(finished)summaryTimes.push((parseTime(summary.savedAt)-parseTime(finished.time))/hour);
   }
   const owned=(['traffic','trafficManager'].includes(user.role)&&(row.brief.trafficId||'traffic')===user.id)||(['account','accountManager'].includes(user.role)&&(row.brief.accountId||'account')===user.id);
   const relevant=owned||personalHours>0||myResponses.length>0||open.length>0;
   if(!relevant)continue;
-  const touched=[...mine.map(w=>w.round),...entries.filter(r=>Date.parse(r.start)<end).map(r=>r.round)].filter(n=>n>0),first=Math.min(...touched);
-  const followup=Number.isFinite(first)&&row.record.events.some(e=>e.round>first&&e.kind!=='baseline'&&Date.parse(e.at)>=begin&&Date.parse(e.at)<end);
-  const returned=Number.isFinite(first)&&row.record.events.some(e=>e.returned&&e.round>=first&&Date.parse(e.at)>=begin&&Date.parse(e.at)<end);
+  const touched=[...mine.map(w=>w.round),...entries.filter(r=>parseTime(r.start)<end).map(r=>r.round)].filter(n=>n>0),first=Math.min(...touched);
+  const followup=Number.isFinite(first)&&row.record.events.some(e=>e.round>first&&e.kind!=='baseline'&&parseTime(e.at)>=begin&&parseTime(e.at)<end);
+  const returned=Number.isFinite(first)&&row.record.events.some(e=>e.returned&&e.round>=first&&parseTime(e.at)>=begin&&parseTime(e.at)<end);
   const roundCount=new Set([...mine.map(w=>w.round),...myResponses.map(r=>r.round)]).size;
   const life=lifecycle(row,end);
   rows.push({department:row.brief.department,finalRound:row.state.round,late:row.overdue||row.lateFinishes.length>0,lifeHours:life.hours,partial:life.partial,open:life.open,id:row.brief.id,client:row.brief.client,title:row.brief.title,hours:worker?personalHours:null,responseHours:myResponses.length?completedByBrief.get(row.brief.id)||0:null,rounds:roundCount,followup,returned,pending:open.length>0});
-  const bucketKeys=new Set([...slices.map(w=>period==='year'?w.day.slice(0,7):period==='day'?keyFor(Date.parse(w.start)):w.day),...myResponses.map(r=>keyFor(Date.parse(r.end!)))]);
+  const bucketKeys=new Set([...slices.map(w=>period==='year'?w.day.slice(0,7):period==='day'?keyFor(parseTime(w.start)):w.day),...myResponses.map(r=>keyFor(parseTime(r.end!)))]);
   for(const key of bucketKeys)if(trend.has(key))trend.get(key)!.briefs++;
  }
  return {daily:dailyActivity(result.rows.filter(r=>rows.some(p=>p.id===r.brief.id)),begin,end),rows,responses,pending,hours:worker?hours:null,summaryTimes,activeDays:days.size,excludedLongSessions,trend:[...trend.values()].sort((a,b)=>a.key.localeCompare(b.key))};
@@ -78,7 +85,7 @@ function scoped(s:DemoState,store:AnalyticsStore,user:OrgUser,period:PersonalPer
 // Results are reused for the same history, person, period, filters and minute, so reopening the page is instant.
 const snapshotCache=new WeakMap<AnalyticsStore,Map<string,PersonalSnapshot>>();
 export function personalStatistics(s:DemoState,store:AnalyticsStore,userId:string,period:PersonalPeriod,source:PersonalSource,now=Date.now(),selection:PersonalFilters={}):PersonalSnapshot{
- const key=[userId,period,source,Math.floor(now/60000),JSON.stringify(selection),s.briefs.length,s.organization?.users.length].join('|');
+ const key=[userId,period,source,Math.floor(now/(15*60000)),JSON.stringify(selection),s.briefs.length,s.organization?.users.length].join('|');
  let byStore=snapshotCache.get(store);if(!byStore){byStore=new Map();snapshotCache.set(store,byStore);}
  const hit=byStore.get(key);if(hit)return hit;
  const raw=computePersonalStatistics(s,store,userId,period,source,now,selection),out=source==='demo'?illustrate(raw,userId):raw;if(byStore.size>40)byStore.clear();byStore.set(key,out);return out;
@@ -93,7 +100,7 @@ function computePersonalStatistics(s:DemoState,store:AnalyticsStore,userId:strin
  const peerUsers=s.organization!.users.filter(u=>u.active&&u.id!==user.id&&sameJob(u,user)),eligible=peerUsers.map(peer=>({peer,stat:scoped(synthetic,store,peer,period,from,to,now,selection)})).filter(x=>x.stat.rows.length>=5&&(x.stat.hours!==null&&x.stat.rows.some(r=>(r.hours||0)>0)||x.stat.responses.length>=5));
  const comparable=eligible.length>=3,means=(values:number[])=>values.length>=3?values.reduce((a,b)=>a+b,0)/values.length:null;
  const comparison={available:comparable,hoursPerBrief:comparable?means(eligible.map(x=>{const timed=x.stat.rows.filter(r=>(r.hours||0)>0);return timed.length?x.stat.hours!/timed.length:null;}).filter((n):n is number=>n!==null)):null,followupRate:comparable?means(eligible.map(x=>x.stat.rows.filter(r=>r.followup).length/x.stat.rows.length)):null,responseMean:comparable?means(eligible.map(x=>x.stat.responses.filter(r=>r.kind==='message').length>=5?mean(x.stat.responses.filter(r=>r.kind==='message').map(r=>r.hours)):null).filter((n):n is number=>n!==null)):null};
- const before=new Date(start);before.setDate(before.getDate()-days);const priorEnd=new Date(start-1),covered=Date.parse(store.since)<=before.getTime();
+ const before=new Date(start);before.setDate(before.getDate()-days);const priorEnd=new Date(start-1),covered=parseTime(store.since)<=before.getTime();
  const previous=covered?scoped(synthetic,store,user,period,dayKey(before),dayKey(priorEnd),start,selection):null;
  const activeKinds=['traffic','account','approval','wrapup','message'] as const;
  const previousTimed=previous?.rows.filter(r=>(r.hours||0)>0)||[];
@@ -142,7 +149,7 @@ function illustrate(r:PersonalSnapshot,userId:string):PersonalSnapshot{
  const followupRate=r.followupRate??Math.round(jitter(userId+'fr',.22,.38)*100)/100;
  const peerResponses=(['traffic','account','approval','wrapup','message'] as ResponseItem['kind'][]).map(kind=>{const p=r.peerResponses.find(x=>x.kind===kind);return {kind,mean:p?.mean??Math.round(own(kind)*jitter(userId+kind+'peer',1.04,1.22)*10)/10};});
  const comparison={available:true,hoursPerBrief:r.comparison.hoursPerBrief??(avgHours!==null?Math.round(avgHours*jitter(userId+'hpb',1.05,1.18)*10)/10:null),followupRate:r.comparison.followupRate??Math.min(.6,Math.round(followupRate*jitter(userId+'pfr',1.06,1.25)*100)/100),responseMean:r.comparison.responseMean??Math.round(responseMean*jitter(userId+'prm',1.05,1.2)*10)/10};
- const days=Math.max(1,Math.round((Date.parse(r.to)-Date.parse(r.from))/86400000)+1),pf=new Date(Date.parse(r.from)-days*86400000),pt=new Date(Date.parse(r.from)-86400000),key=(d:Date)=>d.toISOString().slice(0,10);
+ const days=Math.max(1,Math.round((parseTime(r.to)-parseTime(r.from))/86400000)+1),pf=new Date(parseTime(r.from)-days*86400000),pt=new Date(parseTime(r.from)-86400000),key=(d:Date)=>d.toISOString().slice(0,10);
  const base=r.prior||{from:key(pf),to:key(pt),hours:null,avgHours:null,responseMean:null,followupRate:null,responseKinds:[]};
  const prior={...base,hours:base.hours??(r.hours!==null?Math.round(r.hours*jitter(userId+'ph',.86,.97)):null),avgHours:base.avgHours??(avgHours!==null?Math.round(avgHours*jitter(userId+'pah',1.03,1.14)*10)/10:null),responseMean:base.responseMean??Math.round(responseMean*jitter(userId+'prior',1.04,1.16)*10)/10,followupRate:base.followupRate??Math.min(.6,Math.round((followupRate+jitter(userId+'pfu',.01,.05))*100)/100),
   responseKinds:kinds.map(kind=>{const p=base.responseKinds.find(x=>x.kind===kind);return p&&p.mean!==null&&p.count>0?p:{kind,count:Math.round(jitter(userId+kind+'pc',12,40)),mean:Math.round(own(kind)*jitter(userId+kind+'pm',1.03,1.18)*10)/10};})};

@@ -1,5 +1,6 @@
 'use client';
 import SingleOpenDetails from '@/components/single-open-details';
+import {AnimatedIcon} from '@/components/AnimatedIcon';
 import {createContext,useContext,useState,type ReactNode} from 'react';
 import {createPortal} from 'react-dom';
 import {BarChart,Bar,LabelList,CartesianGrid,XAxis,YAxis,Tooltip,ResponsiveContainer,PieChart,Pie,Cell,LineChart,Line} from 'recharts';
@@ -7,7 +8,7 @@ import {Download,FileText} from 'lucide-react';
 import {downloadExcel,printReport,type ExportRows} from '@/lib/statistics-export';
 import type {DailyActivity} from '@/lib/statistics-metrics';
 const Target=createContext<HTMLElement|null>(null);
-export function StatisticsWorkspace({children,className=''}:{children:ReactNode;className?:string}){const [target,setTarget]=useState<HTMLElement|null>(null);return <Target.Provider value={target}><div className={'statistics-workspace '+className}><section className="statistics-data">{children}</section><aside className="statistics-insight-rail" aria-label="תובנות והמלצות"><header className="statistics-insight-heading"><span className="statistics-insight-icon" aria-hidden="true"><img src="/design-icons/statistics-insights.svg" alt="" width={35} height={41}/></span><div className="statistics-insight-heading-text"><h2>מה הנתונים מספרים?</h2><p>תובנות לפי הנושא והסינון שלך</p></div></header><div className="statistics-insight-scroll" ref={setTarget}/></aside></div></Target.Provider>;}
+export function StatisticsWorkspace({children,className=''}:{children:ReactNode;className?:string}){const [target,setTarget]=useState<HTMLElement|null>(null);return <Target.Provider value={target}><div className={'statistics-workspace '+className}><section className="statistics-data">{children}</section><aside className="statistics-insight-rail" aria-label="תובנות והמלצות"><header className="statistics-insight-heading"><span className="statistics-insight-icon" aria-hidden="true"><AnimatedIcon name="stats" className="statistics-insight-anim" loop={2400}/></span><div className="statistics-insight-heading-text"><h2>מה הנתונים מספרים?</h2><p>תובנות לפי הנושא והסינון שלך</p></div></header><div className="statistics-insight-scroll" ref={setTarget}/></aside></div></Target.Provider>;}
 export function InsightRail({children}:{children:ReactNode}){const target=useContext(Target);return target?createPortal(children,target):null;}
 export function ExportButtons({rows,title='נתוני Briefly'}:{rows:ExportRows|(()=>ExportRows);title?:string}){const get=()=>typeof rows==='function'?rows():rows;return <div className="statistics-export" aria-label="ייצוא נתונים"><button type="button" onClick={()=>downloadExcel(get(),title)}><Download size={14}/> Excel</button><button type="button" title="פתיחת דוח להדפסה או שמירה כ-PDF" onClick={()=>printReport(get(),title)}><FileText size={14}/> PDF</button></div>;}
 export function TableExport({children,label='פירוט הנתונים'}:{children:ReactNode;label?:string}){return <SingleOpenDetails className="statistics-table-details"><summary>{label}</summary><div className="statistics-table-content">{children}</div></SingleOpenDetails>;}

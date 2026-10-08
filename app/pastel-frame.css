@@ -1723,3 +1723,9 @@ html body .app-shell.figma-design .v2-rail-heading :is(.rail-bell-icon,.rail-inf
 html body :is(.app-shell.figma-design,.app-shell.figma-design.dashboard-white-controls) :is(.v2-nav-icons>button,.v2-nav-icons>.v2-menu-wrap>button,.traffic-sidebar .reset-link):not(.selected):is(:hover,:focus-visible),
 html body .admin-app .admin-sidebar :is(nav button,.admin-side-tabs button,.admin-personal-settings):not(.selected):not([data-state=active]):is(:hover,:focus-visible){background:#E4DFFD!important;color:#5B4BC4!important}
 html body :is(.app-shell.figma-design,.admin-app) :is(.v2-nav-icons,.traffic-sidebar,.admin-sidebar) :is(button,.reset-link):not(.selected):not([data-state=active]):is(:hover,:focus-visible) .anim-icon{color:#5B4BC4!important}
+/* statistics: looping insight icon + loading placeholder */
+.statistics-insight-icon .statistics-insight-anim{width:36px!important;height:36px!important;color:#2A2F3D!important}
+.statistics-insight-icon .statistics-insight-anim>div>svg{flex:none;width:36px!important;height:36px!important;stroke-width:1.6!important}
+.deferred-mount-loading{flex:1;min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#6B7080;font-size:14px}
+.deferred-mount-loading .deferred-mount-icon{width:44px!important;height:44px!important;color:#8B7CF6}
+.deferred-mount-loading .deferred-mount-icon>div>svg{width:44px!important;height:44px!important;stroke-width:1.5!important}
