@@ -130,3 +130,9 @@ select[data-menu-open]{outline:2px solid #CFC6FA!important;outline-offset:0}
 .v2-hover-menu [role=menuitem]{min-height:0!important;padding:8px 12px!important;border-radius:8px!important;font-family:inherit!important;font-size:13px!important;font-weight:400!important;color:#2A2F3D!important}
 .v2-hover-menu [role=menuitem]:hover,.v2-hover-menu [role=menuitem]:focus{background:#F5F6F9!important}
 .v2-hover-menu [role=menuitem].v2-menu-selected,.v2-hover-menu [role=menuitem][aria-checked=true]{background:#EEEBFD!important;color:#5B4BC4!important}
+/* the day's brief count sits on the date line: "שני · 12.10.26 · 16 בריפים" */
+.app-shell.figma-design .pastel-calendar .pc-day-head h3 .pc-count{font-size:inherit;line-height:inherit;color:inherit;font-weight:inherit}
+.app-shell.figma-design .pastel-calendar .pc-day.overloaded .pc-day-head h3 .pc-count,.app-shell.figma-design .pastel-calendar .pc-day-head h3 .pc-count.is-heavy{color:#C9404A}
+/* team members' "תכנון בריפים": no filters row and no legend, tighter header */
+.app-shell.figma-design .pastel-calendar.is-compact .calendar-toolbar{margin-bottom:0}
+.app-shell.figma-design .pastel-calendar.is-compact .planning-toolbar,.app-shell.figma-design .pastel-calendar.is-compact .planning-filters{display:none!important}

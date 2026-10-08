@@ -41,15 +41,15 @@ export default function OfficeCalendar({person,team,title,members=[],planning}:{
  const unit=mode==='day'?'ליום':mode==='week'?'לשבוע':'לחודש';
  const absent=(date:Date)=>members.flatMap(m=>m.absences.filter(a=>absenceDays(a,today).has(dayKey(date))).map(a=>({member:m,type:a.type}))).filter(x=>!focus||x.member.name===focus.name);
  const dateLabel=(d:Date)=>d.toLocaleDateString('he-IL',{day:'numeric',month:'long'});
- const heading=planning?'לוח שנה · תכנון עומסים':title||(person?'לוח השנה שלי':'לוח שנה משרדי');
- return <section className={'office-calendar pastel-calendar '+(planning?'planning-calendar':'')} aria-label={heading}>
+ const heading=planning?(planning.compact?'לוח שנה · תכנון בריפים':'לוח שנה · תכנון עומסים'):title||(person?'לוח השנה שלי':'לוח שנה משרדי');
+ return <section className={'office-calendar pastel-calendar '+(planning?'planning-calendar':'')+(planning?.compact?' is-compact':'')} aria-label={heading}>
  <header className="calendar-toolbar"><h1 className="design-list-title calendar-title">{heading}</h1>
   <div className="calendar-period-controls">
    <PillSelect label="תצוגה" value={mode} options={[{value:'day',label:'יום'},{value:'week',label:'שבוע'},{value:'month',label:'חודש'}]} onChange={v=>setMode(v as typeof mode)}/>
    <div className="calendar-date-nav" role="group" aria-label="ניווט בתאריכים"><button type="button" aria-label={unit+' הקודם'} onClick={()=>move(-1)}><ChevronRight size={14}/></button><span id="calendar-period-title" aria-live="polite">{rangeLabel}</span><button type="button" aria-label={unit+' הבא'} onClick={()=>move(1)}><ChevronLeft size={14}/></button></div>
    <button type="button" className="calendar-today" onClick={()=>setCursor(workday(new Date()))}>היום</button>
   </div>
-  <div className="calendar-legend">{LEGEND.map(([kind,cls])=><span key={kind} className={'calendar-legend-item '+cls}>{kind}</span>)}</div>
+  {!planning?.compact&&<div className="calendar-legend">{LEGEND.map(([kind,cls])=><span key={kind} className={'calendar-legend-item '+cls}>{kind}</span>)}</div>}
  </header>
  {!planning&&team&&team.length>0&&<nav className="calendar-person-tabs" aria-label="לוח שנה לפי איש צוות">{[{name:'all',label:'כל הצוות'},...team.map(t=>({name:t.name,label:t.name}))].map(t=><button type="button" key={t.name} aria-pressed={who===t.name} onClick={()=>setWho(t.name)}>{t.label}</button>)}</nav>}
  {planning?<PlanningBody data={planning} days={days} mode={mode} today={today} month={cursor.getMonth()} events={events} rangeLabel={rangeLabel} onEvent={setSelected}/>:

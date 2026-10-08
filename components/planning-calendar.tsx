@@ -5,7 +5,7 @@ import type {Brief,Member} from '@/lib/briefly';
 import PillSelect,{PillPopover} from '@/components/pill-select';
 import {addDays,dayKey,dayNames,fullDate,timeOf,absenceDays,absenceClass,type CalendarEvent} from '@/lib/calendar-utils';
 
-export type PlanningData={briefs:Brief[];members:Member[];isMine:(b:Brief)=>boolean;defaultMine:boolean;hideMine?:boolean;accounts:{id:string;name:string}[];accountOf:(b:Brief)=>string;onLocate:(id:number)=>void;railTarget:HTMLElement|null};
+export type PlanningData={briefs:Brief[];members:Member[];isMine:(b:Brief)=>boolean;defaultMine:boolean;hideMine?:boolean;accounts:{id:string;name:string}[];accountOf:(b:Brief)=>string;onLocate:(id:number)=>void;railTarget:HTMLElement|null;compact?:boolean;self?:string};
 type Show='none'|'all'|'events'|'availability';
 type Insight={key:string;tone:'red'|'yellow'|'blue';title:string;text:string;briefId?:number};
 const CREATIVE=/ארט|קופי|קריאייטיב/;
@@ -31,7 +31,8 @@ export default function PlanningBody({data,days,mode,today,month,events,rangeLab
  const clients=[...new Set(data.briefs.filter(b=>OPEN_STAGES.has(b.stage)&&(!mine||data.hideMine||data.isMine(b))).map(b=>b.client))].sort((a,b)=>a.localeCompare(b,'he'));
  const memberTokens=picked.filter(t=>t.startsWith('m:')).map(t=>t.slice(2)),accountTokens=picked.filter(t=>t.startsWith('a:')).map(t=>t.slice(2)),clientTokens=picked.filter(t=>t.startsWith('c:')).map(t=>t.slice(2));
  const anyPerson=memberTokens.length+accountTokens.length>0;
- const assignees=(b:Brief)=>[...new Set(Object.values(b.assignees).filter(Boolean))];
+ // A team member's own planning only reasons about that member, never about colleagues.
+ const assignees=(b:Brief)=>[...new Set(Object.values(b.assignees).filter(Boolean))].filter(id=>!data.self||id===data.self);
  // One set of filters drives the briefs, the events, the availability and the planning rail.
  const briefOk=(b:Brief)=>OPEN_STAGES.has(b.stage)&&!b.splitIds?.length&&(type==='all'||(type==='creative'?b.department!=='studio':b.department!=='creative'))&&(!mine||data.isMine(b))&&(!anyPerson||assignees(b).some(id=>memberTokens.includes(id))||accountTokens.includes(data.accountOf(b)))&&(!clientTokens.length||clientTokens.includes(b.client));
  const briefs=data.briefs.filter(b=>briefOk(b)&&dayKeys.has(dayKey(new Date(b.deadline)))).sort((a,b)=>new Date(a.deadline).getTime()-new Date(b.deadline).getTime());
@@ -76,7 +77,7 @@ export default function PlanningBody({data,days,mode,today,month,events,rangeLab
   }
   // 4. One person carries far more than the rest of the same team, while others have room.
   const rangeBriefs=briefs.filter(b=>new Date(b.deadline)>=startOfToday);
-  for(const group of [creativePeople,studioPeople]){
+  for(const group of data.self?[]:[creativePeople,studioPeople]){
    const load=group.filter(m=>memberOk(m)&&!/מנהל/.test(m.role)).map(m=>({m,n:rangeBriefs.filter(b=>assignees(b).includes(m.id)).length,away:ahead.filter(d=>awayOn(m.id,d)).length}));
    if(load.length<3)continue;const avg=load.reduce((a,x)=>a+x.n,0)/load.length;const heavy=load.filter(x=>x.n>=3&&x.n>=avg*1.5).sort((a,b)=>b.n-a.n)[0];
    const free=load.filter(x=>x.n<=Math.floor(avg/2)&&!x.away&&x.m.active&&x!==heavy).sort((a,b)=>a.n-b.n).slice(0,2);
@@ -104,7 +105,7 @@ export default function PlanningBody({data,days,mode,today,month,events,rangeLab
   <div className="planning-rail-scroll">{insights.length?insights.map(i=><article key={i.key} className={'planning-insight tone-'+i.tone}><strong>{i.title}</strong><p>{i.text}</p>{i.briefId&&<button type="button" className="planning-locate" onClick={()=>data.onLocate(i.briefId!)}>למיקום הבריף ברשימה</button>}</article>):<article className="planning-insight tone-blue"><strong>אין חריגות בחיתוך הזה</strong><p>הבריפים, האירועים והזמינות בטווח הזה לא מצביעים על עומס או התנגשות.</p></article>}</div>
  </section>;
  return <>
-  <div className="planning-filters">
+  {!data.compact&&<div className="planning-filters">
    {!data.hideMine&&<div className="planning-mine" role="group" aria-label="אילו בריפים להציג"><button type="button" aria-pressed={mine} onClick={()=>setMine(true)}>הבריפים שלי</button><button type="button" aria-pressed={!mine} onClick={()=>setMine(false)}>כל הבריפים</button></div>}
    <div className="planning-selects">
     <PillSelect label="הצג בנוסף" value={show} options={[{value:'none',label:'רק בריפים'},{value:'all',label:'הכול'},{value:'events',label:'אירועים'},{value:'availability',label:'זמינות'}]} onChange={v=>setShow(v as Show)}/>
@@ -118,11 +119,11 @@ export default function PlanningBody({data,days,mode,today,month,events,rangeLab
      {picked.length>0&&<div className="planning-people-foot"><button type="button" onClick={()=>{setPicked([]);close();}}>ניקוי הבחירה</button></div>}
     </div>}</PillPopover>
    </div>
-  </div>
+  </div>}
   <div className="calendar-days-scroll">
    <div className={'pc-grid planning '+mode} role="group" aria-labelledby="calendar-period-title">{days.map(date=>{const {list,ev,av}=rows(date);
     const heavy=overloaded(date);return <section key={dayKey(date)} className={'pc-day '+(dayKey(date)===dayKey(today)?'today ':'')+(heavy?'overloaded ':'')+(mode==='month'&&date.getMonth()!==month?'outside':'')}>
-    <div className="pc-day-head"><h3>{dayNames[date.getDay()]} · {fullDate(date)}{dayKey(date)===dayKey(today)&&<small>היום</small>}</h3>{list.length>0&&<span className="pc-count">{list.length} בריפים{heavy?' · עומס חריג':''}</span>}</div>
+    <div className="pc-day-head"><h3>{dayNames[date.getDay()]} · {fullDate(date)}{list.length>0&&<span className={'pc-count'+(heavy?' is-heavy':'')} title={heavy?'עומס חריג':undefined}> · {list.length===1?'בריף 1':list.length+' בריפים'}</span>}{dayKey(date)===dayKey(today)&&<small>היום</small>}</h3></div>
     {list.map(b=>{const names=assignees(b).map(memberName).filter(Boolean);const other=!data.hideMine&&!mine&&!data.isMine(b);return <button type="button" key={b.id} className={'pc-brief '+(other?'not-mine':b.work)} onClick={()=>data.onLocate(b.id)} title="למיקום הבריף ברשימה"><span>{timeOf(new Date(b.deadline))} · {b.client} · {b.title}{names.length?' · '+names[0]+(names.length>1?` +${names.length-1}`:''):''}</span></button>;})}
     {ev.length>0&&<><p className="pc-section">אירועים</p>{ev.map(e=><button type="button" key={e.id} className={'pc-row '+kindClass(e.kind)} onClick={()=>onEvent(e)}><span><bdi dir="ltr">{e.time}</bdi> · {e.title.replace(' - ',' · ')} · {e.place}</span></button>)}</>}
     {av.length>0&&<><p className="pc-section">זמינות אנשי צוות</p>{av.map(({member,type})=><div key={member.id+type} className={'pc-row '+absenceClass(type)}><span>כל היום · {type} · {member.name}</span></div>)}</>}

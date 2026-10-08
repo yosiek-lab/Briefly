@@ -1765,3 +1765,7 @@ html body .app-shell.figma-design .reset-link .anim-icon-settings>div>svg{flex:n
 html body [data-tip]:hover::after{background:#2E2E2E!important;color:#E9ECFD!important;border-radius:10px!important;font-size:12px!important;line-height:16px!important;padding:6px 12px!important;font-weight:400!important}
 /* row pills: Polin sits high in its line box — nudge the label down so it reads optically centred */
 html body .app-shell.figma-design .brief-card .brief-banner .brief-deadline .deadline-label,html body .app-shell.figma-design .brief-card .brief-banner .row-status-trigger>span{padding-top:2px;line-height:1}
+html body [data-slot=dialog-overlay].profile-appearance-overlay{background:transparent!important;backdrop-filter:none!important}
+/* light-on-dark mode: animated icons on the dark page follow the white ink like the old image icons */
+html body :is(.app-shell.figma-design,.admin-app).dashboard-white-controls :is(.v2-rail-heading,.v2-bell,.v2-rail-assistant-icon,.dashboard-tab-icon,.statistics-insight-icon,.chat-header,.planning-rail .v2-rail-heading) .anim-icon{color:#fff!important}
+html body :is(.app-shell.figma-design,.admin-app).dashboard-white-controls :is(.v2-rail-heading,.v2-bell,.v2-rail-assistant-icon,.dashboard-tab-icon,.statistics-insight-icon,.chat-header) .anim-icon svg,html body :is(.app-shell.figma-design,.admin-app).dashboard-white-controls :is(.v2-rail-heading,.v2-bell,.v2-rail-assistant-icon,.dashboard-tab-icon,.statistics-insight-icon,.chat-header) .anim-icon svg *{stroke:#fff!important;color:#fff!important}
