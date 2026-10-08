@@ -1332,3 +1332,4 @@ html body .menu-select-menu.recipient-menu [role=option]{padding:5px 12px!import
 /* Row status pill: white at 60%, no outline */
 .app-shell.figma-design .row-status-trigger{background:rgba(255,255,255,.6);border-color:transparent}
 .app-shell.figma-design .row-status-trigger:hover,.app-shell.figma-design .row-status-trigger[aria-expanded=true]{background:rgba(255,255,255,.85)}
+.app-shell.figma-design .row-status-trigger{font-size:15px;line-height:19px}
