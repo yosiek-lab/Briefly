@@ -1190,3 +1190,15 @@ html body .menu-select-menu.recipient-menu [role=option]{padding:5px 12px!import
 .app-shell.figma-design button.status-switch-cell:not(:disabled):hover{text-decoration:underline;text-underline-offset:3px}
 .app-shell.figma-design button.status-switch-cell:disabled{cursor:default;opacity:1}
 .app-shell.figma-design .crew-row:has(.status-switch) .crew-work-times .crew-time{color:#888}
+/* Row status menu (worker's own rows) */
+.app-shell.figma-design .row-status-menu{position:relative;flex:none;display:flex;align-items:center}
+.app-shell.figma-design .row-status-trigger{display:inline-flex;align-items:center;gap:10px;height:28px;padding:0 12px 0 10px;border:1px solid var(--p-ink,#2A2F3D);border-radius:999px;background:transparent;font:inherit;font-size:13px;font-weight:400;line-height:18px;color:var(--p-ink,#2A2F3D);cursor:pointer;white-space:nowrap;min-width:108px;justify-content:space-between}
+.app-shell.figma-design .row-status-trigger:hover{background:rgba(255,255,255,.45)}
+.app-shell.figma-design .row-status-list{z-index:200;display:flex;flex-direction:column;gap:5px;min-width:154px;padding:8px;border:1px solid #E2E4EA;border-radius:18px;background:#fff;box-shadow:0 10px 30px rgba(41,51,69,.14)}
+.app-shell.figma-design .row-status-item{display:block;width:100%;padding:8px 16px;border:0;border-radius:12px;font:inherit;font-size:13px;font-weight:400;line-height:18px;text-align:right;color:var(--p-ink,#2A2F3D);cursor:pointer;white-space:nowrap}
+.app-shell.figma-design .row-status-item.tone-waiting{background:var(--p-st-waiting)}
+.app-shell.figma-design .row-status-item.tone-working{background:var(--p-st-working)}
+.app-shell.figma-design .row-status-item.tone-done{background:var(--p-st-done)}
+.app-shell.figma-design .row-status-item:not(.is-current){color:#6B7080}
+.app-shell.figma-design .row-status-item:not(.is-current):hover{filter:brightness(.97);color:var(--p-ink,#2A2F3D)}
+.app-shell.figma-design .brief-badges>.row-status-menu{order:-1000!important}
