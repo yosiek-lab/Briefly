@@ -1527,3 +1527,5 @@ html body .chat-thread-toggle svg{color:#0088FF}
 .app-shell.figma-design .chat-popup-wrap>.summary-composer .summary-recipient-fields{flex:1;min-width:0}
 /* A placeholder clears as soon as the field is clicked, leaving the caret */
 html body :is(textarea,input):focus::placeholder{color:transparent!important;opacity:0!important}
+/* Mainly taller: width back to the title-driven size, height up */
+.app-shell.figma-design .chat-popup-wrap{min-width:min(558px,calc(100% - 32px))!important;height:min(720px,calc(100% - 128px))!important}
