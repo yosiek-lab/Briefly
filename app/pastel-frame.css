@@ -1734,3 +1734,15 @@ html body :is(.app-shell.figma-design,.admin-app) :is(.v2-nav-icons,.traffic-sid
 html body .statistics-workspace .stats-period-charts .stats-bars{display:flex!important;flex-direction:column}
 html body .statistics-workspace .stats-period-charts .stats-bars>button{display:grid!important;grid-template-columns:96px minmax(0,1fr) 104px!important;column-gap:10px!important}
 html body .statistics-workspace .stats-period-charts .stats-bars>button>b{text-align:right!important;justify-self:stretch!important;white-space:nowrap}
+/* brief chat header: looping chat icon, title + participants tight and right-aligned, centred on the icon */
+html body .app-shell.figma-design .chat-header.chat-header-anim{display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px!important;text-align:right}
+html body .app-shell.figma-design .chat-header.chat-header-anim .chat-header-icon{flex:none;width:40px!important;height:40px!important;color:var(--p-ink,#2A2F3D)}
+html body .app-shell.figma-design .chat-header.chat-header-anim .chat-header-icon>div>svg{flex:none;width:40px!important;height:40px!important;max-width:none!important;stroke-width:1.5!important}
+html body .app-shell.figma-design .chat-header.chat-header-anim .chat-header-icon svg path+path{stroke:currentColor;stroke-width:2.4}
+html body .app-shell.figma-design .chat-header.chat-header-anim .chat-header-text{display:flex;flex-direction:column;align-items:flex-start;gap:0;min-width:0}
+html body .app-shell.figma-design .chat-header.chat-header-anim h2{margin:0!important;line-height:24px!important}
+html body .app-shell.figma-design .chat-header.chat-header-anim h2::before{content:none!important;display:none!important}
+html body .app-shell.figma-design .chat-header.chat-header-anim small{margin:0!important;line-height:17px!important;text-align:right}
+html body .app-shell.figma-design.dashboard-white-controls .chat-header.chat-header-anim .chat-header-icon{color:#fff}
+html body .app-shell.figma-design .chat-header.chat-header-anim .chat-header-icon svg,html body .app-shell.figma-design .chat-header.chat-header-anim .chat-header-icon svg *{stroke:#2A2F3D!important;color:#2A2F3D!important}
+html body .app-shell.figma-design.dashboard-white-controls .chat-header.chat-header-anim .chat-header-icon svg,html body .app-shell.figma-design.dashboard-white-controls .chat-header.chat-header-anim .chat-header-icon svg *{stroke:#fff!important}
