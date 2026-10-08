@@ -1,0 +1,58 @@
+import { useEffect, useRef, type ForwardRefExoticComponent, type RefAttributes, type HTMLAttributes } from "react";
+import { ArchiveIcon } from "./icons/archive";
+import { AttachFileIcon } from "./icons/attach-file";
+import { BellIcon } from "./icons/bell";
+import { CalendarDaysIcon } from "./icons/calendar-days";
+import { ChartColumnIncreasingIcon } from "./icons/chart-column-increasing";
+import { ClockIcon } from "./icons/clock";
+import { FileTextIcon } from "./icons/file-text";
+import { HourglassIcon } from "./icons/hourglass";
+import { Maximize2Icon } from "./icons/maximize-2";
+import { MessageSquareIcon } from "./icons/message-square";
+import { PlusIcon } from "./icons/plus";
+import { SendIcon } from "./icons/send";
+import { SlidersHorizontalIcon } from "./icons/sliders-horizontal";
+import { UsersIcon } from "./icons/users";
+import { XIcon } from "./icons/x";
+
+type Handle = { startAnimation: () => void; stopAnimation: () => void };
+type IconComp = ForwardRefExoticComponent<HTMLAttributes<HTMLDivElement> & { size?: number } & RefAttributes<Handle>>;
+
+const ICONS = {
+  briefs: FileTextIcon, team: UsersIcon, calendar: CalendarDaysIcon, archive: ArchiveIcon,
+  stats: ChartColumnIncreasingIcon, settings: SlidersHorizontalIcon, plus: PlusIcon, bell: BellIcon,
+  expand: Maximize2Icon, clock: ClockIcon, chat: MessageSquareIcon, hourglass: HourglassIcon,
+  x: XIcon, send: SendIcon, attach: AttachFileIcon,
+} as unknown as Record<string, IconComp>;
+
+export type AnimatedIconName = keyof typeof ICONS | "briefs" | "team" | "calendar" | "archive" | "stats" | "settings" | "plus" | "bell" | "expand" | "clock" | "chat" | "hourglass" | "x" | "send" | "attach";
+
+/** Animated (lucide-animated) icon that plays when its nearest button/link is hovered or focused. */
+export function AnimatedIcon({ name, className = "", dot = false, size, stroke }: { name: AnimatedIconName; className?: string; dot?: boolean; size?: number; stroke?: number }) {
+  const wrap = useRef<HTMLSpanElement>(null);
+  const icon = useRef<Handle>(null);
+  useEffect(() => {
+    const el = wrap.current;
+    if (!el) return;
+    const host = (el.closest("button,a,[role=button],[role=tab],[role=menuitem],label,.brief-deadline,.anim-host") as HTMLElement | null) || el;
+    const start = () => icon.current?.startAnimation();
+    const stop = () => icon.current?.stopAnimation();
+    host.addEventListener("mouseenter", start);
+    host.addEventListener("mouseleave", stop);
+    host.addEventListener("focusin", start);
+    host.addEventListener("focusout", stop);
+    return () => {
+      host.removeEventListener("mouseenter", start);
+      host.removeEventListener("mouseleave", stop);
+      host.removeEventListener("focusin", start);
+      host.removeEventListener("focusout", stop);
+    };
+  }, []);
+  const Comp = ICONS[name];
+  return (
+    <span ref={wrap} className={"pastel-icon anim-icon anim-icon-" + name + (className ? " " + className : "")} aria-hidden="true" style={{ ...(size ? { width: size, height: size } : {}), ...(stroke ? { ["--anim-stroke" as string]: stroke } : {}) }}>
+      <Comp ref={icon} size={24} />
+      {dot && <i className="anim-icon-dot" />}
+    </span>
+  );
+}
