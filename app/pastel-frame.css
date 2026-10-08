@@ -1518,3 +1518,12 @@ html body :is(.app-shell,.brief-modal,.admin-app,[role=dialog]) :is(.text-link,.
 html body :is(.app-shell,.brief-modal,.admin-app,[role=dialog]) :is(.text-link,.material-link,.summary-link,.message-view-brief,.reset-link,a.summary-file-name,.chat-thread-toggle):is(:hover,:focus-visible){color:#0088FF!important;text-decoration:none!important}
 html body :is(.app-shell,.brief-modal,.admin-app,[role=dialog]) :is(.text-link,.material-link,.summary-link,.message-view-brief,.reset-link,a.summary-file-name,.chat-thread-toggle):hover{opacity:.8}
 html body .chat-thread-toggle svg{color:#0088FF}
+/* Bigger chat popup; the summary card follows its size (same type sizes) */
+.app-shell.figma-design .chat-popup-wrap{min-width:min(660px,calc(100% - 32px))!important;height:min(660px,calc(100% - 128px))!important}
+.app-shell.figma-design .chat-popup-wrap>.summary-composer{left:-40px!important;right:-32px!important;width:auto!important}
+.app-shell.figma-design .chat-popup-wrap>.summary-composer .summary-composer-body{gap:12px}
+.app-shell.figma-design .chat-popup-wrap>.summary-composer .summary-box.is-note textarea{min-height:74px!important}
+.app-shell.figma-design .chat-popup-wrap>.summary-composer .summary-recipient{flex:1 1 0;width:auto!important;min-width:146px}
+.app-shell.figma-design .chat-popup-wrap>.summary-composer .summary-recipient-fields{flex:1;min-width:0}
+/* A placeholder clears as soon as the field is clicked, leaving the caret */
+html body :is(textarea,input):focus::placeholder{color:transparent!important;opacity:0!important}
