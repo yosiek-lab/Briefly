@@ -14,7 +14,6 @@ import { SendIcon } from "./icons/send";
 import { SlidersHorizontalIcon } from "./icons/sliders-horizontal";
 import { UsersIcon } from "./icons/users";
 import { XIcon } from "./icons/x";
-import { BadgeAlertIcon } from "./icons/badge-alert";
 import { MessageSquareMoreIcon } from "./icons/message-square-more";
 import { ShieldCheckIcon } from "./icons/shield-check";
 import { HistoryIcon } from "./icons/history";
@@ -22,7 +21,7 @@ import { UserPlusIcon } from "./icons/user-plus";
 import { CircleCheckIcon } from "./icons/circle-check";
 import { ClipboardCheckIcon } from "./icons/clipboard-check";
 import { WorkflowIcon } from "./icons/workflow";
-import { InfoCircleIcon, AlertCircleIcon, PauseCircleIcon, PencilIcon, BuildingIcon } from "./icons/custom";
+import { AlertCircleWiggleIcon, InfoCircleIcon, AlertCircleIcon, PauseCircleIcon, PencilIcon, BuildingIcon } from "./icons/custom";
 
 type Handle = { startAnimation: () => void; stopAnimation: () => void };
 type IconComp = ForwardRefExoticComponent<HTMLAttributes<HTMLDivElement> & { size?: number } & RefAttributes<Handle>>;
@@ -31,7 +30,7 @@ const ICONS = {
   briefs: FileTextIcon, team: UsersIcon, users: UsersIcon, calendar: CalendarDaysIcon, archive: ArchiveIcon,
   stats: ChartColumnIncreasingIcon, settings: SlidersHorizontalIcon, plus: PlusIcon, bell: BellIcon,
   expand: Maximize2Icon, clock: ClockIcon, chat: MessageSquareIcon, hourglass: HourglassIcon,
-  x: XIcon, send: SendIcon, attach: AttachFileIcon, info: BadgeAlertIcon, "chat-more": MessageSquareMoreIcon,
+  x: XIcon, send: SendIcon, attach: AttachFileIcon, info: AlertCircleWiggleIcon, "chat-more": MessageSquareMoreIcon,
   shield: ShieldCheckIcon, history: HistoryIcon, "user-plus": UserPlusIcon, "circle-check": CircleCheckIcon,
   "clipboard-check": ClipboardCheckIcon, workflow: WorkflowIcon, "info-circle": InfoCircleIcon,
   "alert-circle": AlertCircleIcon, "pause-circle": PauseCircleIcon, pencil: PencilIcon, building: BuildingIcon,

@@ -80,3 +80,13 @@ export const BuildingIcon = make("BuildingIcon", c => (
     ))}
   </>
 ));
+
+// Rail heading "updates": the badge-alert motion (whole icon wiggles and swells) on a plain circle.
+const WIGGLE: Variants = { normal: { scale: 1, rotate: 0 }, animate: { scale: [1, 1.1, 1.1, 1.1, 1], rotate: [0, -3, 3, -2, 2, 0], transition: { duration: 0.5, times: [0, 0.2, 0.4, 0.6, 1], ease: "easeInOut" } } };
+export const AlertCircleWiggleIcon = make("AlertCircleWiggleIcon", c => (
+  <motion.g animate={c} variants={WIGGLE} style={{ originX: "50%", originY: "50%" }}>
+    <circle cx="12" cy="12" r="10" />
+    <path d="M12 8v4" />
+    <path d="M12 16h.01" />
+  </motion.g>
+));

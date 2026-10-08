@@ -1710,3 +1710,12 @@ html body [data-slot=alert-dialog-content][data-state=open]{animation:popup-in .
 .app-shell.figma-design .summary-composer .summary-recipient-fields{flex:1}
 .app-shell.figma-design .summary-composer .summary-recipient{flex:1;width:auto!important;min-width:0}
 .app-shell.figma-design .chat-popup-wrap>.summary-composer{padding-bottom:22px!important}
+/* brief rows: every icon draws at the clock's height (≈22px glyph) with the same on-screen stroke (≈1.93px) */
+html body .app-shell.figma-design .brief-card .brief-banner .anim-icon>div>svg{flex:none!important;width:26.5px!important;height:26.5px!important;max-width:none!important;max-height:none!important;min-width:0!important;stroke-width:1.75!important}
+html body .app-shell.figma-design .brief-card .brief-banner :is(.anim-icon-chat,.anim-icon-chat-more,.anim-icon-user-plus)>div>svg{width:29.45px!important;height:29.45px!important;stroke-width:1.575!important}
+/* rail headings: bell and updates icon drawn at the same height and stroke */
+html body .app-shell.figma-design .v2-rail-heading :is(.rail-bell-icon,.rail-info-icon).anim-icon{width:31px!important;height:31px!important}
+html body .app-shell.figma-design .v2-rail-heading :is(.rail-bell-icon,.rail-info-icon).anim-icon>div>svg{flex:none;width:31px!important;height:31px!important;max-width:none!important;stroke-width:1.75!important}
+/* admin nav: shield a touch bigger, settings a touch smaller, same on-screen stroke */
+.admin-app .admin-nav-icon.anim-icon-shield>div>svg{flex:none;width:26.5px!important;height:26.5px!important;max-width:none!important;stroke-width:1.585!important}
+.admin-app .admin-nav-icon.anim-icon-settings>div>svg{flex:none;width:21.5px!important;height:21.5px!important;max-width:none!important;stroke-width:1.95!important}
