@@ -320,3 +320,9 @@ html body .admin-app .admin-team-card>header .admin-icon-button,html body .admin
 html body .admin-app .admin-team-card>header .admin-icon-button:hover,html body .admin-app .admin-icon-button:hover{background:rgba(42,47,61,.06)!important}
 /* Statistics keeps the same frame as every other admin page (no sideways jump when switching pages) */
 html body .admin-app .admin-main.admin-statistics-view{margin:0 0 24px 24px!important}
+/* Statistics: two separate cards like the dashboards (insights card where the rail is, the data card where the main card is) */
+html body .admin-app .admin-statistics-view :has(>.statistics-workspace){background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important;backdrop-filter:none!important}
+html body .admin-app .admin-statistics-view .statistics-workspace{gap:24px!important;margin-inline-end:10px!important;height:801px;max-height:calc(100vh - 116px);align-items:stretch!important}
+html body .admin-app .admin-statistics-view .statistics-workspace>.statistics-insight-rail,html body .admin-app .admin-statistics-view .statistics-workspace>.statistics-data{background:rgba(255,255,255,.86)!important;border:1px solid rgba(255,255,255,.7)!important;box-shadow:0 4px 16px rgba(41,51,69,.06)!important;height:100%!important;max-height:none!important;box-sizing:border-box}
+html body .admin-app .admin-statistics-view .statistics-workspace>.statistics-insight-rail{border-radius:20px!important;width:390px!important;flex:0 0 390px!important}
+html body .admin-app .admin-statistics-view .statistics-workspace>.statistics-data{border-radius:16px!important;padding:22px 24px!important;flex:1 1 auto!important;min-width:0}
