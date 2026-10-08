@@ -1323,7 +1323,7 @@ function SummaryWizard({brief:b,data,memberId,role,onCancel,onSend}:{brief:Brief
  const me=full(author),she=isFemaleName(me),g=(m:string,f:string)=>she?f:m;
  const accountName=full(account),trafficName=full(traffic);
  const others=[...new Map(chatMembers(data,b).map(m=>[memberUser(m.id),{id:memberUser(m.id),name:m.name,role:m.role}])).values()].filter(p=>p.id!==author&&p.id!==account&&p.id!==traffic&&p.id!==approver?.user);
- const greeting='היי '+first(accountName);
+
  void existing;
  // The wizard always starts clean: the boxes show friendly grey prompts, not earlier or demo text.
  const [step,setStep]=useState<WizardStep>('intro'),[dir,setDir]=useState<1|-1>(1);
@@ -1335,7 +1335,7 @@ function SummaryWizard({brief:b,data,memberId,role,onCancel,onSend}:{brief:Brief
  const back=(to:WizardStep)=>{setDir(-1);setMenu(false);setStep(to);};
  const addLink=()=>{const v=draft.trim();if(!v)return;setLinks(l=>[...l,v]);setDraft('');setAdding(false);};
  const fields=(raw=false):SummaryFields=>{const all=draft.trim()?[...links,draft.trim()]:links;const body=note.trim();
-  return {note:body?greeting+'\n'+body:'',performed:raw?performed:performed.trim()||(all.length?'מצורפים הקבצים והקישורים.':'המשימה הושלמה.'),sent,links:all.join('\n'),info:[traffic,...info]};};
+  return {note:body,performed:raw?performed:performed.trim()||(all.length?'מצורפים הקבצים והקישורים.':'המשימה הושלמה.'),sent,links:all.join('\n'),info:[traffic,...info]};};
  // Send: the rocket takes off, then the card folds into the new green message at the bottom of the chat.
  const launch=()=>{const f=fields();go('sent');
   const reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -1352,11 +1352,11 @@ function SummaryWizard({brief:b,data,memberId,role,onCancel,onSend}:{brief:Brief
  const names=(list:typeof chosen)=>list.map(o=>o.name+', '+(definiteRoleTitle(o.role))).join(' ו');
  const btn=(label:string,onClick:()=>void,kind:'main'|'soft'='soft',extra:Record<string,unknown>={})=><button type="button" className={'wz-btn is-'+kind} onClick={onClick} {...extra}>{label}</button>;
  const title=(a:string,bLine:string,size:'lg'|'md'='lg')=><h2 className={'wz-title is-'+size}><span>{a}</span><span className="wz-title-accent">{bLine}</span></h2>;
- if(step==='edit')return <SummaryComposer brief={b} data={data} memberId={memberId} role={role} review initial={fields(true)} onCancel={()=>back('review')} onSend={f=>{setNote(f.note.replace(new RegExp('^'+greeting+'\\s*'),''));setPerformed(f.performed);setSent(f.sent);setLinks(f.links.split('\n').filter(Boolean));setDraft('');back('review');}}/>;
+ if(step==='edit')return <SummaryComposer brief={b} data={data} memberId={memberId} role={role} review initial={fields(true)} onCancel={()=>back('review')} onSend={f=>{setNote(f.note);setPerformed(f.performed);setSent(f.sent);setLinks(f.links.split('\n').filter(Boolean));setDraft('');back('review');}}/>;
  let body:ReactNode;
  switch(step){
   case 'intro':body=<><div className="wz-art is-msg"><PrizeIcon/></div>{title(`מעולה, ${first(me)}. סיימת את המשימה!`,`${g('תרצה','תרצי')} לשלוח סיכום ביצוע לניהול לקוח?`)}<div className="wz-actions is-msg">{btn('לא עכשיו',onCancel)}{btn('כן, יאללה',()=>go('note'),'main')}</div></>;break;
-  case 'note':body=<><div className="wz-art"><NoteIcon/></div>{title('יאללה מתחילים...',`${g('תרצה','תרצי')} לכתוב ל${first(accountName)} כמה מילים?`,'md')}<label className="wz-box"><strong>{greeting}</strong><textarea aria-label={'הודעה אישית ל'+accountName} value={note} placeholder={`ברור ש${g('אתה רוצה','את רוצה')}. קדימה...`} onChange={e=>setNote(e.target.value)}/></label><div className="wz-actions">{btn('אפשר לוותר',()=>{setNote('');go('did');})}{btn('אפשר להמשיך',()=>go('did'),'main')}</div></>;break;
+  case 'note':body=<><div className="wz-art"><NoteIcon/></div>{title('יאללה מתחילים...',`${g('תרצה','תרצי')} לכתוב ל${first(accountName)} כמה מילים?`,'md')}<label className="wz-box"><textarea aria-label={'הודעה אישית ל'+accountName} value={note} placeholder={`ברור ש${g('אתה רוצה','את רוצה')}. קדימה...`} onChange={e=>setNote(e.target.value)}/></label><div className="wz-actions">{btn('אפשר לוותר',()=>{setNote('');go('did');})}{btn('אפשר להמשיך',()=>go('did'),'main')}</div></>;break;
   case 'did':body=<><div className="wz-art"><IdeaIcon/></div>{title('אחלה, ממשיכים.','בא לך לספר בכמה מילים מה עשית?','md')}<label className="wz-box"><textarea aria-label="מה עשיתי?" value={performed} placeholder="רק כמה מילים, לא מגילה." onChange={e=>setPerformed(e.target.value)}/></label><div className="wz-actions">{btn('רגע, בוא נחזור',()=>back('note'))}{btn('אין צורך',()=>go('files'))}{btn(g('סיפרתי, קדימה','סיפרתי, קדימה'),()=>go('files'),'main')}</div></>;break;
   case 'files':body=<><div className="wz-art"><FolderIcon/></div>{title('הנה המשכנו, כבר מסיימים.',`${g('תרצה','תרצי')} לצרף קבצים ולהסביר מה ${g('אתה שולח','את שולחת')}?`,'md')}<div className="wz-split">
     <label className="wz-box is-half"><textarea aria-label="מה שלחתי?" value={sent} placeholder={`רק הסבר קטן על מה ש${g('אתה שולח','את שולחת')}.`} onChange={e=>setSent(e.target.value)}/></label>

@@ -162,3 +162,11 @@
 .app-shell.figma-design .summary-composer.is-review .summary-box.is-files{height:84px}
 .app-shell.figma-design .summary-composer.is-review .summary-files{max-height:38px;row-gap:2px}
 .app-shell.figma-design .summary-composer.is-review .summary-files li{line-height:18px;height:18px}
+/* file-type icons never shrink */
+.summary-wizard .wz-box.is-files .summary-files li .summary-file-icon,.summary-wizard .wz-box.is-files .summary-files li>img,.summary-wizard .wz-box.is-files .summary-files li>svg{flex:none!important;width:13px!important;height:13px!important;min-width:13px;object-fit:contain}
+.summary-wizard .wz-box.is-files .summary-files li .summary-file-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.app-shell.figma-design .summary-composer.is-review .summary-files li .summary-file-icon,.app-shell.figma-design .summary-composer.is-review .summary-files li>img{flex:none!important;min-width:13px}
+.summary-wizard .wz-files-scroll{overflow-x:hidden;padding-right:2px}
+.summary-wizard .wz-box.is-files .summary-files li{max-width:100%;box-sizing:border-box}
+.summary-wizard .wz-box.is-files .summary-files li .summary-file-name{flex:0 1 auto}
+.summary-wizard .wz-box.is-files .summary-files li>button{flex:none}
