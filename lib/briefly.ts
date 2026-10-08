@@ -223,8 +223,9 @@ export function dayGroup(deadline:string){const today=dateAt().slice(0,10),tomor
 export const PRIORITY_BUCKETS=['היום','מחר','בהמשך'] as const;
 export type PriorityBucket=typeof PRIORITY_BUCKETS[number];
 // Planning buckets count office days: on Thursday the next bucket ('מחר') is Sunday.
-export function workdayAt(n:number){let d=dateAt().slice(0,10);for(let i=0;i<n;i++){d=nextWorkday(new Date(Date.parse(d+'T12:00:00Z')+86400000).toISOString().slice(0,10));}return d;}
-export function priorityBucket(b:Brief):PriorityBucket{const day=nextWorkday((b.priorityDate||dateAt()).slice(0,10)),today=dateAt().slice(0,10);return day<=today?'היום':day===workdayAt(1)?'מחר':'בהמשך';}
+export function workdayAt(n:number){let d=nextWorkday(dateAt().slice(0,10));for(let i=0;i<n;i++){d=nextWorkday(new Date(Date.parse(d+'T12:00:00Z')+86400000).toISOString().slice(0,10));}return d;}
+// On a weekend the coming Sunday is the planning 'today'.
+export function priorityBucket(b:Brief):PriorityBucket{const day=nextWorkday((b.priorityDate||dateAt()).slice(0,10)),today=workdayAt(0);return day<=today?'היום':day===workdayAt(1)?'מחר':'בהמשך';}
 // Carry open work to the front once per day, then let Traffic reorder it normally.
 export function rollOverWorkPlan(s:DemoState,today=dateAt().slice(0,10)):DemoState{
  const carried=new Set(s.briefs.filter(b=>b.stage==='active'&&!b.splitIds?.length&&!!b.priorityDate&&b.priorityDate.slice(0,10)<today).map(b=>b.id));
