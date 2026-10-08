@@ -1650,3 +1650,6 @@ html body .app-shell.figma-design .chat-composer .recipient-picker-menu>label:ho
 /* Floating chat popup (portaled into the app shell) */
 .app-shell.figma-design .chat-popup-wrap.is-floating{position:fixed!important;z-index:120;top:var(--anchor-top,196px);left:var(--anchor-cx,50%);transform:translateX(-50%);height:min(720px,var(--anchor-h,calc(100vh - 220px)))!important}
 .app-shell.figma-design .chat-popup-wrap.is-floating.is-placed{left:var(--pop-x)!important;top:var(--pop-y)!important;width:var(--pop-w)!important;height:var(--pop-h)!important;transform:none!important}
+/* Client logo in the chat popup: the same round badge as elsewhere */
+.app-shell.figma-design .chat-popup .chat-popup-logo .modal-client-logo{width:48px!important;height:48px!important;flex:none;border-radius:50%!important;overflow:hidden!important;display:grid;place-items:center;background:var(--p-box,#F5F6F9);font-size:13px;color:var(--p-text-2)}
+.app-shell.figma-design .chat-popup .chat-popup-logo .modal-client-logo img{width:100%!important;height:100%!important;object-fit:cover;border-radius:50%}
