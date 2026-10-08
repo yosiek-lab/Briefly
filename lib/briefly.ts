@@ -885,6 +885,8 @@ export function summaryApprover(s:DemoState,b:Brief,memberId:string):{role:strin
 }
 export function memberSummaryFor(b:Brief,role:string):MemberCompletion|undefined{return (b.memberSummaries||[]).find(c=>c.round===b.round&&c.role===role&&c.memberId===b.assignees[role]);}
 export function pendingSummaryApprovals(b:Brief,viewer:UserId):MemberCompletion[]{return (b.memberSummaries||[]).filter(c=>c.round===b.round&&c.approval?.status==='pending'&&approverUser(c.approval.role,c.approval.reviewer)===viewer&&b.assignees[c.role]===c.memberId);}
+// Every chat message about one member's summary in a round joins the thread of the first one (resends, approval, decisions).
+function summaryThreadRoot(b:Brief|undefined,role:string,round:number):string|undefined{return b?.messages.find(m=>m.system&&m.kind==='member-summary'&&m.summaryRef?.role===role&&m.summaryRef.round===round)?.id;}
 function pushMessages(s:DemoState,id:number,messages:Message[]):DemoState{return {...s,briefs:s.briefs.map(x=>x.id===id?{...x,messages:[...x.messages,...messages]}:x)};}
 export function sendMemberSummary(s:DemoState,id:number,memberId:string,role:string,fields:{note:string;performed:string;sent:string;links:string;info:UserId[]}):DemoState{
  const author=memberUser(memberId);requirePermission(s,author,'summarize');
@@ -903,7 +905,7 @@ export function sendMemberSummary(s:DemoState,id:number,memberId:string,role:str
  const chatId=messageId(),ref={memberId,role,round:b.round,approval:true};
  const short=approvalShortRole(approver.role);
  next=pushMessages(next,id,[
-  {id:chatId,author,recipient:'all',system:true,kind:'member-summary',summaryRef:ref,memberId,memberName:person.name,memberRole:role,round:b.round,text:person.name+' '+pastVerb(person.name,'שלח','שלחה')+' סיכום ביצוע בריף לאישור '+approver.name+' · '+short,time:now,resolved:true},
+  {id:chatId,author,recipient:'all',system:true,kind:'member-summary',replyTo:summaryThreadRoot(b,role,b.round),summaryRef:ref,memberId,memberName:person.name,memberRole:role,round:b.round,text:person.name+' '+pastVerb(person.name,'שלח','שלחה')+' סיכום ביצוע בריף לאישור '+approver.name+' · '+short,time:now,resolved:true},
   {id:messageId(),author,recipient:approver.user,system:false,summaryRef:{...ref,chatId},memberId,memberName:person.name,memberRole:role,round:b.round,text:summary.note||'מצורף סיכום הביצוע שלי לאישורך.',time:now,resolved:false},
  ]);
  return sendInfoNotice(next,id,author,[briefTraffic(b)],person.name+' · '+roleLabel(role)+' '+pastVerb(person.name,'שלח','שלחה')+' את סיכום הבריף לאישור '+approver.name+', '+definiteRole(approver.role),{type:'summary-approval',role,target:memberId});
@@ -915,7 +917,7 @@ function routeMemberSummary(s:DemoState,id:number,role:string):DemoState{
  const author=memberUser(c.memberId),now=new Date().toISOString(),chatId=messageId(),ref={memberId:c.memberId,role,round:b.round};
  let next:DemoState={...s,briefs:s.briefs.map(x=>x.id===id?{...x,memberSummaries:(x.memberSummaries||[]).map(m=>m===c?{...m,sentAt:now}:m)}:x)};
  next=pushMessages(next,id,[
-  {id:chatId,author,recipient:'all',system:true,kind:'member-summary',summaryRef:ref,memberId:c.memberId,memberName:c.name,memberRole:role,round:b.round,text:c.name+' '+pastVerb(c.name,'שלח','שלחה')+' סיכום ביצוע בריף',time:now,resolved:true},
+  {id:chatId,author,recipient:'all',system:true,kind:'member-summary',replyTo:summaryThreadRoot(b,role,b.round),summaryRef:ref,memberId:c.memberId,memberName:c.name,memberRole:role,round:b.round,text:c.name+' '+pastVerb(c.name,'שלח','שלחה')+' סיכום ביצוע בריף',time:now,resolved:true},
   {id:messageId(),author,recipient:briefAccount(b),system:false,summaryRef:{...ref,chatId},memberId:c.memberId,memberName:c.name,memberRole:role,round:b.round,text:c.note||'סיכום הביצוע שלי מוכן.',time:now,resolved:false},
  ]);
  const info=(c.info||[briefTraffic(b)]).filter(u=>u!==author);
@@ -934,7 +936,7 @@ export function decideMemberSummary(s:DemoState,id:number,role:string,decision:'
   let next:DemoState={...s,briefs:s.briefs.map(x=>{if(x.id!==id)return x;const y=base(x,{...a,status:'approved',decidedAt:now});
    const all=y.roles.filter(r=>y.assignees[r]&&y.assignees[r]!==a.reviewer).every(r=>memberSummaryFor(y,r)?.approval?.role===a.role&&memberSummaryFor(y,r)?.approval?.status==='approved');
    return {...y,approvals:all?{...y.approvals,[a.role]:{status:'approved',reviewer:a.reviewer,sentAt:a.sentAt,approvedAt:now}}:y.approvals,history:[...y.history,log(approverName+' אישר/ה את סיכום הביצוע של '+c.name)]};})};
-  next=pushMessages(next,id,[{id:messageId(),author:actor,recipient:'all',system:true,kind:'member-summary',summaryRef:{memberId:c.memberId,role,round:b.round,approval:true},memberId:c.memberId,memberName:c.name,memberRole:role,round:b.round,text:definiteRole(a.role)+' '+pastVerb(approverName,'אישר','אישרה')+' את סיכום הביצוע של '+c.name.split(' ')[0]+' · '+roleLabel(role),time:now,resolved:true}]);
+  next=pushMessages(next,id,[{id:messageId(),author:actor,recipient:'all',system:true,kind:'member-summary',replyTo:summaryThreadRoot(b,role,b.round),summaryRef:{memberId:c.memberId,role,round:b.round,approval:true},memberId:c.memberId,memberName:c.name,memberRole:role,round:b.round,text:definiteRole(a.role)+' '+pastVerb(approverName,'אישר','אישרה')+' את סיכום הביצוע של '+c.name.split(' ')[0]+' · '+roleLabel(role),time:now,resolved:true}]);
   return routeMemberSummary(next,id,role);
  }
  if(!note.trim())throw new Error('יש לפרט מה צריך לתקן.');

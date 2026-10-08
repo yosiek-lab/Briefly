@@ -673,8 +673,8 @@ function Chat({brief,participants,members,user,onSend,active=true,readOnly=false
  const recipientKey=recipients.map(m=>m.id).join('|');useEffect(()=>{if(to==='all'||to==='everyone')return;const ids=to.startsWith('group:')?to.slice(6).split(','):[to];const kept=ids.filter(id=>recipients.some(m=>m.id===id));if(kept.length!==ids.length)setTo(kept.length?kept.length===1?kept[0]:'group:'+kept.join(','):'all');},[recipientKey,to]);
  const byId=new Map(brief.messages.map(m=>[m.id,m]));
  // Replies to a summary sent for attention are shown under the summary message in the chat.
- const rootOf=(m:Message)=>{let r=m,guard=0;while(r.replyTo&&byId.has(r.replyTo)&&guard++<20)r=byId.get(r.replyTo)!;return r.summaryRef?.chatId&&!r.system&&byId.has(r.summaryRef.chatId)?byId.get(r.summaryRef.chatId)!:r;};
- const isReply=(m:Message)=>!!m.replyTo&&byId.has(m.replyTo)&&!isSystemMessage(m);
+ const rootOf=(m:Message)=>{let r=m,guard=0;while(guard++<40){if(r.replyTo&&byId.has(r.replyTo)){r=byId.get(r.replyTo)!;continue;}if(r.summaryRef?.chatId&&!r.system&&byId.has(r.summaryRef.chatId)){r=byId.get(r.summaryRef.chatId)!;continue;}break;}return r;};
+ const isReply=(m:Message)=>!!m.replyTo&&byId.has(m.replyTo)&&(!isSystemMessage(m)||m.kind==='member-summary');
  const repliesOf=new Map<string,Message[]>();for(const m of brief.messages)if(isReply(m)){const r=rootOf(m).id;repliesOf.set(r,[...(repliesOf.get(r)||[]),m]);}
  const [openThreads,setOpenThreads]=useState<Set<string>>(()=>new Set([...(pendingIds||[]),...(focusId?[focusId]:[])].map(id=>byId.get(id)).filter(Boolean).map(m=>rootOf(m!).id)));
  const scroll=useRef<HTMLDivElement>(null);const textRef=useRef<HTMLTextAreaElement>(null);
