@@ -1577,3 +1577,10 @@ html body .app-shell.figma-design .chat-composer .recipient-picker-menu>button.i
 html body .app-shell.figma-design .chat-composer .recipient-picker-menu>button.is-chat.is-current{background:#CBD8FC!important}
 html body .app-shell.figma-design .chat-composer .recipient-picker-menu>button.is-everyone.is-current,html body .app-shell.figma-design .chat-composer .recipient-picker-menu>label.is-current{background:#C9E8D3!important;color:#2A2F3D!important}
 html body .app-shell.figma-design .chat-composer .recipient-picker-menu>label:hover{background:#EEF8F1!important}
+/* Recipient menu: people keep the lilac selection; rounded square check boxes with a black tick */
+html body .app-shell.figma-design .chat-composer .recipient-picker-menu>label.is-current{background:var(--p-select-soft,#EEEBFD)!important;color:var(--p-select-text,#5B4BC4)!important}
+html body .app-shell.figma-design .chat-composer .recipient-picker-menu>label:hover{background:#F5F6F9!important}
+html body .app-shell.figma-design .chat-composer .recipient-picker-menu>label.is-current:hover{background:#E6E2FC!important}
+html body .app-shell.figma-design .recipient-picker-menu [data-slot=checkbox]{width:16px!important;height:16px!important;flex:none;border-radius:4px!important;border:1px solid #9AA0AE!important;background:#fff!important;box-shadow:none!important;display:grid;place-items:center}
+html body .app-shell.figma-design .recipient-picker-menu [data-slot=checkbox][data-state=checked]{border-color:#2A2F3D!important;background:#fff!important;color:#2A2F3D!important}
+html body .app-shell.figma-design .recipient-picker-menu [data-slot=checkbox] svg{width:12px;height:12px;color:#2A2F3D!important;stroke:#2A2F3D!important}
