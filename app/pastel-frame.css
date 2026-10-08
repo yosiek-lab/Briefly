@@ -1656,7 +1656,7 @@ html body .app-shell.figma-design .chat-composer .recipient-picker-menu>label:ho
 /* The card is mounted after the chat has settled, so it animates on its own without a delay */
 .app-shell.figma-design .chat-popup-wrap>.summary-composer:not(.is-placed):not(.is-sending){animation:summary-card-in .42s cubic-bezier(.2,.9,.3,1.12) both!important}
 /* ===== Every popup window: soft entrance; the page behind is not darkened, only lightly blurred ===== */
-html body [data-slot=dialog-overlay]{background:rgba(245,246,249,.18)!important;backdrop-filter:blur(5px)!important}
+html body [data-slot=dialog-overlay]{background:rgba(245,246,249,.18)!important;backdrop-filter:blur(2px)!important}
 html body [data-slot=dialog-overlay][data-state=open]{animation:popup-veil-in .28s ease-out both!important}
 html body [data-slot=dialog-content][data-state=open]{animation:popup-in .36s cubic-bezier(.2,.9,.3,1.08) both!important}
 html body [data-slot=dialog-content][data-state=closed]{animation:popup-out .18s ease-in both!important}
@@ -1668,6 +1668,6 @@ html body [data-slot=dialog-content][data-state=closed]{animation:popup-out .18s
 @keyframes popup-in{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes popup-out{from{opacity:1;transform:none}to{opacity:0;transform:scale(.98)}}
 /* Same soft entrance and light blur for confirmation dialogs */
-html body [data-slot=alert-dialog-overlay]{background:rgba(245,246,249,.18)!important;backdrop-filter:blur(5px)!important}
+html body [data-slot=alert-dialog-overlay]{background:rgba(245,246,249,.18)!important;backdrop-filter:blur(2px)!important}
 html body [data-slot=alert-dialog-overlay][data-state=open]{animation:popup-veil-in .28s ease-out both!important}
 html body [data-slot=alert-dialog-content][data-state=open]{animation:popup-in .36s cubic-bezier(.2,.9,.3,1.08) both!important}
