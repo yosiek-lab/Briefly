@@ -39,6 +39,8 @@ const ICONS = {
 
 export type AnimatedIconName = "chat-more" | "users" | "shield" | "history" | "user-plus" | "circle-check" | "clipboard-check" | "workflow" | "info-circle" | "alert-circle" | "pause-circle" | "pencil" | "building" | "briefs" | "team" | "calendar" | "archive" | "stats" | "settings" | "plus" | "bell" | "expand" | "clock" | "chat" | "hourglass" | "x" | "send" | "attach" | "info";
 
+const STATIC = new Set(["x"]);
+
 /** Animated (lucide-animated) icon that plays when its nearest button/link is hovered or focused. */
 export function AnimatedIcon({ name, className = "", dot = false, size, stroke, loop }: { name: AnimatedIconName; className?: string; dot?: boolean; size?: number; stroke?: number; loop?: number }) {
   const wrap = useRef<HTMLSpanElement>(null);
@@ -52,7 +54,8 @@ export function AnimatedIcon({ name, className = "", dot = false, size, stroke, 
   }, [loop]);
   useEffect(() => {
     const el = wrap.current;
-    if (!el || loop) return;
+    // Close (X) icons stay still on purpose.
+    if (!el || loop || STATIC.has(name)) return;
     const host = (el.closest("button,a,[role=button],[role=tab],[role=menuitem],label,.brief-deadline,.anim-host") as HTMLElement | null) || el;
     const start = () => icon.current?.startAnimation();
     const stop = () => icon.current?.stopAnimation();
@@ -66,7 +69,7 @@ export function AnimatedIcon({ name, className = "", dot = false, size, stroke, 
       host.removeEventListener("focusin", start);
       host.removeEventListener("focusout", stop);
     };
-  }, [loop]);
+  }, [loop, name]);
   const Comp = ICONS[name];
   return (
     <span ref={wrap} className={"pastel-icon anim-icon anim-icon-" + name + (className ? " " + className : "")} aria-hidden="true" style={{ ...(size ? { width: size, height: size } : {}), ...(stroke ? { ["--anim-stroke" as string]: stroke } : {}) }}>
