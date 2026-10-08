@@ -1540,3 +1540,20 @@ html body :is(textarea,input):focus::placeholder{color:transparent!important;opa
 .app-shell.figma-design .chat-popup-resize.is-left::after{left:6px;border-left:1.5px solid #B8BDC9;border-bottom-left-radius:3px}
 .app-shell.figma-design .chat-popup-resize.is-right::after{right:6px;border-right:1.5px solid #B8BDC9;border-bottom-right-radius:3px}
 .app-shell.figma-design .chat-popup-wrap.is-composing .chat-popup-resize{display:none}
+/* ---------- Chat threads as a stack (latest on top, earlier under it), green ---------- */
+.app-shell.figma-design .chat .chat-thread{display:flex;flex-direction:column;gap:6px}
+html body .app-shell.figma-design .chat .chat-message.thread-card{background:#DFF2E5!important;border-color:transparent!important}
+html body .app-shell.figma-design .chat .chat-message.thread-card.awaiting-me{background:#D3EEDC!important}
+.app-shell.figma-design .chat .chat-thread.is-stack{margin-bottom:14px}
+html body .app-shell.figma-design .chat .chat-thread.is-stack>.chat-message.thread-top{box-shadow:0 5px 0 -1px #fff,0 6px 0 -1px #CFE8D7,0 11px 0 -3px #fff,0 12px 0 -3px #D8ECDE!important}
+.app-shell.figma-design .chat .chat-thread.is-open>.chat-message.chat-reply{margin-inline-start:0}
+.app-shell.figma-design .chat-thread-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:11px;line-height:16px;color:#666E82}
+.app-shell.figma-design .chat-thread-foot .chat-thread-toggle{display:grid;place-items:center;width:22px;height:22px;padding:0;margin:0;border:0;border-radius:50%;background:transparent;color:#2A2F3D!important;cursor:pointer}
+.app-shell.figma-design .chat-thread-foot .chat-thread-toggle:hover{background:rgba(42,47,61,.06);opacity:1}
+.app-shell.figma-design .chat-thread-foot .chat-thread-toggle svg{color:#2A2F3D!important}
+/* Chat colours: personal messages (someone to someone) green, system messages gray, messages to the chat only blue.
+   The execution-summary message stays green (Figma). */
+html body .app-shell.figma-design .chat .chat-scroll .chat-message.system-message:not(.summary-message),html body .app-shell.figma-design .chat .chat-scroll .chat-message.system-message[class*=status-]:not(.summary-message){background:#ECEDF2!important;border-color:transparent!important}
+html body .app-shell.figma-design .chat .chat-scroll .chat-message.private-message,html body .app-shell.figma-design .chat .chat-scroll .chat-message.assignment-message,html body .app-shell.figma-design .chat .chat-scroll .chat-message.receipt-message{background:#DFF2E5!important;border-color:transparent!important}
+html body .app-shell.figma-design .chat .chat-scroll .chat-message.chat-only-message{background:#E3EAFE!important;border-color:transparent!important}
+html body .app-shell.figma-design .chat .chat-scroll .chat-message.awaiting-me{background:#D3EEDC!important}
