@@ -1653,3 +1653,5 @@ html body .app-shell.figma-design .chat-composer .recipient-picker-menu>label:ho
 /* Client logo in the chat popup: the same round badge as elsewhere */
 .app-shell.figma-design .chat-popup .chat-popup-logo .modal-client-logo{width:48px!important;height:48px!important;flex:none;border-radius:50%!important;overflow:hidden!important;display:grid;place-items:center;background:var(--p-box,#F5F6F9);font-size:13px;color:var(--p-text-2)}
 .app-shell.figma-design .chat-popup .chat-popup-logo .modal-client-logo img{width:100%!important;height:100%!important;object-fit:cover;border-radius:50%}
+/* The card is mounted after the chat has settled, so it animates on its own without a delay */
+.app-shell.figma-design .chat-popup-wrap>.summary-composer:not(.is-placed):not(.is-sending){animation:summary-card-in .42s cubic-bezier(.2,.9,.3,1.12) both!important}
