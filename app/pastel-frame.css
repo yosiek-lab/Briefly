@@ -1754,3 +1754,6 @@ html body .app-shell.figma-design .brief-card .brief-banner .brief-name .brief-t
 html body .app-shell.figma-design .brief-card .brief-banner .brief-name .brief-title-text>img{align-self:center}
 html body .app-shell.figma-design .brief-card .brief-banner .brief-name .v2-row-meta{align-items:baseline!important}
 html body .app-shell.figma-design .brief-card .brief-banner .brief-name .v2-row-meta>img{align-self:center;transform:translateY(1px)}
+/* side rail settings: same visual size and stroke as the other rail icons */
+html body .app-shell.figma-design .reset-link .anim-icon-settings{width:26px!important;height:26px!important}
+html body .app-shell.figma-design .reset-link .anim-icon-settings>div>svg{flex:none;width:23.4px!important;height:23.4px!important;max-width:none!important;stroke-width:1.95!important}
