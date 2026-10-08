@@ -1730,3 +1730,7 @@ html body :is(.app-shell.figma-design,.admin-app) :is(.v2-nav-icons,.traffic-sid
 .deferred-mount-loading .deferred-mount-icon{width:44px!important;height:44px!important;color:#8B7CF6}
 .deferred-mount-loading .deferred-mount-icon>div>svg{width:44px!important;height:44px!important;stroke-width:1.5!important}
 .statistics-workspace .statistics-insight-icon .statistics-insight-anim svg,.statistics-workspace .statistics-insight-icon .statistics-insight-anim svg *{stroke:#2A2F3D!important;color:#2A2F3D!important}
+/* comparison to previous period: label, then a bar that starts right next to it, then numbers right-aligned in a fixed column */
+html body .statistics-workspace .stats-period-charts .stats-bars{display:flex!important;flex-direction:column}
+html body .statistics-workspace .stats-period-charts .stats-bars>button{display:grid!important;grid-template-columns:96px minmax(0,1fr) 104px!important;column-gap:10px!important}
+html body .statistics-workspace .stats-period-charts .stats-bars>button>b{text-align:right!important;justify-self:stretch!important;white-space:nowrap}
