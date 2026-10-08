@@ -1590,3 +1590,4 @@ html body .app-shell.figma-design .chat-composer .recipient-picker-menu>label:ho
 html body .app-shell.figma-design .chat-composer .recipient-picker-menu>label.is-current{background:#DCDFE6!important;color:#2A2F3D!important}
 html body .app-shell.figma-design .recipient-picker-menu [data-slot=checkbox],html body .app-shell.figma-design .recipient-picker-menu [data-slot=checkbox][data-state=checked]{border:0!important;background:#fff!important}
 .app-shell.figma-design .recipient-picker-menu{gap:5px!important;padding:8px!important}
+html body .app-shell.figma-design .chat-composer .recipient-picker-menu>label.is-current:hover{background:#D3D6DE!important}
