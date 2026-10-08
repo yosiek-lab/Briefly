@@ -1150,8 +1150,8 @@ function SummaryBoxes({brief:b,summary:c,members,hideApproval=false}:{brief:Brie
  const account=USERS[briefAccount(b)]?.full.split(' ')[0]||'';
  const label=(icon:string,text:string)=><h4><img src={'/summary-icons/label-'+icon+'.svg'} alt=""/>{text}</h4>;
  return <div className="summary-boxes">
-  <section className="summary-view-box">{label('performed','מה בוצע?')}<p>{c.performed}</p></section>
-  <section className="summary-view-box">{label('sent','מה נשלח, למי ומתי?')}<p className="summary-sent-line">{c.sentAt||!c.approval?'נשלח ל'+account+', ניהול לקוח  ·  '+summaryStamp(c.sentAt||c.savedAt).replace(' · ',' ·  '):c.approval?.status==='pending'?'יישלח ל'+account+', ניהול לקוח לאחר האישור':'טרם נשלח'}</p>{c.sent&&<p>{c.sent}</p>}</section>
+  <section className="summary-view-box">{label('performed','מה עשיתי?')}<p>{c.performed}</p></section>
+  <section className="summary-view-box">{label('sent','מה שלחתי?')}<p className="summary-sent-line">{c.sentAt||!c.approval?'נשלח ל'+account+', ניהול לקוח  ·  '+summaryStamp(c.sentAt||c.savedAt).replace(' · ',' ·  '):c.approval?.status==='pending'?'יישלח ל'+account+', ניהול לקוח לאחר האישור':'טרם נשלח'}</p>{c.sent&&<p>{c.sent}</p>}</section>
   <section className="summary-view-box">{label('files','חומרים מצורפים ולינקים')}{c.links?<ul className="summary-files">{c.links.split('\n').filter(Boolean).map((link,i)=>{const text=summaryFileLabel(link),isLink=text!==summaryFileName(link),href=/^(https?:)?\/\//.test(link)||link.startsWith('/')?link:undefined;return <li key={i} title={link}><SummaryFileIcon link={link}/>{href?<a className={'summary-file-name'+(isLink?' is-link':'')} href={href} target="_blank" rel="noreferrer">{text}</a>:<span className="summary-file-name">{text}</span>}</li>;})}</ul>:<p className="summary-empty">לא צורפו חומרים</p>}</section>
  </div>;
 }
@@ -1251,8 +1251,8 @@ function CompletionForm({brief:b,members,onClose,onFinish}:{brief:Brief;members:
      const why=!c?(summaryNeedsConfirmation(b,role)?'נדרש אישור או עדכון הסיכום':memberSummaryFor(b,role)?.approval?.status==='pending'?'הסיכום ממתין לאישור':roleStatus(b,role)==='done'?'סומן סיימתי, אך טרם הוגש סיכום ביצוע':'טרם הוגש סיכום ביצוע'):'';
      return <section className="handover-member" key={role}>{id&&<span className="handover-member-avatar"><Avatar id={memberUser(id) as UserId}/></span>}<div className="handover-member-body">
       <h4>סיכום ביצוע של {name} · {personRole(role)}</h4>
-      {c?<><div className="handover-item"><strong>מה בוצע?</strong><p>{c.performed}</p></div>
-       <div className="handover-item"><strong>מה נשלח, למי ומתי?</strong><p>{c.sent&&<>{c.sent}<br/></>}{c.sentAt||!c.approval?'נשלח ל'+account+', ניהול לקוח  ·  '+summaryStamp(c.sentAt||c.savedAt).replace(' · ',' ·  '):'טרם נשלח'}</p></div>
+      {c?<><div className="handover-item"><strong>מה עשיתי?</strong><p>{c.performed}</p></div>
+       <div className="handover-item"><strong>מה שלחתי?</strong><p>{c.sent&&<>{c.sent}<br/></>}{c.sentAt||!c.approval?'נשלח ל'+account+', ניהול לקוח  ·  '+summaryStamp(c.sentAt||c.savedAt).replace(' · ',' ·  '):'טרם נשלח'}</p></div>
        {c.links&&<div className="handover-item"><strong>חומרים מצורפים ולינקים</strong>{fileList(c.links)}</div>}</>:<p className="handover-missing">{why}</p>}
      </div></section>;})}
     {missing.length>0&&summaries.length>0&&<div className="task-notice is-missing"><span className="pastel-icon pastel-icon-info" aria-hidden="true"/>חסר סיכום: {missing.map(personRole).join(' · ')}. החוסר יצוין גם בסיכום שיועבר לניהול הלקוח.</div>}
