@@ -7,9 +7,10 @@ export function enableTitleTooltips(){
  const hide=()=>{window.clearTimeout(timer);if(owner){const t=owner.getAttribute('data-tip-title');if(t!==null){owner.setAttribute('title',t);owner.removeAttribute('data-tip-title');}owner=null;}if(tip)tip.classList.remove('is-on');};
  const show=(el:HTMLElement)=>{const text=el.getAttribute('data-tip-title');if(!text)return;const t=ensure();(t.firstChild as HTMLElement).textContent=text;t.classList.remove('is-on','is-below');
   const r=el.getBoundingClientRect();t.style.left='0px';t.style.top='0px';t.style.visibility='hidden';t.style.display='block';
-  const w=t.offsetWidth,h=t.offsetHeight;let top=r.top-h-9,below=false;if(top<6){top=r.bottom+9;below=true;}
-  const left=Math.min(Math.max(6,r.left+r.width/2-w/2),window.innerWidth-w-6);
-  t.style.left=left+'px';t.style.top=top+'px';if(arrow)arrow.style.left=(r.left+r.width/2-left)+'px';t.classList.toggle('is-below',below);t.style.visibility='';requestAnimationFrame(()=>t.classList.add('is-on'));};
+  // The label slides out beside the element (to its left, or to its right when there is no room), centred on it.
+  const w=t.offsetWidth,h=t.offsetHeight;let left=r.left-w-8,side='is-left';if(left<6){left=Math.min(r.right+8,window.innerWidth-w-6);side='is-right';}
+  const top=Math.min(Math.max(6,r.top+r.height/2-h/2),window.innerHeight-h-6);
+  t.style.left=left+'px';t.style.top=top+'px';t.classList.remove('is-left','is-right');t.classList.add(side);t.style.visibility='';requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.add('is-on')));};
  document.addEventListener('mouseover',e=>{const el=(e.target as Element|null)?.closest?.('[title],[data-tip-title]') as HTMLElement|null;if(el===owner)return;hide();if(!el||!el.getAttribute('title')&&!el.hasAttribute('data-tip-title'))return;
   if(el.closest('svg')&&el.tagName.toLowerCase()!=='svg')return;
   const text=el.getAttribute('title');if(text){el.setAttribute('data-tip-title',text);el.removeAttribute('title');}owner=el;timer=window.setTimeout(()=>{if(owner===el)show(el);},200);},true);

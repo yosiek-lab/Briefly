@@ -1860,3 +1860,8 @@ html body .app-shell.figma-design .rh-lbl>span{margin:0!important;transition:opa
 html body .app-shell.figma-design :is(.rh-wrap,.rh-pill):is(:hover,:focus-within) .rh-lbl>span{padding-left:7px;transition:opacity .35s ease .32s,padding .55s cubic-bezier(.45,0,.25,1) .12s!important}
 /* no purple circle behind crew icons on hover */
 html body .crew-icon-button:not(#link-color-wins):is(:hover,:focus-visible){background:transparent!important;box-shadow:none!important;color:var(--p-ink,#2A2F3D)!important}
+/* hints: a soft label that slides out beside the icon (same motion as the row labels) */
+html body .app-title-tip{max-width:260px!important;padding:5px 12px 4px!important;border-radius:999px!important;background:rgba(255,255,255,.97)!important;color:var(--p-ink,#2A2F3D)!important;box-shadow:0 2px 12px rgba(42,47,61,.13)!important;font-size:13px!important;line-height:17px!important;white-space:nowrap!important;opacity:0;transform:none!important;clip-path:inset(0 0 0 100% round 999px);transition:clip-path .5s cubic-bezier(.45,0,.25,1),opacity .3s ease!important}
+html body .app-title-tip.is-right{clip-path:inset(0 100% 0 0 round 999px)}
+html body .app-title-tip.is-on{opacity:1;clip-path:inset(0 0 0 0 round 999px)}
+html body .app-title-tip-arrow{display:none!important}
