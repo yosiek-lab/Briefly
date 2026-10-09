@@ -29,7 +29,7 @@ export type AccountId = string;
 export type TrafficId = string;
 export type TrafficScope = TrafficId | 'all';
 export interface CompletionRequest {text:string;requestedBy:UserId;requestedAt:string;resubmittedAt?:string;}
-export interface Brief { partApprovers?:Record<string,string[]>; partInformed?:Record<string,string[]>; informed?:string[]; informedAssignments?:Record<string,string>; approvals?:Record<string,ApprovalState>; memberPlanDates?:Record<string,string>; priorityMove?:{id:string;memberId:string}; workflowValues?:Record<string,Record<string,string>>;completionRequest?:CompletionRequest; placementNoticeDismissed?:boolean; customValues?:Record<string,string>; roundApprovals?:RoundApproval[]; trafficId?:TrafficId; trafficOverride?:boolean; briefNumber?:string; priorityDate?:string; accountId?:AccountId; memberSummaries?:MemberCompletion[]; approvers?:string[];approverAssignments?:Record<string,string>; demoKey?:string;studioReview?:StudioReview; approvedUpdate?:{approvedAt:string;changes:{label:string;before:string;after:string}[]}; completion?:Completion; completionHistory?:Completion[]; revision?:BriefRevision; freezeReason?:string; updateSeen?:string[]; id:number; parentId?:number; splitIds?:number[]; client:string; title:string; background:string; task:string; deliverables:string; materials:string; deadline:string; department:Department; roles:string[]; roleTasks:Record<string,string>; assignees:Record<string,string>; roleWork?:Record<string,WorkStatus>; stage:Stage; work:WorkStatus; frozen:boolean; updated:boolean; round:number; request:string; previousSummary:string; feedback:string; priority:number; messages:Message[]; history:History[]; }
+export interface Brief { partMaterials?:Record<string,string>; partApprovers?:Record<string,string[]>; partInformed?:Record<string,string[]>; informed?:string[]; informedAssignments?:Record<string,string>; approvals?:Record<string,ApprovalState>; memberPlanDates?:Record<string,string>; priorityMove?:{id:string;memberId:string}; workflowValues?:Record<string,Record<string,string>>;completionRequest?:CompletionRequest; placementNoticeDismissed?:boolean; customValues?:Record<string,string>; roundApprovals?:RoundApproval[]; trafficId?:TrafficId; trafficOverride?:boolean; briefNumber?:string; priorityDate?:string; accountId?:AccountId; memberSummaries?:MemberCompletion[]; approvers?:string[];approverAssignments?:Record<string,string>; demoKey?:string;studioReview?:StudioReview; approvedUpdate?:{approvedAt:string;changes:{label:string;before:string;after:string}[]}; completion?:Completion; completionHistory?:Completion[]; revision?:BriefRevision; freezeReason?:string; updateSeen?:string[]; id:number; parentId?:number; splitIds?:number[]; client:string; title:string; background:string; task:string; deliverables:string; materials:string; deadline:string; department:Department; roles:string[]; roleTasks:Record<string,string>; assignees:Record<string,string>; roleWork?:Record<string,WorkStatus>; stage:Stage; work:WorkStatus; frozen:boolean; updated:boolean; round:number; request:string; previousSummary:string; feedback:string; priority:number; messages:Message[]; history:History[]; }
 export type BriefContent=Pick<Brief,'briefNumber'|'client'|'title'|'background'|'task'|'deliverables'|'materials'|'deadline'|'department'|'roles'|'roleTasks'|'approvers'|'informed'|'customValues'>;
 export interface BriefRevision {approvalRequired?:boolean;completionRequest?:CompletionRequest;content:BriefContent; status:'draft'|'pending'|'returned'; feedback:string; submittedAt:string; notificationId?:string;}
 export interface Member { workflowValues?:Record<string,Record<string,string>>;id:string; name:string; role:string; active:boolean; reason:string; notes:string; absences:{type:string; from:string; to:string; note:string}[]; }
@@ -71,6 +71,8 @@ function routeTraffic(b:Brief,trafficId:TrafficId):Brief{const old=briefTraffic(
 function ensureTrafficOwners(s:DemoState):DemoState{return {...s,trafficSeen:s.trafficSeen||{traffic:(s.pendingSeen||'').split('|').filter(Boolean)},briefs:s.briefs.map(b=>b.trafficId?b:routeTraffic(b,clientTraffic(b.client)))};}
 function routeDraft(draft:Brief,existing?:Brief):Brief{return routeTraffic({...draft,trafficId:existing?briefTraffic(existing):undefined,trafficOverride:existing?.trafficOverride||false},existing&&(existing.trafficOverride||existing.client===draft.client)?briefTraffic(existing):clientTraffic(draft.client));}
 function validateClient(draft:Brief,existing?:Brief){if(!accountClients(briefAccount(draft)).includes(draft.client))throw new Error('יש לבחור לקוח מתוך רשימת הלקוחות של ניהול הלקוח.');}
+// A draft that was never sent can be thrown away by whoever may edit it.
+export function discardBriefDraft(s:DemoState,id:number,actor:UserId):DemoState{const b=s.briefs.find(x=>x.id===id);if(!b)return s;if(b.stage!=='draft'||!canManageBrief(b,actor))throw new Error('אין הרשאה למחוק את הבריף');return {...s,briefs:s.briefs.filter(x=>x.id!==id)};}
 export function saveBriefDraft(s:DemoState,draft:Brief,actor:UserId):DemoState{requirePermission(s,actor,s.briefs.some(b=>b.id===draft.id)?'edit':'create');const existing=s.briefs.find(b=>b.id===draft.id);if(!canManageBrief(existing||draft,actor))throw new Error('אין הרשאה לעריכת הבריף');if(draft.client)validateClient(draft,existing);const saved=routeDraft({...draft,stage:'draft'},existing);return {...s,nextId:Math.max(s.nextId,draft.id+1),briefs:existing?s.briefs.map(b=>b.id===saved.id?saved:b):[...s.briefs,saved]};}
 export function transferTraffic(s:DemoState,id:number,target:TrafficId,actor:UserId):DemoState{
  requirePermission(s,actor,'transferTraffic');if(userRole(actor)!=='trafficManager')throw new Error('רק מנהלת הטראפיק יכולה להעביר בריף בין טראפיקיות.');
@@ -342,7 +344,7 @@ function sendInfoNotice(state:DemoState,id:number,author:UserId,recipients:UserI
 export function splitPendingCombined(s:DemoState):DemoState{
  let next=Math.max(s.nextId,...s.briefs.map(b=>b.id+1)),briefs=[...s.briefs];
  for(const b of s.briefs.filter(b=>b.department==='combined'&&b.stage==='pending'&&!b.splitIds?.length)){
- const children=ROLE_GROUPS.map((g,i)=>{const child=normalizeRoles({...b,approvers:b.partApprovers?.[g.id]??b.approvers,informed:b.partInformed?.[g.id]??b.informed,partApprovers:undefined,partInformed:undefined,id:next++,parentId:b.id,splitIds:undefined,department:g.id as Department,title:b.title+' · '+g.label,priority:b.priority+i/10,assignees:{},roleWork:{},messages:[],history:[log('נשלח לאישור טראפיק מתוך בריף משולב '+displayBriefNumber(b))]});return {...child,task:copyWording(child.roles.map(r=>r+': '+(b.roleTasks[r]||b.task)).join('\n'))};});
+ const children=ROLE_GROUPS.map((g,i)=>{const child=normalizeRoles({...b,approvers:b.partApprovers?.[g.id]??b.approvers,informed:b.partInformed?.[g.id]??b.informed,materials:b.partMaterials?.[g.id]??b.materials,partApprovers:undefined,partInformed:undefined,partMaterials:undefined,id:next++,parentId:b.id,splitIds:undefined,department:g.id as Department,title:b.title+' · '+g.label,priority:b.priority+i/10,assignees:{},roleWork:{},messages:[],history:[log('נשלח לאישור טראפיק מתוך בריף משולב '+displayBriefNumber(b))]});return {...child,task:copyWording(child.roles.map(r=>r+': '+(b.roleTasks[r]||b.task)).join('\n'))};});
  briefs=briefs.map(x=>x.id===b.id?{...x,splitIds:children.map(c=>c.id)}:x).concat(children);
  }
  return {...s,nextId:next,briefs};
@@ -884,6 +886,8 @@ export function decideApproval(s:DemoState,id:number,role:string,decision:'appro
 // brief's traffic gets one update that is removed when the approver decides. After approval the regular routing runs.
 const FEMALE_FIRST_NAMES=new Set(['דנה','מיכל','נועה','יעל','מאיה','רעות','ליה','תמר','שירה','שני','נגה','עדי','הילה','רונית','קרן','ענבל','אורית','גלית','שרון','ליאת']);
 export function isFemaleName(name:string){return FEMALE_FIRST_NAMES.has((name||'').trim().split(' ')[0]);}
+// How the app addresses a person: the form chosen in personal settings, else a guess from the first name.
+export function addressesAsFemale(name:string,userId?:string){const u=userId?currentOrganization?.users.find(x=>x.id===userId):currentOrganization?.users.find(x=>x.name===name);return u?.address?u.address==='f':isFemaleName(name);}
 export function pastVerb(name:string,male:string,female:string){return isFemaleName(name)?female:male;}
 // 'מנהל קריאייטיב' → 'מנהל הקריאייטיב'
 export function definiteRole(role:string){return role.replace(/^(מנהל|מנהלת)\s+(?!ה)/,'$1 ה');}
@@ -1625,7 +1629,7 @@ export type Permission=keyof typeof PERMISSIONS;
 const WORKER_PERMISSIONS:Permission[]=['view','start','finish','summarize','review','comment'];
 const TRAFFIC_PERMISSIONS:Permission[]=['overview','view','approve','return','assign','priority','freeze','complete','comment'];
 export const DEFAULT_PERMISSIONS:Record<OrgRole,Permission[]>={admin:Object.keys(PERMISSIONS) as Permission[],account:['view','create','edit','submit','close','comment'],accountManager:['overview','overviewAct','view','create','edit','submit','close','transferAccount','comment'],traffic:TRAFFIC_PERMISSIONS,trafficManager:[...TRAFFIC_PERMISSIONS,'overviewAct','transferTraffic'],creativeDirector:WORKER_PERMISSIONS,art:WORKER_PERMISSIONS,copy:WORKER_PERMISSIONS,studio:WORKER_PERMISSIONS,studioManager:['overview','overviewAct','view','assign','priority','review','comment']};
-export interface OrgUser {photo?:string|null;demoPortrait?:number;photoRemoved?:boolean;appearance?:DashboardAppearance;phone?:string;jobTitle?:string;id:string;name:string;email:string;role:OrgRole;teamId:string;memberId?:string;job?:string;active:boolean;overrides:Partial<Record<Permission,boolean>>;demoPasswordSet?:boolean;archive?:{at:string;replacementId?:string;briefIds:number[];teamName:string};}
+export interface OrgUser {address?:'m'|'f';photo?:string|null;demoPortrait?:number;photoRemoved?:boolean;appearance?:DashboardAppearance;phone?:string;jobTitle?:string;id:string;name:string;email:string;role:OrgRole;teamId:string;memberId?:string;job?:string;active:boolean;overrides:Partial<Record<Permission,boolean>>;demoPasswordSet?:boolean;archive?:{at:string;replacementId?:string;briefIds:number[];teamName:string};}
 export interface OrgTeam {id:string;name:string;kind:'account'|'traffic'|'studio'|'creative';managerId:string;}
 export interface OrgClient {id:string;name:string;teamId:string;accountIds:string[];trafficId:string;active:boolean;}
 export interface BriefDepartment {id:string;name:string;memberIds:string[];enabled:boolean;managerId?:string;}
@@ -2077,7 +2081,7 @@ export function saveProfilePhoto(s:DemoState,actor:string,photo:string|null,demo
  return commitOrganization(s,org,auditEvent(actor,'user',actor,USERS[actor]?.full||'','עדכון תמונת פרופיל',[]));
 }
 
-export function saveUserProfile(s:DemoState,actor:string,details:{firstName:string;lastName:string;email:string;phone:string;jobTitle:string;photo:string|null;demoPortrait?:number;appearance:DashboardAppearance}):DemoState{
+export function saveUserProfile(s:DemoState,actor:string,details:{firstName:string;lastName:string;email:string;phone:string;jobTitle:string;photo:string|null;demoPortrait?:number;appearance:DashboardAppearance;address?:'m'|'f'}):DemoState{
  const previous=s.organization?.users.find(u=>u.id===actor&&u.active);if(!previous)throw new Error('המשתמש אינו פעיל.');
  const first=details.firstName.trim(),last=details.lastName.trim(),email=details.email.trim().toLowerCase(),phone=details.phone.trim(),jobTitle=details.jobTitle.trim();
  if(!first||!last)throw new Error('יש למלא שם פרטי ושם משפחה.');
@@ -2087,7 +2091,7 @@ export function saveUserProfile(s:DemoState,actor:string,details:{firstName:stri
  if(!validAppearance(details.appearance))throw new Error('רקע הדשבורד אינו תקין.');
  const updated=saveProfilePhoto(s,actor,details.photo,details.demoPortrait);
  const name=first+' '+last;
- const org={...updated.organization!,users:updated.organization!.users.map(u=>u.id===actor?{...u,name,email,phone,jobTitle,appearance:details.appearance}:u)};
+ const org={...updated.organization!,users:updated.organization!.users.map(u=>u.id===actor?{...u,name,email,phone,jobTitle,appearance:details.appearance,...(details.address?{address:details.address}:{})}:u)};
  const members=previous.memberId?updated.members.map(m=>m.id===previous.memberId?{...m,name}:m):updated.members;
  return commitOrganization({...updated,members},org,auditEvent(actor,'user',actor,name,'עדכון פרטים אישיים ומראה הדשבורד',[]));
 }

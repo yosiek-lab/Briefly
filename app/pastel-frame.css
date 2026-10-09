@@ -1779,3 +1779,4 @@ html body .app-shell.figma-design .personal-filter-row .personal-clear{flex:none
 /* the queue strip hugs its chips instead of stretching as an empty bar */
 html body .app-shell.figma-design .workflow-process .workflow-queue{width:fit-content;max-width:100%}
 html body .app-shell.figma-design.dashboard-white-controls .personal-clear:disabled{color:rgba(217,210,255,.6)!important}
+html body .app-shell.figma-design .design-top-tabs:not(:has(#personal-stats-topnav)):has(>button:nth-child(4))>button{width:172px!important;min-width:0!important}
