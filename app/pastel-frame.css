@@ -1825,9 +1825,9 @@ html body .app-shell.figma-design .v2-rail-heading :is(.v2-bell,.v2-rail-assista
 /* ===== Yosi · colours ===== */
 /* messages-for-attention cards */
 html body .app-shell.figma-design .inbox-scroll>.attention-card:not(.assignment-message){background:#E0F4E4!important}
-html body .app-shell.figma-design .attention-card .inbox-message-actions .message-resolved{background:#A5C59B!important;color:#fff!important}
-html body .app-shell.figma-design .attention-card .inbox-message-actions .message-resolved:hover{background:#94B78A!important}
-html body .app-shell.figma-design .attention-card .inbox-message-actions .message-send{color:#4C4C4C!important}
+html body .app-shell.figma-design .attention-card .inbox-message-actions .message-resolved{background:#98D398!important;color:#fff!important}
+html body .app-shell.figma-design .attention-card .inbox-message-actions .message-resolved:hover{background:#88C788!important}
+html body .app-shell.figma-design .attention-card .inbox-message-actions .message-send,html body .app-shell.figma-design .attention-card .inbox-message-actions .message-send:disabled{color:#2A2F3D!important;opacity:1!important}
 /* every clickable text (not buttons) is blue #0088FF */
 html body :is(.app-shell,.brief-modal,.admin-app,[role=dialog],.brief-wizard-layer) :is(.text-link,.material-link,.summary-link,.message-view-brief,.reset-link,a.summary-file-name,.summary-file-name.is-link,.chat-thread-toggle,.planning-people-foot button,.bw-delete-draft,.profile-photo-editor .text-link,.notice-stack-clear,.message-view-brief):not(#link-color-wins){color:#0088FF!important}
 html body :is(.app-shell,.brief-modal,.admin-app,[role=dialog],.brief-wizard-layer) :is(.text-link,.material-link,.summary-link,.message-view-brief,.reset-link,.planning-people-foot button,.bw-delete-draft,.profile-photo-editor .text-link):hover{color:#0088FF!important;opacity:.8}
