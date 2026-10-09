@@ -1850,3 +1850,6 @@ html body .app-shell.figma-design .row-status-trigger{width:auto!important;min-w
 html body .app-shell.figma-design .row-status-trigger>span{flex:none!important;text-align:center!important}
 /* hover labels: let icon pills grow anywhere */
 html body .app-shell.figma-design .rh-pill:not(#link-color-wins){flex:0 0 auto!important;width:auto!important;max-width:none!important;min-width:0}
+/* 9.10 r3: worker status pills share one column; dates and icons keep their spacing from it */
+html body .app-shell.figma-design .brief-card .brief-banner .brief-badges>.row-status-slot{order:-99!important;flex:0 0 96px!important;width:96px!important;display:flex!important;align-items:center;justify-content:center;margin-inline:0 8px}
+html body .app-shell.figma-design .row-status-slot .row-status-menu,html body .app-shell.figma-design .row-status-slot .row-status-trigger{width:96px!important;min-width:96px!important}
