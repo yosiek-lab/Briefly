@@ -119,7 +119,7 @@ export function transferAccount(s:DemoState,id:number,target:AccountId,actor:Use
 export const WORK:Record<WorkStatus,string>={waiting:'בהמתנה',working:'בעבודה',done:'הסתיים'};
 export const DEPTS:Record<Department,string>={creative:'קריאייטיב',studio:'סטודיו',combined:'משולב'};
 export const STAGES:Record<Stage,string>={draft:'טיוטה',pending:'ממתין לאישור טראפיק',returned:'ממתין להשלמות מניהול הלקוח',placement:'ממתין לאישור שיבוץ',active:'מאושר לעבודה',completed:'בוצע וממתין לסגירת ניהול לקוח',closed:'נסגר סופית'};
-export const STUDIO_ROLES=['סטודיו','פוטושופ','מושיין','דיגיטל · AI'];
+export const STUDIO_ROLES=['סטודיו','טיפול תמונה','מושיין','דיגיטל · AI'];
 export const ROLES=['ארט','קופירייטרים',...STUDIO_ROLES];
 export const APPROVER_ROLES=[...ROLES,'מנהלת הסטודיו','מנהל קריאייטיב','תקציבאי/ת','טראפיק'];
 export function allowedApproverRoles(department:Department):string[]{return department==='studio'?['ארט','קופירייטרים','מנהל קריאייטיב','מנהלת הסטודיו']:department==='creative'?['מנהל קריאייטיב']:APPROVER_ROLES;}
@@ -152,10 +152,10 @@ export function normalizeRoles(b:Brief):Brief{b={...b,approvers:b.approvers?.map
  const approvers=partApprovers?[...new Set(Object.values(partApprovers).flat())]:cleanApprovers(b.approvers,b.department,performs?['מנהל קריאייטיב']:[]);const options=informedOptions({roles,department:b.department,approvers});const informed=partInformed?[...new Set(Object.values(partInformed).flat())]:[...new Set(b.informed||[])].filter(r=>options.includes(r));const informedAssignments=Object.fromEntries(Object.entries(b.informedAssignments||{}).filter(([r])=>informed.includes(r)));return {...b,partApprovers,partInformed,approvers,approverAssignments:Object.fromEntries(Object.entries(b.approverAssignments||{}).filter(([r])=>approvers.includes(r))),informed:informed.length?informed:undefined,informedAssignments:Object.keys(informedAssignments).length?informedAssignments:undefined,roles,roleTasks:selected(b.roleTasks),assignees:selected(b.assignees),...(b.roleWork?{roleWork:selected(b.roleWork)}:{})};}
 export function changeDepartment(b:Brief,department:Department):Brief{return normalizeRoles({...b,department});}
 const STATISTICS_DEMO_MEMBERS:Member[]=[{id:'art-demo-4',name:'איתי שפירא',role:'ארט'},{id:'art-demo-5',name:'ליה רז',role:'ארט'},{id:'copy-demo-3',name:'עומר בן דוד',role:'קופירייטרים'},{id:'copy-demo-4',name:'מאיה הדר',role:'קופירייטרים'},{id:'copy-demo-5',name:'אלון שחר',role:'קופירייטרים'}].map(m=>({...m,active:true,reason:'',notes:'איש צוות פיקטיבי להמחשת פעילות המשרד',absences:[]}));
-const EXTRA_MEMBERS:Member[]=[...STATISTICS_DEMO_MEMBERS,...[1,2,3,4].map(i=>({id:'creative-director-'+i,name:['אורי לביא','תמר רונן','עידו ברק','נועה שחר'][i-1],role:'מנהל קריאייטיב',active:true,reason:'',notes:'',absences:[]})),{id:'studio-manager-demo',name:'מיכל שפירא',role:'מנהלת הסטודיו',active:true,reason:'',notes:'',absences:[]},{id:'motion-demo',name:'עומר דגן',role:'מושיין',active:true,reason:'',notes:'',absences:[]},{id:'digital-ai-demo',name:'אייל שחר',role:'דיגיטל · AI',active:true,reason:'',notes:'',absences:[]},...([{id:'studio-second',name:'תמר הדר',role:'סטודיו'},{id:'photoshop-second',name:'אלון כרמי',role:'פוטושופ'},{id:'motion-second',name:'שירה פלג',role:'מושיין'},{id:'digital-ai-second',name:'רועי ארבל',role:'דיגיטל · AI'}].map(m=>({...m,active:true,reason:'',notes:'',absences:[]})))];
+const EXTRA_MEMBERS:Member[]=[...STATISTICS_DEMO_MEMBERS,...[1,2,3,4].map(i=>({id:'creative-director-'+i,name:['אורי לביא','תמר רונן','עידו ברק','נועה שחר'][i-1],role:'מנהל קריאייטיב',active:true,reason:'',notes:'',absences:[]})),{id:'studio-manager-demo',name:'מיכל שפירא',role:'מנהלת הסטודיו',active:true,reason:'',notes:'',absences:[]},{id:'motion-demo',name:'עומר דגן',role:'מושיין',active:true,reason:'',notes:'',absences:[]},{id:'digital-ai-demo',name:'אייל שחר',role:'דיגיטל · AI',active:true,reason:'',notes:'',absences:[]},...([{id:'studio-second',name:'תמר הדר',role:'סטודיו'},{id:'photoshop-second',name:'אלון כרמי',role:'טיפול תמונה'},{id:'motion-second',name:'שירה פלג',role:'מושיין'},{id:'digital-ai-second',name:'רועי ארבל',role:'דיגיטל · AI'}].map(m=>({...m,active:true,reason:'',notes:'',absences:[]})))];
 // Role identifiers stay 'קופירייטרים' (shown as 'קופי'). Free text uses the short wording, per Yosi.
 const copyWording=(text:string)=>text.replace(/(?<![א-ת])קופירייטרים(?=:)/g,'קופי').replace(/(חלופות|כיווני|מסמך|עדכון) קופירייטרים(?![א-ת])/g,'$1 קופי');
-function migrateCopywriterLabel(value:unknown):unknown{const rename=(text:string)=>(text==='קופי'?'קופירייטרים':/ · קופי$/.test(text)?text.replace(/קופי$/,'קופירייטרים'):text.includes('קופירייטרים')?copyWording(text):text).replace(/דיגיטל ו[-־]?AI|AI ו[-־]?דיגיטל/g,'דיגיטל · AI');if(typeof value==='string')return rename(value);if(Array.isArray(value))return value.map(migrateCopywriterLabel);if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).map(([key,item])=>[rename(key),migrateCopywriterLabel(item)]));return value;}
+function migrateCopywriterLabel(value:unknown):unknown{const rename=(text:string)=>(text==='קופי'?'קופירייטרים':/ · קופי$/.test(text)?text.replace(/קופי$/,'קופירייטרים'):text.includes('קופירייטרים')?copyWording(text):text).replace(/דיגיטל ו[-־]?AI|AI ו[-־]?דיגיטל/g,'דיגיטל · AI').replace(/פוטושופ/g,'טיפול תמונה');if(typeof value==='string')return rename(value);if(Array.isArray(value))return value.map(migrateCopywriterLabel);if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).map(([key,item])=>[rename(key),migrateCopywriterLabel(item)]));return value;}
 // Demo only (approved by Yosi): give the studio manager and the creative directors briefs to approve, once.
 const MANAGER_APPROVER_DEMO:[string,string,string,string][]=[['בזק','מהלך סיבוב לבית','מנהלת הסטודיו','studio-manager-demo'],['פלאפון','ערכת שילוט לסניפים','מנהלת הסטודיו','studio-manager-demo'],['לוגיטק פתרונות','וריאציות רקע לקמפיין דיגיטלי','מנהלת הסטודיו','studio-manager-demo'],['לומינה','צריבות לקטלוג הדיגיטלי','מנהלת הסטודיו','studio-manager-demo'],['בזק','סטוריז מונפשים למבצע','מנהלת הסטודיו','studio-manager-demo'],['נובה מרקט','מבצעי סוף השבוע','מנהל קריאייטיב','creative-director-3'],['לומינה','קמפיין כלי בית','מנהל קריאייטיב','creative-director-3'],['לומינה','השקת קולקציית תאורה לבית','מנהל קריאייטיב','creative-director-3'],['בזק','מהלך סיבים לבית · מודעות שכונתיות','מנהל קריאייטיב','creative-director-3'],['שטראוס','קמפיין חטיפים חדשים','מנהל קריאייטיב','creative-director-1'],['נובה מרקט','קולקציית החורף','מנהל קריאייטיב','creative-director-1']];
 function seedManagerApprovers(s:DemoState):DemoState{if(s.demoManagerApproversSeeded2)return s;
@@ -269,7 +269,7 @@ export function seed():DemoState{installOrganization(createOrganization([]));
  const pending={...newBrief(4822),client:'פרונטו קפה',title:'עדכון תפריט חורף',stage:'pending' as Stage,task:'עדכון המסרים והעיצוב לפי תפריט החורף החדש.',background:'עדכון התפריט בקמפיין הקיים לקראת החורף, תוך שמירה על השפה העיצובית.',deliverables:'שני באנרים מעודכנים ועדכון עמוד נחיתה.',priority:20,history:[log('רעות שלחה את הבריף לאישור טראפיק')]};briefs.push(pending);
  briefs[3].messages=[{id:'seed-1',author:'art',recipient:clientTraffic(briefs[3].client),text:USERS[clientTraffic(briefs[3].client)].full+', אפשר לוודא שהכותרת מאושרת לפני שאני ממשיך לעיצוב?',time:new Date().toISOString(),resolved:false}];
  briefs[0].messages=[{id:'seed-2',author:'account',recipient:'all',text:'החומרים מעודכנים. אם חסר משהו, כתבו כאן ונשלים.',time:new Date().toISOString(),resolved:false},{id:'seed-3',author:'traffic',recipient:'art',text:'יניב, נתחיל בכיוון הראשון. הסקיצה להצגה מחר בבוקר.',time:new Date().toISOString(),resolved:false}];
- return normalizeState({version:1,briefs,nextId:4826,pendingSeen:'',members:[{id:'yaniv',name:'יניב אשואל',role:'ארט',active:true,reason:'',notes:'ביום חמישי עובד מהבית',absences:[]},{id:'dana',name:'דנה אבידר',role:'ארט',active:true,reason:'',notes:'',absences:[]},{id:'roni',name:'רוני משולם',role:'ארט',active:false,reason:'חופשה',notes:'חזרה משוערת בשבוע הבא',absences:[]},{id:'daniel',name:'דניאל גולן',role:'קופירייטרים',active:true,reason:'',notes:'',absences:[]},{id:'shani',name:'שני לביא',role:'קופירייטרים',active:true,reason:'',notes:'יום צילום מחר',absences:[]},{id:'itai',name:'איתי רוזן',role:'סטודיו',active:true,reason:'',notes:'',absences:[]},{id:'michal',name:'מיכל הדר',role:'פוטושופ',active:false,reason:'מחלה',notes:'חזרה משוערת מחר',absences:[]}]});
+ return normalizeState({version:1,briefs,nextId:4826,pendingSeen:'',members:[{id:'yaniv',name:'יניב אשואל',role:'ארט',active:true,reason:'',notes:'ביום חמישי עובד מהבית',absences:[]},{id:'dana',name:'דנה אבידר',role:'ארט',active:true,reason:'',notes:'',absences:[]},{id:'roni',name:'רוני משולם',role:'ארט',active:false,reason:'חופשה',notes:'חזרה משוערת בשבוע הבא',absences:[]},{id:'daniel',name:'דניאל גולן',role:'קופירייטרים',active:true,reason:'',notes:'',absences:[]},{id:'shani',name:'שני לביא',role:'קופירייטרים',active:true,reason:'',notes:'יום צילום מחר',absences:[]},{id:'itai',name:'איתי רוזן',role:'סטודיו',active:true,reason:'',notes:'',absences:[]},{id:'michal',name:'מיכל הדר',role:'טיפול תמונה',active:false,reason:'מחלה',notes:'חזרה משוערת מחר',absences:[]}]});
 }
 export function compareMemberPriority(s:DemoState,memberId:string,a:Brief,b:Brief):number{
  const ids=s.memberOrders?.[memberId]||[],ai=ids.indexOf(a.id),bi=ids.indexOf(b.id);
@@ -992,7 +992,7 @@ export function ensureDemoSummaries(s:DemoState):DemoState {
     'ארט':['פותח הכיוון החזותי, הוכנו שתי סקיצות ונבדקו היררכיית הכותרות, צבעוניות ומיקום הלוגו.','מצגת כיוון עיצובי ושתי סקיצות לתצוגה'],
     'קופירייטרים':['נכתבו שתי חלופות לכותרת, טקסט משנה והנעה לפעולה. בוצעה הגהה והתאמה לשפה המותגית.','מסמך קופי עם הכותרות והטקסטים להטמעה בעיצוב'],
     'סטודיו':['בוצעו התאמות לפי המאסטר, עודכנו הטקסטים ונבדקו יישורים, שוליים וקריאות בפורמטים הנדרשים.','קובצי תצוגה וקובצי מקור של ההתאמות'],
-    'פוטושופ':['בוצעו ריטוש, ניקוי רקע ותיקוני צבע. נבדקו שילוב התמונה בעיצוב ואיכות הייצוא.','תמונות מעובדות וקובץ מקור בשכבות'],
+    'טיפול תמונה':['בוצעו ריטוש, ניקוי רקע ותיקוני צבע. נבדקו שילוב התמונה בעיצוב ואיכות הייצוא.','תמונות מעובדות וקובץ מקור בשכבות'],
     'מושיין':['הוכנה אנימציה לפי הכיוון שנבחר, עודכנו מעברים ותזמונים ונבדקה קריאות הטקסט לאורך הסרטון.','סרטון תצוגה וקובץ הפרויקט'],
     'דיגיטל · AI':['הוכנו וריאציות דיגיטליות, בוצעו התאמות לפורמטים ונבדקו פרטי התמונה, הטקסט והלוגו.','וריאציות נבחרות וקבצים מותאמים לדיגיטל'],
     'מנהלת הסטודיו':['רוכזו התוצרים ונבדקו שלמות הקבצים, שמות הגרסאות והתאמה לדרישות המסירה.','רשימת תוצרים וסיכום בדיקת הסטודיו']
@@ -1016,7 +1016,7 @@ function demoFiles(client:string,role:string,id:number):string{
   'ארט':[c+'_KV_v2.pdf',c+'_Banner_1080x1080.jpg',c+'_Story_1080x1920.png','https://www.figma.com/design/'+c+'-'+id],
   'קופירייטרים':[c+'_Copy_v3.docx',c+'_Headlines.pdf'],
   'סטודיו':[c+'_Adapts.zip',c+'_Print_Ready.pdf',c+'_Preview.jpg'],
-  'פוטושופ':[c+'_Retouch.psd',c+'_Final.jpg'],
+  'טיפול תמונה':[c+'_Retouch.psd',c+'_Final.jpg'],
   'מושיין':[c+'_Motion_15s.mp4',c+'_Motion_Project.zip'],
   'דיגיטל · AI':[c+'_AI_Variations.zip',c+'_Selected.png'],
   'מנהל קריאייטיב':[c+'_Concept_Deck.pdf'],
@@ -1030,7 +1030,7 @@ function demoNote(account:string,role:string):string{
   'ארט':'היי '+first+', מצרף את הכיוון החזותי והסקיצות. אשמח שתעברי ותגידי אם יש משהו שהלקוח יאהב יותר, ואז אפתח אותו.',
   'קופירייטרים':'היי '+first+', הטקסטים מוכנים בשתי חלופות. אם הלקוח מעדיף טון אחר אשמח לדעת לפני שאני ממשיך.',
   'סטודיו':'היי '+first+', כל ההתאמות מוכנות ובדוקות לפי המאסטר. הקבצים הפתוחים בתיקייה.',
-  'פוטושופ':'היי '+first+', הריטושים מוכנים. יש גם גרסה עם רקע בהיר אם תרצו.',
+  'טיפול תמונה':'היי '+first+', הריטושים מוכנים. יש גם גרסה עם רקע בהיר אם תרצו.',
   'מושיין':'היי '+first+', האנימציה מוכנה בגרסת 15 שניות. אפשר לקצר ל-6 שניות אם צריך.',
   'דיגיטל · AI':'היי '+first+', בחרתי את הווריאציות החזקות והתאמתי אותן לפורמטים של הדיגיטל.',
  };
@@ -1162,7 +1162,7 @@ function ensureOversightChats(s:DemoState):DemoState{
   'ארט':['הצילום הסופי של המוצר כבר אושר, או שכדאי לבנות את הסקיצה עם תמונת מקום?','הצילום המאושר צורף לבריף. כדאי להתחיל ממנו כדי שלא נצטרך להחליף קומפוזיציה בסיום.'],
   'קופירייטרים':['האם להדגיש את ההטבה או את היתרון של השירות בכותרת הראשונה?','הלקוח ביקש שהיתרון יוביל. את ההטבה נציין בטקסט המשנה עם התוקף המאושר.'],
   'סטודיו':['יש אישור סופי למחיר ולשורת התנאים לפני סגירת הפורמטים?','כן, ניהול הלקוח אישר את המחיר בקובץ האחרון. נבדוק יחד את הפורמט הקטן לפני ייצוא.'],
-  'פוטושופ':['איזה צילום הוא הרפרנס לאיזון הצבעים של כל הסדרה?','הצילום הראשון בתיקיית החומרים אושר כרפרנס. עדכני אותי אם אחד הקבצים חסר.'],
+  'טיפול תמונה':['איזה צילום הוא הרפרנס לאיזון הצבעים של כל הסדרה?','הצילום הראשון בתיקיית החומרים אושר כרפרנס. עדכני אותי אם אחד הקבצים חסר.'],
   'מושיין':['הקריינות נעולה? שינוי שלה ישפיע על תזמון הכותרות.','הגרסה המצורפת היא הסופית. אפשר להתחיל אנימציה ולשלוח בדיקת תזמון קצרה לפני ייצוא.'],
   'דיגיטל · AI':['יש מגבלות לשינוי הרקע סביב המוצר כדי לשמור על דיוק האריזה?','כן. משאירים את הצילום והמוצר כפי שאושרו, ומחליפים רק את סביבת הרקע.']
  };
@@ -1259,7 +1259,7 @@ function ensureWorkloadExamples(s:DemoState):DemoState{
    ['קטלוג מוצרים עונתי','לעימוד ארבעה עמודים לפי סדר המוצרים המאושר וביצוע הגהת מספרי דגמים.','ארבעה עמודי PDF וקובץ מקור.'],
    ['התאמות קמפיין לפרסום דיגיטלי','להכנת שש מידות מהמאסטר ולבדיקת אזורי ביטחון ולוגו בכל פורמט.','שישה באנרים בקובצי JPG ומקור.']
   ],
-  'פוטושופ':[
+  'טיפול תמונה':[
    ['ריטוש סדרת צילומי מוצר','לניקוי אבק והחזרי אור ולאיזון צבעים בשישה צילומים לפי הדוגמה המאושרת.','שש תמונות TIFF וקובצי PSD.'],
    ['שילוב מוצר בסביבת שימוש','לשילוב צילום המוצר בסביבה המאושרת תוך התאמת פרספקטיבה, אור וצל.','שתי קומפוזיציות וקובצי שכבות.'],
    ['הרחבת צילום למודעה רוחבית','להרחבת הרקע משני צדי הצילום ושמירה על אזור נקי לכותרת.','צילום ביחסי 16:9 ו-4:5.'],
@@ -1309,7 +1309,7 @@ function ensureStudioWorkExamples(s:DemoState):DemoState{
    {title:'דיוור לחברי המועדון',task:'לעמד דיוור למחשב ולמובייל לפי הקופי המאושר ולהכין תמונות ליישום.',deliverables:'שתי תצוגות דיוור וחבילת תמונות.'},
    {title:'שילוט לנקודות המכירה',task:'להטמיע את ההגהה האחרונה ולהכין שלוש מידות שילוט לדפוס.',deliverables:'שלושה קובצי PDF לדפוס וקובצי מקור.'}
   ],
-  'פוטושופ':[
+  'טיפול תמונה':[
    {title:'ריטוש צילומים לקמפיין השקה',task:'לנקות את הרקע, לתקן החזרי אור ולאזן צבעים בשישה צילומי מוצר לפי הרפרנס המאושר.',deliverables:'שש תמונות ברזולוציה מלאה וקובצי PSD בשכבות.'},
    {title:'צריבות לקטלוג הדיגיטלי',task:'לצרוב שמונה צילומי מוצרים, לשמור על פרטים עדינים ולייצר צל אחיד לכל הסדרה.',deliverables:'שמונה קובצי PNG שקופים וקובץ עבודה.'},
    {title:'שילוב צילום למודעת תדמית',task:'לשלב את צילום המוצר ברקע המאושר ולעדכן תאורה וצל לפי הערות הארט מסבב 1.',deliverables:'שלוש התאמות למודעה וקובץ PSD מסודר.'}
@@ -1860,7 +1860,7 @@ function ensureFourPersonStudioExample(s:DemoState):DemoState{
  const id=Math.max(s.nextId,...s.briefs.map(b=>b.id+1)),startedAt=new Date(Date.now()-45*60000).toISOString();
  const roleTasks:Record<string,string>={
   'סטודיו':'התאמת שפת הקמפיין לבאנרים ולמודעות בשלושה פורמטים.',
-  'פוטושופ':'ריטוש ארבע תמונות מוצר והתאמת תאורה ורקע.',
+  'טיפול תמונה':'ריטוש ארבע תמונות מוצר והתאמת תאורה ורקע.',
   'מושיין':'הנפשת סרטון השקה באורך 10 שניות והתאמה לסטורי.',
   'דיגיטל · AI':'יצירת רקעים משלימים והתאמת החומרים לעמוד הנחיתה.'
  };

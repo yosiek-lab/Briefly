@@ -356,3 +356,5 @@
 .brief-wizard .wz-icon .bw-speed-2{animation-delay:.3s,1.45s}
 .brief-wizard .wz-icon .bw-speed-3{animation-delay:.3s,1.7s}
 @keyframes bw-speed{0%{stroke-dashoffset:0;opacity:1}45%{stroke-dashoffset:-1;opacity:0}46%{stroke-dashoffset:1;opacity:0}100%{stroke-dashoffset:0;opacity:1}}
+.brief-wizard .bw-delete-draft{margin-top:18px;border:0;background:none;padding:2px 4px;font:inherit;font-size:13px;color:#8F92A6;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.brief-wizard .bw-delete-draft:hover{color:#C9404A}

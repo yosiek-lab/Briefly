@@ -24,7 +24,7 @@ const frozen={...team,briefs:team.briefs.map(b=>b.id===4822?{...b,frozen:true}:b
 const legacy={...tb,roleWork:undefined,work:'working'};assert.equal(roleStatus(legacy,'ארט'),'working');assert.deepEqual(JSON.parse(JSON.stringify(team)).briefs.find(b=>b.id===4822).roleWork,tb.roleWork);assert.deepEqual(nextRound(tb).roleWork,{});
 console.log('PASS: independent team statuses, aggregate completion, reopen, frozen/unassigned guard, legacy data and persistence');
 const {allowedRoles,normalizeRoles,changeDepartment,normalizeState}=await import('../lib/briefly.ts');
-assert.deepEqual(allowedRoles('creative'),['ארט','קופירייטרים']);assert.deepEqual(allowedRoles('studio'),['סטודיו','פוטושופ','מנהלת הסטודיו','מושיין','דיגיטל · AI']);assert.equal(allowedRoles('combined').length,7);
+assert.deepEqual(allowedRoles('creative'),['ארט','קופירייטרים']);assert.deepEqual(allowedRoles('studio'),['סטודיו','טיפול תמונה','מנהלת הסטודיו','מושיין','דיגיטל · AI']);assert.equal(allowedRoles('combined').length,7);
 const dirty={...newBrief(6000),department:'creative',roles:['ארט','קופירייטרים','סטודיו','ארט'],roleTasks:{'ארט':'עיצוב','סטודיו':'לא נדרש'},assignees:{'סטודיו':'itai'},roleWork:{'סטודיו':'done'}};
 const clean=normalizeRoles(dirty);assert.deepEqual(clean.roles,['ארט','קופירייטרים']);assert.deepEqual(clean.roleTasks,{'ארט':'עיצוב'});assert.deepEqual(clean.assignees,{});assert.deepEqual(clean.roleWork,{});
 let selective=submitBrief(seed(),{...dirty,roles:['ארט']});selective=approveBrief(selective,6000,{'ארט':'yaniv','קופירייטרים':'daniel'});assert.deepEqual(selective.briefs.find(b=>b.id===6000).assignees,{'ארט':'yaniv'});

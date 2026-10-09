@@ -27,7 +27,7 @@ test('empty studio dashboards receive routed, role-matched work and personal mes
 test('migration respects saved assignments and archived staff and never recreates transferred examples',()=>{
  const initial=seed();
  const existing=initial.briefs.find(b=>!isExample(b)&&b.stage==='active'&&b.department==='studio');
- const custom={...existing,roles:['פוטושופ'],assignees:{'פוטושופ':'michal'},roleTasks:{'פוטושופ':'משימה שמורה'},roleWork:{'פוטושופ':'waiting'},work:'waiting',title:'כותרת שנערכה בהדגמה'};
+ const custom={...existing,roles:['טיפול תמונה'],assignees:{'טיפול תמונה':'michal'},roleTasks:{'טיפול תמונה':'משימה שמורה'},roleWork:{'טיפול תמונה':'waiting'},work:'waiting',title:'כותרת שנערכה בהדגמה'};
  const legacy={...initial,studioExamplesSeeded:undefined,briefs:initial.briefs.filter(b=>!isExample(b)).map(b=>b.id===custom.id?custom:b),organization:{...initial.organization,users:initial.organization.users.map(u=>u.memberId==='motion-second'?{...u,active:false}:u)}};
  let s=normalizeState(legacy);
  assert.equal(s.briefs.find(b=>b.id===custom.id).title,custom.title);

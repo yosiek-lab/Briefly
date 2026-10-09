@@ -113,7 +113,7 @@ function buildDemoAnalytics(s:DemoState,now=new Date()):AnalyticsStore{
  const anchor=new Date(now.getFullYear()-1,now.getMonth(),now.getDate(),9),today=new Date(now);today.setHours(0,0,0,0);
  const days:Date[]=[];for(const d=new Date(anchor);d<today;d.setDate(d.getDate()+1))if(![5,6].includes(d.getDay()))days.push(new Date(d));
  const active=(role:string)=>s.members.filter(m=>m.role===role&&s.organization?.users.some(u=>u.memberId===m.id&&u.active));
- const arts=active('ארט'),copies=active('קופירייטרים'),directors=active('מנהל קריאייטיב'),studios=['סטודיו','פוטושופ','מושיין','דיגיטל · AI'].flatMap(active);
+ const arts=active('ארט'),copies=active('קופירייטרים'),directors=active('מנהל קריאייטיב'),studios=['סטודיו','טיפול תמונה','מושיין','דיגיטל · AI'].flatMap(active);
  const clients=s.organization?.clients.filter(c=>c.active&&c.accountIds.length)||[];
  const template=s.briefs.find(b=>!b.splitIds?.length),records:AnalyticsStore['records']={},briefs:Brief[]=[];
  if(!template||!clients.length)return {version:1,since:anchor.toISOString(),records,demoBriefs:[]};
@@ -133,7 +133,7 @@ function buildDemoAnalytics(s:DemoState,now=new Date()):AnalyticsStore{
     const client=clients[(di*3+team*2+slot+(di%7===0?2:0))%clients.length],id=900000+(++serial);
     const roles=crew.map(member=>member.role);
     const assignees:Record<string,string>=Object.fromEntries(crew.map(member=>[member.role,member.id]));
-    const workTitles=studio?(motion?['אנימציית לוגו','סרטון לרשתות','גרסאות לסרטון','פתיח מונפש']:crew[0].role==='פוטושופ'?['עיבוד תמונות מוצר','רטוש לקמפיין','קומפוזיציה למודעה','התאמות צבע']:crew[0].role==='דיגיטל · AI'?['עיצוב עמוד נחיתה','ויזואלים לקמפיין','התאמות דיגיטל','פיתוח שפה חזותית']:['התאמות קמפיין','ביצוע מודעות','סגירת קבצים לדפוס','גרסאות באנרים']):titles;
+    const workTitles=studio?(motion?['אנימציית לוגו','סרטון לרשתות','גרסאות לסרטון','פתיח מונפש']:crew[0].role==='טיפול תמונה'?['עיבוד תמונות מוצר','רטוש לקמפיין','קומפוזיציה למודעה','התאמות צבע']:crew[0].role==='דיגיטל · AI'?['עיצוב עמוד נחיתה','ויזואלים לקמפיין','התאמות דיגיטל','פיתוח שפה חזותית']:['התאמות קמפיין','ביצוע מודעות','סגירת קבצים לדפוס','גרסאות באנרים']):titles;
     const title=workTitles[(serial+team)%workTitles.length];
     const brief:Brief={...template,id,briefNumber:String(id),demoKey:'analytics-only-'+id,client:client.name,title,accountId:client.accountIds[(serial+team)%client.accountIds.length],trafficId:client.trafficId,department:studio?'studio':'creative',roles,assignees,roleWork:Object.fromEntries(roles.map(r=>[r,'done'])),stage:'completed',round:0,frozen:false,work:'done',splitIds:undefined,parentId:undefined,revision:undefined,studioReview:undefined,completion:undefined,completionHistory:[],memberSummaries:[],messages:[],history:[],roundApprovals:[],deadline:iso(t+5*hour)};
     const complexity=client.name==='שטראוס'||client.name==='לומינה';

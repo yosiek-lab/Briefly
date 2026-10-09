@@ -49,7 +49,7 @@ for(const mode of ['recorded','demo'])test('studio '+mode+' excludes other depar
  const data=seed(),manager=data.organization.users.find(u=>u.role==='studioManager');
  const [a,b]=managementTeam(data,manager.id).people;assert.ok(a?.memberId&&b?.memberId);
  data.organization.users.push({...a,id:'foreign-studio',memberId:'foreign-worker',teamId:'foreign-team'});
- const shared={...newBrief(99001),client:'shared',department:'studio',stage:'active',assignees:{'סטודיו':a.memberId,'פוטושופ':b.memberId,'ארט':'yaniv'}};
+ const shared={...newBrief(99001),client:'shared',department:'studio',stage:'active',assignees:{'סטודיו':a.memberId,'טיפול תמונה':b.memberId,'ארט':'yaniv'}};
  const foreign={...newBrief(99002),client:'outside',department:'studio',stage:'active',assignees:{'סטודיו':'foreign-worker'}};
  const session=(id,hours)=>({memberId:id,name:id,roles:['סטודיו'],round:1,start:'2026-09-02T08:00:00Z',end:'2026-09-02T'+String(8+hours).padStart(2,'0')+':00:00Z'});
  const response=id=>({key:id,personId:id,name:id,role:'studio',kind:'message',round:1,start:'2026-09-02T08:00:00Z',end:'2026-09-02T09:00:00Z',outcome:'handled'});

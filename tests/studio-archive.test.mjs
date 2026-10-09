@@ -36,7 +36,7 @@ test('switcher orders departments and creative subgroups with every active user 
  assert.equal(all.length,new Set(all.map(u=>u.id)).size);
  assert.deepEqual(all.map(u=>u.id).sort(),s.organization.users.filter(u=>u.active&&u.role!=='admin').map(u=>u.id).sort());
  assert.equal(groups[2].groups[0].manager.id,manager);assert.equal(groups[2].groups[0].users.length,8);
- assert.deepEqual(groups[2].groups[0].users.map(u=>u.job),['סטודיו','סטודיו','פוטושופ','פוטושופ','מושיין','מושיין','דיגיטל · AI','דיגיטל · AI']);
+ assert.deepEqual(groups[2].groups[0].users.map(u=>u.job),['סטודיו','סטודיו','טיפול תמונה','טיפול תמונה','מושיין','מושיין','דיגיטל · AI','דיגיטל · AI']);
  assert.deepEqual(managedStudioMembers(s,manager).map(m=>m.role),groups[2].groups[0].users.map(u=>u.job));
  const hidden=s.organization.users.find(u=>u.id==='art');hidden.active=false;
  assert.ok(!organizationGroups(s.organization).flatMap(d=>d.groups.flatMap(g=>g.users)).some(u=>u.id==='art'));
