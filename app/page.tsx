@@ -1310,10 +1310,10 @@ function SummaryComposer({brief:b,data,memberId,role,onCancel,onSend,initial,rev
 // Execution-summary wizard (Figma "BRIEF SUMMERY ART"): intro → note → what I did → files → review (→ approval notice) → sent.
 type WizardStep='intro'|'note'|'did'|'files'|'review'|'approval'|'sent'|'edit';
 const WIZARD_ORDER:WizardStep[]=['intro','note','did','files','review','approval','sent'];
-function WizardDots({step,current:fixed}:{step?:WizardStep;current?:number}){
+function WizardDots({step,current:fixed,total=4}:{step?:WizardStep;current?:number;total?:number}){
  const current=fixed??(step==='note'?1:step==='did'?2:step==='files'?3:step==='review'||step==='approval'?4:0);
- return <div className="wz-dots" aria-label={current?`שלב ${current} מתוך 4`:'4 שלבים'}><span className="wz-dots-line"><i style={{width:current>1?`${(current-1)/3*100}%`:'0%'}}/></span>
-  {[1,2,3,4].map(n=>{const done=n<current,now=n===current;return <span key={n} className={'wz-dot'+(done?' is-done':now?' is-now':'')}>{done?<svg viewBox="0 0 12 9" aria-hidden="true"><path d="M1 4.5L4.3 7.8L11 1" pathLength={1}/></svg>:<b>{n}</b>}</span>;})}
+ return <div className="wz-dots" aria-label={current?`שלב ${current} מתוך ${total}`:`${total} שלבים`}><span className="wz-dots-line"><i style={{width:current>1?`${(current-1)/(total-1)*100}%`:'0%'}}/></span>
+  {Array.from({length:total},(_,i)=>i+1).map(n=>{const done=n<current,now=n===current;return <span key={n} className={'wz-dot'+(done?' is-done':now?' is-now':'')}>{done?<svg viewBox="0 0 12 9" aria-hidden="true"><path d="M1 4.5L4.3 7.8L11 1" pathLength={1}/></svg>:<b>{n}</b>}</span>;})}
  </div>;
 }
 function SummaryWizard({brief:b,data,memberId,role,onCancel,onSend}:{brief:Brief;data:DemoState;memberId:string;role:string;onCancel:()=>void;onSend:(fields:SummaryFields)=>void}){
@@ -1385,7 +1385,8 @@ function SummaryWizard({brief:b,data,memberId,role,onCancel,onSend}:{brief:Brief
 function definiteRoleTitle(role:string){const r=personRole(role);return /^(מנהל|מנהלת)\s/.test(r)?r.replace(/^(מנהל|מנהלת)\s+(?!ה)/,'$1 ה'):'ה'+r;}
 
 // Brief-writing wizard (Figma "BRIEF Writting Creative / Studio / Creative + Studio").
-// Stages on the dots: 1 details (basics, background) · 2 type, general task, team · 3 files · 4 approval, informed, review.
+// Dots count phases, not screens (Yosi): 1 details · 2 type · 3 team & tasks (one phase per part — a combined brief has creative and studio) · last: finish.
+// Skipped screens (approval, informed) never change the count; it changes once, when the type is chosen.
 type BriefStep='basics'|'background'|'type'|'goal'|'team'|'files'|'approval'|'informed'|'review'|'summary'|'sent'|'exit';
 const LINK_LIKE=/^(https?:\/\/|www\.)|\.[a-z0-9]{2,4}$/i;
 function splitMaterials(text:string){const lines=(text||'').split('\n').map(x=>x.trim()).filter(Boolean);return {links:lines.filter(l=>LINK_LIKE.test(l)),note:lines.filter(l=>!LINK_LIKE.test(l)).join('\n')};}
@@ -1432,7 +1433,8 @@ function BriefWizard({draft,author,existing,onClose,onSubmit,onSaveDraft,onDisca
  const teamOk=partPicked.length>0&&partPicked.every(r=>(b.roleTasks[r]||'').trim());
  const dirty=!!(b.client||b.title.trim()||(b.briefNumber||'').trim()||b.background.trim()||Object.values(b.roleTasks).some(t=>(t||'').trim()));
  const go=(next:BriefStep,d:1|-1=1)=>{setDir(d);setClientMenu(false);setStep(next);};
- const stage=step==='basics'||step==='background'?1:step==='type'||step==='goal'||step==='team'?2:step==='files'?3:step==='approval'||step==='informed'||step==='review'?4:0;
+ const totalStages=3+(typeChosen?groups.length:1);
+ const stage=step==='basics'||step==='background'?1:step==='type'?2:step==='goal'||step==='team'||step==='files'||step==='approval'||step==='informed'?3+part:step==='review'?totalStages:0;
  // Final brief: roles = checked roles, task text derived from them, materials per part.
  const built=():Brief=>{
   const roles=picked.filter(r=>groups.some(gr=>gr.roles.includes(r)));
@@ -1553,7 +1555,7 @@ function BriefWizard({draft,author,existing,onClose,onSubmit,onSaveDraft,onDisca
  return <div className="brief-wizard-layer" onMouseDown={e=>{if(e.target===e.currentTarget)exit();}}>
   <div ref={cardRef} className={'summary-wizard brief-wizard is-'+step} role="dialog" aria-modal="true" aria-label="כתיבת בריף חדש" onKeyDown={e=>{if(e.key==='Escape'){e.stopPropagation();if(clientMenu)setClientMenu(false);else exit();}}}>
    {step!=='sent'&&<button type="button" className="wz-close" aria-label="סגירת כתיבת הבריף" onClick={exit}><AnimatedIcon name="x" size={20} stroke={1.45}/></button>}
-   {stage>0&&<WizardDots current={stage}/>}
+   {stage>0&&<WizardDots current={stage} total={totalStages}/>}
    <div key={step+':'+part} className={'wz-stage '+(dir>0?'is-fwd':'is-back')}>{body}</div>
   </div>
  </div>;
