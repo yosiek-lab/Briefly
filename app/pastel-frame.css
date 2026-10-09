@@ -1865,3 +1865,5 @@ html body .app-title-tip{max-width:260px!important;padding:5px 12px 4px!importan
 html body .app-title-tip.is-right{clip-path:inset(0 100% 0 0 round 999px)}
 html body .app-title-tip.is-on{opacity:1;clip-path:inset(0 0 0 0 round 999px)}
 html body .app-title-tip-arrow{display:none!important}
+/* the settings button in the side rail shares .reset-link with real links — keep it in the rail's ink, not link blue */
+html body :is(.app-shell.figma-design,.admin-app) :is(.v2-nav-icons,.traffic-sidebar,.nav-sidebar,.admin-sidebar) .reset-link:not(#link-color-wins){color:var(--p-ink,#2A2F3D)!important}
