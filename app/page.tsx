@@ -36,7 +36,7 @@ import {missingSummaryRoles,trafficReminderTargets,lateMembers,dueSoonMembers,un
 const REMINDER_TITLES:Record<string,string>={receipt:'תזכורת לאישור קבלת הבריף',work:'תזכורת לסיום העבודה · מועד ההגשה עבר',summary:'תזכורת לסיכום הביצוע',start:'תזכורת להתחלת העבודה · מועד ההגשה מתקרב',soon:'תזכורת לסיום העבודה · מועד ההגשה מתקרב',approval:'תזכורת לאישור'};
 function reminderKindFor(b:Brief,id:string,status:WorkStatus,hasSummary:boolean):TrafficReminderKind|null{if(unacknowledgedMembers(b).includes(id))return 'receipt';if(lateMembers(b).includes(id))return 'work';if(status==='done'&&!hasSummary)return 'summary';if(dueSoonMembers(b,'waiting').includes(id))return 'start';if(dueSoonMembers(b,'working').includes(id))return 'soon';return null;}
 import {sendTrafficReminder,trafficReminderText,isWeekendDate,WEEKEND_DEADLINE_ERROR,isFemaleName,addressesAsFemale} from '@/lib/briefly';
-import {PrizeIcon,NoteIcon,IdeaIcon,FolderIcon,DocCheckIcon,StampIcon,RocketIcon,Cloud,ClipboardIcon,PresentationIcon,PaperIcon,BrushPencilIcon,TargetIcon} from '@/components/wizard-icons';
+import {PrizeIcon,NoteIcon,IdeaIcon,FolderIcon,DocCheckIcon,StampIcon,RocketIcon,Cloud,ClipboardIcon,PresentationIcon,PaperIcon,BrushPencilIcon,TargetIcon,NotifyIcon,ShoeIcon} from '@/components/wizard-icons';
 import {discardBriefDraft} from '@/lib/briefly';
 import {personalStatsSetting} from '@/lib/personal-stats-settings';
 import {assignApprover,approvalRoles,approverUser,approvalsPending,myApprovalRole,decideApproval} from '@/lib/briefly';
@@ -1385,12 +1385,14 @@ function SummaryWizard({brief:b,data,memberId,role,onCancel,onSend}:{brief:Brief
 function definiteRoleTitle(role:string){const r=personRole(role);return /^(מנהל|מנהלת)\s/.test(r)?r.replace(/^(מנהל|מנהלת)\s+(?!ה)/,'$1 ה'):'ה'+r;}
 
 // Brief-writing wizard (Figma "BRIEF Writting Creative / Studio / Creative + Studio").
-// Stages on the dots: 1 details (basics, background) · 2 type · 3 tasks (team, files per part) · 4 finish (approval, review).
-type BriefStep='basics'|'background'|'type'|'goal'|'team'|'files'|'approval'|'review'|'summary'|'sent'|'exit';
+// Stages on the dots: 1 details (basics, background) · 2 type, general task, team · 3 files · 4 approval, informed, review.
+type BriefStep='basics'|'background'|'type'|'goal'|'team'|'files'|'approval'|'informed'|'review'|'summary'|'sent'|'exit';
 const LINK_LIKE=/^(https?:\/\/|www\.)|\.[a-z0-9]{2,4}$/i;
 function splitMaterials(text:string){const lines=(text||'').split('\n').map(x=>x.trim()).filter(Boolean);return {links:lines.filter(l=>LINK_LIKE.test(l)),note:lines.filter(l=>!LINK_LIKE.test(l)).join('\n')};}
 function joinMaterials(links:string[],note:string){return [...links,...(note.trim()?[note.trim()]:[])].join('\n');}
-const wizardRoleLabel=(r:string)=>r==='מנהל קריאייטיב'?'מ. קריאייטיב':r==='מנהלת הסטודיו'?'מ. סטודיו':personRole(r);
+const wizardRoleLabel=(r:string)=>r==='מנהל קריאייטיב'?'מ. קריאייטיב':r==='מנהלת הסטודיו'?'מ. סטודיו':r==='דיגיטל · AI'?'דיגיטל ו-AI':personRole(r);
+const wizardTabLabel=(r:string)=>r==='מנהל קריאייטיב'?'מנהל קריאייטיב':wizardRoleLabel(r);
+const CREATIVE_CIRCLE=['ארט','קופירייטרים','מנהל קריאייטיב'];
 function BriefWizard({draft,author,existing,onClose,onSubmit,onSaveDraft,onDiscard}:{draft:Brief;author:UserId;existing:boolean;onClose:()=>void;onSubmit:(b:Brief)=>void;onSaveDraft:(b:Brief)=>void;onDiscard:()=>void}){
  const me=USERS[author]?.full||'',she=addressesAsFemale(me,author),g=(m:string,f:string)=>she?f:m;
  const first=(name:string)=>(name||'').trim().split(' ')[0];
@@ -1406,26 +1408,31 @@ function BriefWizard({draft,author,existing,onClose,onSubmit,onSaveDraft,onDisca
  const [focusRole,setFocusRole]=useState<Record<string,string>>({});
  const initialFiles=()=>{const out:Record<string,{links:string[];note:string}>={};for(const gr of ROLE_GROUPS)out[gr.id]=splitMaterials(b.partMaterials?.[gr.id]??b.materials);out[b.department]=out[b.department]||splitMaterials(b.materials);return out;};
  const [files,setFiles]=useState(initialFiles),[linkDraft,setLinkDraft]=useState(''),[addingLink,setAddingLink]=useState(false);
- const [approvalOpen,setApprovalOpen]=useState(false);
  const [step,setStep]=useState<BriefStep>('basics'),[dir,setDir]=useState<1|-1>(1),[back,setBack]=useState<BriefStep>('basics');
  const [clientMenu,setClientMenu]=useState(false),[deadlineFocus,setDeadlineFocus]=useState(false),[summaryTab,setSummaryTab]=useState(0);
  const cardRef=useRef<HTMLDivElement>(null);
+ const [summaryLink,setSummaryLink]=useState<string|null>(null);
  const account=briefAccount(b),traffic=briefTraffic(b),trafficName=USERS[traffic]?.full||'',trafficShe=addressesAsFemale(trafficName,traffic);
  const partKey=group?.id||b.department;
  const partFiles=files[partKey]||{links:[],note:''};
  const setPartFiles=(patch:Partial<{links:string[];note:string}>)=>setFiles(f=>({...f,[partKey]:{...(f[partKey]||{links:[],note:''}),...patch}}));
  const partRoles=group?group.roles:[];
  const partPicked=picked.filter(r=>partRoles.includes(r));
- const approverKey=combined?(b.partApprovers?.[partKey]||[]):(b.approvers||[]);
- const setApprovers=(list:string[])=>combined?change({partApprovers:{...(b.partApprovers||{}),[partKey]:list}}):change({approvers:list});
- const approverChoices=allowedApproverRoles(partKey as Department).filter(n=>n!=='תקציבאי/ת'&&!(partPicked.includes('מנהל קריאייטיב')&&n==='מנהל קריאייטיב'));
+ // Approval and "informed" choices are kept per part (creative / studio) and asked after that part's files.
+ const approversOf=(id:string)=>combined?(b.partApprovers?.[id]||[]):(b.approvers||[]);
+ const informedOf=(id:string)=>combined?(b.partInformed?.[id]||[]):(b.informed||[]);
+ const setApprovers=(list:string[])=>setB(x=>combined?{...x,partApprovers:{...(x.partApprovers||{}),[partKey]:list},partInformed:{...(x.partInformed||{}),[partKey]:(x.partInformed?.[partKey]||[]).filter(r=>!list.includes(r))}}:{...x,approvers:list,informed:(x.informed||[]).filter(r=>!list.includes(r))});
+ const setInformed=(list:string[])=>setB(x=>combined?{...x,partInformed:{...(x.partInformed||{}),[partKey]:list}}:{...x,informed:list});
+ const approverOptsFor=(i:number)=>{const gr=groups[i];if(!gr)return [];const pp=picked.filter(r=>gr.roles.includes(r));if(gr.id==='creative')return pp.includes('מנהל קריאייטיב')?[]:['מנהל קריאייטיב'];return allowedApproverRoles(gr.id as Department).filter(n=>n!=='תקציבאי/ת'&&n!=='טראפיק'&&!gr.roles.includes(n));};
+ const informedOptsFor=(i:number,approvers=approversOf(groups[i]?.id||''))=>{const gr=groups[i];if(!gr)return [];const pp=picked.filter(r=>gr.roles.includes(r));if(gr.id==='creative')return CREATIVE_CIRCLE.filter(r=>!pp.includes(r)&&!approvers.includes(r));if(gr.id==='studio')return ['ארט','קופירייטרים','מנהל קריאייטיב','מנהלת הסטודיו'].filter(r=>!approvers.includes(r));return [];};
+ const approverChoices=approverOptsFor(part);
  const studioPart=partKey==='studio';
  const deadlineOk=!!b.deadline&&!isWeekendDate(b.deadline);
  const basicsOk=!!b.client&&!!(b.briefNumber||'').trim()&&!!b.title.trim()&&deadlineOk;
  const teamOk=partPicked.length>0&&partPicked.every(r=>(b.roleTasks[r]||'').trim());
  const dirty=!!(b.client||b.title.trim()||(b.briefNumber||'').trim()||b.background.trim()||Object.values(b.roleTasks).some(t=>(t||'').trim()));
  const go=(next:BriefStep,d:1|-1=1)=>{setDir(d);setClientMenu(false);setStep(next);};
- const stage=step==='basics'||step==='background'?1:step==='type'?2:step==='goal'||step==='team'||step==='files'?3:step==='approval'||step==='review'?4:0;
+ const stage=step==='basics'||step==='background'?1:step==='type'||step==='goal'||step==='team'?2:step==='files'?3:step==='approval'||step==='informed'||step==='review'?4:0;
  // Final brief: roles = checked roles, task text derived from them, materials per part.
  const built=():Brief=>{
   const roles=picked.filter(r=>groups.some(gr=>gr.roles.includes(r)));
@@ -1434,15 +1441,19 @@ function BriefWizard({draft,author,existing,onClose,onSubmit,onSaveDraft,onDisca
   const mats=Object.fromEntries(groups.map(gr=>[gr.id,joinMaterials(files[gr.id]?.links||[],files[gr.id]?.note||'')]));
   return normalizeRoles({...b,title:b.title.trim(),briefNumber:(b.briefNumber||'').trim(),roles,roleTasks,task,materials:combined?Object.values(mats).filter(Boolean).join('\n'):mats[b.department]||'',partMaterials:combined?mats:undefined});
  };
+ const hasFiles=!!(partFiles.links.length||linkDraft.trim()||partFiles.note.trim());
  const addLink=()=>{const v=linkDraft.trim();if(!v)return;setPartFiles({links:[...partFiles.links,v]});setLinkDraft('');setAddingLink(false);};
- const afterFiles=()=>{if(approverChoices.length)go('approval');else nextPart();};
- const nextPart=()=>{setApprovalOpen(false);if(part<groups.length-1){setPart(part+1);go('goal');}else go('review');};
+ const afterFiles=()=>{if(approverChoices.length)go('approval');else afterApproval([]);};
+ const afterApproval=(list:string[])=>{if(informedOptsFor(part,list).length)go('informed');else nextPart();};
+ const nextPart=()=>{if(part<groups.length-1){setPart(part+1);go('goal');}else go('review');};
+ const lastStepOf=(i:number):BriefStep=>informedOptsFor(i).length?'informed':approverOptsFor(i).length?'approval':'files';
  const prevFromTeam=()=>go('goal',-1);
- const prevFromGoal=()=>{if(part>0){setPart(part-1);go(approverChoicesFor(part-1)?'approval':'files',-1);}else go('type',-1);};
  const goalOf=(id:string)=>combined?(b.partTasks?.[id]||''):b.task;
  const setGoal=(id:string,v:string)=>combined?change({partTasks:{...(b.partTasks||{}),[id]:v}}):change({task:v});
- const approverChoicesFor=(i:number)=>{const gid=groups[i]?.id;return allowedApproverRoles(gid as Department).filter(n=>n!=='תקציבאי/ת'&&!(picked.includes('מנהל קריאייטיב')&&groups[i]?.roles.includes('מנהל קריאייטיב')&&n==='מנהל קריאייטיב')).length>0;};
- const exit=()=>{if(step==='sent')return;if(!dirty){onClose();return;}setBack(step);go('exit');};
+ const exit=()=>{if(step==='sent')return;if(step==='exit'){go(back,-1);return;}if(!dirty){onClose();return;}setBack(step);go('exit');};
+ const check=(on:boolean)=><span className="bw-box" aria-hidden="true">{on&&<svg viewBox="0 0 12 9"><path d="M1 4.5L4.3 7.8L11 1"/></svg>}</span>;
+ const checks=(items:{key:string;label:string;on:boolean;toggle:()=>void}[])=><div className="bw-checks is-approvers">{items.map(it=><button type="button" role="checkbox" aria-checked={it.on} key={it.key} className={'bw-check'+(it.on?' is-on':'')} onClick={it.toggle}>{check(it.on)}{it.label}</button>)}</div>;
+ const roleList=(list:string[])=>{const names=list.map(r=>r==='קופירייטרים'?'קופי':r);return names.length>1?names.slice(0,-1).join(', ')+' ו'+names.at(-1):names[0]||'';};
  const send=()=>{const final=built();go('sent');window.setTimeout(()=>onSubmit(final),window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?300:2100);};
  const btn=(label:string,onClick:()=>void,kind:'main'|'soft'='soft',disabled=false)=><button type="button" className={'wz-btn is-'+kind} onClick={onClick} disabled={disabled}>{label}</button>;
  const title=(a:string,line:string,size:'lg'|'md'='md')=><h2 className={'wz-title is-'+size}><span>{a}</span><span className="wz-title-accent">{line}</span></h2>;
@@ -1455,7 +1466,7 @@ function BriefWizard({draft,author,existing,onClose,onSubmit,onSaveDraft,onDisca
   case 'basics':body=<><div className="wz-art"><ClipboardIcon/></div>{title(`היי ${first(me)}, יאללה כותבים בריף חדש!`,`${g('בוא','בואי')} נתחיל עם כמה פרטים בסיסיים`)}
    <div className="bw-grid">
     <div className="bw-field bw-client"><button type="button" className={'bw-input'+(b.client?' has-value':'')} aria-haspopup="listbox" aria-expanded={clientMenu} onClick={()=>setClientMenu(v=>!v)}>{b.client||'על איזה לקוח אנחנו מדברים?'}</button>
-     {clientMenu&&<ul className="bw-menu" role="listbox" aria-label="לקוח">{accountClients(account).map(c=><li key={c} role="option" aria-selected={b.client===c}><button type="button" onClick={()=>{change({client:c});setClientMenu(false);}}>{c}</button></li>)}</ul>}</div>
+     {clientMenu&&<ul className="bw-menu" role="listbox" aria-label="לקוח">{[...accountClients(account)].sort((x,y)=>x.localeCompare(y,'he')).map(c=><li key={c} role="option" aria-selected={b.client===c}><button type="button" onClick={()=>{change({client:c});setClientMenu(false);}}>{c}</button></li>)}</ul>}</div>
     <input className={'bw-input'+((b.briefNumber||'')?' has-value':'')} aria-label="מספר הבריף" inputMode="numeric" placeholder="מה מספר הבריף?" value={b.briefNumber||''} onChange={e=>change({briefNumber:e.target.value})}/>
     <label className="bw-field bw-deadline"><span className="bw-cal" aria-hidden="true"><AnimatedIcon name="calendar" size={16}/></span><input className={'bw-input'+(b.deadline?' has-value':'')} aria-label="מועד הגשה" type={deadlineFocus?'datetime-local':'text'} placeholder="מה הדדליין של הבריף?" value={deadlineFocus?b.deadline:deadlineLabel(b.deadline)} readOnly={!deadlineFocus} onFocus={()=>setDeadlineFocus(true)} onBlur={()=>setDeadlineFocus(false)} onChange={e=>change({deadline:e.target.value})} aria-invalid={isWeekendDate(b.deadline)||undefined}/></label>
     <div className="bw-field"><input className={'bw-input'+(b.title?' has-value':'')} aria-label="נושא הבריף" maxLength={BRIEF_TITLE_MAX} placeholder="מה הנושא בכמה מילים? (לא מגילה)" value={b.title} onChange={e=>change({title:e.target.value.slice(0,BRIEF_TITLE_MAX)})}/><small className="bw-counter">{b.title.length}/{BRIEF_TITLE_MAX}</small></div>
@@ -1464,7 +1475,7 @@ function BriefWizard({draft,author,existing,onClose,onSubmit,onSaveDraft,onDisca
    <div className="wz-actions">{btn('בעצם, לא בא לי',exit)}{btn('אפשר להמשיך',()=>go('background'),'main',!basicsOk)}</div></>;break;
   case 'background':body=<><div className="wz-art"><PresentationIcon/></div>{title('יופי. עכשיו ממשיכים לרקע ומטרת הבריף.',`כאן זה המקום להרחיב, אז ${g('תתפרע','תתפרעי')}.`)}
    <label className="wz-box"><textarea aria-label="רקע ומטרת הבריף" value={b.background} placeholder="כן, כאן אפשר מגילה." onChange={e=>change({background:e.target.value})}/></label>
-   <div className="wz-actions">{btn('רגע, בוא נחזור',()=>go('basics',-1))}{btn('אפשר לוותר',()=>{change({background:''});go('type');})}{btn('אפשר להתקדם',()=>go('type'),'main')}</div></>;break;
+   <div className="wz-actions">{btn('אפשר לוותר',()=>{change({background:''});go('type');})}{btn('אפשר להתקדם',()=>go('type'),'main')}</div></>;break;
   case 'type':body=<><div className="wz-art"><PaperIcon/></div>{title('לפני שנעבור לבחירת אנשי הצוות,','אנחנו צריכים קודם להגדיר את סוג הבריף.')}
    <div className="bw-checks" role="radiogroup" aria-label="סוג הבריף">{briefTypeOptions().map(([k,v])=>{const on=typeChosen&&b.department===k;return <button type="button" role="radio" aria-checked={on} key={k} className={'bw-check'+(on?' is-on':'')} onClick={()=>{setTypeChosen(true);setB(x=>changeDepartment(x,k as Department));setPart(0);}}><span className="bw-box" aria-hidden="true">{on&&<svg viewBox="0 0 12 9"><path d="M1 4.5L4.3 7.8L11 1"/></svg>}</span>בריף {v}</button>;})}</div>
    <div className="wz-actions">{btn('רגע, בוא נחזור',()=>go('background',-1))}{btn('אפשר להמשיך',()=>{setPart(0);go('goal');},'main',!typeChosen)}</div>
@@ -1472,35 +1483,51 @@ function BriefWizard({draft,author,existing,onClose,onSubmit,onSaveDraft,onDisca
   case 'goal':{const heading=combined&&part===0?[`${g('בחרת','בחרת')} בריף משולב, אז נתחיל מה${group.label}.`,`${g('בוא','בואי')} ננסה לתמצת מה בגדול המשימה שלהם.`]:combined?[`עכשיו נעבור ל${group.label}.`,`${g('בוא','בואי')} ננסה לתמצת מה בגדול המשימה שלהם.`]:[`יאללה ממשיכים עם ה${group?.label||DEPTS[b.department]}!`,`${g('בוא','בואי')} ננסה לתמצת מה בגדול המשימה.`];
    body=<><div className="wz-art"><TargetIcon/></div>{title(heading[0],heading[1])}
     <label className="wz-box"><textarea aria-label="המשימה בכללותה" value={goalOf(partKey)} placeholder={`לא צריך להרחיב כאן מדי, בהמשך ${g('תגדיר','תגדירי')} משימה לכל איש צוות.`} onChange={e=>setGoal(partKey,e.target.value)}/></label>
-    <div className="wz-actions">{btn('רגע, בוא נחזור',prevFromGoal)}{btn('אפשר לוותר',()=>{setGoal(partKey,'');go('team');})}{btn('אפשר להתקדם',()=>go('team'),'main')}</div></>;break;}
+    <div className="wz-actions">{btn('אפשר לוותר',()=>{setGoal(partKey,'');go('team');})}{btn('אפשר להתקדם',()=>go('team'),'main')}</div></>;break;}
   case 'team':{const focused=partPicked.includes(focusRole[partKey]||'')?focusRole[partKey]:partPicked[0];
    const toggle=(r:string)=>{if(picked.includes(r)){setPicked(p=>p.filter(x=>x!==r));}else{setPicked(p=>[...p,r]);setFocusRole(f=>({...f,[partKey]:r}));}};
    const heading=studioPart?['עכשיו נתחיל לחלק משימות.',`${g('בחר','בחרי')} את אנשי הצוות ו${g('הגדר','הגדירי')} לכל אחד את המשימה שלו.`]:['עכשיו מגיע החלק המעניין...',`${g('בחר','בחרי')} את אנשי הצוות ו${g('הגדר','הגדירי')} לכל אחד את המשימה שלו.`];
    body=<><div className="wz-art is-team">{studioPart?<BrushPencilIcon/>:<IdeaIcon/>}</div>{title(heading[0],heading[1])}
     <div className="bw-team">
-     <div className="bw-tabs" role="tablist" aria-label="אנשי הצוות">{partRoles.map(r=>{const on=partPicked.includes(r);return <button type="button" role="tab" key={r} aria-selected={on&&focused===r} className={'bw-tab'+(on?' is-on':'')+(on&&focused===r?' is-focus':'')} onClick={()=>{if(on&&focused!==r)setFocusRole(f=>({...f,[partKey]:r}));else toggle(r);}}><span className="bw-box" aria-hidden="true">{on&&<svg viewBox="0 0 12 9"><path d="M1 4.5L4.3 7.8L11 1"/></svg>}</span>{wizardRoleLabel(r)}</button>;})}</div>
-     <div className={'wz-box bw-task'+(focused?'':' is-empty')}>{focused&&<><strong>המשימה ל{taskRole(focused)}:</strong><textarea key={focused} aria-label={'המשימה ל'+taskRole(focused)} autoFocus value={b.roleTasks[focused]||''} placeholder={`מה ה${focused==='מנהל קריאייטיב'?'מנהל קריאייטיב':personRole(focused)} צריך לעשות?`} onChange={e=>change({roleTasks:{...b.roleTasks,[focused]:e.target.value}})}/></>}</div>
+     <div className="bw-tabs" role="tablist" aria-label="אנשי הצוות">{partRoles.map(r=>{const on=partPicked.includes(r);return <button type="button" role="tab" key={r} aria-selected={on&&focused===r} className={'bw-tab'+(on?' is-on':'')+(on&&focused===r?' is-focus':'')} onClick={()=>{if(on&&focused!==r)setFocusRole(f=>({...f,[partKey]:r}));else toggle(r);}}><span className="bw-box" aria-hidden="true">{on&&<svg viewBox="0 0 12 9"><path d="M1 4.5L4.3 7.8L11 1"/></svg>}</span>{wizardTabLabel(r)}</button>;})}</div>
+     <div className={'wz-box bw-task'+(focused?'':' is-empty')}>{!focused&&partRoles[0]&&<><strong>המשימה ל{taskRole(partRoles[0])}:</strong><textarea disabled aria-hidden="true" placeholder={`מה ה${partRoles[0]==='מנהל קריאייטיב'?'מנהל קריאייטיב':personRole(partRoles[0])} צריך לעשות?`}/></>}{focused&&<><strong>המשימה ל{taskRole(focused)}:</strong><textarea key={focused} aria-label={'המשימה ל'+taskRole(focused)} autoFocus value={b.roleTasks[focused]||''} placeholder={`מה ה${focused==='מנהל קריאייטיב'?'מנהל קריאייטיב':personRole(focused)} צריך לעשות?`} onChange={e=>change({roleTasks:{...b.roleTasks,[focused]:e.target.value}})}/></>}</div>
     </div>
     <div className="wz-actions">{btn('רגע, בוא נחזור',prevFromTeam)}{btn(partPicked.length?`יאללה, ${g('בחרתי','בחרתי')}`:`${g('תבחר','תבחרי')} ונתקדם`,()=>go('files'),'main',!teamOk)}</div></>;break;}
-  case 'files':body=<><div className="wz-art"><FolderIcon/></div>{title(combined?`עכשיו, אחרי שהגדרנו משימות לאנשי ה${group.label},`:'עכשיו, אחרי שהגדרנו משימות לאנשי הצוות,',`${g('אתה יכול','את יכולה')} לצרף להם קבצים ולינקים.`)}
+  case 'files':body=<><div className="wz-art"><FolderIcon/></div>{title(combined&&studioPart?`אחרי שהגדרנו משימות לאנשי ה${group.label}`:combined?`עכשיו, אחרי שהגדרנו משימות לאנשי ה${group.label},`:'עכשיו, אחרי שהגדרנו משימות לאנשי הצוות,',`${g('אתה יכול','את יכולה')} לצרף להם קבצים ולינקים.`)}
    <div className="bw-files">
     <div className="wz-box bw-filebar"><button type="button" className="wz-attach" aria-label="צירוף קובץ או לינק" onClick={()=>{if(linkDraft.trim())addLink();else setAddingLink(true);}}><AnimatedIcon name="attach" size={14}/></button>
      <div className="bw-filebar-list">{fileList(partFiles.links,i=>setPartFiles({links:partFiles.links.filter((_,j)=>j!==i)}))}{(addingLink||!partFiles.links.length)&&<input className="wz-file-input" aria-label="קישור לקובץ או לתיקייה" placeholder="הדבקת קישור ואנטר" value={linkDraft} autoFocus={addingLink} onChange={e=>setLinkDraft(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();addLink();}}}/>}</div></div>
     <label className="wz-box bw-filenote"><textarea aria-label="הסבר על הקבצים" value={partFiles.note} placeholder={`אפשר גם הסבר קצר, אם ${g('אתה ממש חייב','את ממש חייבת')}`} onChange={e=>setPartFiles({note:e.target.value})}/></label>
    </div>
-   <div className="wz-actions">{btn('רגע, בוא נחזור',()=>go('team',-1))}{btn('אין צורך',()=>{setLinkDraft('');afterFiles();})}{btn(`${g('צירפתי','צירפתי')}, נמשיך`,()=>{addLink();afterFiles();},'main')}</div></>;break;
-  case 'approval':{const lead=combined&&!studioPart&&part<groups.length-1?'עוד מעט עוברים לסטודיו.':'מריחים את הסוף!';
-   if(!studioPart){const yes=()=>{setApprovers(approverChoices.slice(0,1));nextPart();},no=()=>{setApprovers([]);nextPart();};
-    body=<><div className="wz-art is-msg"><StampIcon/></div>{title(lead,`${g('אתה רוצה','את רוצה')} שמנהל קריאייטיב יאשר את התוצרים בסוף?`,'lg')}
-     <div className="wz-actions is-msg">{btn('רגע, בוא נחזור',()=>go('files',-1))}{btn('כן, רעיון טוב!',yes)}{btn('לא, אין צורך',no,'main')}</div></>;}
-   else{const list=approverKey.filter(r=>approverChoices.includes(r));const toggle=(r:string)=>setApprovers(list.includes(r)?list.filter(x=>x!==r):[...list,r]);
-    body=<><div className="wz-art is-msg"><StampIcon/></div>{title(lead,`${g('אתה רוצה','את רוצה')} שמישהו יאשר את התוצרים של הסטודיו בסוף?`,'lg')}
-     {approvalOpen&&<div className="bw-checks is-approvers">{approverChoices.map(r=>{const on=list.includes(r);return <button type="button" role="checkbox" aria-checked={on} key={r} className={'bw-check'+(on?' is-on':'')} onClick={()=>toggle(r)}><span className="bw-box" aria-hidden="true">{on&&<svg viewBox="0 0 12 9"><path d="M1 4.5L4.3 7.8L11 1"/></svg>}</span>{wizardRoleLabel(r)}</button>;})}</div>}
-     <div className="wz-actions is-msg">{btn('רגע, בוא נחזור',()=>{if(approvalOpen)setApprovalOpen(false);else go('files',-1);})}{approvalOpen?btn(`קדימה, ${g('בחרתי','בחרתי')}`,nextPart,'main',!list.length):<>{btn('לא, אין צורך',()=>{setApprovers([]);nextPart();})}{btn('כן, רעיון טוב!',()=>setApprovalOpen(true),'main')}</>}</div></>;}
+   <div className="wz-actions">{btn('רגע, בוא נחזור',()=>go('team',-1))}{btn('אין צורך',()=>{setLinkDraft('');afterFiles();},hasFiles?'soft':'main')}{btn('צירפתי, נמשיך',()=>{addLink();afterFiles();},hasFiles?'main':'soft',!hasFiles)}</div></>;break;
+  case 'approval':{const lead=combined&&!studioPart&&part<groups.length-1?'עוד מעט עוברים לסטודיו.':'מריחים את הסוף!';const list=approversOf(partKey).filter(r=>approverChoices.includes(r));const finish=(l:string[])=>{setApprovers(l);afterApproval(l);};
+   const backBtn=btn('רגע, בוא נחזור',()=>go('files',-1));
+   if(partKey==='creative'){const doers=partPicked.filter(r=>r==='ארט'||r==='קופירייטרים');
+    if(doers.length<2){body=<><div className="wz-art is-msg"><StampIcon/></div>{title(lead,`${g('אתה רוצה','את רוצה')} שמנהל קריאייטיב יאשר את התוצרים בסוף?`,'lg')}
+     <div className="wz-actions is-msg">{backBtn}{btn('כן, רעיון טוב!',()=>{change({approvalOf:doers});finish(['מנהל קריאייטיב']);})}{btn('לא, אין צורך',()=>{change({approvalOf:undefined});finish([]);},'main')}</div></>;}
+    else{const of=list.length?(b.approvalOf?.length?b.approvalOf:doers):[];const setOf=(next:string[])=>{change({approvalOf:next.length?next:undefined});setApprovers(next.length?['מנהל קריאייטיב']:[]);};
+     const tog=(r:string)=>setOf(of.includes(r)?of.filter(x=>x!==r):[...of,r]);const all=doers.every(r=>of.includes(r));
+     body=<><div className="wz-art is-msg"><StampIcon/></div>{title(lead,`${g('אתה רוצה','את רוצה')} שמנהל קריאייטיב יאשר את התוצרים בסוף?`,'lg')}
+      {checks([{key:'ארט',label:'כן, של הארט',on:of.includes('ארט')&&!all,toggle:()=>tog('ארט')},{key:'קופי',label:'כן, של הקופי',on:of.includes('קופירייטרים')&&!all,toggle:()=>tog('קופירייטרים')},{key:'all',label:'כן, של כולם',on:all,toggle:()=>setOf(all?[]:doers)}])}
+      <div className="wz-actions is-msg">{backBtn}{btn(of.length?'קדימה, בחרתי.':'לא, אין צורך',()=>finish(of.length?['מנהל קריאייטיב']:[]),'main')}</div></>;}}
+   else{const tog=(r:string)=>setApprovers(list.includes(r)?list.filter(x=>x!==r):[...list,r]);
+    body=<><div className="wz-art is-msg"><StampIcon/></div>{title(lead,`${g('אתה רוצה','את רוצה')} שמישהו יאשר את התוצרים של ה${group?.label||'סטודיו'} בסוף?`,'lg')}
+     {checks(approverChoices.map(r=>({key:r,label:wizardRoleLabel(r),on:list.includes(r),toggle:()=>tog(r)})))}
+     <div className="wz-actions is-msg">{backBtn}{btn(list.length?'קדימה, בחרתי.':'לא, אין צורך',()=>finish(list),'main')}</div></>;}
+   break;}
+  case 'informed':{const opts=informedOptsFor(part);const list=informedOf(partKey).filter(r=>opts.includes(r));const backBtn=btn('רגע, בוא נחזור',()=>go(approverChoices.length?'approval':'files',-1));
+   const creativeLabel=(r:string)=>r==='מנהל קריאייטיב'?'מנהל הקריאייטיב':personRole(r);
+   if(partKey==='creative'&&opts.length===1){const r=opts[0];
+    body=<><div className="wz-art is-msg"><NotifyIcon/></div>{title('ועוד משהו קטן...',`${g('תרצה','תרצי')} לצרף את ${creativeLabel(r)} לעדכון בצ׳אט הבריף?`,'lg')}
+     <div className="wz-actions is-msg">{backBtn}{btn('כן, רעיון טוב!',()=>{setInformed([r]);nextPart();})}{btn('לא, אין צורך',()=>{setInformed([]);nextPart();},'main')}</div></>;}
+   else{const tog=(r:string)=>setInformed(list.includes(r)?list.filter(x=>x!==r):[...list,r]);
+    body=<><div className="wz-art is-msg"><NotifyIcon/></div>{title('ועוד משהו קטן...',`${g('תרצה','תרצי')} לצרף גורמים נוספים לעדכון בתהליך?`,'lg')}
+     {checks(opts.map(r=>({key:r,label:partKey==='creative'?'כן, '+creativeLabel(r):wizardRoleLabel(r),on:list.includes(r),toggle:()=>tog(r)})))}
+     <div className="wz-actions is-msg">{backBtn}{btn(list.length?'קדימה, בחרתי.':'לא, אין צורך',nextPart,'main')}</div></>;}
    break;}
   case 'review':body=<><div className="wz-art is-msg"><DocCheckIcon/></div>{title(`זהו, ${first(me)}. סיימנו.`,`${g('תן','תני')} אישור ונשלח את הבריף.`,'lg')}
-   <p className="wz-text">אחרי האישור, הבריף יישלח ל{trafficName} הטראפיק לאישור.<br/>{first(trafficName)} {trafficShe?'תשבץ':'ישבץ'} את אנשי הצוות {trafficShe?'ותשלח':'וישלח'} {g('אליך','אלייך')} הודעה לעדכון.</p>
-   <div className="wz-actions is-msg">{btn('רגע, בוא נחזור',()=>{setPart(groups.length-1);go(approverChoicesFor(groups.length-1)?'approval':'files',-1);})}{btn('לצפות בסיכום',()=>{setSummaryTab(0);go('summary');})}{btn('אפשר לשלוח',send,'main')}</div></>;break;
+   <p className="wz-text">אחרי האישור, הבריף יישלח ל{first(trafficName)} הטראפיק לאישור.<br/>{first(trafficName)} {trafficShe?'תשבץ':'ישבץ'} את אנשי הצוות ותישלח אליך הודעה לעדכון.</p>
+   <div className="wz-actions is-msg">{btn('רגע, בוא נחזור',()=>{setPart(groups.length-1);go(lastStepOf(groups.length-1),-1);})}{btn('לצפות בסיכום',()=>{setSummaryTab(0);go('summary');})}{btn('אפשר לשלוח',send,'main')}</div></>;break;
   case 'summary':{const sg=groups[Math.min(summaryTab,groups.length-1)];const roles=picked.filter(r=>sg.roles.includes(r));const sf=files[sg.id]||{links:[],note:''};
    body=<div className="bw-summary">
     <header className="bw-summary-head"><ClientLogoBadge client={b.client} logo={CLIENT_LOGOS[b.client]}/><div><h2>{b.client} · {b.title}</h2><small>טופס בריף {typeLabel} לאישור טראפיק · {me}</small></div></header>
@@ -1510,13 +1537,17 @@ function BriefWizard({draft,author,existing,onClose,onSubmit,onSaveDraft,onDisca
      <label className="bw-sbox"><strong>רקע ומטרת הבריף</strong><textarea value={b.background} placeholder="כן, כאן אפשר מגילה." onChange={e=>change({background:e.target.value})}/></label>
      <label className="bw-sbox"><strong>המשימה בכללותה</strong><textarea value={goalOf(sg.id)} placeholder="לא הוגדרה משימה כללית." onChange={e=>setGoal(sg.id,e.target.value)}/></label>
      {roles.map(r=><label className="bw-sbox" key={r}><strong>המשימה ל{taskRole(r)}</strong><textarea value={b.roleTasks[r]||''} onChange={e=>change({roleTasks:{...b.roleTasks,[r]:e.target.value}})}/></label>)}
-     <section className="bw-sbox is-files"><strong>קבצים ולינקים מצורפים</strong>{sf.note&&<span>{sf.note}</span>}{fileList(sf.links,i=>setFiles(f=>({...f,[sg.id]:{...sf,links:sf.links.filter((_,j)=>j!==i)}})))}{!sf.links.length&&!sf.note&&<span className="is-empty">לא צורפו קבצים.</span>}</section>
+     {(()=>{const ap=approversOf(sg.id),inf=informedOf(sg.id);const scope=sg.id==='creative'&&ap.length&&b.approvalOf?.length===1?(b.approvalOf[0]==='ארט'?' (של הארט)':' (של הקופי)'):'';return <>
+      <section className="bw-sbox"><strong>גורמים לאישור</strong><span className={ap.length?'':'is-empty'}>{ap.length?roleList(ap)+scope:'לא נבחרו גורמים לאישור.'}</span></section>
+      {inf.length>0&&<section className="bw-sbox"><strong>גורמים לידיעה</strong><span>{roleList(inf)}</span></section>}</>;})()}
+     <section className="bw-sbox is-files"><strong>קבצים ולינקים מצורפים</strong><button type="button" className="wz-attach bw-sbox-attach" aria-label="צירוף קובץ או לינק" onClick={()=>setSummaryLink(v=>v===null?'':v)}><AnimatedIcon name="attach" size={14}/></button>{sf.note&&<span>{sf.note}</span>}{fileList(sf.links,i=>setFiles(f=>({...f,[sg.id]:{...sf,links:sf.links.filter((_,j)=>j!==i)}})))}{summaryLink!==null&&<input className="wz-file-input" autoFocus aria-label="קישור לקובץ או לתיקייה" placeholder="הדבקת קישור ואנטר" value={summaryLink} onChange={e=>setSummaryLink(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();const v=summaryLink.trim();if(v)setFiles(f=>({...f,[sg.id]:{...sf,links:[...sf.links,v]}}));setSummaryLink(null);}if(e.key==='Escape'){e.stopPropagation();setSummaryLink(null);}}}/>}{!sf.links.length&&!sf.note&&summaryLink===null&&<span className="is-empty">לא צורפו קבצים.</span>}</section>
     </div>
     <footer className="bw-summary-actions">{btn('ביטול',()=>go('review',-1))}{btn('נראה אחלה',()=>go('review',-1),'main')}</footer>
    </div>;break;}
-  case 'exit':body=<><div className="wz-art is-msg"><NoteIcon/></div>{title(`רגע, ${first(me)}.`,`${g('אתה רוצה','את רוצה')} לשמור את הבריף כטיוטה?`,'lg')}
-   <p className="wz-text">טיוטה נשמרת אצלך בלשונית "טיוטות", ואפשר לחזור אליה מתי ש{g('תרצה','תרצי')}.</p>
-   <div className="wz-actions is-msg">{btn('להמשיך לכתוב',()=>go(back,-1))}{btn('למחוק את הבריף',()=>{if(existing)onDiscard();else onClose();})}{btn('לשמור כטיוטה',()=>onSaveDraft(built()),'main')}</div></>;break;
+  case 'exit':body=back==='basics'?<><div className="wz-art is-msg"><ShoeIcon/></div>{title(`רק התחלנו וכבר ${g('אתה הולך','את הולכת')}?!`,`בטוח ש${g('אתה רוצה','את רוצה')} לצאת?`,'lg')}
+   <div className="wz-actions is-msg">{btn('לא, בוא נמשיך',()=>go(back,-1))}{btn(`כן, ${g('בטוח','בטוחה')} לגמרי`,onClose,'main')}</div></>
+   :<><div className="wz-art is-msg"><ShoeIcon/></div>{title(`${first(me)}, לאיפה ${g('אתה הולך','את הולכת')}?!`,'רוצה לשמור את הבריף בטיוטות?','lg')}
+   <div className="wz-actions is-msg">{btn('לא, אין צורך',onClose)}{btn('כן, בטח',()=>onSaveDraft(built()),'main')}</div></>;break;
   case 'sent':body=<div className="wz-sent"><Cloud className="is-a"/><Cloud className="is-b"/><Cloud className="is-c"/><div className="wz-rocket-wrap is-launch"><RocketIcon/></div><h2 className="wz-title is-lg is-sent"><span>הבריף נשלח. </span><span className="wz-title-accent is-light">יאללה, שיהיה בהצלחה!</span></h2></div>;break;
  }
  return <div className="brief-wizard-layer" onMouseDown={e=>{if(e.target===e.currentTarget)exit();}}>

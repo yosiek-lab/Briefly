@@ -56,8 +56,9 @@ export function FolderIcon() {
   return box(<>
     {d('M107.48 73.9692V51.096C107.48 47.7668 104.798 45.0849 101.469 45.0849H54.5206V36.6693C54.5206 33.3401 51.8079 30.6582 48.5095 30.6582H22.0297C18.7004 30.6582 16.0186 33.3401 16.0186 36.6693V117.342')}
     <g className="wz-paper">
-      <path className="wz-fill" d="M30.2295 59.1729H93.1152V73.9695H42.7141L30.2295 92.3111V59.1729Z" fill={P}/>
-      {d('M93.0213 73.9693V59.5117H30.4131V94.1913')}
+      {/* The paper runs on behind the flap, so it never shows a cut edge when it lifts */}
+      <path className="wz-fill" d="M30.2295 59.1729H93.1152V82.97H43.02L30.2295 103.45V59.1729Z" fill={P}/>
+      {d('M93.0213 82.97V59.5117H30.4131V103.2')}
     </g>
     <g className="wz-flap">
       <path d="M127.208 73.9692H43.0216L15.9561 117.311H107.479L131.246 81.4292C133.343 78.2233 131.062 73.9692 127.208 73.9692Z" fill="#fff"/>
@@ -222,4 +223,42 @@ export function TargetIcon() {
       <path className="wz-draw" pathLength={1} d="M62.1813 54.5846H90.6271" stroke="#2E2E2E" strokeWidth="2.14" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
     </g>
   </g>, "wz-target");
+}
+
+// "ועוד משהו קטן…" — chat bubble with a bell (Figma 3458:230)
+export function NotifyIcon() {
+  const st = { stroke: '#2E2E2E', strokeWidth: 2.13462, strokeMiterlimit: 22.9256, strokeLinejoin: 'round' as const };
+  return box(<g transform="translate(24.68 27)">
+    <path className="wz-draw" pathLength={1} d="M81.7558 45.7284V78.2087C81.7558 79.8993 80.3725 81.2826 78.6819 81.2826H29.4491L15.1558 92.9119V81.2826H4.14115C2.45054 81.2826 1.06731 79.8993 1.06731 78.2087V18.1662C1.06731 16.4756 2.45054 15.0924 4.14115 15.0924H53.2714" {...st}/>
+    <path className="wz-draw bw-scribble bw-scribble-1" pathLength={1} d="M13.1079 36.1995H39.9015" {...st}/>
+    <path className="wz-draw bw-scribble bw-scribble-2" pathLength={1} d="M13.1079 48.1873H53.324" {...st}/>
+    <path className="wz-draw bw-scribble bw-scribble-3" pathLength={1} d="M13.1079 60.2264H70.1277" {...st}/>
+    <path className="wz-fill" d="M90.928 39.8362C99.7909 30.9733 99.7909 16.5774 90.928 7.7145C82.065 -1.14842 67.6692 -1.14842 58.8063 7.7145C49.9434 16.5774 49.9434 30.9733 58.8063 39.8362C67.6692 48.7504 82.0138 48.7504 90.928 39.8362Z" fill="#8B7CF6"/>
+    <path className="wz-draw" pathLength={1} d="M90.928 39.8362C99.7909 30.9733 99.7909 16.5774 90.928 7.7145C82.065 -1.14842 67.6692 -1.14842 58.8063 7.7145C49.9434 16.5774 49.9434 30.9733 58.8063 39.8362C67.6692 48.7504 82.0138 48.7504 90.928 39.8362Z" fill="none" {...st}/>
+    <g className="bw-bell">
+      <path className="wz-draw" pathLength={1} d="M74.8388 13.5554C77.8615 13.5554 80.3205 15.6558 80.8328 18.6272L82.5747 29.4369H67.1542L68.896 18.6272C69.3571 15.707 71.8162 13.5554 74.8388 13.5554Z" {...st}/>
+      <path className="wz-draw" pathLength={1} d="M64.7472 29.4371H84.9834" {...st}/>
+      <path className="wz-draw" pathLength={1} d="M74.8394 12.0697V13.5555" {...st}/>
+      <path className="wz-draw bw-clapper" pathLength={1} d="M74.8394 30.1028V32.4082" {...st}/>
+    </g>
+  </g>, "wz-notify");
+}
+
+// Leaving mid-way — a running shoe (from the "BRIEF Writting Studio" export)
+export function ShoeIcon() {
+  const st = { stroke: '#2E2E2E', strokeWidth: 2.38974, strokeMiterlimit: 10, strokeLinejoin: 'round' as const };
+  return box(<g transform="translate(-7580 -1117.5)">
+    <g className="bw-shoe">
+      <path className="wz-fill" d="M7627.56 1144.64C7627.74 1145.84 7628.18 1147.68 7628.95 1149.66C7629.79 1151.8 7631.03 1154.11 7632.78 1155.92C7637.76 1163.1 7637.68 1169.98 7635.57 1175.66C7633.47 1181.3 7629.36 1185.76 7626.18 1188.19L7605.03 1167.03L7627.56 1144.64Z" fill="#8B7CF6"/>
+      <path className="wz-draw" pathLength={1} d="M7630.68 1140.77L7602.39 1169.06C7598.54 1172.91 7598.54 1179.15 7602.39 1183.01L7662.62 1243.23H7711.99V1228.8C7711.99 1219.3 7704.29 1211.6 7694.79 1211.6H7693.26C7684.96 1211.6 7677.85 1205.68 7676.36 1197.53L7671.07 1168.94L7670.14 1168.01C7667.04 1164.91 7661.99 1164.91 7658.88 1168.01L7658.13 1168.76C7654.82 1172.08 7649.47 1172.08 7646.16 1168.76L7630.41 1153.02C7627.1 1149.7 7627.1 1144.35 7630.41 1141.04L7630.68 1140.77Z" {...st}/>
+      <path className="wz-draw" pathLength={1} d="M7626.2 1188.68L7630.44 1184.44C7639.14 1175.75 7639.14 1161.68 7630.44 1152.99" {...st}/>
+      <path className="wz-draw" pathLength={1} d="M7604.49 1166.97L7667.96 1230.45H7711.99" {...st}/>
+      <path className="wz-draw" pathLength={1} d="M7673.91 1184.29H7660.46" {...st}/>
+      <path className="wz-draw" pathLength={1} d="M7676.45 1198.06H7663.9" {...st}/>
+      <path className="wz-draw" pathLength={1} d="M7662.62 1243.23H7630" {...st}/>
+    </g>
+    <path className="wz-draw bw-speed bw-speed-1" pathLength={1} d="M7629.22 1229.22H7607.65" {...st}/>
+    <path className="wz-draw bw-speed bw-speed-2" pathLength={1} d="M7617.57 1215.21H7596" {...st}/>
+    <path className="wz-draw bw-speed bw-speed-3" pathLength={1} d="M7630 1243.23H7596" {...st}/>
+  </g>, "wz-shoe");
 }

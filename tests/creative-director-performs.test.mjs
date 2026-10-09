@@ -10,7 +10,9 @@ test('a creative director can perform a creative brief: no director approval, ar
  const n=normalizeRoles(draft);
  assert.deepEqual(n.approvers,[]);
  assert.deepEqual(n.informed,['קופירייטרים']);
- assert.equal(normalizeRoles({...draft,roles:['ארט']}).informed,undefined);
+ // Per the brief-writing wizard design, art/copy/creative director can be informed on any creative brief.
+ assert.deepEqual(normalizeRoles({...draft,roles:['ארט']}).informed,['קופירייטרים']);
+ assert.equal(normalizeRoles({...draft,roles:['ארט'],informed:['מנהל קריאייטיב']}).informed,undefined,'the approver is not also informed');
  assert.equal(normalizeRoles({...draft,informed:['ארט']}).informed,undefined,'a performing role is not offered for information');
  s=submitBrief(s,draft,'account');
  const id=s.briefs.find(b=>b.title==='קונספט לקמפיין').id;
