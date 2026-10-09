@@ -1858,3 +1858,5 @@ html body .app-shell.figma-design :is(.rh-wrap,.rh-pill):not(#link-color-wins){d
 html body .app-shell.figma-design .rh-lbl>span{direction:rtl}
 html body .app-shell.figma-design .rh-lbl>span{margin:0!important;transition:opacity .25s ease,padding .55s cubic-bezier(.45,0,.25,1)!important}
 html body .app-shell.figma-design :is(.rh-wrap,.rh-pill):is(:hover,:focus-within) .rh-lbl>span{padding-left:7px;transition:opacity .35s ease .32s,padding .55s cubic-bezier(.45,0,.25,1) .12s!important}
+/* no purple circle behind crew icons on hover */
+html body .crew-icon-button:not(#link-color-wins):is(:hover,:focus-visible){background:transparent!important;box-shadow:none!important;color:var(--p-ink,#2A2F3D)!important}

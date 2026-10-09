@@ -40,6 +40,38 @@ export type AnimatedIconName = "chat-more" | "users" | "shield" | "history" | "u
 
 const STATIC = new Set(["x"]);
 
+// Ambient motion: every few seconds, at a random interval, one visible icon on screen plays its animation once.
+let ambientStarted = false;
+function startAmbient() {
+  if (ambientStarted || typeof window === "undefined") return;
+  ambientStarted = true;
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+  let last: Element | null = null;
+  const tick = () => {
+    window.setTimeout(() => {
+      if (!document.hidden) {
+        const vw = window.innerWidth, vh = window.innerHeight;
+        const modalOpen = !!document.querySelector("[role=dialog]:not(.app-title-tip)");
+        const pool = [...document.querySelectorAll(".anim-icon")].filter((el) => {
+          if (el === last || /anim-icon-x\b/.test(el.className)) return false;
+          if (modalOpen && !el.closest("[role=dialog]")) return false;
+          const r = el.getBoundingClientRect();
+          if (r.width < 8 || r.bottom < 0 || r.top > vh || r.right < 0 || r.left > vw) return false;
+          const host = el.closest("button,a,[role=button]");
+          return !(host && host.matches(":hover,:focus-within"));
+        });
+        // Messages come first: unread chat icons and the rail bells (when they have a count) are picked most of the time.
+        const isMsg = (el: Element) => /anim-icon-chat-more\b/.test(el.className) || (!!el.closest(".v2-bell,.v2-rail-assistant-icon") && !!el.closest(".v2-bell,.v2-rail-assistant-icon")?.querySelector("i"));
+        const msgs = pool.filter(isMsg);
+        const from = msgs.length && Math.random() < 0.75 ? msgs : pool;
+        if (from.length) { last = from[Math.floor(Math.random() * from.length)]; last.dispatchEvent(new Event("anim-idle-play")); }
+      }
+      tick();
+    }, 3500 + Math.random() * 5500);
+  };
+  tick();
+}
+
 /** Animated (lucide-animated) icon that plays when its nearest button/link is hovered or focused. */
 export function AnimatedIcon({ name, className = "", dot = false, size, stroke, loop }: { name: AnimatedIconName; className?: string; dot?: boolean; size?: number; stroke?: number; loop?: number }) {
   const wrap = useRef<HTMLSpanElement>(null);
@@ -51,6 +83,7 @@ export function AnimatedIcon({ name, className = "", dot = false, size, stroke, 
     const t = window.setInterval(() => icon.current?.startAnimation(), loop);
     return () => window.clearInterval(t);
   }, [loop]);
+  useEffect(() => { startAmbient(); }, []);
   useEffect(() => {
     const el = wrap.current;
     // Close (X) icons stay still on purpose.
@@ -62,7 +95,13 @@ export function AnimatedIcon({ name, className = "", dot = false, size, stroke, 
     host.addEventListener("mouseleave", stop);
     host.addEventListener("focusin", start);
     host.addEventListener("focusout", stop);
+    // Idle play: the ambient scheduler asks one icon at a time to play once.
+    let idleT = 0;
+    const idle = () => { start(); window.clearTimeout(idleT); idleT = window.setTimeout(() => { if (!host.matches(":hover,:focus-within")) stop(); }, 1600); };
+    el.addEventListener("anim-idle-play", idle);
     return () => {
+      el.removeEventListener("anim-idle-play", idle);
+      window.clearTimeout(idleT);
       host.removeEventListener("mouseenter", start);
       host.removeEventListener("mouseleave", stop);
       host.removeEventListener("focusin", start);
