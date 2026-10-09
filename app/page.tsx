@@ -1489,7 +1489,7 @@ function BriefWizard({draft,author,existing,onClose,onSubmit,onSaveDraft,onDisca
     <div className="bw-field"><input className={'bw-input'+(b.title?' has-value':'')} aria-label="נושא הבריף" maxLength={BRIEF_TITLE_MAX} placeholder="מה הנושא בכמה מילים? (לא מגילה)" value={b.title} onChange={e=>change({title:e.target.value.slice(0,BRIEF_TITLE_MAX)})}/><small className="bw-counter">{b.title.length}/{BRIEF_TITLE_MAX}</small></div>
    </div>
    {isWeekendDate(b.deadline)&&<p className="bw-error" role="alert">{WEEKEND_DEADLINE_ERROR}</p>}
-   <div className="wz-actions">{btn('בעצם, לא בא לי',exit)}{btn('אפשר להמשיך',()=>go('background'),'main',!basicsOk)}</div></>;break;
+   <div className="wz-actions">{btn('בעצם, לא בא לי',exit)}{btn(basicsOk?'אפשר להמשיך':`${g('תסיים','תסיימי')} ונמשיך`,()=>go('background'),'main',!basicsOk)}</div></>;break;
   case 'background':body=<><div className="wz-art"><PresentationIcon/></div>{title('יופי. עכשיו ממשיכים לרקע ומטרת הבריף.',`כאן זה המקום להרחיב, אז ${g('תתפרע','תתפרעי')}.`)}
    <label className="wz-box"><textarea aria-label="רקע ומטרת הבריף" value={b.background} placeholder="כן, כאן אפשר מגילה." onChange={e=>change({background:e.target.value})}/></label>
    <div className="wz-actions">{btn('אפשר לוותר',()=>{change({background:''});go('type');})}{btn('אפשר להתקדם',()=>go('type'),'main')}</div></>;break;
