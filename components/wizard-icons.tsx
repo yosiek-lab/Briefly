@@ -126,45 +126,51 @@ export function ClipboardIcon() {
     <path className="wz-draw" pathLength={1} d="M51.0641 9.45857H63.0391C66.3654 9.45857 69.0265 12.1196 69.0265 15.446V91.3897C69.0265 94.7161 66.3654 97.3772 63.0391 97.3772H7.0536C3.72722 97.3772 1.06615 94.6649 1.06615 91.3897V15.446C1.06615 12.1196 3.7784 9.45857 7.0536 9.45857H19.0286" stroke="#2E2E2E" strokeWidth="2.13229" strokeMiterlimit="10" strokeLinejoin="round"/>
     <path className="wz-fill" d="M51.0639 13.4505H19.0796V7.0536C19.0796 3.72722 21.7406 1.06615 25.067 1.06615H45.0765C48.4029 1.06615 51.0639 3.7784 51.0639 7.0536V13.4505Z" fill="#8B7CF6"/>
     <path className="wz-draw" pathLength={1} d="M51.0639 13.4505H19.0796V7.0536C19.0796 3.72722 21.7406 1.06615 25.067 1.06615H45.0765C48.4029 1.06615 51.0639 3.7784 51.0639 7.0536V13.4505Z" fill="none" stroke="#2E2E2E" strokeWidth="2.13229" strokeMiterlimit="10" strokeLinejoin="round"/>
-    <path className="wz-fill" d="M81.4616 23.4296V80.1315C81.4616 82.2809 81.9222 84.4302 82.741 86.426L87.449 97.4287L92.1572 86.426C93.0272 84.4302 93.4366 82.2809 93.4366 80.1315V23.4296C93.4366 20.1032 90.7242 17.4422 87.449 17.4422C84.1738 17.4422 81.4616 20.1032 81.4616 23.4296Z" fill="#8B7CF6"/>
-    <path className="wz-draw" pathLength={1} d="M81.4616 23.4296V80.1315C81.4616 82.2809 81.9222 84.4302 82.741 86.426L87.449 97.4287L92.1572 86.426C93.0272 84.4302 93.4366 82.2809 93.4366 80.1315V23.4296C93.4366 20.1032 90.7242 17.4422 87.449 17.4422C84.1738 17.4422 81.4616 20.1032 81.4616 23.4296Z" fill="none" stroke="#2E2E2E" strokeWidth="2.13229" strokeMiterlimit="10" strokeLinejoin="round"/>
+    <g className="bw-pen">
+      <path className="wz-fill" d="M81.4616 23.4296V80.1315C81.4616 82.2809 81.9222 84.4302 82.741 86.426L87.449 97.4287L92.1572 86.426C93.0272 84.4302 93.4366 82.2809 93.4366 80.1315V23.4296C93.4366 20.1032 90.7242 17.4422 87.449 17.4422C84.1738 17.4422 81.4616 20.1032 81.4616 23.4296Z" fill="#8B7CF6"/>
+      <path className="wz-draw" pathLength={1} d="M81.4616 23.4296V80.1315C81.4616 82.2809 81.9222 84.4302 82.741 86.426L87.449 97.4287L92.1572 86.426C93.0272 84.4302 93.4366 82.2809 93.4366 80.1315V23.4296C93.4366 20.1032 90.7242 17.4422 87.449 17.4422C84.1738 17.4422 81.4616 20.1032 81.4616 23.4296Z" fill="none" stroke="#2E2E2E" strokeWidth="2.13229" strokeMiterlimit="10" strokeLinejoin="round"/>
+      <path className="wz-draw" pathLength={1} d="M81.4616 31.4131H97.4793" stroke="#2E2E2E" strokeWidth="2.13229" strokeMiterlimit="10" strokeLinejoin="round"/>
+      <path className="wz-draw" pathLength={1} d="M81.4616 75.4236H93.4366" stroke="#2E2E2E" strokeWidth="2.13229" strokeMiterlimit="10" strokeLinejoin="round"/>
+    </g>
     <path className="wz-draw" pathLength={1} d="M37.0935 25.4259H57.1029" stroke="#2E2E2E" strokeWidth="2.13229" strokeMiterlimit="10" strokeLinejoin="round"/>
-    <path className="wz-fill" d="M13.0925 37.4009H25.0674V25.4259H13.0925V37.4009Z" fill="#8B7CF6"/>
+    <path className="wz-fill bw-tick bw-tick-1" d="M13.0925 37.4009H25.0674V25.4259H13.0925V37.4009Z" fill="#8B7CF6"/>
     <path className="wz-draw" pathLength={1} d="M13.0925 37.4009H25.0674V25.4259H13.0925V37.4009Z" fill="none" stroke="#2E2E2E" strokeWidth="2.13229" strokeMiterlimit="10" strokeLinejoin="round"/>
     <path className="wz-draw" pathLength={1} d="M37.0935 37.4005H49.0684" stroke="#2E2E2E" strokeWidth="2.13229" strokeMiterlimit="10" strokeLinejoin="round"/>
     <path className="wz-draw" pathLength={1} d="M37.0935 49.4264H57.1029" stroke="#2E2E2E" strokeWidth="2.13229" strokeMiterlimit="10" strokeLinejoin="round"/>
-    <path className="wz-fill" d="M13.0925 61.4013H25.0674V49.4264H13.0925V61.4013Z" fill="#8B7CF6"/>
+    <path className="wz-fill bw-tick bw-tick-2" d="M13.0925 61.4013H25.0674V49.4264H13.0925V61.4013Z" fill="#8B7CF6"/>
     <path className="wz-draw" pathLength={1} d="M13.0925 61.4013H25.0674V49.4264H13.0925V61.4013Z" fill="none" stroke="#2E2E2E" strokeWidth="2.13229" strokeMiterlimit="10" strokeLinejoin="round"/>
     <path className="wz-draw" pathLength={1} d="M37.0935 61.4015H49.0684" stroke="#2E2E2E" strokeWidth="2.13229" strokeMiterlimit="10" strokeLinejoin="round"/>
     <path className="wz-draw" pathLength={1} d="M37.0935 73.4278H57.1029" stroke="#2E2E2E" strokeWidth="2.13229" strokeMiterlimit="10" strokeLinejoin="round"/>
-    <path className="wz-fill" d="M13.0925 85.4027H25.0674V73.4278H13.0925V85.4027Z" fill="#8B7CF6"/>
+    <path className="wz-fill bw-tick bw-tick-3" d="M13.0925 85.4027H25.0674V73.4278H13.0925V85.4027Z" fill="#8B7CF6"/>
     <path className="wz-draw" pathLength={1} d="M13.0925 85.4027H25.0674V73.4278H13.0925V85.4027Z" fill="none" stroke="#2E2E2E" strokeWidth="2.13229" strokeMiterlimit="10" strokeLinejoin="round"/>
     <path className="wz-draw" pathLength={1} d="M37.0935 85.4029H49.0684" stroke="#2E2E2E" strokeWidth="2.13229" strokeMiterlimit="10" strokeLinejoin="round"/>
-    <path className="wz-draw" pathLength={1} d="M81.4616 31.4131H97.4793" stroke="#2E2E2E" strokeWidth="2.13229" strokeMiterlimit="10" strokeLinejoin="round"/>
-    <path className="wz-draw" pathLength={1} d="M81.4616 75.4236H93.4366" stroke="#2E2E2E" strokeWidth="2.13229" strokeMiterlimit="10" strokeLinejoin="round"/>
   </g>, "wz-clip");
 }
 
 export function PresentationIcon() {
   return box(<g transform="translate(16.83 18.91)">
-    <path className="wz-draw" pathLength={1} d="M57.1395 88.7663V94.7514" stroke="#2E2E2E" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
-    <path className="wz-draw" pathLength={1} d="M64.1805 102.379C64.1805 106.252 61.0119 109.421 57.1392 109.421C53.2665 109.421 50.0979 106.252 50.0979 102.379C50.0979 98.5067 53.2665 95.3381 57.1392 95.3381C61.0119 95.3381 64.1805 98.5067 64.1805 102.379Z" stroke="#2E2E2E" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
+    <g className="bw-roller">
+      <path className="wz-draw" pathLength={1} d="M57.1395 88.7663V94.7514" stroke="#2E2E2E" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
+      <path className="wz-draw" pathLength={1} d="M64.1805 102.379C64.1805 106.252 61.0119 109.421 57.1392 109.421C53.2665 109.421 50.0979 106.252 50.0979 102.379C50.0979 98.5067 53.2665 95.3381 57.1392 95.3381C61.0119 95.3381 64.1805 98.5067 64.1805 102.379Z" stroke="#2E2E2E" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
+      <path className="wz-draw" pathLength={1} d="M107.836 87.7105H6.50001C3.33141 87.7105 0.808157 85.1287 0.808157 82.0188V78.0286H113.587V82.0188C113.528 85.1874 110.946 87.7105 107.836 87.7105Z" stroke="#2E2E2E" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
+    </g>
     <path className="wz-draw" pathLength={1} d="M113.529 11.8401H0.75V6.44171C0.75 3.27311 3.33193 0.75 6.44185 0.75H107.778C110.947 0.75 113.47 3.33179 113.47 6.44171V11.8401H113.529Z" stroke="#2E2E2E" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
-    <path className="wz-draw" pathLength={1} d="M107.836 87.7105H6.50001C3.33141 87.7105 0.808157 85.1287 0.808157 82.0188V78.0286H113.587V82.0188C113.528 85.1874 110.946 87.7105 107.836 87.7105Z" stroke="#2E2E2E" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
-    <path className="wz-draw" pathLength={1} d="M107.132 78.028H5.9719V11.8397H107.132V78.028Z" stroke="#2E2E2E" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
-    <path className="wz-fill" d="M31.9668 64.5327H19.8791V48.103H31.9668V64.5327Z" fill="#8B7CF6"/>
-    <path className="wz-draw" pathLength={1} d="M31.9668 64.5327H19.8791V48.103H31.9668V64.5327Z" fill="none" stroke="#2E2E2E" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
-    <path className="wz-fill" d="M44.0543 64.5325H31.9666V40.3573H44.0543V64.5325Z" fill="#8B7CF6"/>
-    <path className="wz-draw" pathLength={1} d="M44.0543 64.5325H31.9666V40.3573H44.0543V64.5325Z" fill="none" stroke="#2E2E2E" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
-    <path className="wz-fill" d="M56.2 64.5324H44.1123V32.6117H56.2V64.5324Z" fill="#8B7CF6"/>
-    <path className="wz-draw" pathLength={1} d="M56.2 64.5324H44.1123V32.6117H56.2V64.5324Z" fill="none" stroke="#2E2E2E" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
-    <path className="wz-fill" d="M68.2875 64.5322H56.1998V24.8661H68.2875V64.5322Z" fill="#8B7CF6"/>
-    <path className="wz-draw" pathLength={1} d="M68.2875 64.5322H56.1998V24.8661H68.2875V64.5322Z" fill="none" stroke="#2E2E2E" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
-    <path className="wz-draw" pathLength={1} d="M81.2548 64.5913H94.3986" stroke="#2E2E2E" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
-    <path className="wz-draw" pathLength={1} d="M81.2548 54.9096H94.3986" stroke="#2E2E2E" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
-    <path className="wz-draw" pathLength={1} d="M81.2548 44.7581H94.3986" stroke="#2E2E2E" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
-    <path className="wz-draw" pathLength={1} d="M81.2548 35.1354H94.3986" stroke="#2E2E2E" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
-    <path className="wz-draw" pathLength={1} d="M81.2548 24.8079H94.3986" stroke="#2E2E2E" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
+    <g className="bw-screen">
+      <path className="wz-draw" pathLength={1} d="M107.132 78.028H5.9719V11.8397H107.132V78.028Z" stroke="#2E2E2E" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
+      <path className="wz-fill" d="M31.9668 64.5327H19.8791V48.103H31.9668V64.5327Z" fill="#8B7CF6"/>
+      <path className="wz-draw" pathLength={1} d="M31.9668 64.5327H19.8791V48.103H31.9668V64.5327Z" fill="none" stroke="#2E2E2E" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
+      <path className="wz-fill" d="M44.0543 64.5325H31.9666V40.3573H44.0543V64.5325Z" fill="#8B7CF6"/>
+      <path className="wz-draw" pathLength={1} d="M44.0543 64.5325H31.9666V40.3573H44.0543V64.5325Z" fill="none" stroke="#2E2E2E" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
+      <path className="wz-fill" d="M56.2 64.5324H44.1123V32.6117H56.2V64.5324Z" fill="#8B7CF6"/>
+      <path className="wz-draw" pathLength={1} d="M56.2 64.5324H44.1123V32.6117H56.2V64.5324Z" fill="none" stroke="#2E2E2E" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
+      <path className="wz-fill" d="M68.2875 64.5322H56.1998V24.8661H68.2875V64.5322Z" fill="#8B7CF6"/>
+      <path className="wz-draw" pathLength={1} d="M68.2875 64.5322H56.1998V24.8661H68.2875V64.5322Z" fill="none" stroke="#2E2E2E" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
+      <path className="wz-draw" pathLength={1} d="M81.2548 64.5913H94.3986" stroke="#2E2E2E" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
+      <path className="wz-draw" pathLength={1} d="M81.2548 54.9096H94.3986" stroke="#2E2E2E" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
+      <path className="wz-draw" pathLength={1} d="M81.2548 44.7581H94.3986" stroke="#2E2E2E" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
+      <path className="wz-draw" pathLength={1} d="M81.2548 35.1354H94.3986" stroke="#2E2E2E" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
+      <path className="wz-draw" pathLength={1} d="M81.2548 24.8079H94.3986" stroke="#2E2E2E" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
+    </g>
   </g>, "wz-pres");
 }
 
@@ -172,11 +178,11 @@ export function PaperIcon() {
   return box(<g transform="translate(21.91 22.97)">
     <path className="wz-fill" d="M0.633985 88.4758H64.2824L66.4492 100.947H2.80074L0.633985 88.4758Z" fill="#8B7CF6"/>
     <path className="wz-draw" pathLength={1} d="M71.2163 101H7.4595C3.93852 101 1.06758 98.1873 1.06758 94.7377V88.4753H64.8244V94.7377C64.8244 98.2404 67.6953 101 71.2163 101ZM71.2163 101C74.7373 101 77.6082 98.1873 77.6082 94.7377V13.5393H13.8515V88.4753" stroke="#2E2E2E" strokeWidth="2.13516" strokeMiterlimit="10" strokeLinejoin="round"/>
-    <path className="wz-draw" pathLength={1} d="M68.0216 26.0642H23.4406" stroke="#2E2E2E" strokeWidth="2.13516" strokeMiterlimit="10" strokeLinejoin="round"/>
-    <path className="wz-draw" pathLength={1} d="M68.0216 38.5886H23.4406" stroke="#2E2E2E" strokeWidth="2.13516" strokeMiterlimit="10" strokeLinejoin="round"/>
-    <path className="wz-draw" pathLength={1} d="M29.7784 76.0563H23.4406" stroke="#2E2E2E" strokeWidth="2.13516" strokeMiterlimit="10" strokeLinejoin="round"/>
-    <path className="wz-draw" pathLength={1} d="M68.0216 51.0603H23.4406" stroke="#2E2E2E" strokeWidth="2.13516" strokeMiterlimit="10" strokeLinejoin="round"/>
-    <path className="wz-draw" pathLength={1} d="M42.5073 63.5319H23.3857" stroke="#2E2E2E" strokeWidth="2.13516" strokeMiterlimit="10" strokeLinejoin="round"/>
+    <path className="wz-draw bw-scribble bw-scribble-1" pathLength={1} d="M68.0216 26.0642H23.4406" stroke="#2E2E2E" strokeWidth="2.13516" strokeMiterlimit="10" strokeLinejoin="round"/>
+    <path className="wz-draw bw-scribble bw-scribble-2" pathLength={1} d="M68.0216 38.5886H23.4406" stroke="#2E2E2E" strokeWidth="2.13516" strokeMiterlimit="10" strokeLinejoin="round"/>
+    <path className="wz-draw bw-scribble bw-scribble-3" pathLength={1} d="M29.7784 76.0563H23.4406" stroke="#2E2E2E" strokeWidth="2.13516" strokeMiterlimit="10" strokeLinejoin="round"/>
+    <path className="wz-draw bw-scribble bw-scribble-4" pathLength={1} d="M68.0216 51.0603H23.4406" stroke="#2E2E2E" strokeWidth="2.13516" strokeMiterlimit="10" strokeLinejoin="round"/>
+    <path className="wz-draw bw-scribble bw-scribble-5" pathLength={1} d="M42.5073 63.5319H23.3857" stroke="#2E2E2E" strokeWidth="2.13516" strokeMiterlimit="10" strokeLinejoin="round"/>
     <path className="wz-draw" pathLength={1} d="M77.6084 88.5285H90.3381V7.33007C90.3381 3.88047 93.2091 1.06772 96.7301 1.06772C100.251 1.06772 103.122 3.88047 103.122 7.33007V13.5925H90.3923" stroke="#2E2E2E" strokeWidth="2.13516" strokeMiterlimit="10" strokeLinejoin="round"/>
     <path className="wz-draw" pathLength={1} d="M26.5813 13.5923V7.32993C26.5813 3.88033 29.4522 1.06758 32.9732 1.06758H96.73" stroke="#2E2E2E" strokeWidth="2.13516" strokeMiterlimit="10" strokeLinejoin="round"/>
   </g>, "wz-paper");
@@ -184,7 +190,9 @@ export function PaperIcon() {
 
 export function BrushPencilIcon() {
   return box(<g transform="translate(30.95 30.94)">
+    <path className="wz-fill bw-pencil-fill" d="M56.9863 45.0177L70.9026 31.1015L78.1338 23.8703L81.7384 20.2656C86.1296 15.8745 86.1296 8.75248 81.7384 4.36133C79.5319 2.17667 76.67 1.0625 73.7863 1.0625C70.9026 1.0625 68.0407 2.15483 65.8341 4.36133L62.2295 7.96601L54.9983 15.1972L41.082 29.1135" fill="#8B7CF6"/>
     <path className="wz-draw" pathLength={1} d="M56.9863 45.0177L70.9026 31.1015L78.1338 23.8703L81.7384 20.2656C86.1296 15.8745 86.1296 8.75248 81.7384 4.36133C79.5319 2.17667 76.67 1.0625 73.7863 1.0625C70.9026 1.0625 68.0407 2.15483 65.8341 4.36133L62.2295 7.96601L54.9983 15.1972L41.082 29.1135" stroke="#2E2E2E" strokeWidth="2.125" strokeMiterlimit="10" strokeLinejoin="round"/>
+    <path className="wz-fill bw-pencil-fill" d="M29.1131 41.1294L13.1214 57.1211L5.89024 64.3523L1.08399 85.0628L21.7945 80.2566L29.0257 73.0253L45.0392 57.0337" fill="#8B7CF6"/>
     <path className="wz-draw" pathLength={1} d="M29.1131 41.1294L13.1214 57.1211L5.89024 64.3523L1.08399 85.0628L21.7945 80.2566L29.0257 73.0253L45.0392 57.0337" stroke="#2E2E2E" strokeWidth="2.125" strokeMiterlimit="10" strokeLinejoin="round"/>
     <path className="wz-draw" pathLength={1} d="M21.7734 80.2563L5.86914 64.3521" stroke="#2E2E2E" strokeWidth="2.125" strokeMiterlimit="10" strokeLinejoin="round"/>
     <path className="wz-draw" pathLength={1} d="M29.0039 73.0249L13.0996 57.1206" stroke="#2E2E2E" strokeWidth="2.125" strokeMiterlimit="10" strokeLinejoin="round"/>
@@ -192,11 +200,26 @@ export function BrushPencilIcon() {
     <path className="wz-draw" pathLength={1} d="M62.6471 23.4771L49.0586 37.0656" stroke="#2E2E2E" strokeWidth="2.125" strokeMiterlimit="10" strokeLinejoin="round"/>
     <path className="wz-draw" pathLength={1} d="M55.0215 15.2192L70.9258 31.1235" stroke="#2E2E2E" strokeWidth="2.125" strokeMiterlimit="10" strokeLinejoin="round"/>
     <path className="wz-draw" pathLength={1} d="M62.2305 7.98779L78.1348 23.8921" stroke="#2E2E2E" strokeWidth="2.125" strokeMiterlimit="10" strokeLinejoin="round"/>
-    <path className="wz-fill" d="M60.4623 48.491C64.7224 47.8793 69.2228 49.212 72.4998 52.4889C72.9367 52.9259 73.4392 53.6905 73.9853 54.6517C75.7112 57.7103 76.1481 61.3149 75.318 64.7448C75.2961 64.7885 75.2961 64.8541 75.2743 64.8978C74.2693 69.1578 75.3398 73.6145 78.1799 76.9571L85.0178 85.0403C85.0178 85.0403 57.9937 78.0494 52.4665 72.5222C49.1895 69.2452 47.8569 64.7448 48.4686 60.4848" fill="#8B7CF6"/>
+    <path className="wz-fill bw-brush-fill" d="M60.4623 48.491C64.7224 47.8793 69.2228 49.212 72.4998 52.4889C72.9367 52.9259 73.4392 53.6905 73.9853 54.6517C75.7112 57.7103 76.1481 61.3149 75.318 64.7448C75.2961 64.7885 75.2961 64.8541 75.2743 64.8978C74.2693 69.1578 75.3398 73.6145 78.1799 76.9571L85.0178 85.0403C85.0178 85.0403 57.9937 78.0494 52.4665 72.5222C49.1895 69.2452 47.8569 64.7448 48.4686 60.4848" fill="#8B7CF6"/>
     <path className="wz-draw" pathLength={1} d="M60.4623 48.491C64.7224 47.8793 69.2228 49.212 72.4998 52.4889C72.9367 52.9259 73.4392 53.6905 73.9853 54.6517C75.7112 57.7103 76.1481 61.3149 75.318 64.7448C75.2961 64.7885 75.2961 64.8541 75.2743 64.8978C74.2693 69.1578 75.3398 73.6145 78.1799 76.9571L85.0178 85.0403C85.0178 85.0403 57.9937 78.0494 52.4665 72.5222C49.1895 69.2452 47.8569 64.7448 48.4686 60.4848" stroke="#2E2E2E" strokeWidth="2.125" strokeMiterlimit="10" strokeLinejoin="round"/>
-    <path className="wz-fill" d="M48.4695 60.4847L11.0245 23.0398C5.14781 17.163 1.60867 9.36382 1.0625 1.08398C9.34234 1.63015 17.1634 5.16929 23.0183 11.046L60.4632 48.491L48.4695 60.4847Z" fill="#8B7CF6"/>
+    <path className="wz-fill bw-brush-fill" d="M48.4695 60.4847L11.0245 23.0398C5.14781 17.163 1.60867 9.36382 1.0625 1.08398C9.34234 1.63015 17.1634 5.16929 23.0183 11.046L60.4632 48.491L48.4695 60.4847Z" fill="#8B7CF6"/>
     <path className="wz-draw" pathLength={1} d="M48.4695 60.4847L11.0245 23.0398C5.14781 17.163 1.60867 9.36382 1.0625 1.08398C9.34234 1.63015 17.1634 5.16929 23.0183 11.046L60.4632 48.491L48.4695 60.4847Z" fill="none" stroke="#2E2E2E" strokeWidth="2.125" strokeMiterlimit="10" strokeLinejoin="round"/>
     <path className="wz-draw" pathLength={1} d="M10.498 22.5162L22.4918 10.5225" stroke="#2E2E2E" strokeWidth="2.125" strokeMiterlimit="10" strokeLinejoin="round"/>
     <path className="wz-draw" pathLength={1} d="M44.777 32.7837L32.7832 44.7774" stroke="#2E2E2E" strokeWidth="2.125" strokeMiterlimit="10" strokeLinejoin="round"/>
   </g>, "wz-brush");
+}
+export function TargetIcon() {
+  return box(<g transform="translate(10.42 19.42)">
+    <path className="wz-fill bw-ring bw-ring-a" d="M92.5763 56.0788C92.5763 56.1438 92.5763 56.2736 92.5763 56.3385C91.6671 76.4714 74.9763 92.5777 54.5837 92.5777C33.6066 92.5777 16.5261 75.4972 16.5261 54.5201C16.5261 33.543 33.6066 16.4626 54.5837 16.4626C74.9763 16.4626 91.6671 32.5688 92.5763 52.7016" fill="#8B7CF6"/>
+    <path className="wz-draw" pathLength={1} d="M92.5763 56.0788C92.5763 56.1438 92.5763 56.2736 92.5763 56.3385C91.6671 76.4714 74.9763 92.5777 54.5837 92.5777C33.6066 92.5777 16.5261 75.4972 16.5261 54.5201C16.5261 33.543 33.6066 16.4626 54.5837 16.4626C74.9763 16.4626 91.6671 32.5688 92.5763 52.7016" stroke="#2E2E2E" strokeWidth="2.14" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
+    <path className="wz-draw" pathLength={1} d="M106.8 66.4043C101.409 90.239 80.0426 108.099 54.5843 108.099C25.0995 108.099 1.07 84.0692 1.07 54.5844C1.07 25.0995 25.0995 1.07 54.5843 1.07C80.0426 1.07 101.409 18.9298 106.8 42.7645" stroke="#2E2E2E" strokeWidth="2.14" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
+    <path className="bw-ring bw-ring-b" d="M54.5198 77.4458C41.9205 77.4458 31.7243 67.2495 31.7243 54.5853C31.7243 41.9211 41.9205 31.7248 54.5198 31.7248C67.119 31.7248 77.3154 41.9211 77.3154 54.5853C77.3154 67.2495 67.184 77.4458 54.5198 77.4458Z" fill="#ffffff"/>
+    <path className="wz-draw" pathLength={1} d="M54.5198 77.4458C41.9205 77.4458 31.7243 67.2495 31.7243 54.5853C31.7243 41.9211 41.9205 31.7248 54.5198 31.7248C67.119 31.7248 77.3154 41.9211 77.3154 54.5853C77.3154 67.2495 67.184 77.4458 54.5198 77.4458Z" fill="none" stroke="#2E2E2E" strokeWidth="2.14" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
+    <path className="wz-fill bw-ring bw-ring-c" d="M62.1821 54.5851C62.1821 58.8065 58.7401 62.1836 54.5836 62.1836C50.3622 62.1836 46.9851 58.7415 46.9851 54.5851C46.9851 50.4286 50.3622 46.9866 54.5836 46.9866C58.7401 46.9866 62.1821 50.3637 62.1821 54.5851Z" fill="#8B7CF6"/>
+    <path className="wz-draw" pathLength={1} d="M62.1821 54.5851C62.1821 58.8065 58.7401 62.1836 54.5836 62.1836C50.3622 62.1836 46.9851 58.7415 46.9851 54.5851C46.9851 50.4286 50.3622 46.9866 54.5836 46.9866C58.7401 46.9866 62.1821 50.3637 62.1821 54.5851Z" fill="none" stroke="#2E2E2E" strokeWidth="2.14" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
+    <g className="bw-arrow">
+      <path className="wz-draw" pathLength={1} d="M106.606 66.014H126.089L118.491 54.5837L126.089 43.1535H103.229L92.5129 52.7653L90.4997 54.5837L103.164 66.014H106.606Z" fill="#ffffff" stroke="#2E2E2E" strokeWidth="2.14" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
+      <path className="wz-draw" pathLength={1} d="M62.1813 54.5846H90.6271" stroke="#2E2E2E" strokeWidth="2.14" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
+    </g>
+  </g>, "wz-target");
 }
