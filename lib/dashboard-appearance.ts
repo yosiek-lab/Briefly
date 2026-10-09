@@ -1,4 +1,7 @@
-export type DashboardAppearance={type:'color'|'image';value:string;whiteControls:boolean};
+// panelAlpha / railAlpha: how opaque the main briefs panel and the message boxes are (0.4–1; default 0.86).
+export type DashboardAppearance={type:'color'|'image';value:string;whiteControls:boolean;panelAlpha?:number;railAlpha?:number};
+export const PANEL_ALPHA_DEFAULT=.86,PANEL_ALPHA_MIN=.4;
+const okAlpha=(v:unknown)=>v===undefined||typeof v==='number'&&v>=PANEL_ALPHA_MIN&&v<=1;
 export const PASTEL_APPEARANCE:DashboardAppearance={type:'image',value:'pastel',whiteControls:false};
 export const DEFAULT_APPEARANCE:DashboardAppearance=PASTEL_APPEARANCE;
 // Explicit profile choices take precedence over the earlier contrast substitutions.
@@ -111,4 +114,4 @@ export const BACKGROUND_IMAGES=[
 ] as const;
 export const APPEARANCE_COLORS=['#e9ecfd','#f3f4f9','#eff5ed','#dfe9f2','#f0e1d6','#d9c9ed','#28343a','#17362f','#142f48','#452e47'];
 export function appearanceImage(value:string){return BACKGROUND_IMAGES.some(image=>image.id===value)?`/backgrounds/${value}.webp`:value;}
-export function validAppearance(value:DashboardAppearance){return value&&typeof value.whiteControls==='boolean'&&(value.type==='color'&&/^#[0-9a-fA-F]{6}$/.test(value.value)||value.type==='image'&&(BACKGROUND_IMAGES.some(image=>image.id===value.value)||/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(value.value)&&value.value.length<1400000));}
+export function validAppearance(value:DashboardAppearance){return value&&typeof value.whiteControls==='boolean'&&okAlpha(value.panelAlpha)&&okAlpha(value.railAlpha)&&(value.type==='color'&&/^#[0-9a-fA-F]{6}$/.test(value.value)||value.type==='image'&&(BACKGROUND_IMAGES.some(image=>image.id===value.value)||/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(value.value)&&value.value.length<1400000));}

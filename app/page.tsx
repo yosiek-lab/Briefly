@@ -337,7 +337,7 @@ export default function Home(){
  const canReadOnly=(b:Brief)=>!canActOnBrief(data,persona,b);
  const currentProfile=data.organization!.users.find(u=>u.id===persona)!;
  const appearance=previewAppearance||currentProfile.appearance||DEFAULT_APPEARANCE;
- const dashboardStyle={backgroundColor:appearance.type==='color'?appearance.value:DEFAULT_APPEARANCE.value,backgroundImage:appearance.type==='image'?'url(\"'+appearanceImage(appearance.value)+'\")':undefined} as CSSProperties;
+ const dashboardStyle={['--bf-main-alpha' as string]:appearance.panelAlpha??.86,['--bf-rail-alpha' as string]:appearance.railAlpha??.86,backgroundColor:appearance.type==='color'?appearance.value:DEFAULT_APPEARANCE.value,backgroundImage:appearance.type==='image'?'url(\"'+appearanceImage(appearance.value)+'\")':undefined} as CSSProperties;
  const me=USERS[persona], brief=data.briefs.find(b=>b.id===selected&&visibleBrief(data,persona,b)),isWorker=user==='art'||user==='copy',memberId=userMember(persona),memberRole=data.members.find(m=>m.id===memberId)?.role||'ארט';
  const studioMembers=managedStudioMembers(data,persona),studioIds=new Set(studioMembers.map(m=>m.id));
  const studioRoles=(b:Brief)=>b.roles.filter(r=>STUDIO_ROLES.includes(r)&&(!b.assignees[r]||studioIds.has(b.assignees[r])));
