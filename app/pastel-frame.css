@@ -1780,3 +1780,21 @@ html body .app-shell.figma-design .personal-filter-row .personal-clear{flex:none
 html body .app-shell.figma-design .workflow-process .workflow-queue{width:fit-content;max-width:100%}
 html body .app-shell.figma-design.dashboard-white-controls .personal-clear:disabled{color:rgba(217,210,255,.6)!important}
 html body .app-shell.figma-design .design-top-tabs:not(:has(#personal-stats-topnav)):has(>button:nth-child(4))>button{width:172px!important;min-width:0!important}
+
+/* ===== Yosi · round of 9.10 ===== */
+/* status legend: 15% smaller and sitting next to the filter controls on the left */
+html body .app-shell.figma-design .list-title-status{flex:1 1 auto;min-width:0}
+html body .app-shell.figma-design .list-title-status .design-status-filters{margin-inline-start:auto!important;margin-inline-end:24px!important;gap:17px!important}
+html body .app-shell.figma-design .list-title-status .design-status-filters button{font-size:11.9px!important;gap:5px!important}
+html body .app-shell.figma-design .list-title-status .design-status-filters img{width:18.7px!important;height:18.7px!important;max-width:18.7px!important;max-height:18.7px!important;flex-basis:18.7px!important}
+/* rail tab view: header blends with the panel (no extra white layer), no divider, 3× thicker indicator, regular-weight counts */
+html body .app-shell.figma-design .dashboard-rail-tabbar{background:transparent!important;border-bottom:0!important}
+html body .app-shell.figma-design .dashboard-rail-tabs button{border-bottom-width:6px!important;border-bottom-left-radius:0;border-bottom-right-radius:0}
+html body .app-shell.figma-design :is(.dashboard-rail-tabs,.v2-bell,.v2-rail-assistant-icon) i{font-weight:400!important}
+/* top bar: labels as large as the legend's "בהמתנה" (14px); the count bubbles stay as they were */
+html body .app-shell.figma-design .design-top-tabs .design-tab-label{font-size:14px!important}
+html body .app-shell.figma-design #personal-stats-topnav .personal-view-tabs>button,html body :is(#admin-statistics-topnav,#personal-stats-topnav) .admin-stats-top-tabs [data-slot=tabs-trigger]{font-size:14px!important;padding-inline:26px!important}
+html body .app-shell.figma-design .design-top-tabs>button:not(:has(.design-tab-label)){font-size:14px!important}
+@media (max-width:1600px){html body .app-shell.figma-design .dashboard-rail-tabbar{padding-right:26px!important;padding-left:48px!important}html body .app-shell.figma-design .dashboard-rail-tabs{gap:12px!important}html body .app-shell.figma-design .dashboard-rail-tabs button{font-size:12.5px!important;gap:12px!important}}
+/* calendar: briefs in the day cells are information only — clicking them no longer jumps to the brief (Yosi) */
+.pc-brief[data-static]{cursor:default!important}
