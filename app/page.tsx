@@ -23,6 +23,7 @@ import ProfileSettings from '@/components/profile-personalization';
 import {appearanceImage,DEFAULT_APPEARANCE,type DashboardAppearance} from '@/lib/dashboard-appearance';
 import UserAvatar from '@/components/user-avatar';
 import {pageTransition} from '@/lib/motion';
+import DeadlinePicker from '@/components/deadline-picker';
 import BriefFocusPicker from '@/components/brief-focus-picker';
 import {focusMember,matchesBriefFocus,type BriefFocus} from '@/lib/brief-focus';
 import OfficeCalendar from '@/components/office-calendar';
@@ -1482,10 +1483,11 @@ function BriefWizard({draft,author,existing,onClose,onSubmit,onSaveDraft,onDisca
  switch(step){
   case 'basics':body=<><div className="wz-art"><ClipboardIcon/></div>{title(`היי ${first(me)}, יאללה כותבים בריף חדש!`,`${g('בוא','בואי')} נתחיל עם כמה פרטים בסיסיים.`)}
    <div className="bw-grid">
-    <div className="bw-field bw-client"><button type="button" className={'bw-input'+(b.client?' has-value':'')} aria-haspopup="listbox" aria-expanded={clientMenu} onClick={()=>setClientMenu(v=>!v)}>{b.client||'על איזה לקוח אנחנו מדברים?'}</button>
+    <div className="bw-field bw-client"><button type="button" className={'bw-input'+(b.client?' has-value':'')} aria-haspopup="listbox" aria-expanded={clientMenu} onClick={()=>{setDeadlineFocus(false);setClientMenu(v=>!v);}}>{b.client||'על איזה לקוח אנחנו מדברים?'}</button>
      {clientMenu&&<ul className="bw-menu" role="listbox" aria-label="לקוח">{[...accountClients(account)].sort((x,y)=>x.localeCompare(y,'he')).map(c=><li key={c} role="option" aria-selected={b.client===c}><button type="button" onClick={()=>{change({client:c});setClientMenu(false);}}>{c}</button></li>)}</ul>}</div>
     <input className={'bw-input'+((b.briefNumber||'')?' has-value':'')} aria-label="מספר הבריף" inputMode="numeric" placeholder="מה מספר הבריף?" value={b.briefNumber||''} onChange={e=>change({briefNumber:e.target.value})}/>
-    <label className="bw-field bw-deadline"><span className="bw-cal" aria-hidden="true"><AnimatedIcon name="calendar" size={16}/></span><input className={'bw-input'+(b.deadline?' has-value':'')} aria-label="מועד הגשה" type={deadlineFocus?'datetime-local':'text'} placeholder="מה הדדליין של הבריף?" value={deadlineFocus?b.deadline:deadlineLabel(b.deadline)} readOnly={!deadlineFocus} onFocus={()=>setDeadlineFocus(true)} onBlur={()=>setDeadlineFocus(false)} onChange={e=>change({deadline:e.target.value})} aria-invalid={isWeekendDate(b.deadline)||undefined}/></label>
+    <div className="bw-field bw-deadline"><button type="button" className={'bw-input bw-deadline-btn'+(b.deadline?' has-value':'')} aria-label="מועד הגשה" aria-haspopup="dialog" aria-expanded={deadlineFocus} aria-invalid={isWeekendDate(b.deadline)||undefined} onClick={()=>{setClientMenu(false);setDeadlineFocus(v=>!v);}}><span className="bw-cal" aria-hidden="true"><AnimatedIcon name="calendar" size={16}/></span>{b.deadline?deadlineLabel(b.deadline):'מה הדדליין של הבריף?'}</button>
+     {deadlineFocus&&<DeadlinePicker value={b.deadline} onChange={v=>change({deadline:v})} onClose={()=>setDeadlineFocus(false)}/>}</div>
     <div className="bw-field"><input className={'bw-input'+(b.title?' has-value':'')} aria-label="נושא הבריף" maxLength={BRIEF_TITLE_MAX} placeholder="מה הנושא בכמה מילים? (לא מגילה)" value={b.title} onChange={e=>change({title:e.target.value.slice(0,BRIEF_TITLE_MAX)})}/><small className="bw-counter">{b.title.length}/{BRIEF_TITLE_MAX}</small></div>
    </div>
    {isWeekendDate(b.deadline)&&<p className="bw-error" role="alert">{WEEKEND_DEADLINE_ERROR}</p>}
