@@ -1835,3 +1835,18 @@ html body .app-shell.figma-design :is(.attention-card,.chat-message-actions,.inb
 html body .app-shell.figma-design .chat-message-actions .message-view-brief,
 html body .app-shell.figma-design .assistant-scroll .notice-stack-clear,
 html body .app-shell.figma-design .notice-stack .notice-stack-clear{color:#0088FF!important}
+
+/* ===== row icons: the label opens beside the icon on hover (transparent, ink text) ===== */
+.rh-wrap{display:inline-flex;align-items:center}
+.rh-lbl{display:grid;grid-template-columns:0fr;transition:grid-template-columns .55s cubic-bezier(.45,0,.25,1);pointer-events:none}
+.rh-lbl>span{overflow:hidden;white-space:nowrap;font-size:13px;line-height:1;padding-top:2px;color:var(--p-ink,#2A2F3D);opacity:0;margin-inline-start:0;transition:opacity .25s ease,margin .55s cubic-bezier(.45,0,.25,1)}
+:is(.rh-wrap,.rh-pill):is(:hover,:focus-within) .rh-lbl{grid-template-columns:1fr;transition-delay:.12s}
+:is(.rh-wrap,.rh-pill):is(:hover,:focus-within) .rh-lbl>span{opacity:1;margin-inline-start:6px;transition:opacity .35s ease .32s,margin .55s cubic-bezier(.45,0,.25,1) .12s}
+html body .app-shell.figma-design .brief-card .rh-pill{display:inline-flex!important;align-items:center!important;width:auto!important;max-width:none!important;background:transparent!important;box-shadow:none!important}
+@media (prefers-reduced-motion:reduce){.rh-lbl,.rh-lbl>span{transition:none!important}}
+/* 9.10 r3: worker status pill — no chevron, narrower, centred */
+html body .app-shell.figma-design .row-status-trigger>svg{display:none!important}
+html body .app-shell.figma-design .row-status-trigger{width:auto!important;min-width:92px!important;padding:0 14px!important;gap:0!important;justify-content:center!important}
+html body .app-shell.figma-design .row-status-trigger>span{flex:none!important;text-align:center!important}
+/* hover labels: let icon pills grow anywhere */
+html body .app-shell.figma-design .rh-pill:not(#link-color-wins){flex:0 0 auto!important;width:auto!important;max-width:none!important;min-width:0}
