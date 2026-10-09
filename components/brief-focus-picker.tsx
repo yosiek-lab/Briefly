@@ -7,7 +7,7 @@ import {focusCategory,type BriefFocus,type FocusCategory} from '@/lib/brief-focu
 import type {DemoState} from '@/lib/briefly';
 
 const TABS:[FocusCategory,string][]=[['all','כולם'],['creative','קריאייטיב'],['studio','סטודיו'],['accounts','ניהול לקוח'],['clients','לקוחות']];
-const LABEL='אנשי צוות ולקוחות';
+const LABEL='בריפים של';
 
 export default function BriefFocusPicker({data,value,onChange,clients:clientNames}:{data:DemoState;value:BriefFocus;onChange:(value:BriefFocus)=>void;clients?:string[]}){
  const users=(data.organization?.users||[]).filter(u=>u.active&&['art','copy','creativeDirector','studio','studioManager','account','accountManager'].includes(u.role));

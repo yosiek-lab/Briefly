@@ -1798,3 +1798,20 @@ html body .app-shell.figma-design .design-top-tabs>button:not(:has(.design-tab-l
 @media (max-width:1600px){html body .app-shell.figma-design .dashboard-rail-tabbar{padding-right:26px!important;padding-left:48px!important}html body .app-shell.figma-design .dashboard-rail-tabs{gap:12px!important}html body .app-shell.figma-design .dashboard-rail-tabs button{font-size:12.5px!important;gap:12px!important}}
 /* calendar: briefs in the day cells are information only — clicking them no longer jumps to the brief (Yosi) */
 .pc-brief[data-static]{cursor:default!important}
+
+/* ===== Yosi · round 2 of 9.10 ===== */
+/* large titles 10% smaller: greeting, page titles, rail headings */
+html body .app-shell.figma-design .v2-hello strong{font-size:21px!important}
+html body .app-shell.figma-design :is(.design-list-title,.design-page-heading h1){font-size:22.5px!important}
+html body .app-shell.figma-design .v2-rail-heading-text h2{font-size:19.8px!important}
+/* list toolbar: one row — title · legend · filters; one text size; no chevrons (the button itself opens the menu) */
+html body .app-shell.figma-design .list-toolbar{flex-wrap:nowrap!important;align-items:center!important}
+html body .app-shell.figma-design .list-title-status .design-status-filters{margin-inline-end:40px!important}
+html body .app-shell.figma-design .list-title-status .design-status-filters button{font-size:12px!important;align-items:center!important;line-height:1!important}
+html body .app-shell.figma-design .list-title-status .design-status-filters button span{position:relative;top:1px;line-height:1!important}
+html body .app-shell.figma-design .list-toolbar :is(.pill-select-button>svg,.v2-filter-trigger>img,.v2-filter-trigger>svg){display:none!important}
+html body .app-shell.figma-design .list-toolbar :is(.pill-select-button,.v2-filter-trigger){justify-content:center!important;padding-inline:16px!important;font-size:12px!important}
+html body .app-shell.figma-design .list-toolbar :is(.pill-select-button .pill-select-sizer,.v2-filter-trigger>span){text-align:center;position:relative;top:1px}
+html body .app-shell.figma-design .list-toolbar [data-slot=tabs-trigger]{font-size:12px!important;padding-top:2px!important}
+html body .app-shell.figma-design .list-toolbar .v2-filters{flex-wrap:nowrap!important;flex:none!important}
+html body .app-shell.figma-design .list-toolbar .list-title-status{flex-wrap:wrap;row-gap:6px}

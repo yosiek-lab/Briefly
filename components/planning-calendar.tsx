@@ -110,7 +110,7 @@ export default function PlanningBody({data,days,mode,today,month,events,rangeLab
    <div className="planning-selects">
     <PillSelect label="הצג בנוסף" value={show} options={[{value:'none',label:'רק בריפים'},{value:'all',label:'הכול'},{value:'events',label:'אירועים'},{value:'availability',label:'זמינות'}]} onChange={v=>setShow(v as Show)}/>
     <PillSelect label="סוג הבריף" value={type} options={[{value:'all',label:'הכול'},{value:'creative',label:'קריאייטיב'},{value:'studio',label:'סטודיו'}]} onChange={v=>setType(v as typeof type)}/>
-    <PillPopover className="planning-people" label="סינון לפי אנשי צוות ולקוחות" text={`אנשי צוות ולקוחות: ${pickedLabel}`} sizes={['אנשי צוות ולקוחות: כולם',...optionLabels.map(([,l])=>'אנשי צוות ולקוחות: '+l)]}>{close=><div className="planning-people-menu">
+    <PillPopover className="planning-people" label="סינון לפי אנשי צוות ולקוחות" text={`בריפים של: ${pickedLabel}`} sizes={['בריפים של: כולם',...optionLabels.map(([,l])=>'בריפים של: '+l)]}>{close=><div className="planning-people-menu">
      <nav className="planning-people-tabs" aria-label="קבוצה">{tabs.map(([v,l])=><button type="button" key={v} aria-pressed={peopleTab===v} onClick={()=>setPeopleTab(v)}>{l}</button>)}</nav>
      <div className="planning-options">{peopleTab==='clients'?clients.map(c=>chip('c:'+c,c,close)):byName([
       ...(peopleTab==='all'||peopleTab==='creative'?creativePeople.map(m=>['m:'+m.id,m.name] as [string,string]):[]),
