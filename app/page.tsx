@@ -4,7 +4,7 @@ import MenuSelect from '@/components/menu-select';
 import {routeParams,adminHref} from '@/lib/app-routes';
 import MemberPlacementDialog from '@/components/member-placement-dialog';
 import SingleOpenDetails from '@/components/single-open-details';
-import {sendMemberSummary,decideMemberSummary,memberSummaryFor,summaryApprover,pastVerb,type MemberCompletion,summaryNeedsConfirmation,briefCompletionRequest,returnedFromCompletion,revisionNeedsApproval,overviewBrief,canActOnBrief} from '@/lib/briefly';
+import {sendMemberSummary,decideMemberSummary,memberSummaryFor,summaryApprover,pastVerb,type MemberCompletion,summaryNeedsConfirmation,briefCompletionRequest,returnedFromCompletion,revisionNeedsApproval,overviewBrief,canActOnBrief,demoPulse,DEMO_PULSE} from '@/lib/briefly';
 import {createPortal} from 'react-dom';
 import { Activity,Fragment,Children,cloneElement,isValidElement,useCallback,useEffect,useLayoutEffect,useRef,useState,createContext,useContext, type ReactNode, type MouseEvent, type FormEvent, type CSSProperties, type ComponentProps, type ReactElement } from 'react';
 import {UserPlus,CircleCheck,Archive,ChevronDown,ChevronUp,Eye,GripVertical,ArrowUp,ArrowDown,Plus,ArrowLeft,Send,MessageSquare,Menu,Check,X,Search,PanelRight,Maximize2,ExternalLink,Sparkles,RotateCcw,Paperclip,Settings,BarChart3} from 'lucide-react';
@@ -275,6 +275,21 @@ export default function Home(){
  useEffect(()=>{const refresh=()=>setWorkflowNow(Date.now());const timer=setInterval(refresh,60_000);window.addEventListener('focus',refresh);document.addEventListener('visibilitychange',refresh);return()=>{clearInterval(timer);window.removeEventListener('focus',refresh);document.removeEventListener('visibilitychange',refresh);};},[]);
  const workflowDraftRef=useRef<Record<string,{formId:string;values:Record<string,string>}>>({});
  const workflowKey=(m:NonNullable<Modal>)=>m.kind+('id' in m?'-'+m.id:m.kind==='edit'?'-'+m.draft.id+'-'+m.draft.round:'');
+ // Live demo pulse: while the demo tab is in view, an update every 45s and a message every 90s, for the first
+ // 10 minutes of the session only (kept across reloads in sessionStorage). Turn off with ?live=0.
+ const pulseViewer=useRef(persona);pulseViewer.current=persona;
+ const dataReady=!!data;
+ useEffect(()=>{if(!dataReady)return;let off=false;try{off=new URLSearchParams(location.search).get('live')==='0';}catch{}if(off)return;
+  const KEY='briefly-live-pulse';const read=()=>{try{return JSON.parse(sessionStorage.getItem(KEY)||'')||{active:0,updates:0,messages:0};}catch{return {active:0,updates:0,messages:0};}};
+  const st=read();if(st.active>=DEMO_PULSE.duration)return;
+  const timer=window.setInterval(()=>{if(document.hidden)return;st.active+=1000;
+   const wantUpdates=Math.floor(st.active/DEMO_PULSE.updateEvery),wantMessages=Math.floor(st.active/DEMO_PULSE.messageEvery);
+   if(wantUpdates>st.updates||wantMessages>st.messages){const viewer=pulseViewer.current;
+    const u=wantUpdates>st.updates?st.updates:-1,m=wantMessages>st.messages?st.messages:-1;st.updates=wantUpdates;st.messages=wantMessages;
+    setData(d=>{if(!d)return d;let next=d;if(u>=0)next=demoPulse(next,viewer,'update',u);if(m>=0)next=demoPulse(next,viewer,'message',m);return next;});}
+   try{sessionStorage.setItem(KEY,JSON.stringify(st));}catch{}
+   if(st.active>=DEMO_PULSE.duration)window.clearInterval(timer);},1000);
+  return()=>window.clearInterval(timer);},[dataReady]);
  function commit(next:DemoState){
   if(!data)return;
   const draft=modal?workflowDraftRef.current[workflowKey(modal)]:undefined;

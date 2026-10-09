@@ -2141,3 +2141,22 @@ export function overviewBrief(s:DemoState,viewer:string,b:Brief):boolean{
  if(u.role==='account')return peers.some(p=>p.id===briefAccount(b));
  return peers.some(p=>p.memberId&&(Object.values(b.assignees).includes(p.memberId)||Object.values(b.approverAssignments||{}).includes(p.memberId)));
 }
+
+// ===== Live demo pulse (illustration only) =====
+// For the first minutes of a demo session the dashboard receives a work update every 45 seconds and a
+// message every 90 seconds, so the rails look alive. Updates/messages are ordinary brief notices and chat
+// messages, written on the viewer's own active briefs, from people who really work on those briefs.
+export const DEMO_PULSE={updateEvery:45_000,messageEvery:90_000,duration:10*60_000};
+const PULSE_MESSAGES=['היי, אפשר לקבל את הלוגו בגרסה וקטורית?','העליתי טיוטה ראשונה לתיקייה, אשמח להערות.','הלקוח ביקש להקדים את ההגשה ביום, זה אפשרי מבחינתכם?','יש עדכון לגבי התמונות מהצילום?','צריך אישור על פלטת הצבעים לפני שממשיכים.','שלחתי שני כיווני קופי, אשמח למבט שלך.','אפשר לקבל את הנוסח הסופי של הכותרת?','האם יש מגבלה על כמות הטקסט בבאנר?'];
+const PULSE_UPDATES:[string,string][]=[['התחיל לעבוד על הבריף.','התחילה לעבוד על הבריף.'],['העלה קבצים חדשים לתיקיית הבריף.','העלתה קבצים חדשים לתיקיית הבריף.'],['סיים את הסבב הראשון והעביר להערות.','סיימה את הסבב הראשון והעבירה להערות.'],['חזר לעבוד על התיקונים.','חזרה לעבוד על התיקונים.'],['עדכן את התוצרים לפי ההערות.','עדכנה את התוצרים לפי ההערות.']];
+export function demoPulse(s:DemoState,viewer:UserId,kind:'update'|'message',n:number):DemoState{
+ const me=userMember(viewer);
+ const mine=s.briefs.filter(b=>b.stage==='active'&&!b.splitIds?.length&&(briefAccount(b)===viewer||briefTraffic(b)===viewer||(!!me&&Object.values(b.assignees).includes(me))));
+ // People on the brief other than the viewer: the team for account/traffic, the account manager for a team member.
+ const people=(b:Brief)=>{const team=[...new Set(Object.values(b.assignees).filter(Boolean).map(id=>memberUser(id)))].filter(id=>id!==viewer&&USERS[id]);return team.length&&(!me||!Object.values(b.assignees).includes(me))?team:[briefAccount(b),briefTraffic(b)].filter(id=>id!==viewer&&USERS[id]);};
+ const candidates=mine.filter(b=>people(b).length);if(!candidates.length)return s;
+ const brief=candidates[n%candidates.length],list=people(brief),author=list[n%list.length];
+ if(kind==='message')return appendMessage(s,brief.id,author,viewer,PULSE_MESSAGES[n%PULSE_MESSAGES.length]);
+ const name=USERS[author].full,[m,f]=PULSE_UPDATES[n%PULSE_UPDATES.length];
+ return sendInfoNotice(s,brief.id,author,[viewer],name+' '+(addressesAsFemale(name,author)?f:m));
+}
