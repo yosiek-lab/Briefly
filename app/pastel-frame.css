@@ -1901,3 +1901,4 @@ html body .app-shell.figma-design .brief-card .brief-banner .brief-badges>.brief
 html body .app-shell.figma-design .brief-card .brief-banner .brief-badges>.rh-task:not(#link-color-wins){order:10!important}
 html body .app-shell.figma-design .brief-card .brief-banner .brief-badges>.rh-chat:not(#link-color-wins){order:20!important}
 html body .app-shell.figma-design .brief-card .brief-banner .brief-badges>:not(.row-status-slot):not(.brief-deadline):not(.rh-task):not(.rh-chat):not(#link-color-wins){order:30!important}
+.profile-alpha-fill{justify-content:flex-end!important;padding-inline:12px!important}
