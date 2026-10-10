@@ -13,6 +13,7 @@ export function enableTitleTooltips(){
   t.style.left=left+'px';t.style.top=top+'px';t.classList.remove('is-left','is-right');t.classList.add(side);t.style.visibility='';requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.add('is-on')));};
  document.addEventListener('mouseover',e=>{const el=(e.target as Element|null)?.closest?.('[title],[data-tip-title]') as HTMLElement|null;if(el===owner)return;hide();if(!el||!el.getAttribute('title')&&!el.hasAttribute('data-tip-title'))return;
   if(el.closest('svg')&&el.tagName.toLowerCase()!=='svg')return;
+  if(el.closest('[data-no-tip]')){el.removeAttribute('title');return;}
   const text=el.getAttribute('title');if(text){el.setAttribute('data-tip-title',text);el.removeAttribute('title');}owner=el;timer=window.setTimeout(()=>{if(owner===el)show(el);},200);},true);
  document.addEventListener('mouseout',e=>{if(!owner)return;const to=(e as MouseEvent).relatedTarget as Node|null;if(to&&owner.contains(to))return;hide();},true);
  for(const ev of ['scroll','pointerdown','keydown','blur'])window.addEventListener(ev,hide,true);

@@ -298,11 +298,19 @@
 .brief-wizard .wz-icon .bw-tick-3{animation-delay:.5s,2.2s}
 @keyframes bw-pen{0%,100%{transform:rotate(0) translate(0,0)}25%{transform:rotate(-4deg) translate(-2px,1px)}50%{transform:rotate(2deg) translate(-4px,0)}75%{transform:rotate(-3deg) translate(-1px,2px)}}
 @keyframes bw-tick-loop{0%{opacity:1}12%,55%{opacity:0}68%,100%{opacity:1}}
-/* presentation: the screen rolls up into its bar and comes back down */
-.brief-wizard .wz-icon .bw-screen{transform-box:view-box;transform-origin:74px 31px;animation:bw-screen 4.8s cubic-bezier(.65,0,.35,1) 1.4s infinite}
-.brief-wizard .wz-icon .bw-roller{animation:bw-roller 4.8s cubic-bezier(.65,0,.35,1) 1.4s infinite}
-@keyframes bw-screen{0%,12%,88%,100%{transform:scaleY(1);opacity:1}32%{opacity:1}40%,60%{transform:scaleY(0);opacity:0}68%{opacity:1}}
-@keyframes bw-roller{0%,12%,88%,100%{transform:translateY(0)}40%,60%{transform:translateY(-64px)}}
+/* presentation: the screen stays put; the bars rise one after the other, rest, and settle back down */
+.brief-wizard .wz-icon .bw-screen{animation:none}
+.brief-wizard .wz-icon .bw-roller{animation:none}
+.brief-wizard .wz-icon .bw-screen .wz-fill{transform-box:fill-box;transform-origin:50% 100%;animation:wz-fade .45s ease-out .5s forwards,bw-bar 5.2s cubic-bezier(.45,0,.25,1) 1.6s infinite}
+.brief-wizard .wz-icon .bw-screen .wz-fill:nth-of-type(4){animation-delay:.5s,1.75s}
+.brief-wizard .wz-icon .bw-screen .wz-fill:nth-of-type(6){animation-delay:.5s,1.9s}
+.brief-wizard .wz-icon .bw-screen .wz-fill:nth-of-type(8){animation-delay:.5s,2.05s}
+.brief-wizard .wz-icon .bw-screen .wz-draw:is(:nth-of-type(3),:nth-of-type(5),:nth-of-type(7),:nth-of-type(9)){transform-box:fill-box;transform-origin:50% 100%;animation:wz-draw .75s cubic-bezier(.4,0,.2,1) .1s forwards,bw-bar 5.2s cubic-bezier(.45,0,.25,1) 1.6s infinite}
+.brief-wizard .wz-icon .bw-screen .wz-draw:nth-of-type(5){animation-delay:.1s,1.75s}
+.brief-wizard .wz-icon .bw-screen .wz-draw:nth-of-type(7){animation-delay:.1s,1.9s}
+.brief-wizard .wz-icon .bw-screen .wz-draw:nth-of-type(9){animation-delay:.1s,2.05s}
+@keyframes bw-bar{0%,100%{transform:scaleY(1)}22%{transform:scaleY(.35)}44%,100%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.brief-wizard .wz-icon .bw-screen .wz-fill{animation:wz-fade .45s ease-out .5s forwards}}
 /* paper: the lines are erased and written again, one after the other */
 .brief-wizard .wz-icon .bw-scribble{animation:wz-draw .75s cubic-bezier(.4,0,.2,1) .1s forwards,bw-scribble 5s ease-in-out 1.4s infinite}
 .brief-wizard .wz-icon .bw-scribble-2{animation-delay:.1s,1.7s}

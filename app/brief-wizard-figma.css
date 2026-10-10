@@ -201,3 +201,8 @@ html body .app-shell.figma-design .chat-popup-wrap>.summary-composer.is-review{z
 .brief-wizard-layer>.brief-wizard .wz-stage:has(.bw-dp){z-index:4}
 .brief-wizard .bw-dp-day{height:28px}
 .brief-wizard .bw-dp-cal{padding:12px 12px 8px}
+/* option lists inside the wizard: smaller text, same boxes */
+html body .brief-wizard .bw-menu li:not(#link-color-wins){font-size:12.5px!important}
+/* brief preview: the client logo is a clean circle — no square frame around it */
+html body .brief-wizard .bw-summary-head .modal-client-logo:not(#link-color-wins){border-radius:50%!important;border:0!important;outline:0!important;box-shadow:none!important;overflow:hidden;background:transparent!important}
+html body .brief-wizard .bw-summary-head .modal-client-logo img{width:100%;height:100%;object-fit:cover;border:0;border-radius:50%}
