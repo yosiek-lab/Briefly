@@ -100,7 +100,7 @@
 :is(.app-shell.figma-design,.admin-app) .has-pill-slider.has-pill-slider:not(:has(#__none)):not(:has(#__none2))>:is(button,[data-slot=tabs-trigger]),
 :is(.app-shell.figma-design,.admin-app) .has-pill-slider.has-pill-slider:not(:has(#__none)):not(:has(#__none2))>:is(button,[data-slot=tabs-trigger]):is(:hover,:focus-visible,:active,.selected,[aria-pressed=true],[data-state=active],[aria-selected=true]){background:transparent!important;box-shadow:none!important;transform:none!important}
 /* rows & messages: the content inside drifts in with the box and drifts out before it closes */
-.figma-design .brief-card.is-expanding>.brief-details,.figma-design [data-message-id].is-expanding>*:not(:first-child){animation:expand-content-in .6s cubic-bezier(.2,.7,.2,1) both}
+.figma-design .brief-card.is-expanding>.brief-details,.figma-design [data-message-id].is-expanding>*:not(:first-child){animation:expand-content-in .75s cubic-bezier(.2,.7,.2,1) both}
 .figma-design .brief-card.is-collapsing>.brief-details{animation:expand-content-out .42s cubic-bezier(.55,0,.25,1) both}
 @keyframes expand-content-in{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
 @keyframes expand-content-out{to{opacity:0;transform:translateY(-8px)}}

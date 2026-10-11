@@ -106,7 +106,7 @@ export function enableSlidingPills(){
 /** Expand / collapse with the box growing downward (and shrinking back), pushing whatever is below it.
  *  open: the update renders first, then each box grows from its old height. close: each box shrinks to the
  *  height it had before it was opened, and only then the update removes the extra content. */
-const EXPAND_MS=640,COLLAPSE_MS=520;
+const EXPAND_MS=800,COLLAPSE_MS=520;
 // soft spring: grows a touch past its height and settles back; closing eases out and lands gently
 const SPRING='linear(0, 0.06 6%, 0.24 13%, 0.52 22%, 0.78 32%, 0.95 42%, 1.025 52%, 1.035 60%, 1.015 72%, 1.003 84%, 1)';
 const SETTLE='cubic-bezier(.55,0,.25,1)';
