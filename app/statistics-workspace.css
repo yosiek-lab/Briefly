@@ -206,3 +206,13 @@ html body .daily-metric-head .daily-metric-switch:not(#x){gap:18px!important;bac
 html body .daily-metric-head .daily-metric-switch:not(#x) button{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:4px 1px 5px!important;color:#A3A7B3!important;border-bottom:2px solid transparent!important;transition:color .2s ease,border-color .2s ease}
 html body .daily-metric-head .daily-metric-switch:not(#x) button:hover{color:#6F7484!important}
 html body .daily-metric-head .daily-metric-switch:not(#x) button[aria-pressed=true]{color:var(--p-select-text,#5B4BC4)!important;border-bottom-color:var(--p-select-text,#5B4BC4)!important;font-weight:inherit}
+html body :is(.statistics-workspace,.admin-app) .stats-bar-label:not(#x){gap:0!important;line-height:16px!important}html body :is(.statistics-workspace,.admin-app) .stats-bar-label:not(#x)>small{margin-top:1px!important;line-height:14px!important}
+/* narrow chart container: label on its own row, bar + value beneath (the 3-column override broke it below 420px) */
+@container statistics-chart (max-width:420px){html body .statistics-workspace .workflow-timings>.stats-bars:not(#x){grid-template-columns:minmax(0,1fr) minmax(55px,max-content)!important}html body .statistics-workspace .workflow-timings .stats-bar-label:not(#x) small{white-space:normal!important}}
+/* donut legend: "סבב 1 · 109 בריפים · 40%" */
+html body .statistics-workspace .metric-donut-legend .metric-donut-value:not(#x){margin-inline-start:-6px}
+/* period switch (יום · שבוע · חודש · שנה) and every other stats switch: the same underline tabs as the daily metric. Yosi, 11.10 */
+html body .statistics-workspace .personal-period:not(#x){gap:16px!important;background:none!important;border:0!important;box-shadow:none!important;padding:0 4px!important}
+html body .statistics-workspace .personal-period:not(#x) button{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:4px 1px 5px!important;color:#A3A7B3!important;border-bottom:2px solid transparent!important;transition:color .2s ease,border-color .2s ease}
+html body .statistics-workspace .personal-period:not(#x) button:hover{color:#6F7484!important}
+html body .statistics-workspace .personal-period:not(#x) button[aria-pressed=true]{color:var(--p-select-text,#5B4BC4)!important;border-bottom-color:var(--p-select-text,#5B4BC4)!important}
