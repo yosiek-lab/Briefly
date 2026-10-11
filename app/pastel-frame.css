@@ -1917,3 +1917,7 @@ html body .chat-popup-wrap button.message-resolved:not(#x):hover{background:#88C
 html body .chat-popup-wrap button.message-reply:not(#x){background:#fff!important;color:#2A2F3D!important;padding:2px 10px!important;border:0!important}
 html body .chat-popup-wrap button.message-reply:not(#x):hover{background:#F5F6F9!important}
 html body .brief-modal.handover-figma .handover-member-toggle:not(#x){width:32px;height:32px}
+/* tabbed rail: the tab underline and the message cards share one right edge at every width. Yosi, 12.10 */
+html body .app-shell.figma-design .dashboard-rail-tabbed>.dashboard-rail-tabbar:not(#x){padding-right:19px!important}
+html body .app-shell.figma-design .dashboard-rail-tab-content :is(.inbox,.assistant):not(#x){padding-right:15px!important;padding-left:29px!important}
+html body .app-shell.figma-design .dashboard-rail-tabbed .dashboard-rail-tabs:not(#x){margin:0!important}

@@ -1,11 +1,11 @@
 'use client';
-import {useMemo,useState} from 'react';
+import {useMemo,useState,type ReactNode} from 'react';
 import {createPortal} from 'react-dom';
 import type {Brief,Member} from '@/lib/briefly';
 import PillSelect,{PillPopover} from '@/components/pill-select';
 import {addDays,dayKey,dayNames,fullDate,timeOf,absenceDays,absenceClass,type CalendarEvent} from '@/lib/calendar-utils';
 
-export type PlanningData={briefs:Brief[];members:Member[];isMine:(b:Brief)=>boolean;defaultMine:boolean;hideMine?:boolean;accounts:{id:string;name:string}[];accountOf:(b:Brief)=>string;onLocate:(id:number)=>void;railTarget:HTMLElement|null;compact?:boolean;self?:string};
+export type PlanningData={briefs:Brief[];members:Member[];isMine:(b:Brief)=>boolean;defaultMine:boolean;hideMine?:boolean;mineMenu?:(mine:boolean,set:(v:boolean)=>void)=>ReactNode;accounts:{id:string;name:string}[];accountOf:(b:Brief)=>string;onLocate:(id:number)=>void;railTarget:HTMLElement|null;compact?:boolean;self?:string};
 type Show='none'|'all'|'events'|'availability';
 type Insight={key:string;tone:'red'|'yellow'|'blue';title:string;text:string;briefId?:number};
 const CREATIVE=/ארט|קופי|קריאייטיב/;
@@ -106,7 +106,7 @@ export default function PlanningBody({data,days,mode,today,month,events,rangeLab
  </section>;
  return <>
   {!data.compact&&<div className="planning-filters">
-   {!data.hideMine&&<div className="planning-mine" role="group" aria-label="אילו בריפים להציג"><button type="button" aria-pressed={mine} onClick={()=>setMine(true)}>הבריפים שלי</button><button type="button" aria-pressed={!mine} onClick={()=>setMine(false)}>כל הבריפים</button></div>}
+   {!data.hideMine&&(data.mineMenu?data.mineMenu(mine,setMine):<div className="planning-mine" role="group" aria-label="אילו בריפים להציג"><button type="button" aria-pressed={mine} onClick={()=>setMine(true)}>הבריפים שלי</button><button type="button" aria-pressed={!mine} onClick={()=>setMine(false)}>כל הבריפים</button></div>)}
    <div className="planning-selects">
     <PillSelect label="הצג בנוסף" value={show} options={[{value:'none',label:'רק בריפים'},{value:'all',label:'הכול'},{value:'events',label:'אירועים'},{value:'availability',label:'זמינות'}]} onChange={v=>setShow(v as Show)}/>
     <PillSelect label="סוג הבריף" value={type} options={[{value:'all',label:'הכול'},{value:'creative',label:'קריאייטיב'},{value:'studio',label:'סטודיו'}]} onChange={v=>setType(v as typeof type)}/>
