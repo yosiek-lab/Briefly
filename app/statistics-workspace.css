@@ -201,3 +201,8 @@ html:has(.admin-app),body:has(.admin-app){height:100%;overflow:hidden}
 .daily-metric-head .daily-metric-switch{margin:0}
 .daily-metric-switch button{padding:6px 12px!important;font-size:12px!important}
 .daily-metric-legend{justify-content:flex-start;margin:0 0 6px}
+/* daily metric switch: underline tabs — chosen in our purple with a matching underline, the rest a lighter grey. Yosi, 11.10 */
+html body .daily-metric-head .daily-metric-switch:not(#x){gap:18px!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+html body .daily-metric-head .daily-metric-switch:not(#x) button{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:4px 1px 5px!important;color:#A3A7B3!important;border-bottom:2px solid transparent!important;transition:color .2s ease,border-color .2s ease}
+html body .daily-metric-head .daily-metric-switch:not(#x) button:hover{color:#6F7484!important}
+html body .daily-metric-head .daily-metric-switch:not(#x) button[aria-pressed=true]{color:var(--p-select-text,#5B4BC4)!important;border-bottom-color:var(--p-select-text,#5B4BC4)!important;font-weight:inherit}
