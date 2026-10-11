@@ -1962,3 +1962,6 @@ html body .app-shell.figma-design :is(.inbox-message-actions,.attention-card,.ch
 html body .app-shell.figma-design .team-day-tabs button:not(#x),html body .brief-modal .staff-member-card .team-day-tabs button:not(#x){font-size:14px!important;height:28px!important}
 /* calendar event times: no text under 10px */
 html body .app-shell.figma-design .pastel-calendar .pc-event time:not(#x){font-size:10px!important;line-height:12px!important}
+/* the chat opened from a row is a pop-up over the list: always solid, in both looks (the panel transparency is for panels) */
+html body .app-shell.figma-design .chat-popup-wrap .chat.chat-popup:not(#x){background:#fff!important;backdrop-filter:none!important}
+html body .app-shell.figma-design.dashboard-white-controls .chat-popup-wrap .chat.chat-popup:not(#x){background:#2E2E2E!important}
