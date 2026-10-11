@@ -99,3 +99,5 @@
    and tabs don't shrink on press, so the count circles stay in place */
 :is(.app-shell.figma-design,.admin-app) .has-pill-slider.has-pill-slider:not(:has(#__none)):not(:has(#__none2))>:is(button,[data-slot=tabs-trigger]),
 :is(.app-shell.figma-design,.admin-app) .has-pill-slider.has-pill-slider:not(:has(#__none)):not(:has(#__none2))>:is(button,[data-slot=tabs-trigger]):is(:hover,:focus-visible,:active,.selected,[aria-pressed=true],[data-state=active],[aria-selected=true]){background:transparent!important;box-shadow:none!important;transform:none!important}
+/* while a row / message opens or closes, its list re-lays out on its own (keeps the height animation cheap) */
+.motion-contain{contain:layout style}
