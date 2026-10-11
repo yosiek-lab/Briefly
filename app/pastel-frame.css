@@ -1927,3 +1927,17 @@ html body .round-history-stack>.round-history-panel{grid-area:1/1;display:flex;f
 html body .round-history-stack>.round-history-panel:not([data-on]){visibility:hidden;pointer-events:none}
 html body .round-history-stack>.round-history-panel[data-on]{animation:round-panel-in .28s ease both}
 @keyframes round-panel-in{from{opacity:0}to{opacity:1}}
+/* ===== QA 12.10 — dark look: text on light surfaces keeps dark ink; text on the dark panel turns light ===== */
+/* light boxes inside the dark main panel (brief page sections, round history, team cards) */
+html body .app-shell.figma-design.dashboard-white-controls :is(.pastel-section-body,.round-history,.team-box,.team-member-card,.staff-member-box,.design-owner-card,.crew-status):not(#x){color:var(--p-ink,#2A2F3D)}
+html body .app-shell.figma-design.dashboard-white-controls :is(.team-box,.staff-member-box) .team-briefs-empty:not(#x){color:#666E82!important}
+/* the empty-state action keeps its own button colours */
+html body .app-shell.figma-design.dashboard-white-controls .empty :is(button,.btn):not(#x),html body .app-shell.figma-design.dashboard-white-controls .empty :is(button,.btn) *:not(#x){color:var(--p-ink,#2A2F3D)!important}
+/* group headings sit on the dark panel */
+html body .app-shell.figma-design.dashboard-white-controls main.main-column .brief-group>h3:not(#x),html body .app-shell.figma-design.dashboard-white-controls main.main-column .brief-group>h3 .v2-group-toggle:not(#x){color:#fff!important}
+/* calendar person tabs on the dark panel */
+html body .app-shell.figma-design.dashboard-white-controls .calendar-person-tabs button:not(#x){color:#A9AEBC!important}
+html body .app-shell.figma-design.dashboard-white-controls .calendar-person-tabs button[aria-pressed=true]:not(#x){color:#fff!important}
+/* QA: every filter chip is the same chip — 30px, fully rounded, same ink */
+html body .app-shell.figma-design .pill-select-button:not(#x){height:30px;border-radius:999px;color:#4C4C4C}
+html body .app-shell.figma-design .scope-filter .v2-filter-trigger>:is(img,svg):not(#x){display:none!important}

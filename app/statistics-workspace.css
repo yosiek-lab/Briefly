@@ -234,3 +234,8 @@ html body .statistics-workspace .personal-period:not(#x) button[aria-pressed=tru
 html body .dashboard-white-controls .statistics-workspace .personal-period:not(.daily-metric-switch):not(#x) button{color:#A9AEBC!important}
 html body .dashboard-white-controls .statistics-workspace .personal-period:not(.daily-metric-switch):not(#x) button:hover{color:#fff!important}
 html body .dashboard-white-controls .statistics-workspace .personal-period:not(.daily-metric-switch):not(#x) button[aria-pressed=true]{color:#fff!important}
+/* QA 12.10: "ניקוי" sits on the selects' centre line, not on their bottom edge */
+html body .statistics-workspace .personal-clear:not(#x){align-self:flex-end;height:30px;display:inline-flex;align-items:center;margin-bottom:0}
+/* QA: PDF / Excel get the same hairline as the selects, so they read as buttons on the light panel */
+html body .statistics-workspace .statistics-export button:not(#x){border:1px solid #E3E5EC!important;box-sizing:border-box}
+html body .dashboard-white-controls .statistics-workspace .statistics-export button:not(#x){border-color:transparent!important}
