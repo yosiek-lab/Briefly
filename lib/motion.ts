@@ -103,30 +103,67 @@ export function enableSlidingPills(){
  delayPillClicks();
 }
 
-/** Expand / collapse with the box growing downward (and shrinking back), pushing whatever is below it.
- *  open: the update renders first, then each box grows from its old height. close: each box shrinks to the
- *  height it had before it was opened, and only then the update removes the extra content. */
+/** Expand / collapse: the box opens downward and the rows below slide down with it (and back up on close).
+ *  Only transform / clip-path are animated (compositor-friendly), so a heavy page doesn't stall the motion.
+ *  Everything that keeps its place in the DOM slides from where it was to where it lands (FLIP). */
 const EXPAND_MS=800,COLLAPSE_MS=520;
-// soft spring: grows a touch past its height and settles back; closing eases out and lands gently
+// soft spring: opens a touch past its height and settles back; closing eases out and lands gently
 const SPRING='linear(0, 0.06 6%, 0.24 13%, 0.52 22%, 0.78 32%, 0.95 42%, 1.025 52%, 1.035 60%, 1.015 72%, 1.003 84%, 1)';
 const SETTLE='cubic-bezier(.55,0,.25,1)';
+const MOVERS='.brief-card, .brief-group > h3, .brief-group > h4, .member-category-heading, .member-day-group > h4, .priority-empty-drop, [data-message-id]';
+const closedStore=new Map<string,{h:number;inner:Map<Element,number>;tops:number[]}>();
+const keyOf=(b:HTMLElement)=>b.dataset.messageId?'m:'+b.dataset.messageId:b.dataset.briefId?'b:'+b.dataset.briefId:'';
+const closedLayout={has:(b:HTMLElement)=>closedStore.has(keyOf(b)),get:(b:HTMLElement)=>{const v=closedStore.get(keyOf(b));if(!v)return undefined;
+  // nodes may have been re-created since: fall back to matching by position in the box
+  const now=innerOf(b);if(now.some(n=>v.inner.has(n)))return v;const inner=new Map<Element,number>();now.forEach((n,i)=>{if(i<v.tops.length)inner.set(n,v.tops[i]);});return {...v,inner};},
+ set:(b:HTMLElement,v:{h:number;inner:Map<Element,number>})=>{const k=keyOf(b);if(k)closedStore.set(k,{...v,tops:[...v.inner.values()]});},
+ delete:(b:HTMLElement)=>{closedStore.delete(keyOf(b));}};
+const innerOf=(box:HTMLElement)=>[...box.querySelectorAll(':scope > *, :scope > * > *')];
+function scopeOf(box:HTMLElement){return (box.closest('.brief-list, .inbox, .v2-rail-panel, aside, main') as HTMLElement|null)||document.body;}
+function slide(el:Element,from:number,to:number,ms:number,easing:string){if(Math.abs(from-to)<.5)return null;return (el as HTMLElement).animate([{transform:`translateY(${from}px)`},{transform:`translateY(${to}px)`}],{duration:ms,easing});}
 export function smoothToggle(boxes:(HTMLElement|null|undefined)[],update:()=>void,closing=false){
- const els=boxes.filter((e):e is HTMLElement=>!!e&&typeof e.animate==='function');
+ const els=[...new Set(boxes.filter((e):e is HTMLElement=>!!e&&typeof e.animate==='function'))];
  if(!els.length){update();return;}
- const before=els.map(e=>e.getBoundingClientRect().height);
- const finish=(e:HTMLElement)=>{e.style.height='';e.style.overflow='';};
- if(closing){
-  let left=els.length;const done=()=>{if(--left===0){flushSync(update);els.forEach(e=>{finish(e);e.classList.remove('is-collapsing');});}};
-  els.forEach((e,i)=>{const to=Number(e.dataset.closedHeight||0);if(!to||to>=before[i]){done();return;}
-   e.getAnimations().forEach(a=>a.cancel());e.style.overflow='hidden';e.classList.add('is-collapsing');
-   const a=e.animate([{height:before[i]+'px'},{height:to+'px'}],{duration:COLLAPSE_MS,easing:SETTLE,fill:'forwards'});
-   a.onfinish=()=>{done();a.cancel();};});
-  return;
- }
- flushSync(update);
- els.forEach((e,i)=>{const to=e.getBoundingClientRect().height;if(Math.abs(to-before[i])<1)return;
-  if(to>before[i]){e.dataset.closedHeight=String(before[i]);e.classList.remove('is-collapsing');e.classList.add('is-expanding');window.setTimeout(()=>e.classList.remove('is-expanding'),EXPAND_MS);}
-  e.getAnimations().forEach(a=>a.cancel());e.style.overflow='hidden';
-  const a=e.animate([{height:before[i]+'px'},{height:to+'px'}],{duration:to>before[i]?EXPAND_MS:COLLAPSE_MS,easing:to>before[i]?SPRING:SETTLE});
-  a.onfinish=()=>finish(e);a.oncancel=()=>finish(e);});
+ // opening one while another is open: the open one folds away first, then the new one opens
+ if(!closing&&els.length>1){const [main,...rest]=els;const other=rest.find(o=>closedLayout.has(o));
+  if(other){runToggle([other],((pre:()=>void)=>runToggle([main],update,false,undefined,pre)) as unknown as ()=>void,true,()=>{});return;}}
+ runToggle(els,update,closing);
 }
+function runToggle(els:HTMLElement[],update:()=>void,closing:boolean,chain?:()=>void,pre?:()=>void){
+ const scope=scopeOf(els[0]);
+ const movers=[...scope.querySelectorAll<HTMLElement>(MOVERS)].filter(n=>!els.some(b=>b!==n&&b.contains(n)));
+ const topOf=(n:Element)=>n.getBoundingClientRect().top;
+ if(closing&&els.length===1){
+  const box=els[0];const saved=closedLayout.get(box);const h=box.getBoundingClientRect().height;
+  if(saved&&saved.h<h-1){
+   const delta=h-saved.h,boxTop=topOf(box);const below=movers.filter(n=>n!==box&&topOf(n)>boxTop+1);
+   const anims:Animation[]=[];
+   box.classList.add('is-collapsing');
+   anims.push(box.animate([{clipPath:'inset(0 0 0 0)'},{clipPath:`inset(0 0 ${delta}px 0)`}],{duration:COLLAPSE_MS,easing:SETTLE,fill:'forwards'}));
+   below.forEach(n=>{const a=slide(n,0,-delta,COLLAPSE_MS,SETTLE);if(a){(a.effect as KeyframeEffect).updateTiming({fill:'forwards'});anims.push(a);}});
+   [...box.children].forEach(n=>{if(!saved.inner.has(n))anims.push((n as HTMLElement).animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-8px)'}],{duration:Math.round(COLLAPSE_MS*.6),easing:SETTLE,fill:'forwards'}));});
+   const boxTop0=topOf(box);innerOf(box).forEach(n=>{const was=saved.inner.get(n);if(was===undefined)return;const a=slide(n,0,was-(topOf(n)-boxTop0),COLLAPSE_MS,SETTLE);if(a){(a.effect as KeyframeEffect).updateTiming({fill:'forwards'});anims.push(a);}});
+   anims[0].onfinish=()=>{box.classList.remove('is-collapsing');closedLayout.delete(box);if(chain){(update as unknown as (pre:()=>void)=>void)(()=>anims.forEach(a=>a.cancel()));}else{flushSync(update);anims.forEach(a=>a.cancel());}};
+   return;
+  }
+ }
+ // open (or anything else): render the new state, then slide everything from where it was
+ const before=new Map<Element,number>();movers.forEach(n=>before.set(n,topOf(n)));
+ const boxBefore=els.map(b=>({b,h:b.getBoundingClientRect().height,top:topOf(b),inner:new Map(innerOf(b).map(n=>[n,topOf(n)-topOf(b)] as [Element,number]))}));
+ pre?.();
+ flushSync(update);
+ movers.forEach(n=>{if(!n.isConnected)return;const was=before.get(n);if(was===undefined)return;slide(n,was-topOf(n),0,EXPAND_MS,SPRING);});
+ boxBefore.forEach(({b,h,top,inner})=>{if(!b.isConnected)return;const nh=b.getBoundingClientRect().height;
+  if(nh>h+1){
+   const t=topOf(b);closedLayout.set(b,{h,inner});
+   b.classList.remove('is-collapsing');b.classList.add('is-expanding');window.setTimeout(()=>b.classList.remove('is-expanding'),EXPAND_MS);
+   b.animate([{clipPath:`inset(0 0 ${nh-h}px 0)`},{clipPath:'inset(0 0 0px 0)'}],{duration:EXPAND_MS,easing:SPRING});
+   // the parts that were already visible slide from their closed spot to their open spot
+   inner.forEach((rel,n)=>{if(n.isConnected&&b.contains(n))slide(n,rel-(topOf(n)-t),0,EXPAND_MS,SPRING);});
+   [...b.children].forEach(n=>{if(!inner.has(n))(n as HTMLElement).animate([{opacity:0,transform:'translateY(-10px)'},{opacity:1,transform:'none'}],{duration:Math.round(EXPAND_MS*.75),delay:120,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});});
+   void top;
+  }else closedLayout.delete(b);
+ });
+}
+/** Remember how a box looks while closed, for a box that is about to be opened without an animation. */
+export function rememberClosed(box:HTMLElement|null|undefined){if(!box)return;const t=box.getBoundingClientRect().top;closedLayout.set(box,{h:box.getBoundingClientRect().height,inner:new Map(innerOf(box).map(n=>[n,n.getBoundingClientRect().top-t] as [Element,number]))});}
