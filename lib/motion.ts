@@ -108,8 +108,9 @@ export function enableSlidingPills(){
  *  drift out of sync). To keep that cheap, the list it sits in is layout-contained while it moves.
  *  Inside the box: content that only exists while open slides in/out under the part above it; parts that exist
  *  in both states glide from where they were to where they land. */
-const ROW_OPEN=800,ROW_CLOSE=520,MSG_OPEN=640,MSG_CLOSE=520;
+const ROW_OPEN=720,ROW_CLOSE=520,MSG_OPEN=640,MSG_CLOSE=520;
 const SPRING='linear(0, 0.06 6%, 0.24 13%, 0.52 22%, 0.78 32%, 0.95 42%, 1.025 52%, 1.035 60%, 1.015 72%, 1.003 84%, 1)';
+const OPEN_EASE='cubic-bezier(.25,.75,.2,1)';
 const SETTLE='cubic-bezier(.55,0,.25,1)';
 const GLIDE='cubic-bezier(.33,0,.15,1)';
 type Closed={h:number;inner:Map<Element,number>;tops:number[]};
@@ -137,18 +138,23 @@ export function smoothToggle(boxes:(HTMLElement|null|undefined)[],update:()=>voi
  expand(main,update,false);
 }
 function expand(box:HTMLElement,update:()=>void,afterFold:boolean){
- const msg=!!box.dataset.messageId,ms=msg?MSG_OPEN:ROW_OPEN,ease=msg?GLIDE:SPRING;
+ const msg=!!box.dataset.messageId,ms=msg?MSG_OPEN:ROW_OPEN,ease=msg?GLIDE:OPEN_EASE;
  const before=snapshot(box);
  flushSync(update);
  if(afterFold)document.querySelectorAll<HTMLElement>('[data-folding]').forEach(f=>{f.getAnimations().forEach(a=>a.cancel());f.removeAttribute('data-folding');f.style.height='';f.style.overflow='';});
  const h1=box.getBoundingClientRect().height;
  if(h1<=before.h+1)return;
- closedStore.set(keyOf(box),before);contain(box,ms);
- grow(box,before.h,h1,ms,ease);
+ closedStore.set(keyOf(box),before);contain(box,ms+200);
+ const anims:Animation[]=[grow(box,before.h,h1,ms,ease)];
  const parts=partsOf(box);
  parts.forEach(n=>{const was=before.inner.get(n);
-  if(was!==undefined){const d=was-relTop(n,box);if(Math.abs(d)>.5)n.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:ms,easing:ease});}
-  else n.animate([{opacity:0,transform:'translateY(-14px)'},{opacity:1,transform:'none'}],{duration:Math.round(ms*.85),delay:Math.round(ms*.08),easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});});
+  if(was!==undefined){const d=was-relTop(n,box);if(Math.abs(d)>.5)anims.push(n.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:ms,easing:ease,fill:'backwards'}));}
+  else anims.push(n.animate([{opacity:0,transform:'translateY(-14px)'},{opacity:1,transform:'none'}],{duration:Math.round(ms*.85),delay:Math.round(ms*.08),easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'}));});
+ // The open row's first paint (React effects, icons mounting, layout) can hold the main thread for a while.
+ // Started right away, the animation's clock would run during that stall and the box would leap to the end.
+ // So it waits, frozen on its first frame, and starts once frames are flowing again. Yosi's recording, 12.10.
+ anims.forEach(a=>a.pause());
+ requestAnimationFrame(()=>requestAnimationFrame(()=>anims.forEach(a=>{if(a.playState==='paused')a.play();})));
 }
 function collapse(box:HTMLElement,then:()=>void){
  const msg=!!box.dataset.messageId,ms=msg?MSG_CLOSE:ROW_CLOSE,ease=msg?GLIDE:SETTLE;
