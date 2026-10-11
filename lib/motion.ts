@@ -105,44 +105,23 @@ function movePillTo(btn:HTMLElement){lastPillPress=performance.now();const bar=b
  pill.getAnimations().forEach(a=>a.cancel());pill.style.transition='none';pill.style.width=r.width+'px';pill.style.transform=to;
  if(Math.abs(p.left-r.left)<1&&Math.abs(p.width-r.width)<1)return;
  pill.animate([{transform:from,width:p.width+'px'},{transform:to,width:r.width+'px'}],{duration:PILL_MS,easing:'cubic-bezier(.22,1,.36,1)'});
- inkFollowsPill(bar,btn,{l:p.left-b.left,t:p.top-b.top,w:p.width,h:p.height},{l:r.left-b.left,t:r.top-b.top,w:r.width,h:r.height});
+ inkFollowsPill(bar,btn);
 }
-/* While the pill slides, each label is drawn in its "on the pill" colours exactly where the pill covers it and in its
-   "off the pill" colours everywhere else, so no word ever vanishes into the pill or into the bar (Yosi, 12.10).
-   A copy of the labels in the selected look sits over the bar, clipped to the moving pill; underneath, every tab
-   shows the plain look. Both go away once the slide has ended and the page has taken the new tab. */
-const INK_PROPS=['color','-webkit-text-fill-color','background-color','background-image','border-top-color','border-right-color','border-bottom-color','border-left-color','border-top-width','border-right-width','border-bottom-width','border-left-width','border-top-style','border-right-style','border-bottom-style','border-left-style','box-shadow','opacity','font-weight'];
-function copyAll(from:Element,to:HTMLElement){const cs=getComputedStyle(from);for(let i=0;i<cs.length;i++){const k=cs[i];if(/^(transition|animation|view-transition)/.test(k))continue;to.style.setProperty(k,cs.getPropertyValue(k),'important');}const a=[...from.children],b=[...to.children] as HTMLElement[];b.forEach((c,i)=>{if(a[i])copyAll(a[i],c);});}
-// count bubbles keep their own look throughout (their colour is state, not 'on the pill'): never restyled, never copied
+/* While the pill slides, the two labels trade colours over exactly the slide's time and curve: the word the pill
+   leaves fades to the bar's colour, the word it reaches fades to the pill's. Nothing is drawn twice, and count
+   bubbles are left alone (their colour is state). Yosi, 12.10. */
 const KEEP='.design-tab-count,.v2-nav-notification,[class*=count]';
-function copyLook(from:Element,to:HTMLElement){if(to.matches(KEEP))return;const cs=getComputedStyle(from);for(const k of INK_PROPS)to.style.setProperty(k,cs.getPropertyValue(k),'important');const a=[...from.children],b=[...to.children] as HTMLElement[];b.forEach((c,i)=>{if(a[i])copyLook(a[i],c);});}
-function inkFollowsPill(bar:HTMLElement,target:HTMLElement,a:{l:number;t:number;w:number;h:number},z:{l:number;t:number;w:number;h:number}){
- bar.querySelector(':scope>.pill-ink')?.remove();bar.querySelectorAll<HTMLElement>('[data-ink-plain]').forEach(n=>{n.removeAttribute('data-ink-plain');n.removeAttribute('style');});
+function inkFollowsPill(bar:HTMLElement,target:HTMLElement){
+ bar.querySelectorAll<HTMLElement>('[data-ink]').forEach(n=>{n.removeAttribute('data-ink');n.style.removeProperty('color');n.style.removeProperty('transition');});
  const tabs=[...bar.children].filter((n):n is HTMLElement=>n instanceof HTMLElement&&n.matches('button,[data-slot=tabs-trigger]'));
- const on=tabs.find(t=>t.matches('.selected,[aria-pressed=true],[data-state=active],[aria-selected=true],[aria-current=page]'));const off=tabs.find(t=>t!==on);
- if(!on||!off)return;
- const bb=bar.getBoundingClientRect(),W=bb.width,H=bb.height;
- const ink=document.createElement('span');ink.className='pill-ink';ink.setAttribute('aria-hidden','true');
- Object.assign(ink.style,{position:'absolute',left:'0',top:'0',width:W+'px',height:H+'px',zIndex:'3',pointerEvents:'none'});
- for(const t of tabs){const r=t.getBoundingClientRect(),c=t.cloneNode(true) as HTMLElement;c.removeAttribute('id');c.tabIndex=-1;copyAll(t,c);
-  const pos:Record<string,string>={position:'absolute',margin:'0',inset:'auto',left:(r.left-bb.left)+'px',top:(r.top-bb.top)+'px',width:r.width+'px',height:r.height+'px','box-sizing':'border-box',transform:'none',flex:'none',translate:'none'};for(const k in pos)c.style.setProperty(k,pos[k],'important');
-  copyLook(on,c);c.style.setProperty('background-color','transparent','important');c.style.setProperty('box-shadow','none','important');c.querySelectorAll<HTMLElement>(KEEP).forEach(k=>k.style.setProperty('visibility','hidden','important'));ink.appendChild(c);}
- // underneath: the tab that is losing the pill takes the plain look right away
- copyLook(off,on);on.style.setProperty('background-color','transparent','important');on.setAttribute('data-ink-plain','');
- copyLook(off,target);target.style.setProperty('background-color','transparent','important');target.setAttribute('data-ink-plain','');
- const clip=(x:{l:number;t:number;w:number;h:number})=>`inset(${x.t}px ${W-x.l-x.w}px ${H-x.t-x.h}px ${x.l}px round 999px)`;
- bar.appendChild(ink);
- ink.animate([{clipPath:clip(a)},{clipPath:clip(z)}],{duration:PILL_MS,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
- // the replayed click lands at PILL_MS; give the page a moment to take the new tab, then hand back to the real styles
- window.setTimeout(()=>{
-  // hand back to the real styles in one frame, with no colour transition, then drop the copy
-  const plain=[...bar.querySelectorAll<HTMLElement>('[data-ink-plain]')];
-  plain.forEach(n=>{n.removeAttribute('data-ink-plain');n.removeAttribute('style');copyClear(n);[n,...n.querySelectorAll<HTMLElement>('*')].forEach(x=>x.style.setProperty('transition','none','important'));});
-  void bar.offsetWidth;ink.remove();
-  requestAnimationFrame(()=>requestAnimationFrame(()=>plain.forEach(n=>[n,...n.querySelectorAll<HTMLElement>('*')].forEach(x=>x.style.removeProperty('transition')))));
- },PILL_MS+140);
+ const on=tabs.find(t=>t.matches('.selected,[aria-pressed=true],[data-state=active],[aria-selected=true],[aria-current=page]'));const off=tabs.find(t=>t!==on&&t!==target)||tabs.find(t=>t!==on);
+ if(!on||!off||on===target)return;
+ const parts=(t:HTMLElement)=>[t,...t.querySelectorAll<HTMLElement>('*')].filter(n=>!n.matches(KEEP)&&!n.closest(KEEP));
+ const onColor=parts(on).map(n=>getComputedStyle(n).color),offColor=parts(off).map(n=>getComputedStyle(n).color);
+ const set=(t:HTMLElement,colors:string[])=>parts(t).forEach((n,i)=>{const c=colors[Math.min(i,colors.length-1)];n.setAttribute('data-ink','');n.style.setProperty('transition',`color ${PILL_MS}ms cubic-bezier(.22,1,.36,1)`,'important');n.style.setProperty('color',c,'important');});
+ set(target,onColor);set(on,offColor);
+ window.setTimeout(()=>bar.querySelectorAll<HTMLElement>('[data-ink]').forEach(n=>{n.removeAttribute('data-ink');n.style.removeProperty('color');n.style.removeProperty('transition');}),PILL_MS+160);
 }
-function copyClear(n:HTMLElement){n.querySelectorAll<HTMLElement>('*').forEach(c=>c.removeAttribute('style'));}
 export function enableSlidingPills(){
  if(typeof window==='undefined')return;
  // Move the pill the moment a tab is pressed, before the page update (and its transition) runs.
