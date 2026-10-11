@@ -102,3 +102,31 @@ export function enableSlidingPills(){
  window.addEventListener('resize',schedule);schedule();
  delayPillClicks();
 }
+
+/** Expand / collapse with the box growing downward (and shrinking back), pushing whatever is below it.
+ *  open: the update renders first, then each box grows from its old height. close: each box shrinks to the
+ *  height it had before it was opened, and only then the update removes the extra content. */
+const EXPAND_MS=640,COLLAPSE_MS=520;
+// soft spring: grows a touch past its height and settles back; closing eases out and lands gently
+const SPRING='linear(0, 0.06 6%, 0.24 13%, 0.52 22%, 0.78 32%, 0.95 42%, 1.025 52%, 1.035 60%, 1.015 72%, 1.003 84%, 1)';
+const SETTLE='cubic-bezier(.55,0,.25,1)';
+export function smoothToggle(boxes:(HTMLElement|null|undefined)[],update:()=>void,closing=false){
+ const els=boxes.filter((e):e is HTMLElement=>!!e&&typeof e.animate==='function');
+ if(!els.length){update();return;}
+ const before=els.map(e=>e.getBoundingClientRect().height);
+ const finish=(e:HTMLElement)=>{e.style.height='';e.style.overflow='';};
+ if(closing){
+  let left=els.length;const done=()=>{if(--left===0){flushSync(update);els.forEach(e=>{finish(e);e.classList.remove('is-collapsing');});}};
+  els.forEach((e,i)=>{const to=Number(e.dataset.closedHeight||0);if(!to||to>=before[i]){done();return;}
+   e.getAnimations().forEach(a=>a.cancel());e.style.overflow='hidden';e.classList.add('is-collapsing');
+   const a=e.animate([{height:before[i]+'px'},{height:to+'px'}],{duration:COLLAPSE_MS,easing:SETTLE,fill:'forwards'});
+   a.onfinish=()=>{done();a.cancel();};});
+  return;
+ }
+ flushSync(update);
+ els.forEach((e,i)=>{const to=e.getBoundingClientRect().height;if(Math.abs(to-before[i])<1)return;
+  if(to>before[i]){e.dataset.closedHeight=String(before[i]);e.classList.remove('is-collapsing');e.classList.add('is-expanding');window.setTimeout(()=>e.classList.remove('is-expanding'),EXPAND_MS);}
+  e.getAnimations().forEach(a=>a.cancel());e.style.overflow='hidden';
+  const a=e.animate([{height:before[i]+'px'},{height:to+'px'}],{duration:to>before[i]?EXPAND_MS:COLLAPSE_MS,easing:to>before[i]?SPRING:SETTLE});
+  a.onfinish=()=>finish(e);a.oncancel=()=>finish(e);});
+}
