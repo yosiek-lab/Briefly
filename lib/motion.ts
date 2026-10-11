@@ -32,7 +32,10 @@ export function pageTransition(update:()=>void){
  if(replayingPill){update();requestAnimationFrame(fadeInContent);return;}
  markBars();
  try{
-  const transition=doc.startViewTransition(()=>{flushSync(update);markBars();});
+  const wasStats=!!document.querySelector('.statistics-workspace');
+  const transition=doc.startViewTransition(()=>{flushSync(update);markBars();
+   // entering the statistics: the whole page is new, so its boxes rise in like the other pages' content (Yosi, 12.10)
+   if(!wasStats){const ws=document.querySelector<HTMLElement>('.statistics-workspace');if(ws){ws.classList.remove('pastel-fade-in');void ws.offsetWidth;ws.classList.add('pastel-fade-in');window.setTimeout(()=>ws.classList.remove('pastel-fade-in'),1300);}}});
   transition.finished.finally(clearBars);
  }catch{clearBars();update();}
 }
