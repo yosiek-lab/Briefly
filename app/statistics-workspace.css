@@ -216,3 +216,10 @@ html body .statistics-workspace .personal-period:not(#x){gap:16px!important;back
 html body .statistics-workspace .personal-period:not(#x) button{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:4px 1px 5px!important;color:#A3A7B3!important;border-bottom:2px solid transparent!important;transition:color .2s ease,border-color .2s ease}
 html body .statistics-workspace .personal-period:not(#x) button:hover{color:#6F7484!important}
 html body .statistics-workspace .personal-period:not(#x) button[aria-pressed=true]{color:var(--p-select-text,#5B4BC4)!important;border-bottom-color:var(--p-select-text,#5B4BC4)!important}
+/* horizontal metric rows: the category on one line, then its cases, bar and value — all centred on the row. Yosi, 11.10 */
+@container statistics-chart (min-width:421px){
+ html body .statistics-workspace .metric-horizontal:not(.stats-brief-bars):not(#x){grid-template-columns:max-content minmax(60px,1fr) max-content!important;align-items:center}
+ html body .statistics-workspace .metric-horizontal:not(.stats-brief-bars)>.metric-horizontal-row:not(#x){align-items:center}
+ html body .statistics-workspace .metric-horizontal:not(.stats-brief-bars) .metric-horizontal-row>div:not(#x){align-items:center}
+ html body .statistics-workspace .metric-horizontal:not(.stats-brief-bars) .metric-horizontal-row>div>strong:not(#x){white-space:nowrap;flex:none}
+}
