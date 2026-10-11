@@ -107,3 +107,31 @@ export const TrashIcon = make("TrashIcon", c => (
     </motion.g>
   </>
 ));
+
+// Wizard toolbar (Yosi's glyphs, drawn on an 82-unit grid and scaled into the 24 box).
+const G = (dx: number) => `translate(0.5 0.5) scale(0.2805) translate(${dx} 0)`;
+const NUDGE: Variants = { normal: { x: 0 }, animate: { x: [0, -9, 0, -5, 0], transition: { duration: 0.6, ease: "easeInOut" } } };
+export const WizardStartIcon = make("WizardStartIcon", c => (
+  <g transform={G(6.5)} strokeWidth={5.6}>
+    <motion.g animate={c} variants={NUDGE}>
+      <path d="M40.5 78L4 41.5L40.5 5" />
+      <path d="M64.8 41.5H4" />
+    </motion.g>
+  </g>
+));
+const LINE: Variants = { normal: { pathLength: 1, opacity: 1 }, animate: (i: number) => ({ pathLength: [0, 1], opacity: [0, 1], transition: { duration: 0.35, delay: i * 0.12, ease: "easeOut" } }) };
+export const WizardFormIcon = make("WizardFormIcon", c => (
+  <g transform={G(-98.8)} strokeWidth={5.6}>
+    <path d="M160.3 4H119.2C114.7 4 111 7.7 111 12.2V69.8C111 74.3 114.7 78 119.2 78H160.3C164.9 78 168.6 74.3 168.6 69.8V12.2C168.6 7.7 164.9 4 160.3 4Z" />
+    {["M123.3 24.6H156.2", "M123.3 41H156.2", "M123.3 57.4H143.9"].map((d, i) => <motion.path key={d} d={d} animate={c} custom={i} variants={LINE} />)}
+  </g>
+));
+const SPIN: Variants = { normal: { rotate: 0 }, animate: { rotate: [0, 360], transition: { duration: 0.7, ease: [0.4, 0, 0.2, 1] } } };
+export const WizardResetIcon = make("WizardResetIcon", c => (
+  <g transform={G(-214.5)} strokeWidth={5.6}>
+    <motion.g animate={c} variants={SPIN} style={{ originX: "50%", originY: "50%", transformBox: "fill-box" }}>
+      <path d="M291.9 39.7C291.9 40.3 291.9 40.9 291.9 41.5C291.9 61.7 275.6 78 255.5 78C235.3 78 219 61.7 219 41.5C219 21.4 235.3 5.1 255.5 5.1C268.9 5.1 280.6 12.3 287 23.1" />
+      <path d="M287.5 4V23.1C287.5 23.2 287.3 23.4 287.2 23.4H268.1" />
+    </motion.g>
+  </g>
+));

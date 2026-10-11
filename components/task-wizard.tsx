@@ -3,6 +3,7 @@
 // Scenarios: new brief (round 1), revisions round (round 2), many rounds (round ≥3 + round history),
 // a brief someone else worked on in the previous round, combined brief, "you also approve",
 // deadline tomorrow / today / passed, and the single "brief was updated" screen.
+import {WizardTools} from './wizard-tools';
 import {useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode} from 'react';
 import type {Brief, Member, MemberCompletion} from '@/lib/briefly';
 import {addressesAsFemale, isFemaleName} from '@/lib/briefly';
@@ -38,11 +39,11 @@ export type TaskWizardProps = {
   brief: Brief; role: string; memberId: string; members: Member[];
   accountName: string; trafficName: string; pending: boolean; status: 'waiting' | 'working' | 'done';
   mode?: 'task' | 'update'; roleLabel: (r: string) => string; now?: Date;
-  onClose: () => void; onAck: () => void; onAckStart: () => void; onStart: () => void; onChat: () => void; onRead?: () => void;
+  onClose: () => void; onAck: () => void; onAckStart: () => void; onStart: () => void; onChat: () => void; onRead?: () => void; onForm?: () => void;
 };
 
 export default function TaskWizard(props: TaskWizardProps) {
-  const {brief: b, role, memberId, members, accountName, trafficName, pending, status, mode = 'task', roleLabel, onClose, onAck, onAckStart, onStart, onChat, onRead} = props;
+  const {brief: b, role, memberId, members, accountName, trafficName, pending, status, mode = 'task', roleLabel, onClose, onAck, onAckStart, onStart, onChat, onRead, onForm} = props;
   const now = props.now || new Date();
   const me = members.find(m => m.id === memberId);
   const myName = first(me?.name || '');
@@ -207,6 +208,7 @@ export default function TaskWizard(props: TaskWizardProps) {
     <div className={'summary-wizard brief-wizard task-wizard is-' + s.kind + ' is-' + s.key + (two ? ' is-two' : '')} role="dialog" aria-modal="true" aria-label={'כרטיס משימה · ' + b.title}
       onKeyDown={e => {if (e.key === 'Escape') {e.stopPropagation(); onClose();}}}>
       {s.kind !== 'bye' && <button type="button" className="wz-close" aria-label="סגירת כרטיס המשימה" onClick={onClose}><AnimatedIcon name="x" size={20} stroke={1.45}/></button>}
+      {s.kind !== 'bye' && <WizardTools onStart={screens.length > 1 ? () => {setDir(-1); setIdx(0);} : undefined} onForm={onForm} formLabel="קריאה כטופס"/>}
       {dotNo > 0 && mode !== 'update' && <Dots current={dotNo} total={dotted.length}/>}
       <div key={s.key} className={'wz-stage tw-stage ' + (dir > 0 ? 'is-fwd' : 'is-back')}>
         <div className="tw-art"><img src={'/task-icons/' + s.icon + '.svg'} alt="" aria-hidden="true"/></div>

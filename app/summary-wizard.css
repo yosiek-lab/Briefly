@@ -366,3 +366,12 @@
 @keyframes bw-speed{0%{stroke-dashoffset:0;opacity:1}45%{stroke-dashoffset:-1;opacity:0}46%{stroke-dashoffset:1;opacity:0}100%{stroke-dashoffset:0;opacity:1}}
 .brief-wizard .bw-delete-draft{margin-top:18px;border:0;background:none;padding:2px 4px;font:inherit;font-size:13px;color:#8F92A6;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .brief-wizard .bw-delete-draft:hover{color:#C9404A}
+/* wizard toolbar: start · form · reset, right of the close button */
+.wz-tools{position:absolute;z-index:4;top:12px;left:44px;display:flex;gap:2px}
+.wz-tool{width:28px;height:28px;border:0;padding:0;border-radius:14px;background:none;display:grid;place-items:center;color:#7A8194;cursor:pointer;transition:background .2s ease,color .2s ease}
+.wz-tool:hover{background:rgba(42,47,61,.06);color:#2A2F3D}
+.wz-tool.is-on{color:#8B7CF6;background:rgba(139,124,246,.12)}
+.wz-tool .anim-icon{display:block}
+/* classic task card / summary form: the toolbar sits beside their close button */
+html body .task-card-modal.has-wz-tools .modal-header-actions .wz-tools{position:absolute!important;top:-2px!important;left:28px!important;margin:0!important}
+.summary-composer .bw-req{color:#E5484D;font-style:normal;font-weight:600;margin-inline-start:2px}

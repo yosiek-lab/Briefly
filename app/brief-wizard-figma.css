@@ -206,3 +206,31 @@ html body .brief-wizard .bw-menu li:not(#link-color-wins){font-size:12.5px!impor
 /* brief preview: the client logo is a clean circle — no square frame around it */
 html body .brief-wizard .bw-summary-head .modal-client-logo:not(#link-color-wins){border-radius:50%!important;border:0!important;outline:0!important;box-shadow:none!important;overflow:hidden;background:transparent!important}
 html body .brief-wizard .bw-summary-head .modal-client-logo img{width:100%;height:100%;object-fit:cover;border:0;border-radius:50%}
+/* ===== fill as a form (built on the summary sheet) ===== */
+.brief-wizard-layer>.brief-wizard.is-form .bw-summary-head{right:21px}
+.brief-wizard-layer>.brief-wizard.is-form .bw-summary-scroll{gap:10px!important}
+.brief-wizard .bw-req{color:#E5484D;font-style:normal;font-weight:600;margin-inline-start:2px}
+.brief-wizard .bw-form .bw-sbox{position:relative}
+.brief-wizard .bw-form .bw-summary-row .bw-sbox{height:auto!important;min-height:50px}
+.brief-wizard .bw-form .bw-summary-row .bw-sbox.is-field{width:397px!important}
+.brief-wizard .bw-form .bw-sbox :is(input:not(.wz-file-input),select){border:0;outline:0;background:transparent;font:inherit;font-size:12px;line-height:18.6px;color:#4C4C4C;padding:0;margin:0;width:100%;min-width:0;direction:rtl}
+.brief-wizard .bw-form .bw-sbox select{appearance:none;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%237A8194' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") left 2px center no-repeat}
+.brief-wizard .bw-form .bw-sbox select:invalid{color:#8F92A6}
+.brief-wizard .bw-form .bw-sbox :is(input,textarea)::placeholder{color:#8F92A6}
+.brief-wizard .bw-form .bw-fcount{position:absolute;left:12px;top:8px;font-size:10px;color:#8F92A6}
+.brief-wizard .bw-form .bw-fpick{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;border:0;background:none;padding:0;font:inherit;font-size:12px;line-height:18.6px;color:#4C4C4C;cursor:pointer;text-align:right}
+.brief-wizard .bw-form .bw-fpick.is-empty{color:#8F92A6}
+.brief-wizard .bw-form .bw-fdeadline{z-index:5}
+.brief-wizard .bw-form .bw-fdeadline>.bw-dp{position:absolute;top:calc(100% + 6px);bottom:auto;left:0;right:auto;z-index:20}
+.brief-wizard .bw-fchips{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:4px}
+.brief-wizard .bw-fchip{display:inline-flex;align-items:center;gap:7px;border:0;background:none;padding:2px 0 0;font:inherit;font-size:12px;line-height:1;color:#4C4C4C;cursor:pointer}
+.brief-wizard .bw-fchip .bw-box{width:14px;height:14px;border-radius:3px;border:1px solid #8B7CF6;background:#fff;display:grid;place-items:center;box-sizing:border-box;flex:none}
+.brief-wizard .bw-fchip.is-on .bw-box{background:#8B7CF6}
+.brief-wizard .bw-fchip .bw-box svg{width:9px;height:7px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.brief-wizard .bw-fpart{margin:6px 0 -2px;font-size:14px;font-weight:600;color:#2A2F3D}
+.brief-wizard .bw-form .bw-sbox.is-files textarea{margin-top:6px;min-height:18.6px!important}
+.brief-wizard .bw-form .bw-sbox.is-files .summary-files li>button{display:inline-grid;border:0;background:none;padding:0;cursor:pointer;color:#7A8194}
+.brief-wizard-layer>.brief-wizard.is-form .bw-summary-actions{align-items:center}
+.brief-wizard-layer>.brief-wizard.is-form .bw-summary-actions .wz-btn{width:auto!important;padding:2px 16px 0!important;white-space:nowrap}
+.brief-wizard .bw-fhint{font-size:11.5px;color:#8F92A6;margin-inline-start:6px}
+.brief-wizard .wz-btn:disabled{cursor:not-allowed}

@@ -1867,6 +1867,7 @@ html body .app-title-tip.is-on{opacity:1;clip-path:inset(0 0 0 0 round 999px)}
 html body .app-title-tip-arrow{display:none!important}
 /* the settings button in the side rail shares .reset-link with real links — keep it in the rail's ink, not link blue */
 html body :is(.app-shell.figma-design,.admin-app) :is(.v2-nav-icons,.traffic-sidebar,.nav-sidebar,.admin-sidebar) .reset-link:not(#link-color-wins){color:var(--p-ink,#2A2F3D)!important}
+html body :is(.app-shell.figma-design,.admin-app).dashboard-white-controls :is(.v2-nav-icons,.traffic-sidebar,.nav-sidebar,.admin-sidebar) .reset-link:not(.selected):not(#link-color-wins){color:#fff!important}
 /* per-user panel transparency (עיצוב דשבורד) */
 html body .app-shell.figma-design{--bf-panel-rgb:255,255,255}
 html body .app-shell.figma-design.dashboard-white-controls{--bf-panel-rgb:46,46,46}
@@ -1906,6 +1907,6 @@ html body .app-shell.figma-design .brief-card .brief-banner .brief-badges>:not(.
 /* Row hover: the row's own color gets stronger (same hue), all roles, all brief lists */
 html body .app-shell.figma-design .brief-card>.brief-banner{transition:background-color .18s ease}
 html body .app-shell.figma-design .brief-card>.brief-banner:hover{--p-st-working:#C9D8FF;--p-st-waiting:#E3E3E3;--p-st-done:#D0F8DD;--p-st-missing:#FCD3D9;--p-st-frozen:#D6D7DE}
-html body .app-shell.figma-design .brief-card:is(.new-completed,.new-pending:not(.placement-pending))>.brief-banner:hover{background:#E3DEFF!important}
+html body .app-shell.figma-design .brief-card:is(.new-completed,.new-pending:not(.placement-pending))>.brief-banner:not(.working,.done,.waiting,.muted,.placement,.worker-status-working,.worker-status-done,.worker-status-waiting):hover{background:#E3DEFF!important}
 /* no underline on row texts on hover (the row color change is the hover cue) */
 html body .app-shell.figma-design .brief-card .brief-name:is(:hover,:focus-visible),html body .app-shell.figma-design .brief-card .brief-name:is(:hover,:focus-visible) *{text-decoration:none!important}
