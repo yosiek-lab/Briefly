@@ -1903,8 +1903,7 @@ html body .app-shell.figma-design .brief-card .brief-banner .brief-badges>.rh-ch
 html body .app-shell.figma-design .brief-card .brief-banner .brief-badges>:not(.row-status-slot):not(.brief-deadline):not(.rh-task):not(.rh-chat):not(#link-color-wins){order:30!important}
 .profile-alpha-fill{justify-content:flex-end!important;padding-inline:12px!important}
 
-/* Row hover: the row's own color gets slightly stronger (all roles, all brief lists) */
-html body .app-shell.figma-design .brief-card>.brief-banner{transition:box-shadow .18s ease}
-html body .app-shell.figma-design .brief-card>.brief-banner:hover{box-shadow:inset 0 0 0 100vmax rgba(42,47,61,.055)!important}
-html body .app-shell.figma-design .brief-card.brief-jump-target>.brief-banner:hover{box-shadow:inset 0 0 0 2px #df4a4d,inset 0 0 0 100vmax rgba(42,47,61,.055)!important}
-html body .app-shell.figma-design.dashboard-white-controls .brief-card>.brief-banner:hover{box-shadow:inset 0 0 0 100vmax rgba(255,255,255,.07)!important}
+/* Row hover: the row's own color gets stronger (same hue), all roles, all brief lists */
+html body .app-shell.figma-design .brief-card>.brief-banner{transition:background-color .18s ease}
+html body .app-shell.figma-design .brief-card>.brief-banner:hover{--p-st-working:#C9D8FF;--p-st-waiting:#E3E3E3;--p-st-done:#D0F8DD;--p-st-missing:#FCD3D9;--p-st-frozen:#D6D7DE}
+html body .app-shell.figma-design .brief-card:is(.new-completed,.new-pending:not(.placement-pending))>.brief-banner:hover{background:#E3DEFF!important}
