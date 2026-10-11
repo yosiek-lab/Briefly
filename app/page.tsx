@@ -1299,7 +1299,7 @@ function SummaryComposer({brief:b,data,memberId,role,onCancel,onSend,initial,rev
  const submit=(e:FormEvent)=>{e.preventDefault();if(review){const all=draft.trim()?[...links,draft.trim()]:links;onSend({note,performed,sent,links:all.join('\n'),info:[...info]});return;}if(!performed.trim()||sending)return;const all=draft.trim()?[...links,draft.trim()]:links;setSending(true);
   const done=()=>onSend({note,performed,sent,links:all.join('\n'),info:[traffic,...info]});
   const el=formRef.current,scroll=el?.closest('.chat-popup-wrap')?.querySelector<HTMLElement>('.chat-scroll');
-  if(!el||!scroll||!el.animate||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){done();return;}
+  if(!el||!scroll||!el.animate||false){done();return;}
   const from=el.getBoundingClientRect(),area=scroll.getBoundingClientRect();
   const to={left:area.left+4,top:area.bottom-96,width:area.width-24,height:84};
   const sx=to.width/from.width,sy=to.height/from.height,dx=to.left-from.left,dy=to.top-from.top;
@@ -1370,7 +1370,7 @@ function SummaryWizard({brief:b,data,memberId,role,onCancel,onSend}:{brief:Brief
   return {note:body,performed:raw?performed:performed.trim()||(all.length?'מצורפים הקבצים והקישורים.':'המשימה הושלמה.'),sent,links:all.join('\n'),info:[traffic,...info]};};
  // Send: the rocket takes off, then the card folds into the new green message at the bottom of the chat.
  const launch=()=>{const f=fields();go('sent');
-  const reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const reduce=false;
   window.setTimeout(()=>{const el=cardRef.current,scroll=el?.closest('.chat-popup-wrap')?.querySelector<HTMLElement>('.chat-scroll');
    if(!el||!scroll||!el.animate||reduce){onSend(f);return;}
    const from=el.getBoundingClientRect(),area=scroll.getBoundingClientRect();
@@ -1487,7 +1487,7 @@ function BriefWizard({draft,author,existing,onClose,onSubmit,onSaveDraft,onDisca
  const check=(on:boolean)=><span className="bw-box" aria-hidden="true">{on&&<svg viewBox="0 0 12 9"><path d="M1 4.5L4.3 7.8L11 1"/></svg>}</span>;
  const checks=(items:{key:string;label:string;on:boolean;toggle:()=>void}[])=><div className="bw-checks is-approvers">{items.map(it=><button type="button" role="checkbox" aria-checked={it.on} key={it.key} className={'bw-check'+(it.on?' is-on':'')} onClick={it.toggle}>{check(it.on)}{it.label}</button>)}</div>;
  const roleList=(list:string[])=>{const names=list.map(r=>r==='קופירייטרים'?'קופי':r);return names.length>1?names.slice(0,-1).join(', ')+' ו'+names.at(-1):names[0]||'';};
- const send=()=>{const final=built();go('sent');window.setTimeout(()=>onSubmit(final),window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?300:2100);};
+ const send=()=>{const final=built();go('sent');window.setTimeout(()=>onSubmit(final),false?300:2100);};
  const btn=(label:string,onClick:()=>void,kind:'main'|'soft'='soft',disabled=false)=><button type="button" className={'wz-btn is-'+kind} onClick={onClick} disabled={disabled}>{label}</button>;
  const title=(a:string,line:string,size:'lg'|'md'='md')=><h2 className={'wz-title is-'+size}><span>{a}</span><span className="wz-title-accent">{line}</span></h2>;
  const fileList=(links:string[],remove:(i:number)=>void)=>links.length>0&&<ul className="summary-files">{links.map((link,i)=><li key={i} title={link}><SummaryFileIcon link={link}/><span className={'summary-file-name'+(summaryFileLabel(link)!==summaryFileName(link)?' is-link':'')}>{summaryFileLabel(link)}</span><button type="button" aria-label={'הסרת '+summaryFileLabel(link)} onClick={()=>remove(i)}><AnimatedIcon name="x" size={10}/></button></li>)}</ul>;

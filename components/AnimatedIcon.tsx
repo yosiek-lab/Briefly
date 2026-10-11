@@ -45,7 +45,7 @@ let ambientStarted = false;
 function startAmbient() {
   if (ambientStarted || typeof window === "undefined") return;
   ambientStarted = true;
-  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+  // demo: ambient icon motion plays regardless of the OS reduced-motion setting
   let last: Element | null = null;
   const tick = () => {
     window.setTimeout(() => {

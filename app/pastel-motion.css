@@ -7,7 +7,7 @@
   --dur-slow:320ms;   /* group unfold, page */
   interpolate-size:allow-keywords;
 }
-@media (prefers-reduced-motion:reduce){
+@media not all{
   :root{--dur-fast:1ms;--dur-base:1ms;--dur-slow:1ms}
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
 }
@@ -73,7 +73,7 @@
 :is(.app-shell.figma-design,.admin-app) .has-pill-slider{position:relative!important;isolation:isolate}
 :is(.app-shell.figma-design,.admin-app) .has-pill-slider>.pill-slider{position:absolute;top:0;left:0;z-index:0;border-radius:999px;background:#fff;pointer-events:none;transition:transform 380ms cubic-bezier(.22,1,.36,1),width 380ms cubic-bezier(.22,1,.36,1),opacity 200ms}
 :is(.app-shell.figma-design,.admin-app) .has-pill-slider>:is(button,[data-slot=tabs-trigger]){position:relative;z-index:1;background:transparent!important;transition:color 200ms}
-@media(prefers-reduced-motion:reduce){:is(.app-shell.figma-design,.admin-app) .has-pill-slider>.pill-slider{transition:none}}
+@media not all{:is(.app-shell.figma-design,.admin-app) .has-pill-slider>.pill-slider{transition:none}}
 .pastel-fade-in>*:not(.design-page-heading):not(.list-toolbar):not(:has(.brief-list)){animation:pastel-reveal 1100ms cubic-bezier(.25,.1,.25,1) both}
 /* brief lists: rows enter one after another, top→down, from a soft blur (the list itself doesn't move) */
 ::view-transition-group(*.pastel-list){animation:none}
@@ -93,8 +93,8 @@
 .motion-ready .figma-design .brief-list .brief-card:nth-child(10 of .brief-card){--ri:9}
 .motion-ready .figma-design .brief-list .brief-card:nth-child(11 of .brief-card){--ri:10}
 .motion-ready .figma-design .brief-list .brief-card:nth-child(12 of .brief-card){--ri:11}
-@media(prefers-reduced-motion:reduce){.motion-ready .figma-design .brief-list .brief-card{animation:none}}
-@media(prefers-reduced-motion:reduce){.pastel-fade-in>*{animation:none!important}}
+@media not all{.motion-ready .figma-design .brief-list .brief-card{animation:none}}
+@media not all{.pastel-fade-in>*{animation:none!important}}
 /* On a sliding-pill bar only the pill is white: the selected tab itself stays clear (no second pill while it slides),
    and tabs don't shrink on press, so the count circles stay in place */
 :is(.app-shell.figma-design,.admin-app) .has-pill-slider.has-pill-slider:not(:has(#__none)):not(:has(#__none2))>:is(button,[data-slot=tabs-trigger]),

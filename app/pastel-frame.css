@@ -1511,7 +1511,7 @@ html body .app-shell.figma-design div.assistant-reminder.summary-notice,html bod
 .app-shell.figma-design .chat-popup-wrap>.summary-composer.is-sending{animation:none!important;pointer-events:none}
 .app-shell.figma-design .chat-message.just-arrived{animation:summary-arrive .42s cubic-bezier(.2,.8,.3,1) both}
 @keyframes summary-arrive{0%{opacity:.4;transform:scale(.98);box-shadow:0 0 0 0 rgba(138,205,160,.55)}60%{opacity:1;box-shadow:0 0 0 6px rgba(138,205,160,.18)}100%{transform:none;box-shadow:0 0 0 0 rgba(138,205,160,0)}}
-@media (prefers-reduced-motion: reduce){.app-shell.figma-design .chat-message.just-arrived{animation:none}}
+@media not all{.app-shell.figma-design .chat-message.just-arrived{animation:none}}
 .app-shell.figma-design .note-text .note-first{font-weight:inherit!important;color:inherit!important}
 /* Clickable words are blue without underline, everywhere (brief titles used as headings keep their look) */
 html body :is(.app-shell,.brief-modal,.admin-app,[role=dialog]) :is(.text-link,.material-link,.summary-link,.message-view-brief,.reset-link,a.summary-file-name,.summary-file-name.is-link,.chat-thread-toggle,.task-links a,.summary-links a,.team-summary-links a,.pastel-links a,.detail-brief-links a),
@@ -1601,7 +1601,7 @@ html body .app-shell.figma-design .chat-composer .recipient-picker-menu>label:ho
 @keyframes chat-pop-in{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 .app-shell.figma-design .chat-popup-wrap>.summary-composer{animation:summary-card-in .38s cubic-bezier(.2,.9,.3,1.15) .42s both!important}
 @keyframes summary-card-in{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion: reduce){.app-shell.figma-design .chat-popup-wrap>.chat.chat-popup,.app-shell.figma-design .chat-popup-wrap>.summary-composer{animation:none!important}}
+@media not all{.app-shell.figma-design .chat-popup-wrap>.chat.chat-popup,.app-shell.figma-design .chat-popup-wrap>.summary-composer{animation:none!important}}
 /* Text 14 (was 12) */
 .app-shell.figma-design .summary-composer .summary-box>span,.app-shell.figma-design .summary-composer .summary-files-main>span{font-size:14px!important;line-height:21px!important}
 .app-shell.figma-design .summary-composer .summary-box textarea{font-size:14px!important;line-height:21px!important}
@@ -1663,7 +1663,7 @@ html body [data-slot=dialog-content][data-state=closed]{animation:popup-out .18s
 @keyframes popup-veil-in{from{opacity:0}to{opacity:1}}
 @keyframes popup-in{from{opacity:0;scale:.96;translate:0 14px}to{opacity:1;scale:1;translate:0 0}}
 @keyframes popup-out{from{opacity:1;scale:1}to{opacity:0;scale:.98}}
-@media (prefers-reduced-motion: reduce){html body [data-slot=dialog-content][data-state=open],html body [data-slot=dialog-overlay][data-state=open]{animation:none!important}}
+@media not all{html body [data-slot=dialog-content][data-state=open],html body [data-slot=dialog-overlay][data-state=open]{animation:none!important}}
 /* Centering uses the translate property; the entrance moves with transform so the two do not collide */
 @keyframes popup-in{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes popup-out{from{opacity:1;transform:none}to{opacity:0;transform:scale(.98)}}
@@ -1843,7 +1843,7 @@ html body .app-shell.figma-design .notice-stack .notice-stack-clear{color:#0088F
 :is(.rh-wrap,.rh-pill):is(:hover,:focus-within) .rh-lbl{grid-template-columns:1fr;transition-delay:.12s}
 :is(.rh-wrap,.rh-pill):is(:hover,:focus-within) .rh-lbl>span{opacity:1;margin-inline-start:6px;transition:opacity .35s ease .32s,margin .55s cubic-bezier(.45,0,.25,1) .12s}
 html body .app-shell.figma-design .brief-card .rh-pill{display:inline-flex!important;align-items:center!important;width:auto!important;max-width:none!important;background:transparent!important;box-shadow:none!important}
-@media (prefers-reduced-motion:reduce){.rh-lbl,.rh-lbl>span{transition:none!important}}
+@media not all{.rh-lbl,.rh-lbl>span{transition:none!important}}
 /* 9.10 r3: worker status pill — no chevron, narrower, centred */
 html body .app-shell.figma-design .row-status-trigger>svg{display:none!important}
 html body .app-shell.figma-design .row-status-trigger{width:auto!important;min-width:92px!important;padding:0 14px!important;gap:0!important;justify-content:center!important}

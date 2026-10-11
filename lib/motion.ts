@@ -18,7 +18,8 @@ function markBars(){
 }
 function clearBars(){named.forEach(el=>{el.style.viewTransitionName='';el.style.removeProperty('view-transition-class');});named.clear();}
 
-export function reducedMotion(){return typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;}
+// Demo: the motion is part of the design, so it plays even when the OS asks for reduced motion.
+export function reducedMotion(){return false;}
 
 /** Runs a navigation update with a content-only page transition (falls back to an instant update). */
 export function pageTransition(update:()=>void){
