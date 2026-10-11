@@ -34,8 +34,9 @@ export function pageTransition(update:()=>void){
  try{
   const wasStats=!!document.querySelector('.statistics-workspace');
   const transition=doc.startViewTransition(()=>{flushSync(update);markBars();
-   // entering the statistics: the whole page is new, so its boxes rise in like the other pages' content (Yosi, 12.10)
-   if(!wasStats){const ws=document.querySelector<HTMLElement>('.statistics-workspace');if(ws){ws.classList.remove('pastel-fade-in');void ws.offsetWidth;ws.classList.add('pastel-fade-in');window.setTimeout(()=>ws.classList.remove('pastel-fade-in'),1300);}}});
+   // entering the statistics (Yosi, 12.10)
+   // the boxes themselves stay put, as on every other page — only what is inside them fades in
+   if(!wasStats)document.querySelectorAll<HTMLElement>('.statistics-workspace :is(.statistics-data,.statistics-insight-rail)').forEach(box=>{box.classList.remove('pastel-fade-in');void box.offsetWidth;box.classList.add('pastel-fade-in');window.setTimeout(()=>box.classList.remove('pastel-fade-in'),1300);});});
   transition.finished.finally(clearBars);
  }catch{clearBars();update();}
 }
