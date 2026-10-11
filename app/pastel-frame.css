@@ -1907,3 +1907,5 @@ html body .app-shell.figma-design .brief-card .brief-banner .brief-badges>:not(.
 html body .app-shell.figma-design .brief-card>.brief-banner{transition:background-color .18s ease}
 html body .app-shell.figma-design .brief-card>.brief-banner:hover{--p-st-working:#C9D8FF;--p-st-waiting:#E3E3E3;--p-st-done:#D0F8DD;--p-st-missing:#FCD3D9;--p-st-frozen:#D6D7DE}
 html body .app-shell.figma-design .brief-card:is(.new-completed,.new-pending:not(.placement-pending))>.brief-banner:hover{background:#E3DEFF!important}
+/* no underline on row texts on hover (the row color change is the hover cue) */
+html body .app-shell.figma-design .brief-card .brief-name:is(:hover,:focus-visible),html body .app-shell.figma-design .brief-card .brief-name:is(:hover,:focus-visible) *{text-decoration:none!important}

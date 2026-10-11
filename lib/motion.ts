@@ -14,7 +14,7 @@ function markBars(){
  // Pill bars outside the main box stay live during a page change, so their pill keeps sliding.
  document.querySelectorAll<HTMLElement>('.has-pill-slider').forEach((el,i)=>{if(!el.closest('main.main-column')&&el.offsetParent!==null)name(el,'pastel-pill-'+i,'pastel-bar');});
  const main=document.querySelector<HTMLElement>('main.main-column');
- if(main)[...main.children].forEach((el,i)=>{const h=el as HTMLElement;if(!h.matches(STILL_BARS)&&h.offsetParent!==null)name(h,'pastel-content-'+i,'pastel-content');});
+ if(main)[...main.children].forEach((el,i)=>{const h=el as HTMLElement;if(!h.matches(STILL_BARS)&&h.offsetParent!==null)name(h,'pastel-content-'+i,h.querySelector('.brief-list')?'pastel-list':'pastel-content');});
 }
 function clearBars(){named.forEach(el=>{el.style.viewTransitionName='';el.style.removeProperty('view-transition-class');});named.clear();}
 

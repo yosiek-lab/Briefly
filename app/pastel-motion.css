@@ -74,7 +74,26 @@
 :is(.app-shell.figma-design,.admin-app) .has-pill-slider>.pill-slider{position:absolute;top:0;left:0;z-index:0;border-radius:999px;background:#fff;pointer-events:none;transition:transform 380ms cubic-bezier(.22,1,.36,1),width 380ms cubic-bezier(.22,1,.36,1),opacity 200ms}
 :is(.app-shell.figma-design,.admin-app) .has-pill-slider>:is(button,[data-slot=tabs-trigger]){position:relative;z-index:1;background:transparent!important;transition:color 200ms}
 @media(prefers-reduced-motion:reduce){:is(.app-shell.figma-design,.admin-app) .has-pill-slider>.pill-slider{transition:none}}
-.pastel-fade-in>*:not(.design-page-heading):not(.list-toolbar){animation:pastel-reveal 1100ms cubic-bezier(.25,.1,.25,1) both}
+.pastel-fade-in>*:not(.design-page-heading):not(.list-toolbar):not(:has(.brief-list)){animation:pastel-reveal 1100ms cubic-bezier(.25,.1,.25,1) both}
+/* brief lists: rows enter one after another, top→down, from a soft blur (the list itself doesn't move) */
+::view-transition-group(*.pastel-list){animation:none}
+::view-transition-old(*.pastel-list){display:none}
+::view-transition-new(*.pastel-list){animation:none}
+@keyframes row-in{from{opacity:0;transform:translateY(10px);filter:blur(5px)}60%{filter:blur(0)}to{opacity:1;transform:none;filter:none}}
+.motion-ready .figma-design .brief-list .brief-card{animation:row-in 460ms cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--ri,12)*55ms)}
+.motion-ready .figma-design .brief-list .brief-card:nth-child(1 of .brief-card){--ri:0}
+.motion-ready .figma-design .brief-list .brief-card:nth-child(2 of .brief-card){--ri:1}
+.motion-ready .figma-design .brief-list .brief-card:nth-child(3 of .brief-card){--ri:2}
+.motion-ready .figma-design .brief-list .brief-card:nth-child(4 of .brief-card){--ri:3}
+.motion-ready .figma-design .brief-list .brief-card:nth-child(5 of .brief-card){--ri:4}
+.motion-ready .figma-design .brief-list .brief-card:nth-child(6 of .brief-card){--ri:5}
+.motion-ready .figma-design .brief-list .brief-card:nth-child(7 of .brief-card){--ri:6}
+.motion-ready .figma-design .brief-list .brief-card:nth-child(8 of .brief-card){--ri:7}
+.motion-ready .figma-design .brief-list .brief-card:nth-child(9 of .brief-card){--ri:8}
+.motion-ready .figma-design .brief-list .brief-card:nth-child(10 of .brief-card){--ri:9}
+.motion-ready .figma-design .brief-list .brief-card:nth-child(11 of .brief-card){--ri:10}
+.motion-ready .figma-design .brief-list .brief-card:nth-child(12 of .brief-card){--ri:11}
+@media(prefers-reduced-motion:reduce){.motion-ready .figma-design .brief-list .brief-card{animation:none}}
 @media(prefers-reduced-motion:reduce){.pastel-fade-in>*{animation:none!important}}
 /* On a sliding-pill bar only the pill is white: the selected tab itself stays clear (no second pill while it slides),
    and tabs don't shrink on press, so the count circles stay in place */
