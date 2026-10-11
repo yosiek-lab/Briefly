@@ -108,7 +108,7 @@ export function enableSlidingPills(){
  *  drift out of sync). To keep that cheap, the list it sits in is layout-contained while it moves.
  *  Inside the box: content that only exists while open slides in/out under the part above it; parts that exist
  *  in both states glide from where they were to where they land. */
-const ROW_OPEN=720,ROW_CLOSE=520,MSG_OPEN=640,MSG_CLOSE=520;
+const ROW_OPEN=720,ROW_CLOSE=480,MSG_OPEN=640,MSG_CLOSE=520;
 const SPRING='linear(0, 0.06 6%, 0.24 13%, 0.52 22%, 0.78 32%, 0.95 42%, 1.025 52%, 1.035 60%, 1.015 72%, 1.003 84%, 1)';
 const OPEN_EASE='cubic-bezier(.25,.75,.2,1)';
 const SETTLE='cubic-bezier(.55,0,.25,1)';
@@ -123,7 +123,7 @@ function snapshot(box:HTMLElement):Closed{const inner=new Map<Element,number>();
 function closedOf(box:HTMLElement):Closed|undefined{const v=closedStore.get(keyOf(box));if(!v)return undefined;const now=partsOf(box);if(now.some(n=>v.inner.has(n)))return v;const inner=new Map<Element,number>();now.forEach((n,i)=>{if(i<v.tops.length)inner.set(n,v.tops[i]);});return {...v,inner};}
 const scopeOf=(box:HTMLElement)=>box.closest<HTMLElement>('.brief-list, .inbox-scroll, .inbox, main, aside');
 function contain(box:HTMLElement,ms:number){const sc=scopeOf(box);if(!sc)return;sc.classList.add('motion-contain');window.setTimeout(()=>sc.classList.remove('motion-contain'),ms+80);}
-function grow(box:HTMLElement,from:number,to:number,ms:number,easing:string,fill:FillMode='none'){box.style.overflow='hidden';const a=box.animate([{height:from+'px'},{height:to+'px'}],{duration:ms,easing,fill});const done=()=>{if(fill==='none')box.style.overflow='';};a.addEventListener('finish',done);a.addEventListener('cancel',()=>{box.style.overflow='';});return a;}
+function grow(box:HTMLElement,from:number,to:number,ms:number,easing:string,fill:FillMode='none',delay=0){box.style.overflow='hidden';const a=box.animate([{height:from+'px'},{height:to+'px'}],{duration:ms,easing,fill,delay});const done=()=>{if(fill==='none')box.style.overflow='';};a.addEventListener('finish',done);a.addEventListener('cancel',()=>{box.style.overflow='';});return a;}
 
 /** Remember how a box looks while closed (for a box that opens without an animation, e.g. the newest message). */
 export function rememberClosed(box:HTMLElement|null|undefined){if(box){const k=keyOf(box);if(k)closedStore.set(k,snapshot(box));}}
@@ -149,7 +149,10 @@ function expand(box:HTMLElement,update:()=>void,afterFold:boolean){
  const parts=partsOf(box);
  parts.forEach(n=>{const was=before.inner.get(n);
   if(was!==undefined){const d=was-relTop(n,box);if(Math.abs(d)>.5)anims.push(n.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:ms,easing:ease,fill:'backwards'}));}
-  else anims.push(n.animate([{opacity:0,transform:'translateY(-14px)'},{opacity:1,transform:'none'}],{duration:Math.round(ms*.85),delay:Math.round(ms*.08),easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'}));});
+  // brief rows: the box opens first and the details fade in once there is room for them, so the rows below
+  // never seem to slide over half-visible cards (Yosi, 12.10); messages keep their slide-in.
+  else anims.push(msg?n.animate([{opacity:0,transform:'translateY(-14px)'},{opacity:1,transform:'none'}],{duration:Math.round(ms*.85),delay:Math.round(ms*.08),easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'})
+   :n.animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:Math.round(ms*.5),delay:Math.round(ms*.42),easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'}));});
  // The open row's first paint (React effects, icons mounting, layout) can hold the main thread for a while.
  // Started right away, the animation's clock would run during that stall and the box would leap to the end.
  // So it waits, frozen on its first frame, and starts once frames are flowing again. Yosi's recording, 12.10.
@@ -161,10 +164,12 @@ function collapse(box:HTMLElement,then:()=>void){
  const saved=closedOf(box);const h=box.getBoundingClientRect().height;
  if(!saved||saved.h>=h-1){closedStore.delete(keyOf(box));then();return;}
  contain(box,ms);box.setAttribute('data-folding','');
- const anims:Animation[]=[grow(box,h,saved.h,ms,ease,'forwards')];
+ // brief rows: the details fade out first, then the empty box closes (nothing visible is swept over).
+ const lead=msg?0:Math.round(ms*.3);
+ const anims:Animation[]=[grow(box,h,saved.h,ms,ease,'both',lead)];
  partsOf(box).forEach(n=>{const was=saved.inner.get(n);
-  if(was!==undefined){const d=was-relTop(n,box);if(Math.abs(d)>.5)anims.push(n.animate([{transform:'none'},{transform:`translateY(${d}px)`}],{duration:ms,easing:ease,fill:'forwards'}));}
-  else anims.push(n.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-14px)'}],{duration:Math.round(ms*.7),easing:'cubic-bezier(.4,0,.6,1)',fill:'forwards'}));});
+  if(was!==undefined){const d=was-relTop(n,box);if(Math.abs(d)>.5)anims.push(n.animate([{transform:'none'},{transform:`translateY(${d}px)`}],{duration:ms,delay:lead,easing:ease,fill:'both'}));}
+  else anims.push(n.animate([{opacity:1,transform:'none'},{opacity:0,transform:msg?'translateY(-14px)':'translateY(-6px)'}],{duration:msg?Math.round(ms*.7):Math.round(ms*.4),easing:'cubic-bezier(.4,0,.6,1)',fill:'forwards'}));});
  anims[0].addEventListener('finish',()=>{closedStore.delete(keyOf(box));then();
   // the update has removed the open-only content: drop the frozen end state
   if(box.hasAttribute('data-folding')){box.removeAttribute('data-folding');anims.forEach(a=>a.cancel());box.style.height='';box.style.overflow='';}});
