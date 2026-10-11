@@ -83,7 +83,7 @@ function delayPillClicks(){
   window.setTimeout(()=>{replayingPill=true;try{btn.click();}finally{replayingPill=false;}},wait);
  },true);
 }
-function fadeInContent(){const main=document.querySelector<HTMLElement>('main.main-column, .statistics-workspace');if(!main)return;main.classList.remove('pastel-fade-in');void main.offsetWidth;main.classList.add('pastel-fade-in');window.setTimeout(()=>main.classList.remove('pastel-fade-in'),600);}
+function fadeInContent(){const main=document.querySelector<HTMLElement>('main.main-column, .statistics-workspace');if(!main)return;main.classList.remove('pastel-fade-in');void main.offsetWidth;main.classList.add('pastel-fade-in');window.setTimeout(()=>main.classList.remove('pastel-fade-in'),1200);}
 function movePillTo(btn:HTMLElement){lastPillPress=performance.now();const bar=btn.parentElement as HTMLElement|null;pressedBar=bar;const pill=bar?.querySelector<HTMLElement>(':scope>.pill-slider');if(!bar||!pill)return;
  const b=bar.getBoundingClientRect(),r=btn.getBoundingClientRect(),p=pill.getBoundingClientRect();
  const to=`translate(${r.left-b.left+bar.scrollLeft-bar.clientLeft}px,${r.top-b.top-bar.clientTop}px)`,from=`translate(${p.left-b.left+bar.scrollLeft-bar.clientLeft}px,${p.top-b.top-bar.clientTop}px)`;

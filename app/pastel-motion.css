@@ -61,20 +61,20 @@
 ::view-transition-old(root),::view-transition-new(root){animation:none}
 ::view-transition-group(*.pastel-content){animation:none}
 ::view-transition-old(*.pastel-content){display:none}
-::view-transition-new(*.pastel-content){animation:pastel-reveal 620ms cubic-bezier(.33,0,.2,1) both}
+::view-transition-new(*.pastel-content){animation:pastel-reveal 1100ms cubic-bezier(.25,.1,.25,1) both}
 ::view-transition-group(*.pastel-bar){animation:none}
 ::view-transition-old(*.pastel-bar){display:none}
 ::view-transition-new(*.pastel-bar){animation:none}
 @keyframes pastel-out{to{opacity:0;transform:translateY(-6px)}}
 @keyframes pastel-in{from{opacity:0;transform:translateY(10px)}}
 /* page reveal: the content uncovers top→down with a soft fade, nothing jumps */
-@keyframes pastel-reveal{from{opacity:0;clip-path:inset(0 0 100% 0)}40%{opacity:.6}to{opacity:1;clip-path:inset(0 0 0 0)}}
+@keyframes pastel-reveal{from{opacity:0;clip-path:inset(0 0 100% 0)}55%{opacity:.75}to{opacity:1;clip-path:inset(0 0 0 0)}}
 /* Sliding pill: one white pill moves under the selected tab */
 :is(.app-shell.figma-design,.admin-app) .has-pill-slider{position:relative!important;isolation:isolate}
 :is(.app-shell.figma-design,.admin-app) .has-pill-slider>.pill-slider{position:absolute;top:0;left:0;z-index:0;border-radius:999px;background:#fff;pointer-events:none;transition:transform 380ms cubic-bezier(.22,1,.36,1),width 380ms cubic-bezier(.22,1,.36,1),opacity 200ms}
 :is(.app-shell.figma-design,.admin-app) .has-pill-slider>:is(button,[data-slot=tabs-trigger]){position:relative;z-index:1;background:transparent!important;transition:color 200ms}
 @media(prefers-reduced-motion:reduce){:is(.app-shell.figma-design,.admin-app) .has-pill-slider>.pill-slider{transition:none}}
-.pastel-fade-in>*:not(.design-page-heading):not(.list-toolbar){animation:pastel-reveal 620ms cubic-bezier(.33,0,.2,1) both}
+.pastel-fade-in>*:not(.design-page-heading):not(.list-toolbar){animation:pastel-reveal 1100ms cubic-bezier(.25,.1,.25,1) both}
 @media(prefers-reduced-motion:reduce){.pastel-fade-in>*{animation:none!important}}
 /* On a sliding-pill bar only the pill is white: the selected tab itself stays clear (no second pill while it slides),
    and tabs don't shrink on press, so the count circles stay in place */
