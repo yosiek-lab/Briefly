@@ -1910,3 +1910,4 @@ html body .app-shell.figma-design .brief-card>.brief-banner:hover{--p-st-working
 html body .app-shell.figma-design .brief-card:is(.new-completed,.new-pending:not(.placement-pending))>.brief-banner:not(.working,.done,.waiting,.muted,.placement,.worker-status-working,.worker-status-done,.worker-status-waiting):hover{background:#E3DEFF!important}
 /* no underline on row texts on hover (the row color change is the hover cue) */
 html body .app-shell.figma-design .brief-card .brief-name:is(:hover,:focus-visible),html body .app-shell.figma-design .brief-card .brief-name:is(:hover,:focus-visible) *{text-decoration:none!important}
+html body .app-shell.figma-design .design-status-filters button .design-icon{transform:translateY(1.5px)}
