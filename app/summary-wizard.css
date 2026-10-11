@@ -375,3 +375,6 @@
 /* classic task card / summary form: the toolbar sits beside their close button */
 html body .task-card-modal.has-wz-tools .modal-header-actions .wz-tools{position:absolute!important;top:-2px!important;left:28px!important;margin:0!important}
 .summary-composer .bw-req{color:#E5484D;font-style:normal;font-weight:600;margin-inline-start:2px}
+/* QA 12.10: step dots share the centre line of the close button and the toolbar */
+html body .brief-wizard-layer>.brief-wizard .wz-dots:not(#x),html body .summary-wizard:not(.brief-wizard) .wz-dots:not(#x){translate:0 -4px}
+html body .task-wizard-layer>.task-wizard .tw-dots:not(#x){translate:0 -6px}

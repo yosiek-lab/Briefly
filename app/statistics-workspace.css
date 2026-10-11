@@ -239,3 +239,6 @@ html body .statistics-workspace .personal-clear:not(#x){align-self:flex-end;heig
 /* QA: PDF / Excel get the same hairline as the selects, so they read as buttons on the light panel */
 html body .statistics-workspace .statistics-export button:not(#x){border:1px solid #E3E5EC!important;box-sizing:border-box}
 html body .dashboard-white-controls .statistics-workspace .statistics-export button:not(#x){border-color:transparent!important}
+/* QA 12.10 dark look: controls with a white face keep dark ink (date fields, the demo-data switch) */
+html body .dashboard-white-controls .statistics-workspace :is(input,select):not(#x){color:var(--p-ink,#2A2F3D)!important;color-scheme:light}
+html body .dashboard-white-controls .statistics-workspace .stats-mode>button:not([aria-pressed=true]):not(#x){color:#666E82!important}

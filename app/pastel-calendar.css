@@ -141,3 +141,4 @@ html body .app-shell.figma-design .pastel-calendar .calendar-days-scroll{padding
 /* the legend wraps instead of running off the panel on narrow screens */
 html body .app-shell.figma-design .pastel-calendar .calendar-toolbar{flex-wrap:wrap!important}
 html body .app-shell.figma-design .pastel-calendar .calendar-toolbar .calendar-legend{flex-wrap:wrap!important;min-width:0;max-width:100%}
+html body .app-shell.figma-design.dashboard-white-controls .pastel-calendar .pc-day.overloaded:not(#x){border-color:#E5636A}
