@@ -1921,3 +1921,9 @@ html body .brief-modal.handover-figma .handover-member-toggle:not(#x){width:32px
 html body .app-shell.figma-design .dashboard-rail-tabbed>.dashboard-rail-tabbar:not(#x){padding-right:19px!important}
 html body .app-shell.figma-design .dashboard-rail-tab-content :is(.inbox,.assistant):not(#x){padding-right:15px!important;padding-left:29px!important}
 html body .app-shell.figma-design .dashboard-rail-tabbed .dashboard-rail-tabs:not(#x){margin:0!important}
+/* round history: all rounds share one grid cell — the box takes the tallest round's height, switching never jumps */
+html body .round-history-body.round-history-stack:not(#x){display:grid;gap:0}
+html body .round-history-stack>.round-history-panel{grid-area:1/1;display:flex;flex-direction:column;gap:12px;min-width:0}
+html body .round-history-stack>.round-history-panel:not([data-on]){visibility:hidden;pointer-events:none}
+html body .round-history-stack>.round-history-panel[data-on]{animation:round-panel-in .28s ease both}
+@keyframes round-panel-in{from{opacity:0}to{opacity:1}}

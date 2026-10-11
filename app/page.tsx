@@ -896,7 +896,8 @@ function ClientLogoBadge({client,logo}:{client:string;logo?:string}){return <spa
 function PastelSection({icon,title,open,fixed,extra,className='',children}:{icon:string;title:string;open?:boolean;fixed?:boolean;extra?:ReactNode;className?:string;children:ReactNode}){
  const head=<><span className={'pastel-icon pastel-icon-'+icon} aria-hidden="true"/><h3>{title}</h3>{extra}{!fixed&&<span className="pastel-section-chev" aria-hidden="true"/>}</>;
  if(fixed)return <section className={"pastel-section is-fixed "+className}><header className="pastel-section-head">{head}</header><div className="pastel-section-body">{children}</div></section>;
- return <details className={"pastel-section "+className} open={open}><summary className="pastel-section-head">{head}</summary><div className="pastel-section-body">{children}</div></details>;
+ // Opening a section brings the whole of it into view (the page scrolls up as it opens); closing lets it settle back. Yosi, 12.10.
+ return <details className={"pastel-section "+className} open={open} onToggle={e=>{const d=e.currentTarget;if(!d.open||!d.dataset.userToggle)return;delete d.dataset.userToggle;const bring=()=>d.scrollIntoView({block:'nearest',behavior:'smooth'});requestAnimationFrame(()=>requestAnimationFrame(bring));window.setTimeout(bring,450);}}><summary className="pastel-section-head" onClick={e=>{(e.currentTarget.parentElement as HTMLElement).dataset.userToggle="1";}}>{head}</summary><div className="pastel-section-body">{children}</div></details>;
 }
 function DeadlineCard({value}:{value:string}){const d=new Date(value);const ok=!isNaN(d.getTime());const days=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
  return <div className="deadline-card"><div className="deadline-card-meta"><small>מועד הגשה</small><small>{ok?days[d.getDay()]+' · '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'):''}</small></div><strong>{ok?`${d.getDate()}.${d.getMonth()+1}.${String(d.getFullYear()).slice(2)}`:value}</strong><span className="pastel-icon pastel-icon-calendar" aria-hidden="true"/></div>;}
@@ -1725,6 +1726,10 @@ function RoundHistory({brief:b,members=[]}:{brief:Brief;members?:Member[]}){
  const [tab,setTab]=useState(tabs.at(-1)??0);
  if(!tabs.length)return <p className="round-history-empty">סיכומי הסבבים יופיעו כאן לאחר שמירת סיכומי העבודה.</p>;
  const round=tabs.includes(tab)?tab:tabs.at(-1)!;
+ const two=(n:number)=>String(n).padStart(2,'0');
+ // Every round's panel is laid out in the same grid cell, so the box keeps the height of the tallest round and
+ // switching rounds never makes it jump (Yosi, 12.10).
+ const panel=(round:number)=>{
  const c=completed.find(x=>x.round===round);
  const prev=completed.filter(x=>x.round<round).at(-1);
  const started=b.roundApprovals?.find(a=>a.round===round)?.approvedAt||prev?.finishedAt||(round===1?b.history[0]?.time:undefined);
@@ -1733,17 +1738,17 @@ function RoundHistory({brief:b,members=[]}:{brief:Brief;members?:Member[]}){
  const notes=c?clean(c.notes||''):'';
  const recipient=c?completionRecipient(b,c):'';
  const missing=c?[]:b.roles.filter(role=>!current.some(x=>x.role===role)).map(role=>personRole(role)+' · '+(members.find(m=>m.id===b.assignees[role])?.name||'טרם שובץ'));
- const two=(n:number)=>String(n).padStart(2,'0');
- return <div className="round-history">
-  <div className="round-history-top"><div className="round-history-tabs" role="tablist" aria-label="סבבי הבריף">{tabs.map(r=><button key={r} type="button" role="tab" aria-selected={r===round} onClick={()=>setTab(r)}>סבב {two(r)}</button>)}</div>
-   <button type="button" className="round-history-folder" disabled aria-label={'כל החומרים שנשלחו בסבב '+round} title="כל החומרים שנשלחו בסבב · בקרוב"><span className="pastel-icon pastel-icon-folder" aria-hidden="true"/></button></div>
-  <div className="round-history-body" role="tabpanel">
+  return <>
    <p className="round-history-dates"><span>נכנס לעבודה: {started?stampText(started):'לא תועד'}</span><span>{c?'הסתיים: '+stampText(c.finishedAt):b.frozen?'הבריף מוקפא':'בעבודה · ממתין לסיכום הטראפיק'}</span></p>
    {notes&&notes!=='סבב לדוגמה למצגת.'&&<section><h4>הערות הטראפיק</h4><p>{notes}</p></section>}
    {rows.length?rows.map(r=><section key={r.memberId+'-'+r.role}><h4>{personRole(r.role)}: {r.name}</h4><p>{clean(r.performed)||'לא תועד מה בוצע'}</p>{r.sent.trim()&&<p><span className="round-history-label">נשלח:</span> {clean(r.sent)}{r.savedAt?' · '+stampText(r.savedAt):''}</p>}{r.links.trim()&&<SummaryLinks value={r.links}/>}</section>):c?<section>{c.team&&<h4>{c.team}</h4>}<p>{clean(c.performed)||'לא תועד מה בוצע'}</p>{c.sent&&<p><span className="round-history-label">נשלח:</span> {clean(c.sent)}</p>}{c.links?.trim()&&<SummaryLinks value={c.links}/>}</section>:<p>טרם הוגשו סיכומי ביצוע בסבב הזה.</p>}
    {c&&recipient&&<p className="round-history-handover"><span className="round-history-label">הועבר ל:</span> {recipient} · {stampText(c.finishedAt)}</p>}
-   {missing.length>0&&<p className="round-summary-status summary-missing-list">{missing.map(n=><span key={n} role="img" aria-label={'טרם הוגש סיכום · '+n} title="טרם הוגש סיכום"><span className="summary-missing-icon" aria-hidden="true"/>{n}</span>)}</p>}
-  </div>
+   {missing.length>0&&<p className="round-summary-status summary-missing-list">{missing.map(n=><span key={n} role="img" aria-label={'טרם הוגש סיכום · '+n} title="טרם הוגש סיכום"><span className="summary-missing-icon" aria-hidden="true"/>{n}</span>)}</p>}</>;};
+
+ return <div className="round-history">
+  <div className="round-history-top"><div className="round-history-tabs" role="tablist" aria-label="סבבי הבריף">{tabs.map(r=><button key={r} type="button" role="tab" aria-selected={r===round} onClick={()=>setTab(r)}>סבב {two(r)}</button>)}</div>
+   <button type="button" className="round-history-folder" disabled aria-label={'כל החומרים שנשלחו בסבב '+round} title="כל החומרים שנשלחו בסבב · בקרוב"><span className="pastel-icon pastel-icon-folder" aria-hidden="true"/></button></div>
+  <div className="round-history-body round-history-stack">{tabs.map(r=><div key={r} role="tabpanel" className="round-history-panel" aria-hidden={r!==round||undefined} data-on={r===round||undefined}>{panel(r)}</div>)}</div>
  </div>;
 }
 function BriefActivity({brief:b,data}:{brief:Brief;data:DemoState}){
