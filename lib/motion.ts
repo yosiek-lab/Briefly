@@ -85,8 +85,17 @@ function delayPillClicks(){
   if(btn.matches('[aria-pressed=true],[aria-current=page],.selected'))return;
   const wait=PILL_MS-(performance.now()-lastPillPress);if(wait<=0)return;
   e.stopPropagation();e.preventDefault();
-  window.setTimeout(()=>{replayingPill=true;try{btn.click();}finally{replayingPill=false;}},wait);
+  window.setTimeout(()=>{replayingPill=true;try{btn.click();}finally{replayingPill=false;}requestAnimationFrame(()=>fadeAfterTab(bar));},wait);
  },true);
+}
+// A tab inside a page (statistics topics, calendar views…): like the brief tabs, the content from the heading down
+// fades in while the boxes stay put (Yosi, 12.10).
+function replay(el:HTMLElement){el.classList.remove('pastel-fade-in');void el.offsetWidth;el.classList.add('pastel-fade-in');window.setTimeout(()=>el.classList.remove('pastel-fade-in'),1300);}
+function fadeAfterTab(bar:HTMLElement){
+ const ws=bar.closest('.statistics-workspace')||document.querySelector('.statistics-workspace');
+ if(ws&&(bar.closest('.statistics-workspace,.statistics-header-nav')||bar.matches('.personal-view-tabs,.admin-stats-top-tabs'))){ws.querySelectorAll<HTMLElement>('.statistics-scroll,.statistics-insight-scroll').forEach(replay);return;}
+ if(bar.matches('.design-top-tabs:not(.calendar-top-tabs)'))return; // the brief lists already fade through pageTransition
+ fadeInContent();
 }
 function fadeInContent(){const main=document.querySelector<HTMLElement>('main.main-column, .statistics-workspace');if(!main)return;main.classList.remove('pastel-fade-in');void main.offsetWidth;main.classList.add('pastel-fade-in');window.setTimeout(()=>main.classList.remove('pastel-fade-in'),1200);}
 function movePillTo(btn:HTMLElement){lastPillPress=performance.now();const bar=btn.parentElement as HTMLElement|null;pressedBar=bar;const pill=bar?.querySelector<HTMLElement>(':scope>.pill-slider');if(!bar||!pill)return;
@@ -103,8 +112,10 @@ function movePillTo(btn:HTMLElement){lastPillPress=performance.now();const bar=b
    A copy of the labels in the selected look sits over the bar, clipped to the moving pill; underneath, every tab
    shows the plain look. Both go away once the slide has ended and the page has taken the new tab. */
 const INK_PROPS=['color','-webkit-text-fill-color','background-color','background-image','border-top-color','border-right-color','border-bottom-color','border-left-color','border-top-width','border-right-width','border-bottom-width','border-left-width','border-top-style','border-right-style','border-bottom-style','border-left-style','box-shadow','opacity','font-weight'];
-function copyAll(from:Element,to:HTMLElement){const cs=getComputedStyle(from);for(let i=0;i<cs.length;i++){const k=cs[i];if(/^(transition|animation|view-transition)/.test(k))continue;to.style.setProperty(k,cs.getPropertyValue(k));}const a=[...from.children],b=[...to.children] as HTMLElement[];b.forEach((c,i)=>{if(a[i])copyAll(a[i],c);});}
-function copyLook(from:Element,to:HTMLElement){const cs=getComputedStyle(from);for(const k of INK_PROPS)to.style.setProperty(k,cs.getPropertyValue(k),'important');const a=[...from.children],b=[...to.children] as HTMLElement[];b.forEach((c,i)=>{if(a[i])copyLook(a[i],c);});}
+function copyAll(from:Element,to:HTMLElement){const cs=getComputedStyle(from);for(let i=0;i<cs.length;i++){const k=cs[i];if(/^(transition|animation|view-transition)/.test(k))continue;to.style.setProperty(k,cs.getPropertyValue(k),'important');}const a=[...from.children],b=[...to.children] as HTMLElement[];b.forEach((c,i)=>{if(a[i])copyAll(a[i],c);});}
+// count bubbles keep their own look throughout (their colour is state, not 'on the pill'): never restyled, never copied
+const KEEP='.design-tab-count,.v2-nav-notification,[class*=count]';
+function copyLook(from:Element,to:HTMLElement){if(to.matches(KEEP))return;const cs=getComputedStyle(from);for(const k of INK_PROPS)to.style.setProperty(k,cs.getPropertyValue(k),'important');const a=[...from.children],b=[...to.children] as HTMLElement[];b.forEach((c,i)=>{if(a[i])copyLook(a[i],c);});}
 function inkFollowsPill(bar:HTMLElement,target:HTMLElement,a:{l:number;t:number;w:number;h:number},z:{l:number;t:number;w:number;h:number}){
  bar.querySelector(':scope>.pill-ink')?.remove();bar.querySelectorAll<HTMLElement>('[data-ink-plain]').forEach(n=>{n.removeAttribute('data-ink-plain');n.removeAttribute('style');});
  const tabs=[...bar.children].filter((n):n is HTMLElement=>n instanceof HTMLElement&&n.matches('button,[data-slot=tabs-trigger]'));
@@ -114,8 +125,8 @@ function inkFollowsPill(bar:HTMLElement,target:HTMLElement,a:{l:number;t:number;
  const ink=document.createElement('span');ink.className='pill-ink';ink.setAttribute('aria-hidden','true');
  Object.assign(ink.style,{position:'absolute',left:'0',top:'0',width:W+'px',height:H+'px',zIndex:'3',pointerEvents:'none'});
  for(const t of tabs){const r=t.getBoundingClientRect(),c=t.cloneNode(true) as HTMLElement;c.removeAttribute('id');c.tabIndex=-1;copyAll(t,c);
-  Object.assign(c.style,{position:'absolute',margin:'0',inset:'auto',left:(r.left-bb.left)+'px',top:(r.top-bb.top)+'px',width:r.width+'px',height:r.height+'px',boxSizing:'border-box',transform:'none',flex:'none',translate:'none'});
-  copyLook(on,c);c.style.setProperty('background-color','transparent','important');c.style.setProperty('box-shadow','none','important');ink.appendChild(c);}
+  const pos:Record<string,string>={position:'absolute',margin:'0',inset:'auto',left:(r.left-bb.left)+'px',top:(r.top-bb.top)+'px',width:r.width+'px',height:r.height+'px','box-sizing':'border-box',transform:'none',flex:'none',translate:'none'};for(const k in pos)c.style.setProperty(k,pos[k],'important');
+  copyLook(on,c);c.style.setProperty('background-color','transparent','important');c.style.setProperty('box-shadow','none','important');c.querySelectorAll<HTMLElement>(KEEP).forEach(k=>k.style.setProperty('visibility','hidden','important'));ink.appendChild(c);}
  // underneath: the tab that is losing the pill takes the plain look right away
  copyLook(off,on);on.style.setProperty('background-color','transparent','important');on.setAttribute('data-ink-plain','');
  copyLook(off,target);target.style.setProperty('background-color','transparent','important');target.setAttribute('data-ink-plain','');
@@ -123,7 +134,13 @@ function inkFollowsPill(bar:HTMLElement,target:HTMLElement,a:{l:number;t:number;
  bar.appendChild(ink);
  ink.animate([{clipPath:clip(a)},{clipPath:clip(z)}],{duration:PILL_MS,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
  // the replayed click lands at PILL_MS; give the page a moment to take the new tab, then hand back to the real styles
- window.setTimeout(()=>{ink.remove();bar.querySelectorAll<HTMLElement>('[data-ink-plain]').forEach(n=>{n.removeAttribute('data-ink-plain');n.removeAttribute('style');copyClear(n);});},PILL_MS+140);
+ window.setTimeout(()=>{
+  // hand back to the real styles in one frame, with no colour transition, then drop the copy
+  const plain=[...bar.querySelectorAll<HTMLElement>('[data-ink-plain]')];
+  plain.forEach(n=>{n.removeAttribute('data-ink-plain');n.removeAttribute('style');copyClear(n);[n,...n.querySelectorAll<HTMLElement>('*')].forEach(x=>x.style.setProperty('transition','none','important'));});
+  void bar.offsetWidth;ink.remove();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>plain.forEach(n=>[n,...n.querySelectorAll<HTMLElement>('*')].forEach(x=>x.style.removeProperty('transition')))));
+ },PILL_MS+140);
 }
 function copyClear(n:HTMLElement){n.querySelectorAll<HTMLElement>('*').forEach(c=>c.removeAttribute('style'));}
 export function enableSlidingPills(){
