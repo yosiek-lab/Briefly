@@ -226,5 +226,11 @@ html body .statistics-workspace .personal-period:not(#x) button[aria-pressed=tru
 /* notes inside the stats boxes: one size and colour, like the bar details ("מפנייה שמצריכה…"). Yosi, 11.10 */
 html body :is(.statistics-workspace,.admin-app) :is(.metric-panel,.stats-panel,.workflow-chart,.workflow-timings,.workflow-clients,.stats-client-card) :is(p.stats-note,p.workflow-caveat,.workflow-timings>p):not(#x){font-size:10px!important;line-height:14px!important;color:#738086!important}
 html body .statistics-workspace .workflow-timings>p:not(#x){margin-top:14px!important}
-/* dark look: the chosen period sits on the dark panel, so it takes the lighter purple. Yosi, 12.10 */
-html body .dashboard-white-controls .statistics-workspace .personal-period:not(.daily-metric-switch):not(#x) button[aria-pressed=true]{color:#A593F2!important;border-bottom-color:#A593F2!important}
+/* stats switches: the marking line drawn like the day tabs (3px, rounded, a little wider than the word). Yosi, 12.10 */
+html body .statistics-workspace .personal-period:not(#x) button{position:relative;border-bottom:0!important;padding-bottom:7px!important}
+html body .statistics-workspace .personal-period:not(#x) button::after{content:'';position:absolute;left:-4px;right:-4px;bottom:0;height:3px;border-radius:3px;background:#8B7CF6;opacity:0;transition:opacity .2s ease}
+html body .statistics-workspace .personal-period:not(#x) button[aria-pressed=true]::after{opacity:1}
+/* dark look: like the day tabs — white chosen word on the purple line, the rest in their grey */
+html body .dashboard-white-controls .statistics-workspace .personal-period:not(.daily-metric-switch):not(#x) button{color:#A9AEBC!important}
+html body .dashboard-white-controls .statistics-workspace .personal-period:not(.daily-metric-switch):not(#x) button:hover{color:#fff!important}
+html body .dashboard-white-controls .statistics-workspace .personal-period:not(.daily-metric-switch):not(#x) button[aria-pressed=true]{color:#fff!important}
