@@ -104,7 +104,6 @@ export default function TaskWizard(props: TaskWizardProps) {
     const go = (key: string) => () => {const i = S.findIndex(s => s.key === key); if (i >= 0) {setDir(i > idxRef.current ? 1 : -1); setIdx(i);}};
     const next = () => {setDir(1); setIdx(i => Math.min(i + 1, S.length - 1));};
     const prev = () => {setDir(-1); setIdx(i => Math.max(i - 1, 0));};
-    const toEnd = () => go('end')();
     const finish = (fn?: () => void) => () => {fn?.(); go('bye')(); closing.current = window.setTimeout(onClose, 1900);};
 
     if (mode === 'update') {
@@ -157,7 +156,7 @@ export default function TaskWizard(props: TaskWizardProps) {
       const withWho = coworkers.length ? `\n\nהפעם ${g('אתה עובד', 'את עובדת')} עם ${coworkers.join(' ו')}.` : '';
       const ask = newcomer ? ` אם יש שאלה על מה שנעשה בסבב הקודם, ${prevName} ${gp('זמין', 'זמינה')} בצ׳אט.` : '';
       S.push({key: 'task', kind: 'mid', icon: 'target', two: true, dot: true, k: 'יופי, אנחנו בקצב טוב!', p: newcomer ? 'עכשיו נעבור למשימה שלך.' : 'אז זו המשימה שלך הפעם.',
-        box: <Rich text={`**המשימה בסבב הזה:** ${myTask}${withWho}${ask}`}/>, buttons: [{label: 'אפשר להמשיך', main: true, act: next}, {label: 'בעצם, לא בא לי', act: toEnd}]});
+        box: <Rich text={`**המשימה בסבב הזה:** ${myTask}${withWho}${ask}`}/>, buttons: [{label: 'אפשר להמשיך', main: true, act: next}, {label: 'רגע, בוא נחזור', act: prev}]});
     } else {
       // round 1 · background → guidelines → deliverables → files → details
       S.push({key: 'background', kind: 'mid', icon: 'document', two: true, dot: true, k: `הנושא של הבריף הוא: ${b.title}`, p: 'וזה בגדול הרקע למהלך',
@@ -166,9 +165,9 @@ export default function TaskWizard(props: TaskWizardProps) {
       S.push({key: 'guidelines', kind: 'mid', icon: 'idea', dot: true, k: `${g('אתה', 'את')} בטח רוצה לדעת,`, p: ` מה ${g('אתה צריך', 'את צריכה')} לעשות בדיוק.`,
         box: <Rich text={`**ההנחיות ${g('אליך', 'אלייך')} הן:** ${myTask}`}/>, buttons: [{label: 'סבבה, הבנתי', main: true, act: next}, {label: 'רגע, בוא נחזור', act: prev}]});
       S.push({key: 'deliverables', kind: 'mid', icon: 'snowball', dot: true, k: `אחלה, אז מה ${accFirst} ${accShe ? 'מבקשת' : 'מבקש'}`, p: ' לקבל בסיום ומתי?',
-        box: <Rich text={`**התוצרים הנדרשים הם:** ${b.deliverables || '—'}\n\n**למתי:** מועד ההגשה נקבע ${dueText}.`}/>, buttons: [{label: 'אפשר להמשיך', main: true, act: next}, {label: 'בעצם, לא בא לי', act: toEnd}]});
+        box: <Rich text={`**התוצרים הנדרשים הם:** ${b.deliverables || '—'}\n\n**למתי:** מועד ההגשה נקבע ${dueText}.`}/>, buttons: [{label: 'אפשר להמשיך', main: true, act: next}, {label: 'רגע, בוא נחזור', act: prev}]});
       if (links.length) S.push({key: 'files', kind: 'mid', icon: 'folder', two: true, dot: true, k: 'לפני שמסיימים, הנה הקבצים שצורפו לבריף', p: `וגם כמה פרטים שחשוב ש${g('תדע', 'תדעי')}...`,
-        box: <><Rich text="אלה הקבצים והקישורים שצורפו לבריף:"/><Files links={links}/></>, buttons: [{label: 'נעבור הלאה', main: true, act: next}, {label: 'בעצם, לא בא לי', act: toEnd}]});
+        box: <><Rich text="אלה הקבצים והקישורים שצורפו לבריף:"/><Files links={links}/></>, buttons: [{label: 'נעבור הלאה', main: true, act: next}, {label: 'רגע, בוא נחזור', act: prev}]});
       const team = [`ניהול לקוח: ${accountName}`, `הטראפיק: ${trafficName}`, ...others].join(' · ');
       const details = [
         iApprove ? `**${g('שים', 'שימי')} לב, ${g('אתה גם המאשר', 'את גם המאשרת')} של ה${approveWhat}.** נודיע לך כשיגיע הזמן.` : '',
@@ -176,7 +175,7 @@ export default function TaskWizard(props: TaskWizardProps) {
         approvers.length ? `**מי צריך לאשר את התוצרים?** ${approvers.join(' · ')}` : '',
       ].filter(Boolean).join('\n\n');
       S.push({key: 'details', kind: 'mid', icon: 'writing', two: true, dot: true, k: 'ודבר אחרון, כמה פרטים בבריף', p: 'שחשוב לשים אליהם לב.',
-        box: <Rich text={details}/>, buttons: [{label: 'טוב, הבנתי', main: true, act: next}, {label: 'בעצם, לא בא לי', act: toEnd}]});
+        box: <Rich text={details}/>, buttons: [{label: 'טוב, הבנתי', main: true, act: next}, {label: 'רגע, בוא נחזור', act: prev}]});
     }
     // end · what now
     const startLabel = status === 'working' && !pending ? 'להמשיך לעבוד' : 'להתחיל עבודה';

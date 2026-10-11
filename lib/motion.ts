@@ -110,6 +110,9 @@ const EXPAND_MS=800,COLLAPSE_MS=520;
 // soft spring: opens a touch past its height and settles back; closing eases out and lands gently
 const SPRING='linear(0, 0.06 6%, 0.24 13%, 0.52 22%, 0.78 32%, 0.95 42%, 1.025 52%, 1.035 60%, 1.015 72%, 1.003 84%, 1)';
 const SETTLE='cubic-bezier(.55,0,.25,1)';
+const GLIDE='cubic-bezier(.33,0,.15,1)'; // messages: a soft glide, no bounce
+// slide whatever kept its place inside a box: a child that moved slides as one piece (its own children ride along)
+function innerMoves(box:HTMLElement,rel:Map<Element,number>,t:number){const out:[Element,number][]=[];for(const c of box.children){const was=rel.get(c);const dc=was===undefined?0:was-(c.getBoundingClientRect().top-t);if(Math.abs(dc)>.5){out.push([c,dc]);continue;}for(const g of c.children){const w=rel.get(g);if(w===undefined)continue;const dg=w-(g.getBoundingClientRect().top-t);if(Math.abs(dg)>.5)out.push([g,dg]);}}return out;}
 const MOVERS='.brief-card, .brief-group > h3, .brief-group > h4, .member-category-heading, .member-day-group > h4, .priority-empty-drop, [data-message-id]';
 const closedStore=new Map<string,{h:number;inner:Map<Element,number>;tops:number[]}>();
 const keyOf=(b:HTMLElement)=>b.dataset.messageId?'m:'+b.dataset.messageId:b.dataset.briefId?'b:'+b.dataset.briefId:'';
@@ -118,7 +121,9 @@ const closedLayout={has:(b:HTMLElement)=>closedStore.has(keyOf(b)),get:(b:HTMLEl
   const now=innerOf(b);if(now.some(n=>v.inner.has(n)))return v;const inner=new Map<Element,number>();now.forEach((n,i)=>{if(i<v.tops.length)inner.set(n,v.tops[i]);});return {...v,inner};},
  set:(b:HTMLElement,v:{h:number;inner:Map<Element,number>})=>{const k=keyOf(b);if(k)closedStore.set(k,{...v,tops:[...v.inner.values()]});},
  delete:(b:HTMLElement)=>{closedStore.delete(keyOf(b));}};
-const innerOf=(box:HTMLElement)=>[...box.querySelectorAll(':scope > *, :scope > * > *')];
+const innerOf=(box:HTMLElement)=>[...box.querySelectorAll(':scope > *, :scope > * > *')].filter(n=>n.getClientRects().length>0);
+// parts that exist only in one of the two states (direct children, or children of a part that stays)
+function extraParts(box:HTMLElement,known:Map<Element,number>){const out:HTMLElement[]=[];for(const c of box.children){if(!known.has(c)){out.push(c as HTMLElement);continue;}for(const g of c.children)if(!known.has(g)&&(g as HTMLElement).getClientRects().length)out.push(g as HTMLElement);}return out;}
 function scopeOf(box:HTMLElement){return (box.closest('.brief-list, .inbox, .v2-rail-panel, aside, main') as HTMLElement|null)||document.body;}
 function slide(el:Element,from:number,to:number,ms:number,easing:string){if(Math.abs(from-to)<.5)return null;return (el as HTMLElement).animate([{transform:`translateY(${from}px)`},{transform:`translateY(${to}px)`}],{duration:ms,easing});}
 export function smoothToggle(boxes:(HTMLElement|null|undefined)[],update:()=>void,closing=false){
@@ -136,13 +141,13 @@ function runToggle(els:HTMLElement[],update:()=>void,closing:boolean,chain?:()=>
  if(closing&&els.length===1){
   const box=els[0];const saved=closedLayout.get(box);const h=box.getBoundingClientRect().height;
   if(saved&&saved.h<h-1){
-   const delta=h-saved.h,boxTop=topOf(box);const below=movers.filter(n=>n!==box&&topOf(n)>boxTop+1);
+   const msg=!!box.dataset.messageId;const delta=h-saved.h,boxTop=topOf(box);const below=movers.filter(n=>n!==box&&topOf(n)>boxTop+1);
    const anims:Animation[]=[];
    box.classList.add('is-collapsing');
-   anims.push(box.animate([{clipPath:'inset(0 0 0 0)'},{clipPath:`inset(0 0 ${delta}px 0)`}],{duration:COLLAPSE_MS,easing:SETTLE,fill:'forwards'}));
-   below.forEach(n=>{const a=slide(n,0,-delta,COLLAPSE_MS,SETTLE);if(a){(a.effect as KeyframeEffect).updateTiming({fill:'forwards'});anims.push(a);}});
-   [...box.children].forEach(n=>{if(!saved.inner.has(n))anims.push((n as HTMLElement).animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-8px)'}],{duration:Math.round(COLLAPSE_MS*.6),easing:SETTLE,fill:'forwards'}));});
-   const boxTop0=topOf(box);innerOf(box).forEach(n=>{const was=saved.inner.get(n);if(was===undefined)return;const a=slide(n,0,was-(topOf(n)-boxTop0),COLLAPSE_MS,SETTLE);if(a){(a.effect as KeyframeEffect).updateTiming({fill:'forwards'});anims.push(a);}});
+   anims.push(box.animate([{clipPath:'inset(0 0 0 0)'},{clipPath:`inset(0 0 ${delta}px 0)`}],{duration:COLLAPSE_MS,easing:msg?GLIDE:SETTLE,fill:'forwards'}));
+   below.forEach(n=>{const a=slide(n,0,-delta,COLLAPSE_MS,msg?GLIDE:SETTLE);if(a){(a.effect as KeyframeEffect).updateTiming({fill:'forwards'});anims.push(a);}});
+   extraParts(box,saved.inner).forEach(n=>{anims.push((n as HTMLElement).animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-8px)'}],{duration:Math.round(COLLAPSE_MS*.55),easing:SETTLE,fill:'forwards'}));});
+   const boxTop0=topOf(box);innerMoves(box,saved.inner,boxTop0).forEach(([n,d])=>{const a=slide(n,0,d,COLLAPSE_MS,msg?GLIDE:SETTLE);if(a){(a.effect as KeyframeEffect).updateTiming({fill:'forwards'});anims.push(a);}});
    anims[0].onfinish=()=>{box.classList.remove('is-collapsing');closedLayout.delete(box);if(chain){(update as unknown as (pre:()=>void)=>void)(()=>anims.forEach(a=>a.cancel()));}else{flushSync(update);anims.forEach(a=>a.cancel());}};
    return;
   }
@@ -152,15 +157,16 @@ function runToggle(els:HTMLElement[],update:()=>void,closing:boolean,chain?:()=>
  const boxBefore=els.map(b=>({b,h:b.getBoundingClientRect().height,top:topOf(b),inner:new Map(innerOf(b).map(n=>[n,topOf(n)-topOf(b)] as [Element,number]))}));
  pre?.();
  flushSync(update);
- movers.forEach(n=>{if(!n.isConnected)return;const was=before.get(n);if(was===undefined)return;slide(n,was-topOf(n),0,EXPAND_MS,SPRING);});
+ const msgs=els.some(b=>!!b.dataset.messageId),EASE=msgs?GLIDE:SPRING,MS=msgs?680:EXPAND_MS;
+ movers.forEach(n=>{if(!n.isConnected)return;const was=before.get(n);if(was===undefined)return;slide(n,was-topOf(n),0,MS,EASE);});
  boxBefore.forEach(({b,h,top,inner})=>{if(!b.isConnected)return;const nh=b.getBoundingClientRect().height;
   if(nh>h+1){
    const t=topOf(b);closedLayout.set(b,{h,inner});
    b.classList.remove('is-collapsing');b.classList.add('is-expanding');window.setTimeout(()=>b.classList.remove('is-expanding'),EXPAND_MS);
-   b.animate([{clipPath:`inset(0 0 ${nh-h}px 0)`},{clipPath:'inset(0 0 0px 0)'}],{duration:EXPAND_MS,easing:SPRING});
+   b.animate([{clipPath:`inset(0 0 ${nh-h}px 0)`},{clipPath:'inset(0 0 0px 0)'}],{duration:MS,easing:EASE});
    // the parts that were already visible slide from their closed spot to their open spot
-   inner.forEach((rel,n)=>{if(n.isConnected&&b.contains(n))slide(n,rel-(topOf(n)-t),0,EXPAND_MS,SPRING);});
-   [...b.children].forEach(n=>{if(!inner.has(n))(n as HTMLElement).animate([{opacity:0,transform:'translateY(-10px)'},{opacity:1,transform:'none'}],{duration:Math.round(EXPAND_MS*.75),delay:120,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});});
+   innerMoves(b,inner,t).forEach(([n,d])=>slide(n,d,0,MS,EASE));
+   extraParts(b,inner).forEach(n=>{n.animate([{opacity:0,transform:'translateY(-10px)'},{opacity:1,transform:'none'}],{duration:Math.round(EXPAND_MS*.75),delay:120,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});});
    void top;
   }else closedLayout.delete(b);
  });
