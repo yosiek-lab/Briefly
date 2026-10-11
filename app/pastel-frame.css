@@ -1916,3 +1916,4 @@ html body .chat-popup-wrap button.message-resolved:not(#x){background:#98D398!im
 html body .chat-popup-wrap button.message-resolved:not(#x):hover{background:#88C788!important}
 html body .chat-popup-wrap button.message-reply:not(#x){background:#fff!important;color:#2A2F3D!important;padding:2px 10px!important;border:0!important}
 html body .chat-popup-wrap button.message-reply:not(#x):hover{background:#F5F6F9!important}
+html body .brief-modal.handover-figma .handover-member-toggle:not(#x){width:32px;height:32px}

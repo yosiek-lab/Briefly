@@ -1662,9 +1662,10 @@ function useLockedHeight(){return useCallback((el:HTMLDivElement|null)=>{if(!el)
 function SummaryFileList({links}:{links:string}){return <ul className="summary-files">{links.split('\n').filter(Boolean).map((link,i)=>{const text=summaryFileLabel(link),isLink=text!==summaryFileName(link),href=/^(https?:)?\/\//.test(link)||link.startsWith('/')?link:undefined;return <li key={i} title={link}><SummaryFileIcon link={link}/>{href?<a className={'summary-file-name'+(isLink?' is-link':'')} href={href} target="_blank" rel="noreferrer">{text}</a>:<span className="summary-file-name">{text}</span>}</li>;})}</ul>;}
 // One member's card in the traffic summary (Figma 3343:22637).
 function HandoverMemberCard({memberId,name,role,summary:c,account,missing}:{memberId?:string;name:string;role:string;summary?:MemberCompletion;account:string;missing?:string}){
- const [open,setOpen]=useState(true);
+ // Cards open closed: the header says whose summary it is, the arrow opens it. Yosi, 11.10.
+ const [open,setOpen]=useState(false);
  return <section className={'handover-member'+(open?'':' is-collapsed')}>{memberId&&<span className="handover-member-avatar"><Avatar id={memberUser(memberId) as UserId}/></span>}<div className="handover-member-body">
-  <button type="button" className="handover-member-toggle" aria-expanded={open} aria-label={(open?'סגירת':'פתיחת')+' הסיכום של '+name} onClick={()=>setOpen(v=>!v)}>{open?<ChevronUp size={16} strokeWidth={1.8}/>:<ChevronDown size={16} strokeWidth={1.8}/>}</button>
+  <button type="button" className="handover-member-toggle" aria-expanded={open} aria-label={(open?'סגירת':'פתיחת')+' הסיכום של '+name} onClick={()=>setOpen(v=>!v)}>{open?<ChevronUp size={22} strokeWidth={1.8}/>:<ChevronDown size={22} strokeWidth={1.8}/>}</button>
   <h4>סיכום ביצוע של {name} · {personRole(role)}</h4>
   {!open?null:c?<><div className="handover-item"><strong>מה עשיתי?</strong><p>{c.performed}</p></div>
    <div className="handover-item"><strong>מה שלחתי?</strong><p>{c.sent&&<>{c.sent}<br/></>}{c.sentAt||!c.approval?'נשלח ל'+account+', ניהול לקוח  ·  '+summaryStamp(c.sentAt||c.savedAt).replace(' · ',' ·  '):'טרם נשלח'}</p></div>
