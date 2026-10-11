@@ -234,3 +234,4 @@ html body .brief-wizard .bw-summary-head .modal-client-logo img{width:100%;heigh
 .brief-wizard-layer>.brief-wizard.is-form .bw-summary-actions .wz-btn{width:auto!important;padding:2px 16px 0!important;white-space:nowrap}
 .brief-wizard .bw-fhint{font-size:11.5px;color:#8F92A6;margin-inline-start:6px}
 .brief-wizard .wz-btn:disabled{cursor:not-allowed}
+.brief-wizard .bw-fchip{padding:0!important;line-height:14px!important;height:16px}.brief-wizard .bw-fchip-t{display:block;line-height:14px;padding-top:2px}
