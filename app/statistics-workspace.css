@@ -223,3 +223,6 @@ html body .statistics-workspace .personal-period:not(#x) button[aria-pressed=tru
  html body .statistics-workspace .metric-horizontal:not(.stats-brief-bars) .metric-horizontal-row>div:not(#x){align-items:center}
  html body .statistics-workspace .metric-horizontal:not(.stats-brief-bars) .metric-horizontal-row>div>strong:not(#x){white-space:nowrap;flex:none}
 }
+/* notes inside the stats boxes: one size and colour, like the bar details ("מפנייה שמצריכה…"). Yosi, 11.10 */
+html body :is(.statistics-workspace,.admin-app) :is(.metric-panel,.stats-panel,.workflow-chart,.workflow-timings,.workflow-clients,.stats-client-card) :is(p.stats-note,p.workflow-caveat,.workflow-timings>p):not(#x){font-size:10px!important;line-height:14px!important;color:#738086!important}
+html body .statistics-workspace .workflow-timings>p:not(#x){margin-top:14px!important}
