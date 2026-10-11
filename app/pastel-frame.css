@@ -1911,3 +1911,8 @@ html body .app-shell.figma-design .brief-card:is(.new-completed,.new-pending:not
 /* no underline on row texts on hover (the row color change is the hover cue) */
 html body .app-shell.figma-design .brief-card .brief-name:is(:hover,:focus-visible),html body .app-shell.figma-design .brief-card .brief-name:is(:hover,:focus-visible) *{text-decoration:none!important}
 html body .app-shell.figma-design .design-status-filters button .design-icon{transform:translateY(1.5px)}
+/* chat messages: "טופל" / "מענה" look like the messages panel's "טופל" / "לשליחה". Yosi, 11.10 */
+html body .chat-popup-wrap button.message-resolved:not(#x){background:#98D398!important;color:#fff!important;padding:2px 10px!important;border:0!important}
+html body .chat-popup-wrap button.message-resolved:not(#x):hover{background:#88C788!important}
+html body .chat-popup-wrap button.message-reply:not(#x){background:#fff!important;color:#2A2F3D!important;padding:2px 10px!important;border:0!important}
+html body .chat-popup-wrap button.message-reply:not(#x):hover{background:#F5F6F9!important}
