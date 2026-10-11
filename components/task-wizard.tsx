@@ -3,7 +3,7 @@
 // Scenarios: new brief (round 1), revisions round (round 2), many rounds (round ≥3 + round history),
 // a brief someone else worked on in the previous round, combined brief, "you also approve",
 // deadline tomorrow / today / passed, and the single "brief was updated" screen.
-import {useEffect, useMemo, useRef, useState, type ReactNode} from 'react';
+import {useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode} from 'react';
 import type {Brief, Member, MemberCompletion} from '@/lib/briefly';
 import {addressesAsFemale, isFemaleName} from '@/lib/briefly';
 import {AnimatedIcon} from '@/components/AnimatedIcon';
@@ -126,7 +126,7 @@ export default function TaskWizard(props: TaskWizardProps) {
     if (urgency === 'today') {p = `${g('שים', 'שימי')} לב, זה להיום, עד ${time}!`; icon = 'hourglass';}
     if (urgency === 'passed') {k = `${greet[0].replace(/[.,]$/, ',')} הבריף ${b.title} עוד פתוח ${g('אצלך', 'אצלך')}.`; p = `המועד עבר, כדאי לבדוק עם ${trFirst} מה המצב`; icon = 'timer';}
     const firstJump = b.round > 1 ? 'task' : 'guidelines';
-    S.push({key: 'open', kind: 'open', icon, k, p, two: (k + p).length > 52, dot: true, buttons: [{label: b.round > 1 ? 'יאללה' : 'כן, קדימה', main: true, act: next},
+    S.push({key: 'open', kind: 'open', icon, k, p, dot: true, buttons: [{label: b.round > 1 ? 'יאללה' : 'כן, קדימה', main: true, act: next},
       urgency === 'today' ? {label: b.round > 1 ? 'רק המשימה' : 'רק ההנחיות', act: go(firstJump)} : {label: 'בעצם, לא בא לי', act: onClose}]});
 
     if (b.round > 1) {
@@ -188,18 +188,29 @@ export default function TaskWizard(props: TaskWizardProps) {
   }, [b, role, memberId, mode, showHistory, pending, status]);
 
   const idxRef = useRef(0); idxRef.current = idx;
+  // titles never wrap: one line if it fits, otherwise the black and the purple part each get a line,
+  // and a line that is still too wide gets a slightly smaller font
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const [split, setSplit] = useState<string | null>(null);
   const s = screens[Math.min(idx, screens.length - 1)];
+  const two = !!s.two || split === s.key;
+  useLayoutEffect(() => {
+    const el = titleRef.current; if (!el) return;
+    el.querySelectorAll<HTMLElement>('span').forEach(x => {x.style.fontSize = '';});
+    if (!two) {if (el.scrollWidth > el.clientWidth + 1) setSplit(s.key); return;}
+    el.querySelectorAll<HTMLElement>(':scope > span').forEach(x => {const w = x.scrollWidth, max = el.clientWidth; if (w > max + 1) x.style.fontSize = Math.max(14, Math.floor(20 * max / w * 10) / 10) + 'px';});
+  }, [s.key, two, s.k, s.p]);
   const dotted = screens.filter(x => x.dot);
   const dotNo = s.dot ? dotted.indexOf(s) + 1 : s.key === 'history' ? dotted.findIndex(x => x.key === 'recall') + 1 : 0;
 
   return <div className="brief-wizard-layer task-wizard-layer" onMouseDown={e => {if (e.target === e.currentTarget) onClose();}}>
-    <div className={'summary-wizard brief-wizard task-wizard is-' + s.kind + ' is-' + s.key + (s.two ? ' is-two' : '')} role="dialog" aria-modal="true" aria-label={'כרטיס משימה · ' + b.title}
+    <div className={'summary-wizard brief-wizard task-wizard is-' + s.kind + ' is-' + s.key + (two ? ' is-two' : '')} role="dialog" aria-modal="true" aria-label={'כרטיס משימה · ' + b.title}
       onKeyDown={e => {if (e.key === 'Escape') {e.stopPropagation(); onClose();}}}>
       {s.kind !== 'bye' && <button type="button" className="wz-close" aria-label="סגירת כרטיס המשימה" onClick={onClose}><AnimatedIcon name="x" size={20} stroke={1.45}/></button>}
       {dotNo > 0 && mode !== 'update' && <Dots current={dotNo} total={dotted.length}/>}
       <div key={s.key} className={'wz-stage tw-stage ' + (dir > 0 ? 'is-fwd' : 'is-back')}>
         <div className="tw-art"><img src={'/task-icons/' + s.icon + '.svg'} alt="" aria-hidden="true"/></div>
-        <h2 className="tw-title"><span>{s.k}</span>{s.two ? <br/> : ' '}<span className="tw-accent">{s.p.trim()}</span></h2>
+        <h2 ref={titleRef} className={'tw-title' + (two ? ' is-lines' : '')}><span>{s.k}</span>{two ? null : ' '}<span className="tw-accent">{s.p.trim()}</span></h2>
         {s.box && <div className="tw-box"><div className="tw-box-scroll">{s.box}</div></div>}
         {s.buttons.length > 0 && <div className={'tw-actions n' + s.buttons.length}>{s.buttons.map(x => <button key={x.label} type="button" className={'wz-btn ' + (x.main ? 'is-main' : 'is-soft')} onClick={x.act}>{x.label}</button>)}</div>}
       </div>

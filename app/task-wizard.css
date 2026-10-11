@@ -55,3 +55,6 @@
 .task-wizard-layer>.task-wizard.is-bye .tw-art img{animation:tw-bye-in .9s cubic-bezier(.2,.9,.25,1.25) both}
 @keyframes tw-art-in{from{opacity:0;transform:translateY(8px) scale(.94)}to{opacity:1;transform:none}}
 @keyframes tw-bye-in{from{opacity:0;transform:scale(.6) rotate(-8deg)}to{opacity:1;transform:none}}
+/* titles: wide, never wrapped (a line that doesn't fit gets a smaller font instead) */
+.task-wizard-layer>.task-wizard .tw-title,.task-wizard-layer>.task-wizard.is-open .tw-title{left:24px;width:583px;white-space:nowrap;overflow:visible}
+.task-wizard-layer>.task-wizard .tw-title.is-lines>span{display:block;white-space:nowrap}

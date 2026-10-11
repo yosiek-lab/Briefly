@@ -148,7 +148,8 @@ function runToggle(els:HTMLElement[],update:()=>void,closing:boolean,chain?:()=>
    box.classList.add('is-collapsing');
    anims.push(box.animate([{clipPath:`inset(0 0 0px 0${roundOf(box)})`},{clipPath:`inset(0 0 ${delta}px 0${roundOf(box)})`}],{duration:COLLAPSE_MS,easing:msg?GLIDE:SETTLE,fill:'forwards'}));
    below.forEach(n=>{const a=slide(n,0,-delta,COLLAPSE_MS,msg?GLIDE:SETTLE);if(a){(a.effect as KeyframeEffect).updateTiming({fill:'forwards'});anims.push(a);}});
-   extraParts(box,saved.inner).forEach(n=>{anims.push((n as HTMLElement).animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-8px)'}],{duration:Math.round(COLLAPSE_MS*.8),easing:'cubic-bezier(.4,0,.6,1)',fill:'forwards'}));});
+   // drawer: the extra content slides back up under the part above it (clipped at its own top), fading a little
+   {const xs=extraParts(box,saved.inner);const g=Math.min(...xs.map(n=>topOf(n)));xs.forEach(n=>{const c=Math.max(0,delta-(topOf(n)-g));anims.push(n.animate([{transform:'translateY(0px)',clipPath:'inset(0px 0 0 0)',opacity:1},{transform:`translateY(${-delta}px)`,clipPath:`inset(${c}px 0 0 0)`,opacity:.35}],{duration:COLLAPSE_MS,easing:msg?GLIDE:SETTLE,fill:'forwards'}));});}
    const boxTop0=topOf(box);innerMoves(box,saved.inner,boxTop0).forEach(([n,d])=>{const a=slide(n,0,d,COLLAPSE_MS,msg?GLIDE:SETTLE);if(a){(a.effect as KeyframeEffect).updateTiming({fill:'forwards'});anims.push(a);}});
    anims[0].onfinish=()=>{box.classList.remove('is-collapsing');closedLayout.delete(box);if(chain){(update as unknown as (pre:()=>void)=>void)(()=>anims.forEach(a=>a.cancel()));}else{flushSync(update);anims.forEach(a=>a.cancel());}};
    return;
@@ -168,7 +169,8 @@ function runToggle(els:HTMLElement[],update:()=>void,closing:boolean,chain?:()=>
    b.animate([{clipPath:`inset(0 0 ${nh-h}px 0${roundOf(b)})`},{clipPath:`inset(0 0 0px 0${roundOf(b)})`}],{duration:MS,easing:EASE});
    // the parts that were already visible slide from their closed spot to their open spot
    innerMoves(b,inner,t).forEach(([n,d])=>slide(n,d,0,MS,EASE));
-   extraParts(b,inner).forEach(n=>{n.animate([{opacity:0,transform:'translateY(-10px)'},{opacity:1,transform:'none'}],{duration:Math.round(EXPAND_MS*.75),delay:120,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});});
+   // drawer: the new content slides out from under the part above it, together with the box edge
+   {const d=nh-h;const xs=extraParts(b,inner);const g=Math.min(...xs.map(n=>topOf(n)));xs.forEach(n=>{const c=Math.max(0,d-(topOf(n)-g));n.animate([{transform:`translateY(${-d}px)`,clipPath:`inset(${c}px 0 0 0)`,opacity:.35},{transform:'translateY(0px)',clipPath:'inset(0px 0 0 0)',opacity:1}],{duration:MS,easing:EASE});});}
    void top;
   }else closedLayout.delete(b);
  });
