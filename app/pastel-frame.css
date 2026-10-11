@@ -1965,3 +1965,5 @@ html body .app-shell.figma-design .pastel-calendar .pc-event time:not(#x){font-s
 /* the chat opened from a row is a pop-up over the list: always solid, in both looks (the panel transparency is for panels) */
 html body .app-shell.figma-design .chat-popup-wrap .chat.chat-popup:not(#x){background:#fff!important;backdrop-filter:none!important}
 html body .app-shell.figma-design.dashboard-white-controls .chat-popup-wrap .chat.chat-popup:not(#x){background:#2E2E2E!important}
+.app-shell.figma-design .chat-popup-scrim{position:fixed;inset:0;z-index:79;background:rgba(245,246,249,.18);backdrop-filter:blur(2px);animation:pastel-scrim-in .2s ease both}
+@keyframes pastel-scrim-in{from{opacity:0}to{opacity:1}}
