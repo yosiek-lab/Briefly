@@ -47,3 +47,8 @@
 .profile-fields .profile-address-options{display:flex;gap:6px;height:38px;align-items:center}
 .profile-fields .profile-address-options button{flex:1;height:34px;border:1px solid #D5DCDF;border-radius:999px;background:#fff;font:inherit;font-size:13px;color:#2A2F3D;cursor:pointer}
 .profile-fields .profile-address-options button[aria-pressed=true]{background:#EEEBFD;border-color:#8B7CF6;color:#5B4BC4}
+/* address toggle: same shape as the fields around it (44px, 12px corners). Yosi, 11.10 */
+html body .profile-settings-modal .profile-fields .profile-address-options:not(#x){height:44px;gap:8px}
+html body .profile-settings-modal .profile-fields .profile-address-options:not(#x) button{height:44px;border-radius:12px;border:1px solid #D5DFE4;font-size:12px}
+html body .profile-settings-modal .profile-fields .profile-address-options:not(#x) button[aria-pressed=true]{border-color:#8B7CF6}
+html body .profile-settings-modal .profile-fields .profile-address:not(#x)>span{color:#2A2F3D}html body .profile-settings-modal .profile-fields .profile-address-options:not(#x){margin-top:-1.5px}
