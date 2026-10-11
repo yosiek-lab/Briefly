@@ -90,3 +90,20 @@ export const AlertCircleWiggleIcon = make("AlertCircleWiggleIcon", c => (
     <path d="M12 16h.01" />
   </motion.g>
 ));
+
+// Draft rows: delete. The lucide trash, its lid lifts and tips open while the bin settles back.
+const LID: Variants = { normal: { y: 0, rotate: 0 }, animate: { y: [0, -2.2, -2.2, 0], rotate: [0, -14, -14, 0], transition: { duration: 0.6, times: [0, 0.3, 0.7, 1], ease: "easeInOut" } } };
+const BIN: Variants = { normal: { y: 0 }, animate: { y: [0, 0.8, 0], transition: { duration: 0.6, ease: "easeInOut" } } };
+export const TrashIcon = make("TrashIcon", c => (
+  <>
+    <motion.g animate={c} variants={LID} style={{ originX: "15%", originY: "25%" }}>
+      <path d="M3 6h18" />
+      <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+    </motion.g>
+    <motion.g animate={c} variants={BIN}>
+      <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+      <path d="M10 11v6" />
+      <path d="M14 11v6" />
+    </motion.g>
+  </>
+));

@@ -21,7 +21,7 @@ import { UserPlusIcon } from "./icons/user-plus";
 import { CircleCheckIcon } from "./icons/circle-check";
 import { ClipboardCheckIcon } from "./icons/clipboard-check";
 import { WorkflowIcon } from "./icons/workflow";
-import { AlertCircleWiggleIcon, InfoCircleIcon, AlertCircleIcon, PauseCircleIcon, PencilIcon, BuildingIcon } from "./icons/custom";
+import { AlertCircleWiggleIcon, InfoCircleIcon, AlertCircleIcon, PauseCircleIcon, PencilIcon, BuildingIcon, TrashIcon } from "./icons/custom";
 
 type Handle = { startAnimation: () => void; stopAnimation: () => void };
 type IconComp = ForwardRefExoticComponent<HTMLAttributes<HTMLDivElement> & { size?: number } & RefAttributes<Handle>>;
@@ -33,10 +33,10 @@ const ICONS = {
   x: XIcon, send: SendIcon, attach: AttachFileIcon, info: AlertCircleWiggleIcon, "chat-more": MessageSquareMoreIcon,
   shield: ShieldCheckIcon, history: HistoryIcon, "user-plus": UserPlusIcon, "circle-check": CircleCheckIcon,
   "clipboard-check": ClipboardCheckIcon, workflow: WorkflowIcon, "info-circle": InfoCircleIcon,
-  "alert-circle": AlertCircleIcon, "pause-circle": PauseCircleIcon, pencil: PencilIcon, building: BuildingIcon,
+  "alert-circle": AlertCircleIcon, "pause-circle": PauseCircleIcon, pencil: PencilIcon, building: BuildingIcon, trash: TrashIcon,
 } as unknown as Record<string, IconComp>;
 
-export type AnimatedIconName = "chat-more" | "users" | "shield" | "history" | "user-plus" | "circle-check" | "clipboard-check" | "workflow" | "info-circle" | "alert-circle" | "pause-circle" | "pencil" | "building" | "briefs" | "team" | "calendar" | "archive" | "stats" | "settings" | "plus" | "bell" | "expand" | "clock" | "chat" | "hourglass" | "x" | "send" | "attach" | "info";
+export type AnimatedIconName = "chat-more" | "users" | "shield" | "history" | "user-plus" | "circle-check" | "clipboard-check" | "workflow" | "info-circle" | "alert-circle" | "pause-circle" | "pencil" | "building" | "trash" | "briefs" | "team" | "calendar" | "archive" | "stats" | "settings" | "plus" | "bell" | "expand" | "clock" | "chat" | "hourglass" | "x" | "send" | "attach" | "info";
 
 const STATIC = new Set(["x"]);
 
