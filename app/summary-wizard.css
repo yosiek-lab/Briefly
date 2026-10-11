@@ -378,3 +378,6 @@ html body .task-card-modal.has-wz-tools .modal-header-actions .wz-tools{position
 /* QA 12.10: step dots share the centre line of the close button and the toolbar */
 html body .brief-wizard-layer>.brief-wizard .wz-dots:not(#x),html body .summary-wizard:not(.brief-wizard) .wz-dots:not(#x){translate:0 -4px}
 html body .task-wizard-layer>.task-wizard .tw-dots:not(#x){translate:0 -6px}
+/* QA round 2: secondary wizard buttons a deeper lilac so the white label reads */
+html body :is(.summary-wizard,.brief-wizard,.task-wizard) .wz-btn.is-soft:not(#x),html body :is(.summary-wizard,.brief-wizard,.task-wizard) .wz-btn.is-soft:disabled:not(#x){background:#A597F8!important}
+html body :is(.summary-wizard,.brief-wizard,.task-wizard) .wz-btn.is-soft:not(:disabled):hover:not(#x){background:#9585F5!important}

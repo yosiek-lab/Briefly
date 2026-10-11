@@ -1941,3 +1941,24 @@ html body .app-shell.figma-design.dashboard-white-controls .calendar-person-tabs
 /* QA: every filter chip is the same chip — 30px, fully rounded, same ink */
 html body .app-shell.figma-design .pill-select-button:not(#x){height:30px;border-radius:999px;color:#4C4C4C}
 html body .app-shell.figma-design .scope-filter .v2-filter-trigger>:is(img,svg):not(#x){display:none!important}
+/* QA: date fields read 12.10.2026 everywhere */
+.date-field{position:relative;display:inline-flex;align-items:center;justify-content:space-between;gap:8px;box-sizing:border-box;height:30px;min-width:120px;padding:0 12px;border:1px solid #E3E5EC;border-radius:999px;background:#fff;color:var(--p-ink,#2A2F3D);font-size:12px;direction:rtl;cursor:pointer}
+.date-field-text{white-space:nowrap}
+.date-field[data-empty] .date-field-text{color:#8F92A6}
+.date-field-icon{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;flex:none;opacity:.8}
+.date-field>input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0;margin:0}
+.date-field>input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.date-field:focus-within{outline:2px solid #CFC6FA;outline-offset:1px}
+/* ===== QA round 2 (12.10): decisions ===== */
+/* page titles: one size, like "בריפים פעילים" */
+html body .app-shell.figma-design :is(.calendar-title,.statistics-workspace .personal-head>h1,.statistics-workspace .personal-head h1):not(#x){font-size:22.5px!important}
+/* rail headings in the statistics read like the dashboard rails */
+html body .app-shell.figma-design .statistics-insight-heading-text>h2:not(#x){font-size:19.8px!important}
+/* top bars: one label size on every page */
+html body .app-shell.figma-design :is(.design-top-tabs>button,.design-top-tabs .design-tab-label,.statistics-header-nav .personal-view-tabs>button):not(#x){font-size:13px!important}
+/* "טופל": our black on the green, in the messages panel and in the chat */
+html body .app-shell.figma-design :is(.inbox-message-actions,.attention-card,.chat-popup-wrap) button.message-resolved:not(#x){color:var(--p-ink,#2A2F3D)!important}
+/* team cards: day tabs like the dashboard day tabs (the count only, "בריפים" is read out to screen readers) */
+html body .app-shell.figma-design .team-day-tabs button:not(#x),html body .brief-modal .staff-member-card .team-day-tabs button:not(#x){font-size:14px!important;height:28px!important}
+/* calendar event times: no text under 10px */
+html body .app-shell.figma-design .pastel-calendar .pc-event time:not(#x){font-size:10px!important;line-height:12px!important}

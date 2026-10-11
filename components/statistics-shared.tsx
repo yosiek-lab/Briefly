@@ -24,7 +24,7 @@ const activitySeries=[{key:'entered',name:'נכנסו לעבודה',color:'#8EA5
 // of the briefs handled that day (blue), so the two always describe the same metric.
 const SHARE_COLOR='#8EA5F3',COUNT_COLOR='#E5636A';
 // Value labels sit above each bar, pushed apart (count to the left, share to the right) so a pair never overlaps.
-const barLabel=(kind:'count'|'share')=>(props:unknown)=>{const {x,y,width,value}=props as {x:number;y:number;width:number;value:number};if(!Number(value))return null;const share=kind==='share';return <text x={share?x:x+width} y={y-4} textAnchor={share?'start':'end'} fontSize={9} fill={share?'#5B6FB8':'#2A2F3D'}>{share?value+'%':value}</text>;};
+const barLabel=(kind:'count'|'share')=>(props:unknown)=>{const {x,y,width,value}=props as {x:number;y:number;width:number;value:number};if(!Number(value))return null;const share=kind==='share';return <text x={share?x:x+width} y={y-4} textAnchor={share?'start':'end'} fontSize={10} fill={share?'#5B6FB8':'#2A2F3D'}>{share?value+'%':value}</text>;};
 export function DailyActivityChart({rows}:{rows:DailyActivity[]}){
  const [metric,setMetric]=useState(activitySeries[0].key);const series=activitySeries.find(s=>s.key===metric)||activitySeries[0];
  const data=rows.map(r=>{const n=Number((r as unknown as Record<string,number>)[series.key])||0;return {...r,count:n,share:r.open?Math.round(n/r.open*100):0};});

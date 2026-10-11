@@ -242,3 +242,6 @@ html body .dashboard-white-controls .statistics-workspace .statistics-export but
 /* QA 12.10 dark look: controls with a white face keep dark ink (date fields, the demo-data switch) */
 html body .dashboard-white-controls .statistics-workspace :is(input,select):not(#x){color:var(--p-ink,#2A2F3D)!important;color-scheme:light}
 html body .dashboard-white-controls .statistics-workspace .stats-mode>button:not([aria-pressed=true]):not(#x){color:#666E82!important}
+/* QA round 2: the unchosen periods/metrics a touch darker so they stay readable */
+html body .statistics-workspace .personal-period:not(#x) button:not([aria-pressed=true]){color:#8F93A0!important}
+html body .dashboard-white-controls .statistics-workspace .personal-period:not(.daily-metric-switch):not(#x) button:not([aria-pressed=true]){color:#A9AEBC!important}
