@@ -172,7 +172,7 @@ export function isWeekendDate(value:string){if(!value)return false;const wd=new 
 export function nextWorkday(value:string){if(!isWeekendDate(value))return value;const d=new Date(value.slice(0,10)+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+(d.getUTCDay()===5?2:1));return d.toISOString().slice(0,10)+value.slice(10);}
 export const WEEKEND_DEADLINE_ERROR='מועד ההגשה נופל ביום שישי או שבת. יש לבחור יום בין ראשון לחמישי.';
 function skipWeekendDeadlines(state:DemoState):DemoState{let changed=false;const today=dateAt().slice(0,10);const briefs=state.briefs.map(b=>{if((b.stage==='closed'||b.stage==='completed')&&b.deadline.slice(0,10)<today)return b;const deadline=nextWorkday(b.deadline),priorityDate=b.priorityDate&&nextWorkday(b.priorityDate);if(deadline===b.deadline&&priorityDate===b.priorityDate)return b;changed=true;return {...b,deadline,...(b.priorityDate?{priorityDate}:{})};});return changed?{...state,briefs}:state;}
-export function normalizeState(s:DemoState):DemoState{return assignClientOwners(skipWeekendDeadlines(enrichDemoSummaries(ensureTrafficSystemNotices(ensureTrafficStackExample(trimDemoApprovers(ensureTrafficAttentionExtra(spreadSeedTimes(ensureInformedExamples(seedManagerApprovers(normalizeStateBase(s)))))))))));}
+export function normalizeState(s:DemoState):DemoState{return dropRepeatedPulse(assignClientOwners(skipWeekendDeadlines(enrichDemoSummaries(ensureTrafficSystemNotices(ensureTrafficStackExample(trimDemoApprovers(ensureTrafficAttentionExtra(spreadSeedTimes(ensureInformedExamples(seedManagerApprovers(normalizeStateBase(s))))))))))));}
 // A brief belongs to the account manager who holds its client.
 function assignClientOwners(s:DemoState):DemoState{return {...s,briefs:s.briefs.map(b=>{const owner=CLIENT_OWNER[b.client];return owner&&b.accountId&&b.accountId!==owner&&!accountClients(b.accountId as AccountId).includes(b.client)?{...b,accountId:owner}:b;})};}
 function normalizeStateBase(s:DemoState):DemoState{s=migrateCopywriterLabel(s) as DemoState;s={...s,organization:s.organization||createOrganization([...s.members,...EXTRA_MEMBERS.filter(m=>!s.members.some(x=>x.id===m.id))])};s.organization=upgradeOrganization(s.organization!);installOrganization(s.organization);s={...s,briefs:s.briefs.map(b=>b.demoKey==='studio-art-review'&&b.title==='התאמות קמפיין דיגיטל לאישור ארט'?{...b,title:'התאמות קמפיין דיגיטל'}:b)};s=ensureDemoFreezeRequests(s);s=ensureCompletedExamples(ensureRoundExamples(splitPendingCombined(ensureStudioReviewDemo(s))));s=ensureNoaExamples(s);s=ensurePresentationExamples(s);s=renameDemoClient(s);s=ensureTrafficOwners(s);s=ensureAttentionExamples(ensureRoundConversations(s));s=refreshDemoDeadlines(s);s=ensureStudioWorkExamples(s);s=ensureCreativeWorkExamples(s);s=ensureFourPersonStudioExample(s);s=ensurePendingRevisionExample(s);s=ensureChatMetadata(s);s=rollOverWorkPlan(s);return ensureDemoDailyDistribution(curateDemoTrafficMessages(refreshDemoDeadlines(finishDemoNormalization(ensureReviewDemo(syncOrgMembers(ensureDemoSummaries(backfillStatusChat(ensureAccounts({...s,briefs:s.briefs.map(b=>{const mapped={...b.approverAssignments};for(const entry of b.approvers||[]){if(!entry.includes(' · '))continue;const role=entry.split(' · ').at(-1)!;const name=entry.split(' · ')[0];const person=s.members.find(m=>m.name===name&&m.role===role);if(person)mapped[role]=person.id;else if(role==='תקציבאי/ת')mapped[role]='account';else if(role==='טראפיק')mapped[role]='traffic';}return normalizeRoles({...b,approverAssignments:mapped});}),members:[...s.members.map(m=>m.id==='shani'?{...m,name:'שני לביא'}:['studio-manager-demo','motion-demo','digital-ai-demo'].includes(m.id)?{...m,name:EXTRA_MEMBERS.find(x=>x.id===m.id)?.name||m.name}:m.role==='ביצועיסט'?{...m,role:'סטודיו'}:m.id.startsWith('creative-director-')&&/^מנהל קריאייטיב [1-4]$/.test(m.name)?{...m,name:EXTRA_MEMBERS.find(x=>x.id===m.id)?.name||m.name}:m),...EXTRA_MEMBERS.filter(m=>!s.members.some(x=>x.id===m.id))]})))))))));}
@@ -1466,12 +1466,22 @@ function ensurePresentationExamples(s:DemoState):DemoState{
  return {...s,briefs,nextId:next};
 }
 
+// Round history chats: each round reads differently, so a brief with several rounds never shows the same message twice.
+const ROUND_VARIANTS:Record<number,string[]>={
+ 1:['עברתי על ההנחיות ושיבצתי את הצוות. נרכז כאן את השאלות ואת עדכוני ההתקדמות של הסבב.','עברתי על ההנחיות ושיבצתי את הצוות לסבב ההמשך. ההערות מהסבב הקודם מסומנות בבריף.','עברתי על ההנחיות ושיבצתי את הצוות שוב. הפעם מתמקדים רק בהערות הפתוחות.'],
+ 2:['הצוות התחיל לעבוד על הכיוון החזותי ועל התאמת הצילום למסר.','הצוות התחיל ליישם את הערות הלקוח על הכיוון החזותי.','הצוות עדכן את הסקיצה לפי ההערות ובודק את הקומפוזיציה מחדש.'],
+ 3:['הלקוח ביקש להבליט את התועלת המרכזית. נוסח הכותרת מאושר; אם נדרש קיצור לפורמט קטן, שלחו לבדיקה כאן.','הלקוח מבקש להקטין את הלוגו ולתת יותר מקום לתמונה. שאר ההערות בבריף.','הלקוח אישר את הכיוון. נשארו רק דיוקי צבע וגודל טקסט בפורמטים הקטנים.'],
+ 4:['הצוות בדק את הקופי מול ההנחיות ועדכן את טקסט המשנה.','הצוות קיצר את טקסט המשנה לפי בקשת הלקוח.','הצוות עבר שוב על הקופי ותיקן את הניסוח בכותרת המשנה.'],
+ 6:['תודה, קיבלתי את החומרים. אחרי הצגת הכיוון ללקוח הגיעו הערות נוספות; ארכז אותן בבריף לסבב הבא.','תודה. הלקוח עבר על החומרים ושלח עוד כמה דיוקים; הם מחכים בבריף לסבב הבא.','קיבלתי, תודה. נשארו הערות קטנות מהלקוח, ריכזתי אותן לסבב הבא.'],
+};
+const roundVariant=(i:number,round:number,text:string)=>{const v=ROUND_VARIANTS[i];if(!v||text!==v[0]&&!v.includes(text))return text;return v[(round-1)%v.length];};
 function ensureRoundConversations(s:DemoState):DemoState{
  if(s.demoRoundChatSeeded)return {...s,briefs:s.briefs.map(b=>({...b,messages:b.messages.map(m=>{
+  const any=/^round-chat-(\d+)-(\d+)-(\d)$/.exec(m.id);if(any&&Number(any[1])===b.id){const t=roundVariant(Number(any[3]),Number(any[2]),m.text);if(t!==m.text)m={...m,text:t};}
   const match=/^round-chat-(\d+)-(\d+)-([24])$/.exec(m.id);
   if(!match||Number(match[1])!==b.id||!((match[3]==='2'&&m.text.startsWith('התחלתי לעבוד על הכיוון החזותי.'))||(match[3]==='4'&&m.text.startsWith('בדקתי את הקופי מול ההנחיות'))))return m;
   const role=match[3]==='2'?'ארט':'קופירייטרים',assigned=Number(match[2])===b.round?b.assignees[role]:undefined;
-  return assigned?{...m,author:memberUser(assigned)}:{...m,author:briefTraffic(b),text:role==='ארט'?'הצוות התחיל לעבוד על הכיוון החזותי ועל התאמת הצילום למסר.':'הצוות בדק את הקופי מול ההנחיות ועדכן את טקסט המשנה.'};
+  return assigned?{...m,author:memberUser(assigned)}:{...m,author:briefTraffic(b),text:roundVariant(Number(match[3]),Number(match[2]),role==='ארט'?'הצוות התחיל לעבוד על הכיוון החזותי ועל התאמת הצילום למסר.':'הצוות בדק את הקופי מול ההנחיות ועדכן את טקסט המשנה.')};
  })}))};
  return {...s,demoRoundChatSeeded:true,briefs:s.briefs.map(b=>{
   if(b.round<2||b.stage==='draft')return b;
@@ -1496,7 +1506,7 @@ function ensureRoundConversations(s:DemoState):DemoState{
      line.author=assigned?memberUser(assigned):owner;
      if(!assigned)line.text=i===2?'הצוות התחיל לעבוד על הכיוון החזותי ועל התאמת הצילום למסר.':'הצוות בדק את הקופי מול ההנחיות ועדכן את טקסט המשנה.';
     }
-    messages.push({id:`round-chat-${b.id}-${round}-${i}`,author:line.author,recipient:'all',text:line.text,round,time:at(i),resolved:true});
+    messages.push({id:`round-chat-${b.id}-${round}-${i}`,author:line.author,recipient:'all',text:roundVariant(i,round,line.text),round,time:at(i),resolved:true});
    });
   }
   const ids=new Set(b.messages.map(m=>m.id));
@@ -2153,14 +2163,25 @@ export function overviewBrief(s:DemoState,viewer:string,b:Brief):boolean{
 export const DEMO_PULSE={updateEvery:45_000,messageEvery:90_000,duration:10*60_000};
 const PULSE_MESSAGES=['היי, אפשר לקבל את הלוגו בגרסה וקטורית?','העליתי טיוטה ראשונה לתיקייה, אשמח להערות.','הלקוח ביקש להקדים את ההגשה ביום, זה אפשרי מבחינתכם?','יש עדכון לגבי התמונות מהצילום?','צריך אישור על פלטת הצבעים לפני שממשיכים.','שלחתי שני כיווני קופי, אשמח למבט שלך.','אפשר לקבל את הנוסח הסופי של הכותרת?','האם יש מגבלה על כמות הטקסט בבאנר?'];
 const PULSE_UPDATES:[string,string][]=[['התחיל לעבוד על הבריף.','התחילה לעבוד על הבריף.'],['העלה קבצים חדשים לתיקיית הבריף.','העלתה קבצים חדשים לתיקיית הבריף.'],['סיים את הסבב הראשון והעביר להערות.','סיימה את הסבב הראשון והעבירה להערות.'],['חזר לעבוד על התיקונים.','חזרה לעבוד על התיקונים.'],['עדכן את התוצרים לפי ההערות.','עדכנה את התוצרים לפי ההערות.']];
+// Earlier visits could repeat a pulse line on the same brief at different hours: keep only the first of each.
+function dropRepeatedPulse(s:DemoState):DemoState{
+ const pulse=(t:string)=>PULSE_MESSAGES.includes(t)||PULSE_UPDATES.some(([m,f])=>t.endsWith(' '+m)||t.endsWith(' '+f));
+ let changed=false;const briefs=s.briefs.map(b=>{const seen=new Set<string>();const messages=b.messages.filter(m=>{const t=(m.text||'').trim();if(!pulse(t))return true;if(seen.has(t)){changed=true;return false;}seen.add(t);return true;});return messages.length===b.messages.length?b:{...b,messages};});
+ return changed?{...s,briefs}:s;
+}
 export function demoPulse(s:DemoState,viewer:UserId,kind:'update'|'message',n:number):DemoState{
  const me=userMember(viewer);
  const mine=s.briefs.filter(b=>b.stage==='active'&&!b.splitIds?.length&&(briefAccount(b)===viewer||briefTraffic(b)===viewer||(!!me&&Object.values(b.assignees).includes(me))));
  // People on the brief other than the viewer: the team for account/traffic, the account manager for a team member.
  const people=(b:Brief)=>{const team=[...new Set(Object.values(b.assignees).filter(Boolean).map(id=>memberUser(id)))].filter(id=>id!==viewer&&USERS[id]);return team.length&&(!me||!Object.values(b.assignees).includes(me))?team:[briefAccount(b),briefTraffic(b)].filter(id=>id!==viewer&&USERS[id]);};
  const candidates=mine.filter(b=>people(b).length);if(!candidates.length)return s;
- const brief=candidates[n%candidates.length],list=people(brief),author=list[n%list.length];
- if(kind==='message')return appendMessage(s,brief.id,author,viewer,PULSE_MESSAGES[n%PULSE_MESSAGES.length]);
- const name=USERS[author].full,[m,f]=PULSE_UPDATES[n%PULSE_UPDATES.length];
- return sendInfoNotice(s,brief.id,author,[viewer],name+' '+(addressesAsFemale(name,author)?f:m));
+ // Never the same words twice on a brief (the demo state persists between visits): walk the combinations from
+ // this pulse's slot and take the first brief + text that brief hasn't had yet; when everything was used, stay quiet.
+ const said=(b:Brief,text:string)=>b.messages.some(x=>x.text.trim()===text.trim());
+ const pool=kind==='message'?PULSE_MESSAGES.length:PULSE_UPDATES.length,total=candidates.length*pool;
+ for(let k=0;k<total;k++){const i=n+k,brief=candidates[i%candidates.length],list=people(brief),author=list[i%list.length];
+  if(kind==='message'){const text=PULSE_MESSAGES[(n+Math.floor(k/candidates.length))%pool];if(said(brief,text))continue;return appendMessage(s,brief.id,author,viewer,text);}
+  const name=USERS[author].full,[m,f]=PULSE_UPDATES[(n+Math.floor(k/candidates.length))%pool],text=name+' '+(addressesAsFemale(name,author)?f:m);
+  if(said(brief,text))continue;return sendInfoNotice(s,brief.id,author,[viewer],text);}
+ return s;
 }

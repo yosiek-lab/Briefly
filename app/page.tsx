@@ -731,6 +731,9 @@ function Chat({brief,participants,members,user,onSend,active=true,readOnly=false
  const repliesOf=new Map<string,Message[]>();for(const m of brief.messages)if(isReply(m)){const r=rootOf(m).id;repliesOf.set(r,[...(repliesOf.get(r)||[]),m]);}
  const [openThreads,setOpenThreads]=useState<Set<string>>(()=>new Set([...(pendingIds||[]),...(focusId?[focusId]:[])].map(id=>byId.get(id)).filter(Boolean).map(m=>rootOf(m!).id)));
  const scroll=useRef<HTMLDivElement>(null);const textRef=useRef<HTMLTextAreaElement>(null);
+ // After answering inside a thread, the thread folds back into its stack at once. Yosi, 11.10.
+ const seenIds=useRef(new Set(brief.messages.map(m=>m.id)));
+ useEffect(()=>{const fresh=brief.messages.filter(m=>!seenIds.current.has(m.id));fresh.forEach(m=>seenIds.current.add(m.id));const roots=fresh.filter(m=>m.author===user&&isReply(m)).map(m=>rootOf(m).id);if(roots.length)setOpenThreads(s=>{const n=new Set(s);roots.forEach(r=>n.delete(r));return n;});},[brief.messages.length]);
  useEffect(()=>{const el=scroll.current;if(!active||!el)return;const target=focusId?el.querySelector<HTMLElement>(`[data-message-id="${focusId}"]`):null;if(target){el.scrollTop=Math.max(0,target.offsetTop-el.offsetTop-12);}else el.scrollTop=el.scrollHeight;},[brief.messages.length,active,focusId]);
  const author=(m:Message)=>m.memberName||USERS[m.author]?.full||members.find(p=>p.id===m.author||memberUser(p.id)===m.author)?.name||m.author;
  const stamp=(v:string)=>{const d=new Date(v);return {day:d.toLocaleDateString('he-IL',{day:'numeric',month:'numeric'}),time:d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})};};

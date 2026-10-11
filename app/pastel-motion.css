@@ -46,14 +46,9 @@
 .motion-ready .figma-design .attention-card>:is(.inbox-reply,.inbox-message-actions,.forwarded-reply-note){transition:opacity var(--dur-base) var(--ease-out),transform var(--dur-base) var(--ease-out)}
 @starting-style{.motion-ready .figma-design .attention-card>:is(.inbox-reply,.inbox-message-actions,.forwarded-reply-note){opacity:0;transform:translateY(-4px)}}
 
-/* ---------- open row: details open in height, team cards rise in one after another ---------- */
-.motion-ready .figma-design .brief-card>.brief-details{transition:height var(--dur-base) var(--ease-out),opacity var(--dur-base) var(--ease-out)}
-@starting-style{.motion-ready .figma-design .brief-card>.brief-details{height:0;opacity:0;overflow:hidden}}
-.motion-ready .figma-design .brief-details :is(.design-owner-card,.crew-status>*>*){transition:opacity var(--dur-base) var(--ease-out),transform var(--dur-base) var(--ease-out)}
-@starting-style{.motion-ready .figma-design .brief-details :is(.design-owner-card,.crew-status>*>*){opacity:0;transform:translateY(8px)}}
-.motion-ready .figma-design .brief-details .crew-status>*>*:nth-child(2){transition-delay:40ms}
-.motion-ready .figma-design .brief-details .crew-status>*>*:nth-child(3){transition-delay:80ms}
-.motion-ready .figma-design .brief-details .crew-status>*>*:nth-child(4){transition-delay:120ms}
+/* ---------- open row: the height and the content's entrance are driven by lib/motion.ts (smoothToggle).
+   No CSS starting-style here: a details box that starts at height 0 made the JS measure a short target
+   and then snap to the real height at the end (Yosi's recording, 11.10). */
 .figma-design .brief-banner>button.expand>img{transition:transform var(--dur-base) var(--ease-out)}
 
 /* ---------- page transitions: only the content moves ---------- */
