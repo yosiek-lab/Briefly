@@ -52,3 +52,8 @@ html body .profile-settings-modal .profile-fields .profile-address-options:not(#
 html body .profile-settings-modal .profile-fields .profile-address-options:not(#x) button{height:44px;border-radius:12px;border:1px solid #D5DFE4;font-size:12px}
 html body .profile-settings-modal .profile-fields .profile-address-options:not(#x) button[aria-pressed=true]{border-color:#8B7CF6}
 html body .profile-settings-modal .profile-fields .profile-address:not(#x)>span{color:#2A2F3D}html body .profile-settings-modal .profile-fields .profile-address-options:not(#x){margin-top:-1.5px}
+/* design footer: the save button, the alpha bar and the light/dark switch share one height. Yosi, 12.10 */
+html body .profile-settings-modal .modal-actions:has(.profile-alpha-bar):not(#x){align-items:center}
+html body .profile-settings-modal .modal-actions:has(.profile-alpha-bar):not(#x)>.btn{height:34px!important;min-height:34px!important;display:inline-flex;align-items:center;justify-content:center}
+html body .profile-settings-modal .modal-actions:not(#x) .profile-footer-mode{height:34px!important;box-sizing:border-box;align-items:center}
+html body .profile-settings-modal .modal-actions:not(#x) .profile-footer-mode>button{height:32px!important;box-sizing:border-box}
