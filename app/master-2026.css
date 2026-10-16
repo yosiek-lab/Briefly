@@ -155,3 +155,29 @@ html body .app-shell .inbox-scroll .attention-card:not(.status):not(.done):not(#
 html body .app-shell .assistant .inbox-scroll>*:not([class*=done]):not([class*=working]):not(#x):not(#y),html body .app-shell .assistant-reminder.work-waiting:not(#x):not(#y){background:#F4F4F6!important}
 html body .app-shell .assistant-reminder:not(#x):not(#y){border:1px solid var(--m-line)!important;box-shadow:none!important}
 html body .app-shell .assistant-reminder :is(strong,b,h4):not(#x):not(#y){color:var(--m-purple)!important;font-weight:400!important}
+html body .app-shell .manager-statistics .personal-filter-row label:not(#x):not(#y){justify-content:flex-start!important;gap:4px!important}
+html body .app-shell .manager-statistics .personal-filter-row label :is(select,.date-field-text):not(#x):not(#y){font-weight:500!important}
+html body .app-shell .manager-statistics .personal-filter-row .date-field-icon:not(#x):not(#y){width:14px;height:14px;stroke-width:1.4;margin-top:-1px}
+html body .app-shell .manager-statistics .personal-filter-row select:not(#x):not(#y){padding:0!important;background-image:none!important;appearance:none;-webkit-appearance:none}
+/* all filter pills share the widest pill's width, content centred (ASSETS: "הכפתורים צריכים להיות שווים בגודלם ע״פ הרחב ביותר") */
+html body .app-shell .manager-statistics .personal-filter-row label:not(#x):not(#y){width:150px!important;justify-content:center!important;padding:0 10px!important}
+html body .app-shell .manager-statistics .personal-filter-row .date-field-text:not(#x):not(#y){display:inline-block;width:auto!important}
+html body .app-shell .manager-statistics .personal-filter-row label:not(#x):not(#y){width:auto!important;min-width:150px!important;padding:0 16px!important}
+html body .app-shell .manager-statistics .personal-filter-row .date-field-text:not(#x):not(#y){direction:ltr;text-align:right;unicode-bidi:isolate}
+html body .app-shell .manager-statistics .personal-filter-row .date-field:not(#x):not(#y){padding:0!important}
+html body .app-shell .manager-statistics .personal-filter-row .date-field-text:not(#x):not(#y){min-width:0!important;width:max-content!important;letter-spacing:0!important}
+html body .app-shell .personal-filter-row label:not(#x):not(#y),html body .app-shell .personal-filter-row label *:not(#x):not(#y){text-indent:0!important}
+
+/* ---------- dark: the brief chat keeps its black surface; text and icons on black are white ---------- */
+html body .app-shell.dashboard-white-controls .chat-popup-wrap .chat-popup-heading :is(h2,h3,strong,p,span,small):not(#x):not(#y),
+html body .chat-popup-wrap.is-dark .chat-popup-heading :is(h2,h3,strong,p,span,small):not(#x):not(#y){color:#fff!important}
+html body .app-shell.dashboard-white-controls .chat-popup-wrap .chat-round-heading:not(#x):not(#y),html body .app-shell.dashboard-white-controls .chat-popup-wrap .chat-round-heading *:not(#x):not(#y){color:#fff!important}
+html body .app-shell.dashboard-white-controls .chat-popup-wrap .chat-header .icon-button:not(#x):not(#y){color:#fff!important}
+html body .app-shell .pill-select-button b:not(#x):not(#y){font-weight:600}
+html body .app-shell.dashboard-white-controls .chat-composer :is(label,small,span):not(.recipient-picker-trigger *):not(#x):not(#y){color:var(--m-ink)}
+/* daily chart switch: pills (lilac when chosen), no underline */
+html body .app-shell .daily-metric-head .daily-metric-switch:not(#x):not(#y){gap:6px!important}
+html body .app-shell .daily-metric-head .daily-metric-switch button:not(#x):not(#y){height:28px;padding:0 14px!important;border-radius:999px!important;border:0!important;box-shadow:none!important;background:transparent!important;color:var(--m-ink)!important}
+html body .app-shell .daily-metric-head .daily-metric-switch button:not(#x):not(#y)::after{display:none!important}
+html body .app-shell .daily-metric-head .daily-metric-switch button:is([aria-pressed=true],[aria-selected=true],.selected,[data-state=active]):not(#x):not(#y){background:var(--m-lilac)!important}
+html body .app-shell .daily-metric-head .daily-metric-switch button:not(#x):not(#y){border-bottom:0!important}

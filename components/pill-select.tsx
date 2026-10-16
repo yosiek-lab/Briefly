@@ -8,7 +8,7 @@ export function PillPopover({text,sizes,label,className='',children}:{text:strin
  useEffect(()=>{if(!open)return;const down=(e:MouseEvent)=>{if(!ref.current?.contains(e.target as Node))setOpen(false);};const key=(e:KeyboardEvent)=>{if(e.key==='Escape')setOpen(false);};document.addEventListener('mousedown',down);document.addEventListener('keydown',key);return()=>{document.removeEventListener('mousedown',down);document.removeEventListener('keydown',key);};},[open]);
  return <div className={'pill-select '+className} ref={ref}>
   <button type="button" className="pill-select-button" aria-label={label} aria-haspopup="true" aria-expanded={open} onClick={()=>setOpen(o=>!o)}>
-   <span className="pill-select-sizer">{[text,...sizes.filter(s=>s!==text)].map((s,i)=><span key={s} className={i?'':'current'} aria-hidden={i?true:undefined}>{s}</span>)}</span>
+   <span className="pill-select-sizer">{[text,...sizes.filter(s=>s!==text)].map((s,i)=><span key={s} className={i?'':'current'} aria-hidden={i?true:undefined}>{s.includes(': ')?<>{s.slice(0,s.indexOf(': ')+2)}<b>{s.slice(s.indexOf(': ')+2)}</b></>:s}</span>)}</span>
    <ChevronDown size={14} strokeWidth={1.6} aria-hidden="true"/>
   </button>
   {open&&<div className="pill-select-menu">{children(()=>setOpen(false))}</div>}
