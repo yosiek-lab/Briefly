@@ -58,3 +58,10 @@
 /* titles: wide, never wrapped (a line that doesn't fit gets a smaller font instead) */
 .task-wizard-layer>.task-wizard .tw-title,.task-wizard-layer>.task-wizard.is-open .tw-title{left:24px;width:583px;white-space:nowrap;overflow:visible}
 .task-wizard-layer>.task-wizard .tw-title.is-lines>span{display:block;white-space:nowrap}
+.task-wizard-layer>.task-wizard .tw-box-scroll p.tw-box-foot{margin-top:14px;font-size:12px;color:#666E82}
+/* "the brief is still being completed" (Figma scenario 11 · task card screen 2) */
+.task-wizard-layer>.task-wizard.is-mid.is-pending-info .tw-art{top:63px;height:78px;align-items:center}
+.task-wizard-layer>.task-wizard.is-mid.is-pending-info .tw-art img{max-height:56px}
+.task-wizard-layer>.task-wizard.is-mid.is-pending-info .tw-title{top:144px}
+.task-wizard-layer>.task-wizard.is-mid.is-pending-info .tw-box{top:213px;height:136px}
+.task-wizard-layer>.task-wizard.is-mid.is-pending-info .tw-actions{top:375px}

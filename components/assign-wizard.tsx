@@ -1,7 +1,7 @@
 'use client';
 // Briefly · the traffic's team-assignment wizard (Figma: "אשף שיבוץ הצוות של הטראפיק", scenarios 1–10).
 // One card, screen after screen: opening → the brief in short → anything missing? → the roles →
-// for every role: who does it (list · their briefs · unavailable) → where it sits in their list → summary → farewell.
+// for every role: who does it (list · their briefs) → where it sits in their list → summary → farewell.
 import {Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type PointerEvent as ReactPointerEvent} from 'react';
 import {createPortal} from 'react-dom';
 import {WizardTools} from './wizard-tools';
@@ -13,7 +13,9 @@ import {PLAN_DAYS, memberQueue, memberPlanDay, dateForPlanDay, planDay, type Tea
 export type AssignTab = {key: string; role: string; approval: boolean; informed?: boolean; label: string};
 type Btn = {label: string; main?: boolean; off?: boolean; act: () => void};
 type Kind = 'open' | 'mid' | 'team' | 'people' | 'queue' | 'place' | 'bye';
-type Screen = {key: string; kind: Kind; icon?: string; k: string; p: string; two?: boolean; urgent?: boolean; box?: ReactNode; body?: ReactNode; buttons: Btn[]};
+/** Figma card coordinates (631×452): art [file in /assign-icons, width, top, height?], title top, plain text top, box [top, height], buttons top. */
+type Lay = {art?: [string, number, number, number?]; title: number; text?: number; box?: [number, number]; btn?: number};
+type Screen = {key: string; kind: Kind; icon?: string; k: string; p: string; two?: boolean; urgent?: boolean; box?: ReactNode; body?: ReactNode; text?: string; lay?: Lay; buttons: Btn[]};
 
 const first = (name: string) => (name || '').trim().split(' ')[0];
 const DAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
@@ -124,7 +126,6 @@ export default function AssignWizard(props: AssignWizardProps) {
   const allowed = departmentMembers(b.department);
   const peopleFor = (t: AssignTab) => data.members.filter(m => m.role === t.role && userActive(memberUser(m.id)) && (t.approval || t.informed || !allowed || allowed.includes(m.id)));
   const away = (m: Member) => m.absences.find(a => deadlineDay && a.from <= deadlineDay && a.to >= deadlineDay);
-  const unavailable = (m: Member) => !m.active || !!away(m);
   const chip = (m: Member) => {const a = away(m); return a ? {label: absenceLabel(a.type), cls: absenceClass(a.type)} : !m.active ? {label: absenceLabel(m.reason), cls: absenceClass(m.reason)} : {label: 'פעיל', cls: 'active'};};
   const approvals = (id: string) => data.briefs.filter(x => x.stage === 'active' && !x.splitIds?.length && Object.values(x.approverAssignments || {}).includes(id)).length;
   const countText = (t: AssignTab, id: string) => {const n = t.approval ? approvals(id) : memberBriefs(data, id).length; const word = t.approval ? 'לאישור' : 'פעילים'; return n === 1 ? `בריף 1 ${t.approval ? 'לאישור' : 'פעיל'}` : `${n} בריפים ${word}`;};
@@ -204,11 +205,21 @@ export default function AssignWizard(props: AssignWizardProps) {
     if (draft && resubmitted) {p = `${accFirst} ${ga('השלים', 'השלימה')} את הפרטים בבריף ${b.title}.`; main = g('יאללה, בוא נראה', 'יאללה, בואי נראה');}
     else if (rounds) {p = `${accFirst} ${ga('שלח', 'שלחה')} את סבב ${b.round} של ${b.title}.`; main = g('יאללה, בוא נראה', 'יאללה, בואי נראה');}
     else if (draft) {p = `נמשיך מהמקום שעצרת ב${b.title}?`; main = 'כן, נמשיך';}
-    S.open = {key: 'open', kind: 'open', icon: greet[1], k: greet[0], p, buttons: [{label: main, main: true, act: () => push('paper')}, {label: 'בעצם, לא עכשיו', act: onClose}]};
+    const sunArt = (w: number, y: number): Lay['art'] => greet[1] === 'sun' ? ['sun', w, y] : ['/task-icons/' + greet[1], Math.round(w * .78), y + Math.round(w * .11)];
+    const openLay: Lay = draft && resubmitted ? {art: sunArt(156, 79), title: 235, btn: 319} : rounds ? {art: sunArt(152, 94), title: 246, btn: 336} : {art: sunArt(116, 92), title: 239, btn: 329};
+    S.open = {key: 'open', kind: 'open', lay: openLay, k: greet[0], p, two: true, buttons: [{label: main, main: true, act: () => push('paper')}, {label: 'בעצם, לא עכשיו', act: onClose}]};
     // 2 · the brief in short
     const afterPaper = rounds || (draft && resubmitted) ? 'changes' : 'check';
-    S.paper = {key: 'paper', kind: 'mid', icon: 'paper', two: true, urgent: validDue && dayDiff <= 1, k: `${b.client} · ${b.title}`, p: `בריף ${DEPT[b.department] || b.department} · ${dueLine}`,
-      box: <Rich text={`**הרקע:** ${b.background || '—'}\n\n**תוצרים נדרשים:** ${b.deliverables || '—'}`}/>,
+    // tight = due today or on the next working day (a Sunday deadline seen on Thursday/Friday counts as tomorrow)
+    const workDaysLeft = (() => {if (!validDue) return 99; let n = 0; const d = new Date(now.getFullYear(), now.getMonth(), now.getDate()); for (let i = 0; i < Math.min(dayDiff, 30); i++) {d.setDate(d.getDate() + 1); if (d.getDay() !== 5 && d.getDay() !== 6) n++;} return n;})();
+    const tight = validDue && (passed || workDaysLeft <= 1);
+    const whenShort = validDue ? `${passed ? 'עבר' : dayDiff === 0 ? 'היום' : workDaysLeft === 1 ? 'מחר' : DAYS[due.getDay()] + ' ' + due.getDate() + '.' + (due.getMonth() + 1)} · ${pad(due.getHours())}:${pad(due.getMinutes())}` : 'טרם נקבע';
+    S.paper = tight
+      ? {key: 'paper', kind: 'mid', two: true, lay: {art: ['paper', 78, 64], title: 147, box: [221, 136], btn: 386}, k: `מה ${accFirst} ${ga('ביקש', 'ביקשה')}?`, p: `${b.client} · ${b.title}`,
+        box: <><p><strong>מה צריך:</strong> {b.deliverables || '—'}<br/><strong>מועד ההגשה:</strong> <em className="aw-red">{whenShort}</em><br/><strong>צוות:</strong> {DEPT[b.department] || b.department}</p><p><strong>הרקע והמשימה:</strong> {b.background || '—'}</p></>,
+        buttons: [{label: 'ברור, נמשיך', main: true, act: () => push(afterPaper)}, {label: 'לבריף המלא', act: () => push('full')}, {label: g('רגע, בוא נחזור', 'רגע, בואי נחזור'), act: back}]}
+      : {key: 'paper', kind: 'mid', two: true, lay: {title: 69, box: [141, 216], btn: 386}, k: `${b.client} · ${b.title}`, p: `בריף ${DEPT[b.department] || b.department} · ${dueLine}`,
+      box: <Rich text={`**הרקע והמשימה:** ${b.background || '—'}\n\n**תוצרים נדרשים:** ${b.deliverables || '—'}`}/>,
       buttons: [{label: 'ברור, נמשיך', main: true, act: () => push(afterPaper)}, {label: 'לבריף המלא', act: () => push('full')}, {label: g('רגע, בוא נחזור', 'רגע, בואי נחזור'), act: back}]};
     const custom = customFieldText(b.customValues);
     const links = (b.materials || '').split('\n').map(s => s.trim()).filter(Boolean);
@@ -218,20 +229,20 @@ export default function AssignWizard(props: AssignWizardProps) {
     // what changed since the last round / what the account completed
     const prevFeedback = b.feedback || b.revision?.feedback || b.previousSummary || '';
     S.changes = draft && resubmitted
-      ? {key: 'changes', kind: 'mid', icon: 'report', two: true, k: 'מה השתנה?', p: `זה מה ש${accFirst} ${ga('השלים', 'השלימה')}.`, box: <Rich text={`**ביקשת להשלים:** ${b.completionRequest?.text || draft.note || '—'}\n\n**הרקע עכשיו:** ${b.background || '—'}`}/>, buttons: [{label: 'ברור, נמשיך', main: true, act: () => push('check')}, {label: g('רגע, בוא נחזור', 'רגע, בואי נחזור'), act: back}]}
-      : {key: 'changes', kind: 'mid', icon: 'report', two: true, k: 'מה השתנה מהסבב הקודם?', p: `ההערות של הלקוח מסבב ${b.round - 1}.`, box: <Rich text={prevFeedback ? `**הלקוח ביקש:** ${prevFeedback}` : 'לא נרשמו הערות מהסבב הקודם.'}/>, buttons: [{label: 'ברור, נמשיך', main: true, act: () => push('check')}, {label: g('רגע, בוא נחזור', 'רגע, בואי נחזור'), act: back}]};
+      ? {key: 'changes', kind: 'mid', two: true, lay: {art: ['doc-search', 65, 68, 67], title: 147, box: [221, 136], btn: 386}, k: 'מה השתנה?', p: `זה מה ש${accFirst} ${ga('השלים', 'השלימה')}.`, box: <Rich text={`**ביקשת להשלים:** ${b.completionRequest?.text || draft.note || '—'}\n\n**הרקע עכשיו:** ${b.background || '—'}`}/>, buttons: [{label: 'ברור, נמשיך', main: true, act: () => push('check')}, {label: 'לבריף המלא', act: () => push('full')}, {label: g('רגע, בוא נחזור', 'רגע, בואי נחזור'), act: back}]}
+      : {key: 'changes', kind: 'mid', two: true, lay: {art: ['doc-search', 65, 68, 67], title: 147, box: [221, 136], btn: 386}, k: 'מה השתנה מהסבב הקודם?', p: `ההערות של הלקוח מסבב ${b.round - 1}.`, box: <Rich text={prevFeedback ? `**הלקוח ביקש:** ${prevFeedback}` : 'לא נרשמו הערות מהסבב הקודם.'}/>, buttons: [{label: 'ברור, נמשיך', main: true, act: () => push('check')}, {label: 'לבריף המלא', act: () => push('full')}, {label: g('רגע, בוא נחזור', 'רגע, בואי נחזור'), act: back}]};
     // 3 · anything missing?
     const toTeam = combined ? 'split' : 'roles';
-    S.check = {key: 'check', kind: 'open', icon: 'research', k: 'הכול ברור, או שחסר משהו?', p: `אפשר לבקש מ${accFirst} השלמות לפני שמשבצים.`, two: true,
+    S.check = {key: 'check', kind: 'open', lay: {art: ['research', 101, 130, 100], title: 253, btn: 339}, k: 'הכול ברור, או שחסר משהו?', p: `אפשר לבקש מ${accFirst} השלמות לפני שמשבצים.`, two: true,
       buttons: [{label: 'ברור, משבצים', main: true, act: () => {setNoteOn(false); push(toTeam);}}, {label: 'חסר משהו', act: () => {if (!note && passed) setNote('מועד ההגשה עבר. אפשר לעדכן מועד חדש?'); push('write');}}]};
-    S.write = {key: 'write', kind: 'mid', icon: 'writing', two: true, k: 'מה חסר כדי להתקדם?', p: `ההבהרות יישלחו ל${accFirst}.`,
+    S.write = {key: 'write', kind: 'mid', two: true, lay: {art: ['writing', 100, 41], title: 147, box: [221, 148], btn: 389}, k: 'מה חסר כדי להתקדם?', p: `ההבהרות יישלחו ל${accFirst}.`,
       box: <textarea className="aw-note" value={note} autoFocus onChange={e => setNote(e.target.value)} placeholder={g('כתוב', 'כתבי') + ' אילו פרטים צריך להשלים…'} aria-label="מה חסר כדי להתקדם"/>,
       buttons: [{label: 'כתבתי, נמשיך', main: true, off: !note.trim(), act: () => push('meanwhile')}, {label: g('רגע, בוא נחזור', 'רגע, בואי נחזור'), act: back}]};
-    S.meanwhile = {key: 'meanwhile', kind: 'open', icon: 'hourglass', k: 'בינתיים, לשבץ כבר את הצוות?', p: `או לחכות ש${accFirst} ${ga('ישלים', 'תשלים')}?`, two: true,
+    S.meanwhile = {key: 'meanwhile', kind: 'open', lay: {art: ['hourglass', 92, 112], title: 224, btn: 309}, k: 'בינתיים, לשבץ כבר את הצוות?', p: `או לחכות ש${accFirst} ${ga('ישלים', 'תשלים')}?`, two: true,
       buttons: [{label: 'כן, משבצים', main: true, act: () => {setNoteOn(true); push(toTeam);}}, {label: 'נחכה להשלמות', act: () => finish('returned', () => onReturn(note))}]};
     // combined brief
-    S.split = {key: 'split', kind: 'mid', icon: 'conference', two: true, k: 'זה בריף משולב.', p: 'אחרי האישור הוא יתפצל לשני בריפים.',
-      box: <Rich text={ROLE_GROUPS.map(gr => `**${gr.label}:** ${b.roles.filter(r => gr.roles.includes(r)).map(props.roleLabel).join(', ') || 'לא נבחרו תפקידים'}`).join('\n')}/>,
+    S.split = {key: 'split', kind: 'open', two: true, lay: {art: ['data-transfer', 86, 115, 64], title: 203, text: 269, btn: 333}, k: 'זה בריף משולב.', p: 'אחרי האישור הוא יתפצל לשני בריפים.',
+      text: ROLE_GROUPS.map(gr => {const r = b.roles.filter(x => gr.roles.includes(x)).map(props.roleLabel); return `${gr.label}: ${r.length > 1 ? r.slice(0, -1).join(', ') + ' ו' + r.at(-1) : r[0] || 'לא נבחרו תפקידים'}`;}).join('\n'),
       buttons: [{label: 'הבנתי, משבצים', main: true, act: () => push('roles')}, {label: g('רגע, בוא נחזור', 'רגע, בואי נחזור'), act: back}]};
     // 4 · the roles · 9 · summary (same circles)
     const circles = (filled: boolean) => <div className={'aw-circles n' + Math.min(tabs.length, 7)}>{tabs.map(t => {const id = assign[keyOf(t)]; const ok = id && (!exec(t) || plans[id]);
@@ -250,10 +261,10 @@ export default function AssignWizard(props: AssignWizardProps) {
       box: <Rich text={tabs.map(t => {const id = assign[keyOf(t)]; const pl = id ? plans[id] : undefined; const rank = pl && id ? (() => {const q = memberQueue(data, id, planDay(pl.date)).filter(x => x.id !== b.id); const i = pl.beforeId === undefined ? q.length : q.findIndex(x => x.id === pl.beforeId); return (i < 0 ? q.length : i) + 1;})() : 0;
         return `**${props.roleLabel(t.role)} ${duty(t)}:** ${id ? nameOf(id) : 'עוד לא שובץ'}${exec(t) && pl ? ` · ${planDay(pl.date) === 'בהמשך' ? 'בהמשך' : 'ל' + planDay(pl.date)}, מקום ${rank} ברשימה` : ''}`;}).join('\n') + (noteOn && note.trim() ? `\n\n**ביקשת מ${accFirst} להשלים:** ${note.trim()}` : '')}/>,
       buttons: [{label: 'אפשר לאשר', main: true, off: !ready, act: () => noteOn && note.trim() ? push('golive') : finish(combined ? 'go2' : 'go', () => onApprove(assign, plans))}, {label: 'חזרה', act: back}]};
-    S.golive = {key: 'golive', kind: 'open', icon: 'timer', two: true, k: 'הצוות משובץ.', p: 'להכניס כבר לעבודה, או לחכות להשלמות?',
+    S.golive = {key: 'golive', kind: 'open', two: true, lay: {art: ['timer', 118, 111], title: 229, btn: 311}, k: 'הצוות משובץ.', p: 'להכניס כבר לעבודה, או לחכות להשלמות?',
       buttons: [{label: 'להכניס לעבודה', main: true, act: () => finish('parallel', () => onParallel(assign, plans, note))}, {label: 'נחכה להשלמות', act: () => finish('waited', () => onWait(assign, plans, note))}, {label: g('רגע, בוא נחזור', 'רגע, בואי נחזור'), act: back}]};
-    S.leave = {key: 'leave', kind: 'mid', icon: 'doubts', two: true, k: `לאן ${g('אתה הולך', 'את הולכת')}?!`, p: `לשמור את מה שכבר ${g('שיבצת', 'שיבצת')}?`,
-      box: <Rich text={`${assignedNames.length > 1 ? assignedNames.slice(0, -1).join(', ') + ' ו-' + assignedNames.at(-1) : assignedNames[0] || ''} כבר ${assignedNames.length > 1 ? 'שובצו' : heShe(Object.values(assign)[0]) ? 'שובצה' : 'שובץ'}.\nבפעם הבאה נמשיך מהמקום שעצרת.`}/>,
+    S.leave = {key: 'leave', kind: 'open', two: true, lay: {art: ['shoe', 122, 66], title: 195, text: 261, btn: 325}, k: `לאן ${g('אתה הולך', 'את הולכת')}?!`, p: `לשמור את מה שכבר ${g('שיבצת', 'שיבצת')}?`,
+      text: `${assignedNames.length > 1 ? assignedNames.slice(0, -1).join(', ') + ' ו' + assignedNames.at(-1) : assignedNames[0] || ''} כבר ${assignedNames.length > 1 ? 'שובצו' : heShe(Object.values(assign)[0]) ? 'שובצה' : 'שובץ'}.\nבפעם הבאה נמשיך מהמקום שעצרת.`,
       buttons: [{label: 'כן, לשמור', main: true, act: () => finish('saved', () => onDraft(assign, plans))}, {label: 'לא, למחוק', act: () => {if (draft) onDraft(null, {}); onClose();}}]};
 
     // per role: who · their briefs · unavailable · where
@@ -262,10 +273,10 @@ export default function AssignWizard(props: AssignWizardProps) {
       const sel = chosen[t.key] ?? assign[keyOf(t)];
       const sm = member(sel);
       const guide = t.approval ? `**${props.roleLabel(t.role)} לאישור:** אישור התוצרים לפני המסירה ללקוח.` : t.informed ? `**${props.roleLabel(t.role)} לידיעה:** ${INFORMED_TEXT}` : `**הנחיות ל${props.roleLabel(t.role)}:** ${b.roleTasks?.[t.role] || b.background || '—'}`;
-      const go = () => {if (!sm) return; if (unavailable(sm)) push(`away:${t.key}:${sm.id}`); else pick(t, sm.id);};
+      const go = () => {if (sm) pick(t, sm.id);};
       S['people:' + t.key] = {key: 'people:' + t.key, kind: 'people', k: '', p: '',
         body: <><div className="aw-guide"><div className="aw-scroll"><Rich text={guide}/></div></div>
-          <div className="aw-list" role="listbox" aria-label={'בחירת ' + t.label}><div className="aw-scroll">{people.length ? people.map(m => {const c = chip(m); return <div key={m.id} role="option" aria-selected={m.id === sel} tabIndex={0} className={'aw-person' + (m.id === sel ? ' is-on' : '')} onClick={() => setChosen(x => ({...x, [t.key]: m.id}))} onDoubleClick={() => {setChosen(x => ({...x, [t.key]: m.id})); if (unavailable(m)) push(`away:${t.key}:${m.id}`); else pick(t, m.id);}} onKeyDown={e => {if (e.key === 'Enter' || e.key === ' ') {e.preventDefault(); setChosen(x => ({...x, [t.key]: m.id}));}}}>
+          <div className="aw-list" role="listbox" aria-label={'בחירת ' + t.label}><div className="aw-scroll">{people.length ? people.map(m => {const c = chip(m); return <div key={m.id} role="option" aria-selected={m.id === sel} tabIndex={0} className={'aw-person' + (m.id === sel ? ' is-on' : '')} onClick={() => setChosen(x => ({...x, [t.key]: m.id}))} onDoubleClick={() => {setChosen(x => ({...x, [t.key]: m.id})); pick(t, m.id);}} onKeyDown={e => {if (e.key === 'Enter' || e.key === ' ') {e.preventDefault(); setChosen(x => ({...x, [t.key]: m.id}));}}}>
             <UserAvatar id={memberUser(m.id)} name={m.name}/><span className="aw-name">{m.name}</span><span className="aw-count">{countText(t, m.id)}</span>
             <button type="button" className="aw-info" aria-label={'הבריפים של ' + m.name} onClick={e => {e.stopPropagation(); setChosen(x => ({...x, [t.key]: m.id})); push(`queue:${t.key}:${m.id}`);}}><InfoIcon/></button>
             <span className={'aw-chip ' + c.cls}>{c.label}</span></div>;}) : <p className="aw-empty">אין אנשי צוות זמינים לתפקיד הזה.</p>}</div></div></>,
@@ -279,11 +290,7 @@ export default function AssignWizard(props: AssignWizardProps) {
           body: <><div className="aw-head"><UserAvatar id={memberUser(m.id)} name={m.name}/><div><strong>{`הבריפים של ${first(m.name)}`}</strong><small>{memberBriefs(data, m.id).length} בריפים פעילים</small></div></div>
             <button type="button" className="aw-filter" aria-pressed={onlyMine} onClick={() => setOnlyMine(v => !v)}>{onlyMine ? 'רק הבריפים שלי' : 'כל הבריפים'}</button>
             <div className="aw-board">{dayTabs(m.id, d => byDay(d).length, qd, setDay)}<div className="aw-rows"><div className="aw-scroll">{rows.length ? rows.map((x, i) => qRow(x, i + 1, m.id)) : <p className="aw-empty">אין בריפים מתוכננים ליום הזה.</p>}</div></div></div></>,
-          buttons: [{label: `נשבץ את ${first(m.name)}`, main: true, act: () => {setChosen(x => ({...x, [t.key]: m.id})); if (unavailable(m)) push(`away:${t.key}:${m.id}`); else pick(t, m.id);}}, {label: 'נחזור לרשימה', act: back}]};
-        const a = away(m);
-        S[`away:${t.key}:${m.id}`] = {key: `away:${t.key}:${m.id}`, kind: 'open', icon: 'doubts', two: true,
-          k: a ? `${first(m.name)} ${absenceLabel(a.type)} עד ${dm(a.to)}.` : `${first(m.name)} ${absenceLabel(m.reason)} כרגע.`, p: validDue ? `הדדליין ב־${due.getDate()}.${due.getMonth() + 1}, לשבץ בכל זאת?` : 'לשבץ בכל זאת?',
-          buttons: [{label: 'לשבץ בכל זאת', main: true, act: () => pick(t, m.id)}, {label: 'נבחר מישהו אחר', act: back}]};
+          buttons: [{label: `נשבץ את ${first(m.name)}`, main: true, act: () => {setChosen(x => ({...x, [t.key]: m.id})); pick(t, m.id);}}, {label: 'נחזור לרשימה', act: back}]};
       }
       if (exec(t)) {
         const id = assign[keyOf(t)];
@@ -311,7 +318,7 @@ export default function AssignWizard(props: AssignWizardProps) {
       waited: ['kite', `השיבוץ נשמר והבריף חזר ל${accFirst}.`, `נעדכן ${g('אותך', 'אותך')} כשיחזור.`],
       saved: ['kite', `שמרתי, נמשיך מתי ש${g('תרצה', 'תרצי')}.`, 'הבריף מחכה לך ברשימה.'],
     };
-    for (const [v, [icon, k, pp]] of Object.entries(byes)) S['bye:' + v] = {key: 'bye:' + v, kind: 'bye', icon, k, p: pp, two: true, buttons: []};
+    for (const [v, [icon, k, pp]] of Object.entries(byes)) S['bye:' + v] = {key: 'bye:' + v, kind: 'bye', lay: {art: [icon, 150, 125], title: 275}, k, p: pp, two: true, buttons: []};
     return S;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [b, data, assign, plans, note, noteOn, chosen, day, onlyMine, hover, drag?.active, placeDay, queues]);
@@ -341,11 +348,13 @@ export default function AssignWizard(props: AssignWizardProps) {
       {s.kind !== 'bye' && <WizardTools onStart={stack.length > 1 ? () => {setDir(-1); setDay(''); setStack(['open']);} : undefined} onForm={onForm} formLabel="מילוי כטופס"/>}
       {showDots && <Dots current={lastDot.current} total={dotKeys.length}/>}
       <div key={s.key} className={'wz-stage tw-stage ' + (dir > 0 ? 'is-fwd' : 'is-back')}>
-        {s.icon && <div className="tw-art"><img src={'/task-icons/' + s.icon + '.svg'} alt="" aria-hidden="true"/></div>}
-        {titled && <h2 ref={titleRef} className={'tw-title' + (two ? ' is-lines' : '')}><span>{s.k}</span>{two ? null : ' '}<span className={'tw-accent' + (s.urgent ? ' is-urgent' : '')}>{s.p.trim()}</span></h2>}
-        {s.box && <div className={'tw-box' + (s.key === 'write' ? ' is-write' : '')}>{s.key === 'write' ? s.box : <div className="tw-box-scroll">{s.box}</div>}</div>}
+        {s.lay?.art ? <div className="tw-art aw-art" style={{top: s.lay.art[2], width: s.lay.art[1], height: s.lay.art[3] || s.lay.art[1], left: (631 - s.lay.art[1]) / 2}}><img src={(s.lay.art[0].startsWith('/') ? s.lay.art[0] : '/assign-icons/' + s.lay.art[0]) + '.svg'} alt="" aria-hidden="true"/></div>
+          : s.icon && <div className="tw-art"><img src={'/task-icons/' + s.icon + '.svg'} alt="" aria-hidden="true"/></div>}
+        {titled && <h2 ref={titleRef} style={s.lay ? {top: s.lay.title} : undefined} className={'tw-title' + (two ? ' is-lines' : '')}><span>{s.k}</span>{two ? null : ' '}<span className={'tw-accent' + (s.urgent ? ' is-urgent' : '')}>{s.p.trim()}</span></h2>}
+        {s.text && <p className="aw-text" style={s.lay?.text !== undefined ? {top: s.lay.text} : undefined}>{s.text}</p>}
+        {s.box && <div className={'tw-box' + (s.key === 'write' ? ' is-write' : '')} style={s.lay?.box ? {top: s.lay.box[0], height: s.lay.box[1]} : undefined}>{s.key === 'write' ? s.box : <div className="tw-box-scroll">{s.box}</div>}</div>}
         {s.body}
-        {s.buttons.length > 0 && <div className={'tw-actions n' + s.buttons.length}>{s.buttons.map(x => <button key={x.label} type="button" disabled={x.off} className={'wz-btn ' + (x.main ? 'is-main' : 'is-soft')} onClick={x.act}>{x.label}</button>)}</div>}
+        {s.buttons.length > 0 && <div className={'tw-actions n' + s.buttons.length} style={s.lay?.btn !== undefined ? {top: s.lay.btn} : undefined}>{s.buttons.map(x => <button key={x.label} type="button" disabled={x.off} className={'wz-btn ' + (x.main ? 'is-main' : 'is-soft')} onClick={x.act}>{x.label}</button>)}</div>}
       </div>
       {drag?.active && createPortal(<div className="assign-drag-overlay" dir="rtl" style={{left: drag.x, top: drag.y, width: drag.w, height: drag.h}}>{incoming(0, true)}</div>, document.body)}
     </div>

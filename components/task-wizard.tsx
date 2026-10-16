@@ -130,6 +130,10 @@ export default function TaskWizard(props: TaskWizardProps) {
     S.push({key: 'open', kind: 'open', icon, k, p, dot: true, buttons: [{label: b.round > 1 ? 'יאללה' : 'כן, קדימה', main: true, act: next},
       urgency === 'today' ? {label: b.round > 1 ? 'רק המשימה' : 'רק ההנחיות', act: go(firstJump)} : {label: 'בעצם, לא בא לי', act: onClose}]});
 
+    // the brief went to work while the account still completes details (Figma scenario 11)
+    if (b.parallelCompletion && b.completionRequest?.text) S.push({key: 'pending-info', kind: 'mid', icon: 'hourglass', two: true, dot: true, k: 'רגע לפני שמתחילים,', p: `הבריף עוד בהשלמת פרטים מול ${accFirst}.`,
+      box: <><Rich text={`**${trFirst ? (trShe ? 'הטראפיק ביקשה' : 'הטראפיק ביקש') : 'התבקש'} להשלים:**\n${b.completionRequest.text}`}/><p className="tw-box-foot">{`כש${accFirst} ${accShe ? 'תשלים' : 'ישלים'}, ${g('תקבל', 'תקבלי')} הודעת עדכון.`}</p></>,
+      buttons: [{label: 'הבנתי, נמשיך', main: true, act: next}, {label: g('רגע, בוא נחזור', 'רגע, בואי נחזור'), act: prev}]});
     if (b.round > 1) {
       // 2 · what happened in the previous round
       const summary = prevMine ? `**זה מה ש${newcomer ? first(prevName) + ' ' + gp('כתב', 'כתבה') : 'כתבת'}:** ${prevMine.performed}\n\n**זה מה ש${newcomer ? first(prevName) + ' ' + gp('שלח', 'שלחה') : 'שלחת'}:** ${prevMine.sent}` : (b.previousSummary || 'לא נשמר סיכום לסבב הקודם.');
