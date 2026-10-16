@@ -172,7 +172,21 @@ export function isWeekendDate(value:string){if(!value)return false;const wd=new 
 export function nextWorkday(value:string){if(!isWeekendDate(value))return value;const d=new Date(value.slice(0,10)+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+(d.getUTCDay()===5?2:1));return d.toISOString().slice(0,10)+value.slice(10);}
 export const WEEKEND_DEADLINE_ERROR='מועד ההגשה נופל ביום שישי או שבת. יש לבחור יום בין ראשון לחמישי.';
 function skipWeekendDeadlines(state:DemoState):DemoState{let changed=false;const today=dateAt().slice(0,10);const briefs=state.briefs.map(b=>{if((b.stage==='closed'||b.stage==='completed')&&b.deadline.slice(0,10)<today)return b;const deadline=nextWorkday(b.deadline),priorityDate=b.priorityDate&&nextWorkday(b.priorityDate);if(deadline===b.deadline&&priorityDate===b.priorityDate)return b;changed=true;return {...b,deadline,...(b.priorityDate?{priorityDate}:{})};});return changed?{...state,briefs}:state;}
-export function normalizeState(s:DemoState):DemoState{return dropRepeatedPulse(assignClientOwners(skipWeekendDeadlines(enrichDemoSummaries(ensureTrafficSystemNotices(ensureTrafficStackExample(trimDemoApprovers(ensureTrafficAttentionExtra(spreadSeedTimes(ensureInformedExamples(seedManagerApprovers(normalizeStateBase(s))))))))))));}
+export function normalizeState(s:DemoState):DemoState{return mergeTaskIntoBackground(dropRepeatedPulse(assignClientOwners(skipWeekendDeadlines(enrichDemoSummaries(ensureTrafficSystemNotices(ensureTrafficStackExample(trimDemoApprovers(ensureTrafficAttentionExtra(spreadSeedTimes(ensureInformedExamples(seedManagerApprovers(normalizeStateBase(s)))))))))))));}
+// The general task now lives inside the background: one box for the background and the overall task.
+function mergeTaskIntoBackground(s:DemoState):DemoState{
+ return {...s,briefs:s.briefs.map(b=>{
+  const task=(b.task||'').trim();const parts=Object.entries(b.partTasks||{}).filter(([,v])=>(v||'').trim());
+  if(!task&&!parts.length)return b;
+  const derived=!!task&&task.split('\n').every(l=>/^[^:\n]{1,24}:\s/.test(l));
+  let bg=(b.background||'').trim();
+  const add=(t:string)=>{if(t&&!bg.includes(t))bg=bg?bg+'\n\n'+t:t;};
+  if(task&&!derived)add(task);
+  for(const [id,v] of parts)add((ROLE_GROUPS.find(g=>g.id===id)?.label||id)+': '+v.trim());
+  return {...b,background:bg,task:'',partTasks:parts.length?{}:b.partTasks};
+ })};
+}
+
 // A brief belongs to the account manager who holds its client.
 function assignClientOwners(s:DemoState):DemoState{return {...s,briefs:s.briefs.map(b=>{const owner=CLIENT_OWNER[b.client];return owner&&b.accountId&&b.accountId!==owner&&!accountClients(b.accountId as AccountId).includes(b.client)?{...b,accountId:owner}:b;})};}
 function normalizeStateBase(s:DemoState):DemoState{s=migrateCopywriterLabel(s) as DemoState;s={...s,organization:s.organization||createOrganization([...s.members,...EXTRA_MEMBERS.filter(m=>!s.members.some(x=>x.id===m.id))])};s.organization=upgradeOrganization(s.organization!);installOrganization(s.organization);s={...s,briefs:s.briefs.map(b=>b.demoKey==='studio-art-review'&&b.title==='התאמות קמפיין דיגיטל לאישור ארט'?{...b,title:'התאמות קמפיין דיגיטל'}:b)};s=ensureDemoFreezeRequests(s);s=ensureCompletedExamples(ensureRoundExamples(splitPendingCombined(ensureStudioReviewDemo(s))));s=ensureNoaExamples(s);s=ensurePresentationExamples(s);s=renameDemoClient(s);s=ensureTrafficOwners(s);s=ensureAttentionExamples(ensureRoundConversations(s));s=refreshDemoDeadlines(s);s=ensureStudioWorkExamples(s);s=ensureCreativeWorkExamples(s);s=ensureFourPersonStudioExample(s);s=ensurePendingRevisionExample(s);s=ensureChatMetadata(s);s=rollOverWorkPlan(s);return ensureDemoDailyDistribution(curateDemoTrafficMessages(refreshDemoDeadlines(finishDemoNormalization(ensureReviewDemo(syncOrgMembers(ensureDemoSummaries(backfillStatusChat(ensureAccounts({...s,briefs:s.briefs.map(b=>{const mapped={...b.approverAssignments};for(const entry of b.approvers||[]){if(!entry.includes(' · '))continue;const role=entry.split(' · ').at(-1)!;const name=entry.split(' · ')[0];const person=s.members.find(m=>m.name===name&&m.role===role);if(person)mapped[role]=person.id;else if(role==='תקציבאי/ת')mapped[role]='account';else if(role==='טראפיק')mapped[role]='traffic';}return normalizeRoles({...b,approverAssignments:mapped});}),members:[...s.members.map(m=>m.id==='shani'?{...m,name:'שני לביא'}:['studio-manager-demo','motion-demo','digital-ai-demo'].includes(m.id)?{...m,name:EXTRA_MEMBERS.find(x=>x.id===m.id)?.name||m.name}:m.role==='ביצועיסט'?{...m,role:'סטודיו'}:m.id.startsWith('creative-director-')&&/^מנהל קריאייטיב [1-4]$/.test(m.name)?{...m,name:EXTRA_MEMBERS.find(x=>x.id===m.id)?.name||m.name}:m),...EXTRA_MEMBERS.filter(m=>!s.members.some(x=>x.id===m.id))]})))))))));}
@@ -513,7 +527,7 @@ export function saveBriefRevision(s:DemoState,draft:Brief,submit:boolean,actor:U
  if(submit)validateCustomFields(draft);
  const content=briefContent(draft);
  if(content.department!==b.department)throw new Error('עדכון בריף פעיל נשאר במחלקה שאליה שובץ.');
- if(submit&&(!content.client.trim()||!content.title.trim()||!content.task.trim()||!content.deliverables.trim()||!content.deadline||!content.roles.length))throw new Error('יש להשלים את שדות החובה והתפקידים.');
+ if(submit&&(!content.client.trim()||!content.title.trim()||!content.deliverables.trim()||!content.deadline||!content.roles.length))throw new Error('יש להשלים את שדות החובה והתפקידים.');
  if(submit&&content.department==='combined'&&ROLE_GROUPS.some(g=>!g.roles.some(r=>content.roles.includes(r))))throw new Error('יש לבחור תפקיד בכל מחלקה.');
  if(submit&&JSON.stringify(content)===JSON.stringify(briefContent(b)))throw new Error('לא בוצעו שינויים בבריף.');
  if(submit)s={...s,briefs:s.briefs.map(x=>x.id===b.id?{...x,messages:x.messages.map(m=>m.kind==='revision-return'||m.text.startsWith('העדכון הוחזר להשלמות:')?{...m,resolved:true}:m)}:x)};
@@ -541,7 +555,7 @@ export function approveBriefRevision(s:DemoState,id:number,assign:Record<string,
    if(x.id===id)return apply(x,c);
    if(!b.splitIds?.includes(x.id))return x;
    const child=normalizeRoles({...x,...c,department:x.department,title:c.title+' · '+DEPTS[x.department]});
-   return apply(x,{...briefContent(child),task:child.roles.map(r=>r+': '+(c.roleTasks[r]||c.task)).join('\n')});
+   return apply(x,{...briefContent(child),task:''});
  })};
  for(const bid of ids){const target=next.briefs.find(x=>x.id===bid)!,old=s.briefs.find(x=>x.id===bid)!;next=sendWorkNotice(next,bid,target.assignees['ארט']==='yaniv'&&!target.splitIds?.length?'art':'all','הבריף עודכן באישור הטראפיק. יש לעיין בפרטים המעודכנים לפני המשך העבודה.',actor);next=notifyBriefAssignment(next,bid,actor,[...new Set(Object.values(target.assignees))].filter(memberId=>!Object.values(old.assignees).includes(memberId)));next=notifyInformed(next,bid,actor,Object.values(target.informedAssignments||{}).filter(memberId=>!Object.values(old.informedAssignments||{}).includes(memberId)));}
  return next;
@@ -736,7 +750,7 @@ function ensureNoaExamples(s:DemoState):DemoState{
   if(assigned)b.history.push(log(trafficName+' אישרה את הבריף ושיבצה את הצוות'));
   if(e.frozen){b.freezeReason='ממתינים לאישור הלקוח על תנאי החיסכון והנוסח המשפטי. נועה תעדכן את הבריף לאחר קבלת האישור; אין להמשיך בביצוע לפני אישור מאיה.';b.history.push(log(trafficName+' הקפיאה את הבריף עד להשלמת אישור הלקוח'));}
   if(feedback){b.history.push(log(trafficName+' החזירה להשלמות: '+feedback));b.messages.push({id:'noa-return-'+id,author:traffic,recipient:'account2',text:feedback,time:now,resolved:false});}
-  if(e.updated){b.updated=true;b.approvedUpdate={approvedAt:now,changes:[{label:'המשימה עכשיו',before:'להציע כיוון למארזי שוקולד לחג.',after:e.task}]};b.messages.push({id:'noa-update-'+id,author:traffic,recipient:'all',text:'צילום המוצר החדש אושר. יש לעדכן את הסקיצות בהתאם להנחיות בבריף.',time:now,resolved:false});}
+  if(e.updated){b.updated=true;b.approvedUpdate={approvedAt:now,changes:[{label:'הרקע',before:'להציע כיוון למארזי שוקולד לחג.',after:e.task}]};b.messages.push({id:'noa-update-'+id,author:traffic,recipient:'all',text:'צילום המוצר החדש אושר. יש לעדכן את הסקיצות בהתאם להנחיות בבריף.',time:now,resolved:false});}
   if(e.review){b.approvers=['ארט'];b.approverAssignments={'ארט':'yaniv'};b.studioReview={status:'pending',reviewer:'yaniv',performed:'עומדו ארבעה עמודי קטלוג ונבדקו התמונות, שמות הדגמים והמחירים.',materials:'ארבעה עמודי קטלוג PDF מוכנים לבדיקת ארט.',attachments:[],feedback:'',submittedAt:now};b.messages.push({id:'noa-review-'+id,author:traffic,recipient:'art',text:'הקטלוג מוכן. יניב, נדרש אישורך לפני ההעברה לנועה.',time:now,resolved:false});}
   if(e.stage==='completed'||e.stage==='closed'){
    b.completion={authorId:traffic,round:1,team:'סטודיו: '+(assignees['סטודיו']==='itai'?'איתי רוזן':'תמר הדר'),performed:'הושלמו העיצוב וההתאמות ונבדקו התוצרים מול הבריף המאושר.',sent:e.deliverables,links:'',notes:'התוצרים הועברו לנועה לבדיקה מול הלקוח.',finishedAt:now};b.completionHistory=[b.completion];b.history.push(log('הביצוע הסתיים והסיכום נשלח לנועה'));

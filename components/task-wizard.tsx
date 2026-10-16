@@ -91,7 +91,7 @@ export default function TaskWizard(props: TaskWizardProps) {
   const changes = b.approvedUpdate?.changes || [];
   const changesText = changes.map(c => `**${c.label}:** ${c.after}\nבמקום: ${c.before}`).join('\n\n');
   const links = (b.materials || '').split('\n').map(s => s.trim()).filter(Boolean);
-  const myTask = b.roleTasks?.[role] || b.task;
+  const myTask = b.roleTasks?.[role] || b.background;
   const feedback = b.feedback || b.revision?.feedback || 'הלקוח בחר בכיוון שהוצג בסבב הקודם וביקש לחדד אותו: להבליט את המסר המרכזי, להגדיל את המחיר במודעה הראשית ולהתאים את הגרסאות לכל הפורמטים.';
 
   const [showHistory, setShowHistory] = useState(false);
@@ -109,7 +109,7 @@ export default function TaskWizard(props: TaskWizardProps) {
 
     if (mode === 'update') {
       S.push({key: 'update', kind: 'mid', icon: 'preview', two: true, k: 'אלה השינויים שנעשו בבריף.', p: `${g('תקרא ותחליט', 'תקראי ותחליטי')} איך להתקדם מכאן`,
-        box: <Rich text={changesText || `**המשימה עכשיו:** ${b.task}\n\n**ההנחיות אליך:** ${myTask}\n\n**תוצרים נדרשים:** ${b.deliverables}`}/>,
+        box: <Rich text={changesText || `**הרקע:** ${b.background}\n\n**ההנחיות אליך:** ${myTask}\n\n**תוצרים נדרשים:** ${b.deliverables}`}/>,
         buttons: [{label: 'אפשר לצאת', main: true, act: () => {onRead?.(); onClose();}}, {label: 'לעבור לצ׳אט', act: onChat}]});
       return S;
     }

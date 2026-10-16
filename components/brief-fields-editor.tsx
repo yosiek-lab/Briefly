@@ -12,7 +12,7 @@ const id=()=> 'field-'+(typeof crypto.randomUUID==='function'?crypto.randomUUID(
 const types:Record<BriefField['type'],string>={text:'טקסט קצר',textarea:'טקסט ארוך',number:'מספר',date:'תאריך',select:'רשימת בחירה'};
 const placements:[BriefFieldPlacement,string][]=[
  ['title','אחרי הכותרת'],['identity','אחרי שורת הלקוח ושם הבריף'],['brief-meta','אחרי סוג הבריף, מספרו ומועד ההגשה'],
- ['background','אחרי הרקע ומטרת הבריף'],['task','אחרי המשימה עכשיו'],['roles','אחרי בעלי התפקידים הנדרשים'],
+ ['background','אחרי הרקע ומטרת הבריף'],['roles','אחרי בעלי התפקידים הנדרשים'],
  ['details','אחרי הגורמים המאשרים'],['deliverables','אחרי התוצרים הנדרשים'],['bottom','אחרי החומרים והקישורים']
 ];
 const blank=(formId='brief'):BriefField=>({id:id(),formId,label:'',help:'',type:'text',required:false,departments:[],options:[],enabled:true,placement:formId==='brief'?'details':'bottom'});
