@@ -181,3 +181,32 @@ html body .app-shell .daily-metric-head .daily-metric-switch button:not(#x):not(
 html body .app-shell .daily-metric-head .daily-metric-switch button:not(#x):not(#y)::after{display:none!important}
 html body .app-shell .daily-metric-head .daily-metric-switch button:is([aria-pressed=true],[aria-selected=true],.selected,[data-state=active]):not(#x):not(#y){background:var(--m-lilac)!important}
 html body .app-shell .daily-metric-head .daily-metric-switch button:not(#x):not(#y){border-bottom:0!important}
+
+/* ---------- elements not in the masters, in the same language ---------- */
+/* every pill-select is a lilac pill without a chevron */
+html body .app-shell .pill-select-button:not(#x):not(#y){background:var(--m-lilac)!important;border:0!important;color:var(--m-ink)!important;box-shadow:none!important}
+html body .app-shell .pill-select-button :is(svg,img,.design-icon,.pill-select-chevron):not(#x):not(#y){display:none!important}
+/* two-option switches (ASSETS "אלמנטים כהים / בהירים"): pale track, the chosen half lilac, both halves equal */
+html body .app-shell .planning-mine:not(#x):not(#y){display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:0;border:0!important;border-radius:999px;background:var(--m-pale)!important;box-shadow:none!important;overflow:hidden}
+html body .app-shell .planning-mine button:not(#x):not(#y){height:30px;padding:0 18px;border:0!important;border-radius:999px!important;background:transparent!important;color:#A99DF9!important;box-shadow:none!important}
+html body .app-shell .planning-mine button[aria-pressed=true]:not(#x):not(#y){background:var(--m-lilac)!important;color:var(--m-ink)!important}
+/* primary actions are purple (the old green buttons) */
+html body .app-shell .btn.green:not(#x):not(#y){background:var(--m-purple)!important;border-color:var(--m-purple)!important;color:#fff!important}
+/* rail reply (ASSETS): send purple, resolved lilac, the links purple */
+html body .app-shell .inbox-message-actions .message-send:not(#x):not(#y){background:var(--m-purple)!important;color:#fff!important;border:0!important}
+html body .app-shell .inbox-message-actions .message-send:disabled:not(#x):not(#y){opacity:.55}
+html body .app-shell .inbox-message-actions .message-resolved:not(#x):not(#y){background:var(--m-lilac)!important;color:#fff!important;border:0!important}
+html body .app-shell :is(.inbox-message-actions .message-view-brief,.notice-stack-open,.notice-stack-foot button):not(#x):not(#y){color:var(--m-purple)!important}
+html body .app-shell .inbox-reply textarea:not(#x):not(#y){background:#fff!important;border:0!important}
+/* empty-assignment circle and its icon are purple */
+html body .app-shell .assign-add:not(#x):not(#y){color:var(--m-purple)!important;border-color:var(--m-line)!important;background:rgba(139,124,246,.1)!important}
+html body .app-shell.dashboard-white-controls .statistics-insight-rail :is(h2,.statistics-insight-title):not(#x):not(#y){color:#fff!important}
+html body .app-shell.dashboard-white-controls .statistics-insight-icon svg:not(#x):not(#y),html body .app-shell.dashboard-white-controls .statistics-insight-icon svg *:not(#x):not(#y){stroke:#fff!important;color:#fff!important}
+html body .app-shell.dashboard-white-controls :is(.metric-panel,.personal-kpis article):not(#x):not(#y){background:#fff!important}
+/* modals live outside .app-shell: same language there */
+html body .brief-modal .assign-layout .assign-add:not(#x):not(#y){border:1px solid var(--m-line)!important;background:rgba(139,124,246,.1)!important;color:var(--m-purple)!important}
+html body .brief-modal .assign-layout .assign-add:hover:not(#x):not(#y){background:rgba(139,124,246,.18)!important}
+html body .brief-modal .assign-layout>.assign-tabs>button .assign-check:not(#x):not(#y){background:var(--m-lilac)!important}
+html body .brief-modal .assign-layout>.assign-tabs>button[data-assigned=true] .assign-check:not(#x):not(#y){background:var(--m-purple)!important}
+html body :is(.brief-modal,[role=dialog]) .btn.green:not(#x):not(#y){background:var(--m-purple)!important;border-color:var(--m-purple)!important;color:#fff!important}
+html body :is(.brief-modal,[role=dialog]) .pill-select-button:not(#x):not(#y){background:var(--m-lilac)!important;border:0!important;color:var(--m-ink)!important}
