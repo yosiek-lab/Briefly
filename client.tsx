@@ -24,6 +24,7 @@ import './app/pastel-calendar.css';
 import './app/pastel-brief-form.css';
 import './app/pastel-brief-page.css';
 import './app/pastel-profile.css';
+import './app/master-2026.css';
 import {enableMotionAfterLoad,enableSlidingPills} from './lib/motion';
 import {enableTitleTooltips} from './lib/title-tooltips';
 const Screen=isAdminRoute()?Admin:Home;

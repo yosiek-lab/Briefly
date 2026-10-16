@@ -6,15 +6,15 @@
 
 /* toolbar */
 .app-shell.figma-design .pastel-calendar>.calendar-toolbar{display:flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:24px!important;min-height:44px}
-.app-shell.figma-design .pastel-calendar .calendar-title{font-size:25px!important;font-weight:400!important;line-height:44px!important;margin:0!important;color:#2A2F3D}
+.app-shell.figma-design .pastel-calendar .calendar-title{font-size:25px!important;font-weight:400!important;line-height:44px!important;margin:0!important;color:#4D4A4A}
 .app-shell.figma-design .pastel-calendar .calendar-period-controls{display:flex!important;align-items:center;gap:10px!important;flex-wrap:nowrap!important}
 .app-shell.figma-design .pastel-calendar .calendar-date-nav{display:inline-flex;align-items:center;height:30px;border-radius:15px;background:#EEEBFD;color:#5B4BC4}
 .app-shell.figma-design .pastel-calendar .calendar-date-nav>span{padding:0 12px;font-size:12px;line-height:20px;white-space:nowrap;min-width:126px;text-align:center}
 .app-shell.figma-design .pastel-calendar .calendar-date-nav>button{display:grid;place-items:center;width:26px;height:30px;padding:0;border:0;background:none;color:#5B4BC4;cursor:pointer;border-radius:15px}
 .app-shell.figma-design .pastel-calendar .calendar-date-nav>button:hover{background:#E2DDFB}
-.app-shell.figma-design .pastel-calendar .calendar-today{height:30px!important;min-height:30px!important;padding:4px 14px!important;min-width:84px;border:0!important;border-radius:999px!important;background:#D5DCDF!important;color:#2A2F3D!important;font:inherit;font-size:12px!important;cursor:pointer}
+.app-shell.figma-design .pastel-calendar .calendar-today{height:30px!important;min-height:30px!important;padding:4px 14px!important;min-width:84px;border:0!important;border-radius:999px!important;background:#D5DCDF!important;color:#4D4A4A!important;font:inherit;font-size:12px!important;cursor:pointer}
 .app-shell.figma-design .pastel-calendar .calendar-legend{display:flex!important;gap:22px!important;margin:0!important;margin-inline-start:auto!important;flex-wrap:nowrap}
-.app-shell.figma-design .pastel-calendar .calendar-legend-item{padding:5px 4px!important;border-radius:0!important;background:none!important;border-bottom:3px solid #B7BCC8;font-size:12px!important;line-height:20px;color:#2A2F3D;white-space:nowrap}
+.app-shell.figma-design .pastel-calendar .calendar-legend-item{padding:5px 4px!important;border-radius:0!important;background:none!important;border-bottom:3px solid #B7BCC8;font-size:12px!important;line-height:20px;color:#4D4A4A;white-space:nowrap}
 .app-shell.figma-design .pastel-calendar .calendar-legend-item.meeting{border-bottom-color:#9FB4F6}
 .app-shell.figma-design .pastel-calendar .calendar-legend-item.shoot{border-bottom-color:#F4CB45}
 .app-shell.figma-design .pastel-calendar .calendar-legend-item.vacation{border-bottom-color:#8FA8F2}
@@ -24,7 +24,7 @@
 
 /* pill select (width fixed by the longest option) */
 .pill-select{position:relative;flex:none}
-.pill-select-button{display:inline-flex;align-items:center;gap:14px;height:32px;padding:0 16px;border:1px solid #D5DFE4;border-radius:16px;background:#fff;color:#2A2F3D;font:inherit;font-size:12px;line-height:17px;cursor:pointer}
+.pill-select-button{display:inline-flex;align-items:center;gap:14px;height:32px;padding:0 16px;border:1px solid #D5DFE4;border-radius:16px;background:#fff;color:#4D4A4A;font:inherit;font-size:12px;line-height:17px;cursor:pointer}
 .pill-select-button:hover{border-color:#B9C4CB}
 .pill-select-button[aria-expanded=true]{border-color:#8B7CF6}
 .pill-select-sizer{display:grid;text-align:right}
@@ -32,7 +32,7 @@
 .pill-select-sizer>span.current{visibility:visible}
 .pill-select-menu{position:absolute;top:calc(100% + 6px);inset-inline-start:0;z-index:60;min-width:100%;padding:6px;border:1px solid #E2E4EA;border-radius:12px;background:#fff;box-shadow:0 10px 30px rgba(41,51,69,.14)}
 .pill-select-menu ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
-.pill-select-menu [role=option]{display:block;width:100%;padding:7px 12px;border:0;border-radius:8px;background:none;text-align:right;font:inherit;font-size:12px;color:#2A2F3D;white-space:nowrap;cursor:pointer}
+.pill-select-menu [role=option]{display:block;width:100%;padding:7px 12px;border:0;border-radius:8px;background:none;text-align:right;font:inherit;font-size:12px;color:#4D4A4A;white-space:nowrap;cursor:pointer}
 .pill-select-menu [role=option]:hover{background:#F5F6F9}
 .pill-select-menu [role=option][aria-selected=true]{background:#EEEBFD;color:#5B4BC4}
 
@@ -40,15 +40,15 @@
 .app-shell.figma-design .planning-filters{display:flex;align-items:center;gap:8px;min-height:40px;padding:12px 0 16px;flex:none}
 .app-shell.figma-design .planning-selects{display:flex;gap:8px;margin-inline-start:auto}
 .app-shell.figma-design .planning-mine{display:grid;grid-template-columns:1fr 1fr;gap:2px;height:40px;padding:3px;border:1px solid #D5DFE4;border-radius:999px;background:#fff;box-sizing:border-box}
-.app-shell.figma-design .planning-mine button{height:32px;padding:0 16px;border:0;border-radius:999px;background:none;font:inherit;font-size:12px;color:#2A2F3D;white-space:nowrap;cursor:pointer}
+.app-shell.figma-design .planning-mine button{height:32px;padding:0 16px;border:0;border-radius:999px;background:none;font:inherit;font-size:12px;color:#4D4A4A;white-space:nowrap;cursor:pointer}
 .app-shell.figma-design .planning-mine button[aria-pressed=true]{background:#EEEBFD;color:#5B4BC4}
 .planning-people .pill-select-menu{inset-inline-start:auto;inset-inline-end:0;width:640px;padding:14px 16px}
 .planning-people-tabs{display:flex;gap:20px;border-bottom:1px solid #D5DCDF;margin-bottom:12px}
 .planning-people-tabs button{position:relative;padding:4px 0 10px;border:0;background:none;font:inherit;font-size:13px;color:#666E82;cursor:pointer}
-.planning-people-tabs button[aria-pressed=true]{color:#2A2F3D}
+.planning-people-tabs button[aria-pressed=true]{color:#4D4A4A}
 .planning-people-tabs button[aria-pressed=true]::after{content:'';position:absolute;left:-4px;right:-4px;bottom:-1px;height:3px;border-radius:2px;background:#8B7CF6}
 .planning-chips{display:flex;flex-wrap:wrap;gap:6px;max-height:260px;overflow-y:auto}
-.planning-chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border:1px solid #D5DFE4;border-radius:14px;background:#fff;font:inherit;font-size:12px;color:#2A2F3D;cursor:pointer}
+.planning-chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border:1px solid #D5DFE4;border-radius:14px;background:#fff;font:inherit;font-size:12px;color:#4D4A4A;cursor:pointer}
 .planning-chip[aria-pressed=true]{background:#EEEBFD;border-color:#CFC6FA;color:#5B4BC4}
 .planning-chip-logo{display:grid;place-items:center;width:20px;height:20px;margin-inline-start:-6px;border-radius:50%;overflow:hidden;background:#F5F6F9;font-size:9px}
 .planning-chip-logo img{width:100%;height:100%;object-fit:cover}
@@ -65,7 +65,7 @@
 .app-shell.figma-design .pastel-calendar .pc-day.outside{opacity:.55}
 .app-shell.figma-design .pastel-calendar .pc-day.today{border-color:#CFC6FA}
 .app-shell.figma-design .pastel-calendar .pc-day.overloaded{border-color:#F2B8BE}
-.app-shell.figma-design .pastel-calendar .pc-day h3{display:flex;align-items:center;gap:8px;margin:0 0 2px;font-size:13px;font-weight:400;line-height:18px;color:#2A2F3D}
+.app-shell.figma-design .pastel-calendar .pc-day h3{display:flex;align-items:center;gap:8px;margin:0 0 2px;font-size:13px;font-weight:400;line-height:18px;color:#4D4A4A}
 .app-shell.figma-design .pastel-calendar .pc-day h3 small{display:inline-flex;align-items:center;height:18px;padding:0 8px;min-height:0;border-radius:9px;background:#EEEBFD;color:#5B4BC4;font-size:10px;line-height:18px}
 .app-shell.figma-design .pastel-calendar .pc-day-head{display:flex;flex-direction:column;gap:2px;margin-bottom:2px}
 .app-shell.figma-design .pastel-calendar .pc-day-head h3{margin:0}
@@ -74,13 +74,13 @@
 .app-shell.figma-design .pastel-calendar .pc-section{margin:6px 0 0;font-size:11px;line-height:15px;color:#666E82}
 
 /* office events: time over title */
-.app-shell.figma-design .pastel-calendar .pc-event{display:flex;flex-direction:column;align-items:stretch;gap:3px;width:100%;margin:0;padding:7px 12px 8px;border:0;border-radius:10px;background:#ECEDF2!important;text-align:right;font:inherit;color:#2A2F3D;box-sizing:border-box}
+.app-shell.figma-design .pastel-calendar .pc-event{display:flex;flex-direction:column;align-items:stretch;gap:3px;width:100%;margin:0;padding:7px 12px 8px;border:0;border-radius:10px;background:#ECEDF2!important;text-align:right;font:inherit;color:#4D4A4A;box-sizing:border-box}
 .app-shell.figma-design .pastel-calendar button.pc-event{cursor:pointer}
 .app-shell.figma-design .pastel-calendar .pc-event time{font-size:9px;line-height:11px}
 .app-shell.figma-design .pastel-calendar .pc-event strong{font-size:11px;line-height:14px;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* planning rows: one line */
-.app-shell.figma-design .pastel-calendar :is(.pc-brief,.pc-row){display:flex;align-items:center;width:100%;min-height:29px;margin:0;padding:7px 12px;border:1px solid transparent;border-radius:8px;background:#ECEDF2!important;text-align:right;font:inherit;font-size:11px;line-height:15px;color:#2A2F3D;box-sizing:border-box}
+.app-shell.figma-design .pastel-calendar :is(.pc-brief,.pc-row){display:flex;align-items:center;width:100%;min-height:29px;margin:0;padding:7px 12px;border:1px solid transparent;border-radius:8px;background:#ECEDF2!important;text-align:right;font:inherit;font-size:11px;line-height:15px;color:#4D4A4A;box-sizing:border-box}
 .app-shell.figma-design .pastel-calendar :is(.pc-brief,.pc-row)>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .app-shell.figma-design .pastel-calendar :is(button.pc-brief,button.pc-row){cursor:pointer}
 .app-shell.figma-design .pastel-calendar :is(button.pc-brief,button.pc-row):hover{filter:brightness(.97)}
@@ -101,9 +101,9 @@
 .app-shell.figma-design .planning-rail-slot{display:flex;flex-direction:column;height:100%;min-height:0}
 .app-shell.figma-design section.planning-rail{display:flex;flex-direction:column;flex:1;min-height:0;padding:24px 20px 20px 18px;background:var(--p-panel)!important;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.7)!important;border-radius:16px!important;box-shadow:0 4px 16px rgba(41,51,69,.06)!important;box-sizing:border-box}
 .app-shell.figma-design .planning-rail .v2-rail-heading{display:flex;align-items:center;gap:12px;margin-bottom:20px}
-.app-shell.figma-design .planning-rail .pastel-icon-planning{width:41px;height:44px;flex:none;background:#2A2F3D;-webkit-mask:var(--pastel-icon) center/contain no-repeat;mask:var(--pastel-icon) center/contain no-repeat}
+.app-shell.figma-design .planning-rail .pastel-icon-planning{width:41px;height:44px;flex:none;background:#4D4A4A;-webkit-mask:var(--pastel-icon) center/contain no-repeat;mask:var(--pastel-icon) center/contain no-repeat}
 .app-shell.figma-design .planning-rail-scroll{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding-inline-end:4px}
-.app-shell.figma-design .planning-insight{padding:12px 20px;border-radius:12px;background:#E3EAFE!important;color:#2A2F3D!important}
+.app-shell.figma-design .planning-insight{padding:12px 20px;border-radius:12px;background:#E3EAFE!important;color:#4D4A4A!important}
 .app-shell.figma-design .planning-insight.tone-red{background:#FBE4E7!important}
 .app-shell.figma-design .planning-insight.tone-yellow{background:#FFF3C9!important}
 .app-shell.figma-design .planning-insight strong{display:block;font-size:13.5px;line-height:20px;font-weight:500}
@@ -113,7 +113,7 @@
 
 /* people and clients: an alphabetical name list in four columns */
 .planning-options{columns:4;column-gap:16px;max-height:300px;overflow-y:auto}
-.planning-option{display:flex;align-items:center;gap:8px;break-inside:avoid;padding:5px 2px;font-size:12px;line-height:17px;color:#2A2F3D;cursor:pointer;white-space:nowrap}
+.planning-option{display:flex;align-items:center;gap:8px;break-inside:avoid;padding:5px 2px;font-size:12px;line-height:17px;color:#4D4A4A;cursor:pointer;white-space:nowrap}
 .planning-option>span:last-child{overflow:hidden;text-overflow:ellipsis}
 .planning-option input{appearance:none;flex:none;width:14px;height:14px;margin:0;border:1px solid #B9C4CB;border-radius:50%;background:#fff;display:grid;place-items:center;cursor:pointer}
 .planning-option input:checked{border-color:#8B7CF6}
@@ -126,8 +126,8 @@
 .menu-select-menu [role=option]:disabled{opacity:.45;cursor:default}
 .menu-select-group{display:block;padding:8px 12px 2px;font-size:11px;color:#9AA1B2}
 select[data-menu-open]{outline:2px solid #CFC6FA!important;outline-offset:0}
-.v2-hover-menu{padding:6px!important;border:1px solid #E2E4EA!important;border-radius:12px!important;background:#fff!important;box-shadow:0 10px 30px rgba(41,51,69,.14)!important;color:#2A2F3D!important}
-.v2-hover-menu [role=menuitem]{min-height:0!important;padding:8px 12px!important;border-radius:8px!important;font-family:inherit!important;font-size:13px!important;font-weight:400!important;color:#2A2F3D!important}
+.v2-hover-menu{padding:6px!important;border:1px solid #E2E4EA!important;border-radius:12px!important;background:#fff!important;box-shadow:0 10px 30px rgba(41,51,69,.14)!important;color:#4D4A4A!important}
+.v2-hover-menu [role=menuitem]{min-height:0!important;padding:8px 12px!important;border-radius:8px!important;font-family:inherit!important;font-size:13px!important;font-weight:400!important;color:#4D4A4A!important}
 .v2-hover-menu [role=menuitem]:hover,.v2-hover-menu [role=menuitem]:focus{background:#F5F6F9!important}
 .v2-hover-menu [role=menuitem].v2-menu-selected,.v2-hover-menu [role=menuitem][aria-checked=true]{background:#EEEBFD!important;color:#5B4BC4!important}
 /* the day's brief count sits on the date line: "שני · 12.10.26 · 16 בריפים" */

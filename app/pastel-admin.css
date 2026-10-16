@@ -1,6 +1,6 @@
 /* Pastel admin (Figma frames 14–14g). Scoped to the admin app. */
-.admin-app{--pa-ink:#2A2F3D;--pa-ink2:#666E82;--pa-muted:#7A8194;--pa-soft:#F5F6F9;--pa-line:#E3E5EC;--pa-lilac:#8B7CF6;--pa-lilac-ink:#5B4BC4;--pa-lilac-soft:#EEEBFD;font-family:Polin,system-ui,sans-serif!important}
-.admin-app [role=tabpanel]{background:rgba(255,255,255,.9)!important;border-radius:16px!important;padding:22px 24px!important;box-shadow:0 8px 32px rgba(42,47,61,.06)!important;backdrop-filter:blur(24px);border:0!important}
+.admin-app{--pa-ink:#4D4A4A;--pa-ink2:#666E82;--pa-muted:#7A8194;--pa-soft:#F5F6F9;--pa-line:#E3E5EC;--pa-lilac:#8B7CF6;--pa-lilac-ink:#5B4BC4;--pa-lilac-soft:#EEEBFD;font-family:Polin,system-ui,sans-serif!important}
+.admin-app [role=tabpanel]{background:rgba(255,255,255,.9)!important;border-radius:16px!important;padding:22px 24px!important;box-shadow:0 8px 32px rgba(77,74,74,.06)!important;backdrop-filter:blur(24px);border:0!important}
 
 /* header: greeting like the dashboards */
 .admin-app .admin-header{padding:18px 0!important}
@@ -126,7 +126,7 @@
 .admin-app [role=tabpanel]{overflow-y:auto}
 
 /* admin windows (Figma 36a–36h) */
-[data-slot=dialog-content].admin-modal{--pa-ink:#2A2F3D;--pa-ink2:#666E82;--pa-soft:#F5F6F9;--pa-line:#E3E5EC;--pa-lilac:#8B7CF6;--pa-lilac-ink:#5B4BC4;--pa-lilac-soft:#EEEBFD;width:min(740px,calc(100vw - 32px))!important;max-width:740px!important;padding:24px!important;border-radius:22px!important;border:1px solid #D5DFE4!important;background:rgba(255,255,255,.96)!important;color:var(--pa-ink)!important;gap:16px!important;font-family:Polin,system-ui,sans-serif!important;box-shadow:0 20px 60px rgba(42,47,61,.12)!important}
+[data-slot=dialog-content].admin-modal{--pa-ink:#4D4A4A;--pa-ink2:#666E82;--pa-soft:#F5F6F9;--pa-line:#E3E5EC;--pa-lilac:#8B7CF6;--pa-lilac-ink:#5B4BC4;--pa-lilac-soft:#EEEBFD;width:min(740px,calc(100vw - 32px))!important;max-width:740px!important;padding:24px!important;border-radius:22px!important;border:1px solid #D5DFE4!important;background:rgba(255,255,255,.96)!important;color:var(--pa-ink)!important;gap:16px!important;font-family:Polin,system-ui,sans-serif!important;box-shadow:0 20px 60px rgba(77,74,74,.12)!important}
 [data-slot=dialog-content].admin-modal [data-slot=dialog-title]{font-size:22px!important;font-weight:400!important;line-height:30px!important;margin:0 0 -9px!important;padding-inline-end:48px;text-align:right}
 [data-slot=dialog-content].admin-modal .admin-modal-subtitle{font-size:18px;line-height:24px;color:var(--pa-ink);margin:0}
 [data-slot=dialog-content].admin-modal [data-slot=dialog-close]{left:24px!important;right:auto!important;top:24px!important;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#7A8194;opacity:1}
@@ -269,23 +269,23 @@
 .admin-app .design-top-tabs:not(:has(#personal-stats-topnav))>button.selected{background:#fff!important;color:var(--p-ink)!important}
 .admin-app .design-top-tabs:not(:has(#personal-stats-topnav))>button .design-tab-label{flex:1;text-align:center;font-size:12px;color:var(--p-ink)!important}
 .admin-app .design-top-tabs:not(:has(#personal-stats-topnav))>button .design-tab-count,.admin-app .design-top-tabs:not(:has(#personal-stats-topnav))>button:is(:hover,:focus-visible,.selected) .design-tab-count{width:28px;height:28px;font-size:12px;font-weight:400;
-  background:rgba(255,255,255,.55)!important;border:1px solid rgba(42,47,61,.14)!important;color:var(--p-ink)!important}
+  background:rgba(255,255,255,.55)!important;border:1px solid rgba(77,74,74,.14)!important;color:var(--p-ink)!important}
 .admin-app .design-top-tabs:not(:has(#personal-stats-topnav))>button .design-tab-count.has-unread,.admin-app .design-top-tabs:not(:has(#personal-stats-topnav))>button.selected .design-tab-count.has-unread{background:var(--p-dot)!important;border-color:var(--p-dot)!important;color:#fff!important}
 /* statistics (Figma 08) */
 .admin-app [aria-label="נושאי הסטטיסטיקה"]{background:rgba(255,255,255,.7)!important;border:0!important;border-radius:20px!important;padding:4px!important;gap:2px!important;box-shadow:none!important}
-.admin-app [aria-label="נושאי הסטטיסטיקה"] button{border:0!important;background:none!important;color:#2A2F3D!important;border-radius:16px!important;height:32px!important;padding:0 18px!important;font-size:12px!important;box-shadow:none!important}
-.admin-app [aria-label="נושאי הסטטיסטיקה"] button[aria-pressed=true],.admin-app [aria-label="נושאי הסטטיסטיקה"] button[aria-selected=true],.admin-app [aria-label="נושאי הסטטיסטיקה"] button.selected{background:#fff!important;color:#2A2F3D!important;box-shadow:0 1px 3px rgba(42,47,61,.08)!important}
+.admin-app [aria-label="נושאי הסטטיסטיקה"] button{border:0!important;background:none!important;color:#4D4A4A!important;border-radius:16px!important;height:32px!important;padding:0 18px!important;font-size:12px!important;box-shadow:none!important}
+.admin-app [aria-label="נושאי הסטטיסטיקה"] button[aria-pressed=true],.admin-app [aria-label="נושאי הסטטיסטיקה"] button[aria-selected=true],.admin-app [aria-label="נושאי הסטטיסטיקה"] button.selected{background:#fff!important;color:#4D4A4A!important;box-shadow:0 1px 3px rgba(77,74,74,.08)!important}
 .admin-app [aria-label="תקופת סטטיסטיקה"]{background:none!important;border:0!important;gap:4px!important;padding:0!important}
-.admin-app [aria-label="תקופת סטטיסטיקה"] button{border:0!important;background:none!important;color:#2A2F3D!important;height:28px!important;padding:0 12px!important;border-radius:14px!important;font-size:12px!important}
+.admin-app [aria-label="תקופת סטטיסטיקה"] button{border:0!important;background:none!important;color:#4D4A4A!important;height:28px!important;padding:0 12px!important;border-radius:14px!important;font-size:12px!important}
 .admin-app [aria-label="תקופת סטטיסטיקה"] button[aria-pressed=true]{background:#EEEBFD!important;color:#5B4BC4!important}
-.admin-app .statistics-workspace select{background-color:#fff!important;border:1px solid #E3E5EC!important;border-radius:16px!important;min-height:30px!important;height:30px!important;font-size:12px!important;color:#2A2F3D!important}
+.admin-app .statistics-workspace select{background-color:#fff!important;border:1px solid #E3E5EC!important;border-radius:16px!important;min-height:30px!important;height:30px!important;font-size:12px!important;color:#4D4A4A!important}
 .admin-app .statistics-workspace input[type=date]{background:#fff!important;border:1px solid #E3E5EC!important;border-radius:16px!important;height:30px!important;font-size:12px!important}
 .admin-app .statistics-workspace .metric-panel{background:#F5F6F9!important;border:0!important;border-radius:16px!important;box-shadow:none!important}
 .admin-app .statistics-workspace .personal-insight,.admin-app .statistics-insight-rail article{background:#EAF0FE!important;border:0!important;border-radius:12px!important;box-shadow:none!important}
-.admin-app .statistics-export button,.admin-app .statistics-export a{background:#fff!important;border:0!important;border-radius:16px!important;height:28px;font-size:12px!important;color:#2A2F3D!important;box-shadow:none!important}
+.admin-app .statistics-export button,.admin-app .statistics-export a{background:#fff!important;border:0!important;border-radius:16px!important;height:28px;font-size:12px!important;color:#4D4A4A!important;box-shadow:none!important}
 .admin-app .statistics-header-nav .personal-view-tabs,.figma-design.personal-stats-view .statistics-header-nav .personal-view-tabs{background:rgba(255,255,255,.7)!important;box-shadow:none!important;border:0!important;padding:4px!important;gap:2px!important;height:40px!important;border-radius:20px!important}
-.admin-app .statistics-header-nav .personal-view-tabs button,.figma-design.personal-stats-view .statistics-header-nav .personal-view-tabs button{background:none!important;border:0!important;color:#2A2F3D!important;height:32px!important;border-radius:16px!important;font-size:12px!important}
-.admin-app .statistics-header-nav .personal-view-tabs button[aria-pressed=true],.figma-design.personal-stats-view .statistics-header-nav .personal-view-tabs button[aria-pressed=true]{background:#fff!important;color:#2A2F3D!important;border:0!important;box-shadow:0 1px 3px rgba(42,47,61,.08)!important}
+.admin-app .statistics-header-nav .personal-view-tabs button,.figma-design.personal-stats-view .statistics-header-nav .personal-view-tabs button{background:none!important;border:0!important;color:#4D4A4A!important;height:32px!important;border-radius:16px!important;font-size:12px!important}
+.admin-app .statistics-header-nav .personal-view-tabs button[aria-pressed=true],.figma-design.personal-stats-view .statistics-header-nav .personal-view-tabs button[aria-pressed=true]{background:#fff!important;color:#4D4A4A!important;border:0!important;box-shadow:0 1px 3px rgba(77,74,74,.08)!important}
 .admin-app .statistics-workspace [role=group]:not(.personal-view-tabs) button[aria-pressed=true]{background:#EEEBFD!important;color:#5B4BC4!important;border-color:transparent!important}
 .admin-app .statistics-workspace [role=group]:not(.personal-view-tabs){background:#F5F6F9!important;border:0!important;box-shadow:none!important}
 .admin-app .statistics-workspace [aria-label="תקופת סטטיסטיקה"]{background:none!important}
@@ -296,16 +296,16 @@
 .admin-app :is(#admin-statistics-topnav,#personal-stats-topnav) .admin-stats-top-tabs{background:rgba(255,255,255,.5)!important;padding:0!important;gap:2px!important;height:40px!important;border-radius:999px!important;box-shadow:none!important;border:0!important}
 .admin-app [aria-label="נושאי הסטטיסטיקה"] button,
 .admin-app .statistics-header-nav .personal-view-tabs button,.figma-design.personal-stats-view .statistics-header-nav .personal-view-tabs button,
-.admin-app :is(#admin-statistics-topnav,#personal-stats-topnav) .admin-stats-top-tabs [data-slot=tabs-trigger]{height:40px!important;min-height:40px!important;padding:0 26px!important;border-radius:999px!important;border:0!important;box-shadow:none!important;font-size:12px!important;color:var(--p-ink,#2A2F3D)!important;background:none!important}
+.admin-app :is(#admin-statistics-topnav,#personal-stats-topnav) .admin-stats-top-tabs [data-slot=tabs-trigger]{height:40px!important;min-height:40px!important;padding:0 26px!important;border-radius:999px!important;border:0!important;box-shadow:none!important;font-size:12px!important;color:var(--p-ink,#4D4A4A)!important;background:none!important}
 .admin-app [aria-label="נושאי הסטטיסטיקה"] button:is([aria-pressed=true],[aria-selected=true],.selected),
 .admin-app .statistics-header-nav .personal-view-tabs button[aria-pressed=true],.figma-design.personal-stats-view .statistics-header-nav .personal-view-tabs button[aria-pressed=true],
-.admin-app :is(#admin-statistics-topnav,#personal-stats-topnav) .admin-stats-top-tabs [data-slot=tabs-trigger][data-state=active]{background:#fff!important;color:var(--p-ink,#2A2F3D)!important;box-shadow:none!important}
+.admin-app :is(#admin-statistics-topnav,#personal-stats-topnav) .admin-stats-top-tabs [data-slot=tabs-trigger][data-state=active]{background:#fff!important;color:var(--p-ink,#4D4A4A)!important;box-shadow:none!important}
 /* Summary fill time under the response chart: its own row, set like the chart rows (label and count on the right,
    value on the left), separated by a hairline, no coloured strip. */
 .admin-app .statistics-workspace .personal-summary-metric{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto auto;column-gap:16px;row-gap:2px;align-items:center;margin-top:16px;padding:14px 0 0!important;border:0!important;border-top:1px solid #E3E5EC!important;border-radius:0!important;background:none!important;font-size:12px}
-.admin-app .statistics-workspace .personal-summary-metric>span{grid-column:1;grid-row:1;font-weight:500;color:#2A2F3D}
+.admin-app .statistics-workspace .personal-summary-metric>span{grid-column:1;grid-row:1;font-weight:500;color:#4D4A4A}
 .admin-app .statistics-workspace .personal-summary-metric>small{grid-column:1;grid-row:2;color:#666E82;font-size:11px}
-.admin-app .statistics-workspace .personal-summary-metric>strong{grid-column:2;grid-row:1/3;font-size:14px;font-weight:600;color:#2A2F3D;font-variant-numeric:tabular-nums}
+.admin-app .statistics-workspace .personal-summary-metric>strong{grid-column:2;grid-row:1/3;font-size:14px;font-weight:600;color:#4D4A4A;font-variant-numeric:tabular-nums}
 .admin-app [role=tabpanel]{background:var(--p-panel,rgba(255,255,255,.83))!important}
 .admin-app .statistics-workspace :is(article,section,.stats-panel,.stats-card,.metric-panel,.stats-kpi){border:0!important;box-shadow:none!important}
 .admin-app .statistics-workspace .statistics-data :is(.stats-panel,.metric-panel,section:not(.statistics-data)){background:#F5F6F9!important;border-radius:16px!important}
@@ -317,7 +317,7 @@
 .admin-app .admin-nav-icon{width:24px!important;height:24px!important}.app-shell.figma-design .design-archive-icon{width:24px;height:24px}
 /* Team cards: the edit pencil without the white circle behind it */
 html body .admin-app .admin-team-card>header .admin-icon-button,html body .admin-app .admin-icon-button{background:transparent!important;box-shadow:none!important;border-color:transparent!important}
-html body .admin-app .admin-team-card>header .admin-icon-button:hover,html body .admin-app .admin-icon-button:hover{background:rgba(42,47,61,.06)!important}
+html body .admin-app .admin-team-card>header .admin-icon-button:hover,html body .admin-app .admin-icon-button:hover{background:rgba(77,74,74,.06)!important}
 /* Statistics keeps the same frame as every other admin page (no sideways jump when switching pages) */
 html body .admin-app .admin-main.admin-statistics-view{margin:0 0 24px 24px!important}
 /* Statistics: two separate cards like the dashboards (insights card where the rail is, the data card where the main card is) */

@@ -240,7 +240,7 @@ html body .statistics-workspace .personal-clear:not(#x){align-self:flex-end;heig
 html body .statistics-workspace .statistics-export button:not(#x){border:1px solid #E3E5EC!important;box-sizing:border-box}
 html body .dashboard-white-controls .statistics-workspace .statistics-export button:not(#x){border-color:transparent!important}
 /* QA 12.10 dark look: controls with a white face keep dark ink (date fields, the demo-data switch) */
-html body .dashboard-white-controls .statistics-workspace :is(input,select):not(#x){color:var(--p-ink,#2A2F3D)!important;color-scheme:light}
+html body .dashboard-white-controls .statistics-workspace :is(input,select):not(#x){color:var(--p-ink,#4D4A4A)!important;color-scheme:light}
 html body .dashboard-white-controls .statistics-workspace .stats-mode>button:not([aria-pressed=true]):not(#x){color:#666E82!important}
 /* QA round 2: the unchosen periods/metrics a touch darker so they stay readable */
 html body .statistics-workspace .personal-period:not(#x) button:not([aria-pressed=true]){color:#8F93A0!important}

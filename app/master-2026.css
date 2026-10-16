@@ -1,0 +1,107 @@
+/* ===== Briefly · masters (Figma "מאסטרים · בהיר וכהה" + ASSETS 01), Yosi 16.10 =====
+   Purple is the accent everywhere; black text is #4D4A4A; lilac pills; counts and badges in purple, not red. */
+:root{--m-ink:#4D4A4A;--m-purple:#8B7CF6;--m-lilac:#CBC4FB;--m-lilac-2:#DCD7FD;--m-pale:#EEECFF;--m-paler:#F4F3FF;--m-line:rgba(139,124,246,.45);--m-track:#EEEBFD}
+
+/* ---------- top tabs: counts as purple circles ---------- */
+html body .app-shell .design-top-tabs .design-tab-count:not(#x):not(#y){background:transparent!important;border:1px solid var(--m-purple)!important;color:var(--m-purple)!important;font-weight:400}
+html body .app-shell .design-top-tabs button.selected .design-tab-count:not(#x):not(#y){background:var(--m-purple)!important;color:#fff!important}
+html body .app-shell .design-top-tabs .design-tab-label:not(#x):not(#y){color:var(--m-purple)}
+html body .app-shell .design-top-tabs button:not(.selected) .design-tab-label:not(#x):not(#y){color:var(--m-ink)}
+html body .app-shell.dashboard-white-controls .design-top-tabs button:not(.selected) .design-tab-label:not(#x):not(#y){color:#fff}
+html body .app-shell.dashboard-white-controls .design-top-tabs .design-tab-count.has-unread:not(#x):not(#y){background:var(--m-purple)!important;color:#fff!important}
+html body .app-shell.dashboard-white-controls .design-top-tabs .design-tab-count:not(.has-unread):not(#x):not(#y){background:#fff!important;border-color:#fff!important}
+
+/* ---------- search: the placeholder sits right next to the icon, purple-grey ---------- */
+html body .app-shell .header-search input:not(#x):not(#y){padding-right:36px!important;text-align:right}
+html body .app-shell .header-search input::placeholder{color:#7C788D;opacity:1}
+html body .app-shell.dashboard-white-controls .header-search input::placeholder{color:#fff}
+
+/* ---------- right nav: lilac circles with white icons, the current one purple ---------- */
+html body .app-shell:not(.dashboard-white-controls) .v2-nav-icons button:not(#x):not(#y){background:var(--m-lilac)!important;border-color:var(--m-lilac)!important;color:#fff!important}
+html body .app-shell:not(.dashboard-white-controls) .v2-nav-icons button .pastel-icon:not(#x):not(#y){color:#fff!important;filter:none!important}
+html body .app-shell .v2-nav-icons button.selected:not(#x):not(#y),html body .app-shell .v2-nav-icons button[aria-current]:not(#x):not(#y),html body .app-shell .v2-nav-icons button.manager-scope-button:not(#x):not(#y){background:var(--m-purple)!important;border-color:var(--m-purple)!important}
+html body .app-shell.dashboard-white-controls .v2-nav-icons button.selected:not(.manager-scope-button):not(#x):not(#y){background:#fff!important;border-color:#fff!important}
+html body .app-shell.dashboard-white-controls .v2-nav-icons button.selected:not(.manager-scope-button) .pastel-icon:not(#x):not(#y){filter:none!important;color:var(--m-purple)!important}
+
+/* ---------- side rails: purple titles and icons, purple badges ---------- */
+html body .app-shell .v2-rail-heading h2:not(#x):not(#y){color:var(--m-purple)!important}
+html body .app-shell.dashboard-white-controls .v2-rail-heading h2:not(#x):not(#y){color:#fff!important}
+html body .app-shell:not(.dashboard-white-controls) .v2-rail-heading .rail-heading-icon:not(#x):not(#y){color:var(--m-purple)!important;filter:none!important}
+html body .app-shell:not(.dashboard-white-controls) .v2-bell i:not(#x):not(#y){background:var(--m-purple)!important;color:#fff!important}
+html body .app-shell.dashboard-white-controls .v2-rail-heading .v2-bell:has(.rail-bell-icon) i:not(#x):not(#y){background:#fff!important;color:var(--m-purple)!important}
+html body .app-shell .v2-rail-heading .rail-expand:not(#x):not(#y),html body .app-shell .v2-rail-heading button[aria-label*="הרחב"]:not(#x):not(#y){color:var(--m-purple)}
+
+/* rail cards: a purple hairline on every card; personal = lilac, system = grey, status = its colour */
+html body .app-shell .inbox-scroll>*:not(#x):not(#y),html body .app-shell .attention-card:not(#x):not(#y){border:1px solid var(--m-line)!important;box-shadow:none!important}
+html body .app-shell .attention-card .inbox-brief-link:not(#x):not(#y),html body .app-shell .inbox-scroll strong:not(#x):not(#y){color:var(--m-purple)}
+html body .app-shell .inbox-scroll .inbox-card-close:not(#x):not(#y),html body .app-shell .inbox-scroll button[aria-label^="הסרת"]:not(#x):not(#y),html body .app-shell .inbox-scroll button[aria-label^="סגירת"]:not(#x):not(#y){color:var(--m-purple)!important}
+
+/* ---------- list filters: lilac pills, the value in semibold ---------- */
+html body .app-shell .v2-filters .v2-filter-trigger:not(#x):not(#y),html body .app-shell .v2-filters .pill-select-button:not(#x):not(#y){height:30px;min-width:124px;padding:0 18px;background:var(--m-lilac)!important;border:0!important;color:var(--m-ink)!important;font-size:13px;box-shadow:none!important}
+html body .app-shell .v2-filters .v2-filter-trigger b:not(#x):not(#y),html body .app-shell .v2-filters .pill-select-button b:not(#x):not(#y),html body .app-shell .v2-filters .pill-select-button strong:not(#x):not(#y){font-weight:600}
+html body .app-shell .v2-filters .v2-filter-trigger:hover:not(#x):not(#y),html body .app-shell .v2-filters .pill-select-button:hover:not(#x):not(#y){background:#BFB6FA!important}
+html body .app-shell .v2-filters .v2-filter-trigger[aria-pressed=true]:not(#x):not(#y){background:var(--m-purple)!important;color:#fff!important}
+html body .app-shell .v2-filters .v2-filter-trigger .design-icon:not(#x):not(#y),html body .app-shell .v2-filters .v2-filter-trigger img:not(#x):not(#y){display:none}
+html body .app-shell .v2-filters:not(#x):not(#y){gap:10px}
+
+/* ---------- day tabs: one 5px lilac line, the current day purple ---------- */
+html body .app-shell .brief-day-navigation:not(#x):not(#y){gap:0!important;border:0!important;box-shadow:none!important}
+html body .app-shell .brief-day-navigation button:not(#x):not(#y){flex:0 0 auto!important;min-width:120px;padding:0 8px 6px!important;color:var(--m-lilac)!important;font-weight:400!important;border-radius:0!important;box-shadow:inset 0 -5px 0 var(--m-lilac)!important}
+html body .app-shell .brief-day-navigation button[data-state=active]:not(#x):not(#y){color:var(--m-purple)!important;box-shadow:inset 0 -5px 0 var(--m-purple)!important}
+html body .app-shell .brief-day-navigation button:not(#x):not(#y)::after{display:none!important}
+html body .app-shell.dashboard-white-controls .brief-day-navigation button:not(#x):not(#y){color:rgba(255,255,255,.55)!important;box-shadow:inset 0 -5px 0 rgba(255,255,255,.4)!important}
+html body .app-shell.dashboard-white-controls .brief-day-navigation button[data-state=active]:not(#x):not(#y){color:#fff!important;box-shadow:inset 0 -5px 0 #fff!important}
+
+/* ---------- scrollbars: a purple thumb on a pale lilac track ---------- */
+html body .app-shell *{scrollbar-color:var(--m-purple) var(--m-track)}
+
+/* rail card headings: purple, regular weight */
+html body .app-shell .inbox-scroll :is(strong,b,h3,h4):not(#x):not(#y){color:var(--m-purple)!important;font-weight:400!important}
+html body .app-shell:not(.dashboard-white-controls) :is(.v2-bell,.v2-rail-assistant-icon) svg:not(#x):not(#y){stroke:var(--m-purple)!important}
+html body .app-shell:not(.dashboard-white-controls) .v2-rail-assistant-icon>i:not(#x):not(#y){background:var(--m-purple)!important;color:#fff!important}
+
+/* ---------- calendar: lilac pills, coloured legend on one continuous line ---------- */
+html body .app-shell .calendar-period-controls .pill-select-button:not(#x):not(#y){background:var(--m-lilac)!important;border:0!important;color:var(--m-ink)!important;height:28px;box-shadow:none!important}
+html body .app-shell .calendar-period-controls .pill-select-button :is(img,svg,.design-icon):not(#x):not(#y){display:none}
+html body .app-shell .calendar-date-nav:not(#x):not(#y){background:var(--m-lilac)!important;border:0!important;border-radius:999px;height:28px;color:var(--m-ink)!important}
+html body .app-shell .calendar-date-nav button:not(#x):not(#y){color:var(--m-purple)!important;background:transparent!important;border:0!important}
+html body .app-shell .calendar-today:not(#x):not(#y){background:var(--m-purple)!important;border:0!important;color:#fff!important;height:28px;min-width:67px}
+html body .app-shell .calendar-legend:not(#x):not(#y){gap:0!important}
+html body .app-shell .calendar-legend-item:not(#x):not(#y){min-width:78px;justify-content:center;text-align:center;border-bottom:3px solid var(--lg)!important;color:var(--lg)!important;padding-bottom:4px;box-shadow:none!important}
+html body .app-shell .calendar-legend-item:not(#x)::before{display:none}
+html body .app-shell .calendar-legend-item.team{--lg:#B7BCC8}
+html body .app-shell .calendar-legend-item.meeting{--lg:#E3AEDF}
+html body .app-shell .calendar-legend-item.shoot{--lg:#F4CB45}
+html body .app-shell .calendar-legend-item.vacation{--lg:#8FA8F2}
+html body .app-shell .calendar-legend-item.sick{--lg:#F4A08A}
+html body .app-shell .calendar-legend-item.office{--lg:#B9A6F5}
+html body .app-shell .calendar-person-tabs button:not(#x):not(#y){color:var(--m-lilac)!important;border-bottom:3px solid var(--m-lilac)!important;min-width:94px;border-radius:0!important;box-shadow:none!important}
+html body .app-shell .calendar-person-tabs button:is([aria-selected=true],[aria-pressed=true],.selected,.active):not(#x):not(#y){color:var(--m-purple)!important;border-bottom-color:var(--m-purple)!important}
+html body .app-shell.dashboard-white-controls .calendar-person-tabs button:not(#x):not(#y){color:rgba(255,255,255,.55)!important;border-bottom-color:rgba(255,255,255,.4)!important}
+html body .app-shell.dashboard-white-controls .calendar-person-tabs button:is([aria-selected=true],[aria-pressed=true],.selected,.active):not(#x):not(#y){color:#fff!important;border-bottom-color:#fff!important}
+
+/* ---------- statistics: lilac filter pills, pale lilac tiles, purple numbers and titles ---------- */
+html body .app-shell .personal-filter-row label:not(#x):not(#y){flex-direction:row!important;align-items:center;gap:4px;height:30px;padding:0 16px;border-radius:999px;background:var(--m-lilac);color:var(--m-ink);font-size:12px;white-space:nowrap}
+html body .app-shell .personal-filter-row label :is(select,input,.date-field,.menu-select,button):not(#x):not(#y){background:transparent!important;border:0!important;box-shadow:none!important;height:28px;min-height:0;padding:0 2px!important;font-weight:600;color:var(--m-ink)!important;font-size:12px;width:auto}
+html body .app-shell .personal-kpis article:not(#x):not(#y){background:var(--m-paler)!important;border:0!important;box-shadow:none!important}
+html body .app-shell .personal-kpis article strong:not(#x):not(#y){color:var(--m-purple)!important;font-weight:400}
+html body .app-shell .metric-panel:not(#x):not(#y){background:var(--m-paler)!important}
+html body .app-shell .metric-panel:not(.wide) header h3:not(#x):not(#y){color:var(--m-purple)!important}
+html body .app-shell .metric-panel.wide .recharts-yAxis{display:none}
+html body .app-shell .metric-track:not(#x):not(#y){background:#D9D5F6!important}
+html body .app-shell .personal-insight:not(#x):not(#y),html body .app-shell .manager-insights article:not(#x):not(#y){background:var(--m-pale)!important;border:1px solid var(--m-line)!important;box-shadow:none!important}
+html body .app-shell .stats-mode:not(#x):not(#y),html body .app-shell .statistics-export button:not(#x):not(#y){background:var(--m-pale)!important;border:0!important}
+html body .app-shell .stats-mode button[aria-pressed=true]:not(#x):not(#y){background:var(--m-lilac)!important;color:var(--m-ink)!important}
+html body .app-shell .daily-metric-switch button:not(#x):not(#y){border-radius:999px;border:0!important;color:var(--m-ink)!important;box-shadow:none!important}
+html body .app-shell .daily-metric-switch button:is([aria-pressed=true],.selected,[data-state=active]):not(#x):not(#y){background:var(--m-lilac)!important;color:var(--m-ink)!important}
+html body .app-shell .statistics-insight-rail h2:not(#x):not(#y),html body .app-shell .statistics-insight-rail .statistics-insight-title:not(#x):not(#y){color:var(--m-purple)!important}
+html body .app-shell:not(.dashboard-white-controls) .statistics-insight-icon svg:not(#x):not(#y),html body .app-shell:not(.dashboard-white-controls) .statistics-insight-icon svg *:not(#x):not(#y){stroke:var(--m-purple)!important;color:var(--m-purple)!important}
+html body .app-shell .personal-filter-row:not(#x):not(#y){display:flex!important;flex-wrap:wrap;gap:10px;justify-content:flex-start}
+html body .app-shell .personal-filter-row label:not(#x):not(#y){flex:0 0 auto!important;width:auto!important;min-width:0!important}
+html body .app-shell .personal-kpis article strong:not(#x):not(#y){font-size:44px!important;line-height:1.1}
+html body .app-shell .metric-panel.wide .recharts-yAxis:not(#x){display:none!important}
+html body .app-shell .calendar-person-tabs:not(#x):not(#y){gap:0!important}
+html body .app-shell .metric-panel.wide :is(.recharts-yAxis-tick-labels,.recharts-cartesian-grid):not(#x){display:none!important}
+html body .app-shell .personal-filter-row select:not(#x):not(#y){field-sizing:content;min-width:0!important}
+html body .app-shell.dashboard-white-controls .calendar-period-controls .pill-select-button:not(#x):not(#y),html body .app-shell.dashboard-white-controls .calendar-date-nav:not(#x):not(#y){background:#fff!important}
+html body .app-shell .calendar-person-tabs button:not(#x):not(#y){margin:0!important}

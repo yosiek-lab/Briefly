@@ -298,8 +298,8 @@ html,body,button,input,select,textarea,.v2-hover-menu [role=menuitem]{font-famil
 @media(max-width:740px){.figma-design .office-calendar .calendar-title{flex-basis:100%;margin-inline-end:0;font-size:22px;line-height:34px}.office-calendar .calendar-toolbar .calendar-legend{margin-inline-start:0;justify-content:flex-start}}
 
 /* One contrast palette for controls laid over a personal background. */
-.figma-design,.admin-app{--dashboard-ink:#2e2e2e;--dashboard-wash:rgba(255,255,255,.3);--dashboard-icon-filter:brightness(0) invert(18.0392%);--dashboard-selected-ink:#fff;--dashboard-selected-icon-filter:brightness(0) invert(1)}
-.figma-design.dashboard-white-controls,.admin-app.dashboard-white-controls{--dashboard-ink:#fff;--dashboard-wash:rgba(46,46,46,.3);--dashboard-icon-filter:brightness(0) invert(1);--dashboard-selected-ink:#2e2e2e;--dashboard-selected-icon-filter:brightness(0) invert(18.0392%)}
+.figma-design,.admin-app{--dashboard-ink:#4D4A4A;--dashboard-wash:rgba(255,255,255,.3);--dashboard-icon-filter:brightness(0) invert(18.0392%);--dashboard-selected-ink:#fff;--dashboard-selected-icon-filter:brightness(0) invert(1)}
+.figma-design.dashboard-white-controls,.admin-app.dashboard-white-controls{--dashboard-ink:#fff;--dashboard-wash:rgba(46,46,46,.3);--dashboard-icon-filter:brightness(0) invert(1);--dashboard-selected-ink:#4D4A4A;--dashboard-selected-icon-filter:brightness(0) invert(18.0392%)}
 .figma-design .v2-hello strong,.figma-design .v2-hello small,.figma-design .traffic-mobile-topbar{color:var(--dashboard-ink)!important}
 .admin-app .admin-header .admin-profile-switch,.admin-app .admin-header .admin-profile-switch strong,.admin-app .admin-header .admin-profile-switch small,.admin-app .admin-header h1{color:var(--dashboard-ink)!important}
 .admin-app .admin-header .admin-profile-switch:hover,.admin-app .admin-header .admin-profile-switch:focus-visible{background:var(--dashboard-wash)}
