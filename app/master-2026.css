@@ -105,3 +105,53 @@ html body .app-shell .metric-panel.wide :is(.recharts-yAxis-tick-labels,.rechart
 html body .app-shell .personal-filter-row select:not(#x):not(#y){field-sizing:content;min-width:0!important}
 html body .app-shell.dashboard-white-controls .calendar-period-controls .pill-select-button:not(#x):not(#y),html body .app-shell.dashboard-white-controls .calendar-date-nav:not(#x):not(#y){background:#fff!important}
 html body .app-shell .calendar-person-tabs button:not(#x):not(#y){margin:0!important}
+/* statistics header: title + filter pills on one row, a line, then the note and the actions */
+html body .app-shell .manager-statistics .personal-head:not(#x):not(#y){display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid #D5DCDF;margin-bottom:14px}
+html body .app-shell.dashboard-white-controls .manager-statistics .personal-head:not(#x):not(#y){border-bottom-color:rgba(255,255,255,.35)}
+html body .app-shell .manager-statistics .personal-head .personal-filter-row:not(#x):not(#y){margin:0!important;padding:0!important;flex:0 1 auto}
+html body .app-shell .manager-statistics .personal-subhead:not(#x):not(#y){display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+html body .app-shell .manager-statistics .personal-subhead .stats-note:not(#x):not(#y){margin:0!important}
+html body .app-shell .manager-statistics .personal-subhead .personal-head-actions:not(#x):not(#y){display:flex;gap:8px;align-items:center}
+/* date pills: label, the date in semibold, a small square at the end */
+html body .app-shell .personal-filter-row .date-field:not(#x):not(#y){min-width:0!important;padding:0!important;gap:10px;justify-content:flex-start;height:28px;background:transparent!important;border:0!important;font-weight:600;color:var(--m-ink)}
+html body .app-shell .personal-filter-row .date-field-icon:not(#x):not(#y){width:12px;height:12px;stroke-width:1.5;opacity:1}
+html body .app-shell .personal-filter-row .date-field-icon path{display:none}
+/* the data-source toggle reads like the export buttons */
+html body .app-shell .stats-mode-toggle:not(#x):not(#y){height:30px;padding:0 18px;border:0;border-radius:999px;background:var(--m-pale);color:var(--m-ink);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+html body .app-shell .stats-mode-toggle:hover:not(#x):not(#y){background:var(--m-lilac-2)}
+html body .app-shell .manager-statistics .personal-filter-row label:not(#x):not(#y){height:26px;padding:0 15px;font-size:11.5px;gap:3px}
+html body .app-shell .manager-statistics .personal-filter-row label :is(select,.date-field,.date-field-text):not(#x):not(#y){font-size:11.5px;font-weight:600;height:24px}
+html body .app-shell .manager-statistics .personal-filter-row .date-field:not(#x):not(#y){gap:12px;width:auto!important;flex:none}
+html body .app-shell .manager-statistics .personal-filter-row label:has(.date-field):not(#x):not(#y){padding-left:12px}
+html body .app-shell .personal-filter-row .date-field-text:not(#x):not(#y){font-weight:600!important;line-height:24px!important;height:24px}
+html body .app-shell .personal-filter-row .date-field:not(#x):not(#y){align-items:center!important;gap:8px!important}
+
+/* ---------- crew cards in an open row (ASSETS): purple name and swap, status bar fill by state ---------- */
+html body .app-shell .crew-person strong:not(#x):not(#y){color:var(--m-purple)!important;font-weight:400!important}
+html body .app-shell .crew-tools .pastel-icon:not(#x):not(#y),html body .app-shell .crew-icon-button:not(#x):not(#y){color:var(--m-purple)!important}
+html body .app-shell .crew-bar:not(#x):not(#y){background:#F3F4F8!important}
+html body .app-shell .crew-surface-waiting .crew-bar-fill:not(#x):not(#y){background:#E3E3E6!important}
+html body .app-shell .crew-surface-working .crew-bar-fill:not(#x):not(#y){background:#C9D7FB!important}
+html body .app-shell .crew-surface-done .crew-bar-fill:not(#x):not(#y){background:#BDEBC6!important}
+html body .app-shell .crew-bar-label:not(#x):not(#y){color:var(--m-ink)!important}
+
+/* ---------- the brief chat (ASSETS): purple frame and title, message cards with a purple hairline, lilac composer ---------- */
+html body .chat-popup-wrap .chat:not(#x):not(#y){border:1px solid var(--m-line)!important}
+html body .chat-popup-wrap .chat-popup-heading :is(h2,h3,strong):not(#x):not(#y),html body .app-shell .chat-header :is(h2,h3):not(#x):not(#y){color:var(--m-purple)!important;font-weight:400!important}
+html body .chat-popup-wrap .chat-header:not(#x):not(#y){border-bottom:0!important}
+html body :is(.chat-popup-wrap,.app-shell) .chat-message:not(#x):not(#y){border:1px solid var(--m-line)!important;border-radius:8px!important;box-shadow:none!important}
+html body :is(.chat-popup-wrap,.app-shell) .chat-message.is-system:not(#x):not(#y),html body :is(.chat-popup-wrap,.app-shell) .chat-message.system:not(#x):not(#y){background:#F4F4F6!important}
+html body :is(.chat-popup-wrap,.app-shell) .chat-message .message-meta:not(#x):not(#y){color:var(--m-ink)!important;font-size:11px}
+html body :is(.chat-popup-wrap,.app-shell) .chat-composer:not(#x):not(#y){background:var(--m-pale)!important;border:1px solid var(--m-line)!important;border-radius:12px!important;box-shadow:none!important}
+html body :is(.chat-popup-wrap,.app-shell) .chat-composer .message-textarea:not(#x):not(#y){background:#fff!important;border:0!important;border-radius:8px!important}
+html body :is(.chat-popup-wrap,.app-shell) .chat-composer .send-button:not(#x):not(#y){background:var(--m-purple)!important;border-radius:8px!important;border:0!important}
+html body :is(.chat-popup-wrap,.app-shell) .chat-composer .chat-attachment-icon:not(#x):not(#y){background:var(--m-lilac)!important;border-radius:8px!important;border:0!important}
+html body :is(.chat-popup-wrap,.app-shell) .chat-composer .recipient-picker-trigger:not(#x):not(#y){background:var(--m-purple)!important;color:#fff!important;border:0!important}
+html body :is(.chat-popup-wrap,.app-shell) .chat-composer .recipient-picker-trigger *:not(#x):not(#y){color:#fff!important;stroke:#fff}
+html body :is(.chat-popup-wrap,.app-shell) .chat-round-heading:not(#x):not(#y){color:var(--m-purple)!important}
+
+/* ---------- rail cards by type (ASSETS): personal lilac, system grey, status green/blue ---------- */
+html body .app-shell .inbox-scroll .attention-card:not(.status):not(.done):not(#x):not(#y){background:var(--m-pale)!important}
+html body .app-shell .assistant .inbox-scroll>*:not([class*=done]):not([class*=working]):not(#x):not(#y),html body .app-shell .assistant-reminder.work-waiting:not(#x):not(#y){background:#F4F4F6!important}
+html body .app-shell .assistant-reminder:not(#x):not(#y){border:1px solid var(--m-line)!important;box-shadow:none!important}
+html body .app-shell .assistant-reminder :is(strong,b,h4):not(#x):not(#y){color:var(--m-purple)!important;font-weight:400!important}
