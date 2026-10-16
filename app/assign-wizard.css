@@ -1,0 +1,96 @@
+/* ===== Traffic team-assignment wizard (Figma "אשף שיבוץ הצוות של הטראפיק") — same 631×452 card as the task wizard ===== */
+.assign-wizard .tw-title .tw-accent.is-urgent{color:#E5484D}
+.assign-wizard .wz-btn:disabled{opacity:.55;cursor:default;filter:none}
+.assign-wizard .aw-scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(139,124,246,.55) rgba(139,124,246,.12)}
+.assign-wizard .aw-scroll::-webkit-scrollbar{width:4px}
+.assign-wizard .aw-scroll::-webkit-scrollbar-track{background:rgba(139,124,246,.12);border-radius:2px}
+.assign-wizard .aw-scroll::-webkit-scrollbar-thumb{background:rgba(139,124,246,.55);border-radius:2px}
+.assign-wizard .aw-empty{margin:14px 0 0;text-align:center;font-size:12px;color:#666E82}
+
+/* the missing-details note */
+.assign-wizard .tw-box.is-write{overflow:hidden}
+.assign-wizard .aw-note{position:absolute;inset:0;width:100%;height:100%;box-sizing:border-box;padding:11px 16px;border:0;outline:0;resize:none;background:transparent;font:inherit;font-size:13px;line-height:18.6px;letter-spacing:-.2px;color:#2A2F3D;direction:rtl}
+.assign-wizard .aw-note::placeholder{color:#8F96A8}
+
+/* ---------- roles · summary: a row of circles ---------- */
+.task-wizard-layer>.assign-wizard.is-team .tw-title{top:88px}
+.task-wizard-layer>.assign-wizard.is-team .tw-actions{top:356px}
+.assign-wizard .aw-circles{left:24px;right:24px;top:183px;display:flex;justify-content:center;gap:56px;direction:rtl}
+.assign-wizard .aw-circles.n5{gap:30px}
+.assign-wizard .aw-circles.n6,.assign-wizard .aw-circles.n7{gap:14px}
+.assign-wizard .aw-circle{position:relative;width:80px;padding:6px 0 0;border:0;background:none;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center}
+.assign-wizard .aw-ring{width:69px;height:69px;box-sizing:border-box;border-radius:50%;background:rgba(139,124,246,.1);border:1.08px solid rgba(139,124,246,.45);display:flex;align-items:center;justify-content:center;overflow:hidden;transition:transform .2s ease,background-color .2s ease}
+.assign-wizard .aw-ring img{width:43px;height:43px}
+.assign-wizard .aw-circle:hover .aw-ring{transform:scale(1.04);background:rgba(139,124,246,.16)}
+.assign-wizard .aw-circle.is-filled .aw-ring{border:1.3px solid rgba(139,124,246,.87);background:#CFC6FA}
+.assign-wizard .aw-ring .user-avatar{width:100%!important;height:100%!important;min-width:0!important;border-radius:50%;font-size:27px!important;line-height:1;box-shadow:none!important;border:0!important}
+.assign-wizard .aw-swap{position:absolute;top:0;left:5px;width:29px;height:29px;pointer-events:none}
+.assign-wizard .aw-swap svg{display:block;width:29px;height:29px}
+.assign-wizard .aw-cap{margin-top:4px;width:100px;display:flex;flex-direction:column;align-items:center;text-align:center;color:#8B7CF6;font-size:14.27px;line-height:20px}
+.assign-wizard .aw-cap strong{font-weight:400;white-space:nowrap}
+.assign-wizard .aw-cap small{font-size:14.27px;opacity:.6}
+.assign-wizard.is-n6 .aw-ring,.assign-wizard .aw-circles.n6 .aw-ring,.assign-wizard .aw-circles.n7 .aw-ring{width:60px;height:60px}
+.assign-wizard .aw-circles.n6 .aw-cap,.assign-wizard .aw-circles.n7 .aw-cap{width:78px;font-size:13px}
+
+/* ---------- who does it: guidance + the people list ---------- */
+.assign-wizard .aw-guide,.assign-wizard .aw-list{left:60px;width:511px;box-sizing:border-box;background:rgba(139,124,246,.1);border:1px solid rgba(139,124,246,.45);border-radius:6px}
+.assign-wizard .aw-guide{top:74px;height:92px}
+.assign-wizard .aw-guide .aw-scroll{inset:9px 14px 9px 7px;padding-left:12px;text-align:right;font-size:13px;line-height:18.6px;letter-spacing:-.2px;color:#2A2F3D}
+.assign-wizard .aw-guide p{margin:0}.assign-wizard .aw-guide p+p{margin-top:10px}
+.assign-wizard .aw-guide strong{font-weight:600}
+.assign-wizard .aw-list{top:180px;height:188px}
+.assign-wizard .aw-list .aw-scroll{inset:8px 10px 8px 7px;padding-left:13px;display:flex;flex-direction:column;gap:4px}
+.assign-wizard .aw-person{flex:0 0 30px;display:flex;align-items:center;gap:0;box-sizing:border-box;height:30px;padding:0 3px 0 5px;border-radius:20px;background:#E7E4FE;color:#2A2F3D;cursor:pointer;direction:rtl;outline:0;transition:background-color .18s ease,color .18s ease}
+.assign-wizard .aw-person:hover{background:#DCD7FD}
+.assign-wizard .aw-person:focus-visible{box-shadow:0 0 0 2px rgba(139,124,246,.5)}
+.assign-wizard .aw-person.is-on{background:#8B7CF6;color:#fff;border-radius:30px}
+.assign-wizard .aw-person .user-avatar{width:24px!important;height:24px!important;min-width:0!important;flex:0 0 24px;border-radius:50%;font-size:10px!important;box-shadow:0 0 0 1px rgba(139,124,246,.3)!important;border:0!important}
+.assign-wizard .aw-name{margin-right:10px;flex:0 0 118px;font-size:13px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.assign-wizard .aw-count{font-size:11px;line-height:15px;color:#666E82;white-space:nowrap}
+.assign-wizard .aw-person.is-on .aw-count{color:#fff}
+.assign-wizard .aw-info{margin-right:auto;margin-left:9px;width:18px;height:18px;padding:0;border:0;background:none;color:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.assign-wizard .aw-info svg{width:15px;height:15px}
+.assign-wizard .aw-info:hover{background:rgba(139,124,246,.18)}
+.assign-wizard .aw-chip{flex:0 0 auto;min-width:52px;box-sizing:border-box;height:20px;padding:1px 10px 0;border-radius:999px;font-size:11px;line-height:19px;text-align:center;color:#2E2E2E;background:#DFF2E5;border:1px solid rgba(255,255,255,.5)}
+.assign-wizard .aw-chip.vacation{background:#E3EAFE}
+.assign-wizard .aw-chip.sick{background:#FBE3E4}
+.assign-wizard .aw-chip.shoot{background:#FFF0D6}
+.assign-wizard .aw-chip.away{background:#ECEDF2}
+
+/* ---------- someone's briefs · where the brief goes ---------- */
+.assign-wizard .aw-head{top:66px;right:60px;display:flex;align-items:center;gap:7px;direction:rtl}
+.assign-wizard .aw-head .user-avatar{width:40px!important;height:40px!important;min-width:0!important;border-radius:50%;font-size:16px!important;box-shadow:0 0 0 1px rgba(139,124,246,.5)!important;border:0!important}
+.assign-wizard .aw-head>div{display:flex;flex-direction:column;text-align:right}
+.assign-wizard .aw-head strong{font-weight:400;font-size:20px;line-height:26px;letter-spacing:-.3px;color:#8B7CF6;white-space:nowrap}
+.assign-wizard .aw-head small{font-size:11px;line-height:15px;color:#666E82}
+.assign-wizard .aw-filter{top:74px;left:60px;height:25px;padding:2px 20px 0;border:0;border-radius:999px;background:#8B7CF6;color:#fff;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
+.assign-wizard .aw-filter[aria-pressed=true]{background:#A597F8}
+.assign-wizard .aw-board{left:60px;width:511px;box-sizing:border-box;background:#fff;border:1px solid rgba(139,124,246,.45);border-radius:6px}
+.assign-wizard.is-queue .aw-board{top:122px;height:246px}
+.assign-wizard.is-place .aw-board{top:163px;height:206px}
+.assign-wizard .aw-days{position:absolute;top:11px;right:13px;left:28px;display:flex;direction:rtl}
+.assign-wizard .aw-days button{flex:1 1 0;min-width:0;height:25px;padding:0;border:0;background:none;font:inherit;font-size:12px;line-height:17px;color:#CBC4FB;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;white-space:nowrap}
+.assign-wizard .aw-days button::after{content:"";display:block;height:5px;background:#CBC4FB;transition:background-color .2s ease}
+.assign-wizard .aw-days button.is-on{color:#8B7CF6}
+.assign-wizard .aw-days button.is-on::after{background:#8B7CF6}
+.assign-wizard .aw-days button:hover:not(.is-on){color:#A99DF9}
+.assign-wizard .aw-rows{position:absolute;top:50px;right:13px;left:17px;bottom:8px}
+.assign-wizard .aw-rows .aw-scroll{padding-left:11px;display:flex;flex-direction:column;gap:5px}
+.aw-q{flex:0 0 23px;height:23px;box-sizing:border-box;border-radius:5px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:12px;line-height:17px;color:#2A2F3D;background:#ECEDF2;direction:rtl;white-space:nowrap}
+.aw-q>span{overflow:hidden;text-overflow:ellipsis}
+.assign-wizard .aw-q.working,.aw-q.working{background:#E3EAFE}
+.assign-wizard .aw-q.done,.aw-q.done{background:#DFF2E5!important;color:#2A2F3D}
+.aw-q.waiting{background:#ECEDF2}
+.aw-q.frozen{background:#fff;border:1px solid #D5DCDF;color:#AEB6BA}
+.aw-q.is-new{flex-basis:24px;height:24px;background:rgba(139,124,246,.18);border:1px dashed #8B7CF6;color:#5B4BC4;cursor:grab;touch-action:none;user-select:none;outline:0}
+.aw-q.is-new em{font-style:normal;font-weight:600}
+.aw-q.is-new i{font-style:normal;color:#8B7CF6;letter-spacing:-2px}
+.aw-q.is-new:focus-visible{box-shadow:0 0 0 2px rgba(139,124,246,.45)}
+.aw-q.is-new.is-ghost{opacity:.45}
+.assign-wizard .aw-source{top:122px;left:88px;width:470px;height:24px}
+.assign-wizard .aw-source .aw-q{height:24px}
+.assign-wizard .aw-placed{margin:0;text-align:center;font-size:12px;line-height:24px;color:#8B7CF6}
+.assign-drag-overlay{position:fixed;z-index:10050;pointer-events:none;filter:drop-shadow(0 6px 14px rgba(91,75,196,.25))}
+.assign-drag-overlay .aw-q{height:100%;cursor:grabbing;background:#EAE6FE}
+.task-wizard-layer>.assign-wizard.is-people .tw-actions,.task-wizard-layer>.assign-wizard.is-queue .tw-actions{top:391px}
+.task-wizard-layer>.assign-wizard.is-place .tw-actions{top:386px}

@@ -1,4 +1,4 @@
-import {managedStudioMembers,userRole,allowed,approveBrief,briefTraffic,canHandleTraffic,compareMemberPriority,confirmBriefPlacement,dateAt,isTraffic,memberUser,requirePermission,userActive,visibleBrief,type Brief,type DemoState,type UserId} from './briefly.ts';
+import {managedStudioMembers,userRole,allowed,approveBrief,markParallelCompletion,briefTraffic,canHandleTraffic,compareMemberPriority,confirmBriefPlacement,dateAt,isTraffic,memberUser,requirePermission,userActive,visibleBrief,type Brief,type DemoState,type UserId} from './briefly.ts';
 
 // Day bar: today + the next four working days (Sunday–Thursday) by weekday name, then 'בהמשך'.
 const WEEKDAYS=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
@@ -64,4 +64,8 @@ export function approveWithMemberPlans(s:DemoState,id:number,assign:Record<strin
   next=confirmBriefPlacement(next,childId,actor);
  }
  return next;
+}
+
+export function approveWithCompletion(s:DemoState,id:number,assign:Record<string,string>,plans:TeamPlacement,note:string,actor:UserId):DemoState{
+ return markParallelCompletion(approveWithMemberPlans(s,id,assign,plans,actor),id,note,actor);
 }
