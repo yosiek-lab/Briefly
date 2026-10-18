@@ -104,3 +104,6 @@
 .assign-wizard .tw-box-scroll p.aw-tight{margin-top:0}
 /* the short brief: paragraphs closer together */
 .task-wizard-layer>.assign-wizard .tw-box-scroll p+p{margin-top:8px}
+/* status chips all as wide as the widest ("ביום צילום"), so the i icons line up beside them */
+.assign-wizard .aw-chip{flex:0 0 76px!important;width:76px;min-width:0;padding:1px 0 0}
+.assign-wizard .aw-info{margin-left:8px}
