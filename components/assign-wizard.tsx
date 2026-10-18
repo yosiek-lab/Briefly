@@ -107,8 +107,10 @@ export default function AssignWizard(props: AssignWizardProps) {
     const a = {...assign, [keyOf(t)]: id};
     setAssign(a);
     if (exec(t)) {setDir(1); setDay(''); setStack(s => [...s.filter(x => !x.startsWith('away:')), 'place:' + t.key]);}
-    else {const n = nextStep(a, plans); setDir(1); setStack(s => [...s.filter(x => !x.startsWith('away:')), n]);}
+    else backToTeam();
   };
+  // after someone is assigned (and placed), back to the circles, now with their photo
+  const backToTeam = () => {setDir(-1); setDay(''); setStack(s => {const i = Math.max(s.lastIndexOf('roles'), s.lastIndexOf('summary')); return i >= 0 ? s.slice(0, i + 1) : [...s, 'roles'];});};
 
   // ---------- time of day ----------
   const hour = now.getHours();
@@ -162,9 +164,12 @@ export default function AssignWizard(props: AssignWizardProps) {
   const placed = placeMember ? plans[placeMember] : undefined;
   const placeDay = day || (placed ? planDay(placed.date) : PLAN_DAYS[0]);
   const dayRef = useRef(placeDay); dayRef.current = placeDay;
+  const tabDwell = useRef<{day: string; t: number}>({day: '', t: 0});
   const findSpot = (x: number, y: number) => {
     const tabsEl = listRef.current?.parentElement?.querySelectorAll<HTMLElement>('[data-day-tab]');
-    for (const el of tabsEl ? [...tabsEl] : []) {const r = el.getBoundingClientRect(); if (x >= r.left && x <= r.right && y >= r.top - 4 && y <= r.bottom + 4) {const d = el.dataset.dayTab!; if (d !== dayRef.current) setDay(d); setHover({date: dateForPlanDay(d), beforeId: undefined}); return;}}
+    let onTab = false;
+    for (const el of tabsEl ? [...tabsEl] : []) {const r = el.getBoundingClientRect(); if (x >= r.left && x <= r.right && y >= r.top - 4 && y <= r.bottom + 4) {onTab = true; const d = el.dataset.dayTab!; if (d !== dayRef.current && tabDwell.current.day !== d) {window.clearTimeout(tabDwell.current.t); tabDwell.current = {day: d, t: window.setTimeout(() => {setDay(d); setHover({date: dateForPlanDay(d), beforeId: undefined});}, 650)};} return;}}
+    if (!onTab) {window.clearTimeout(tabDwell.current.t); tabDwell.current = {day: '', t: 0};}
     const list = listRef.current; if (!list) return;
     const r = list.getBoundingClientRect();
     if (x < r.left - 40 || x > r.right + 40 || y < r.top - 30 || y > r.bottom + 30) {setHover(null); return;}
@@ -267,7 +272,7 @@ export default function AssignWizard(props: AssignWizardProps) {
       buttons: [{label: 'להכניס לעבודה', main: true, act: () => finish('parallel', () => onParallel(assign, plans, note))}, {label: 'נחכה להשלמות', act: () => finish('waited', () => onWait(assign, plans, note))}, {label: g('רגע, בוא נחזור', 'רגע, בואי נחזור'), act: back}]};
     S.leave = {key: 'leave', kind: 'open', two: true, lay: {art: ['shoe', 122, 66], title: 195, text: 261, btn: 325}, k: `לאן ${g('אתה הולך', 'את הולכת')}?!`, p: `לשמור את מה שכבר ${g('שיבצת', 'שיבצת')}?`,
       text: `${assignedNames.length > 1 ? assignedNames.slice(0, -1).join(', ') + ' ו' + assignedNames.at(-1) : assignedNames[0] || ''} כבר ${assignedNames.length > 1 ? 'שובצו' : heShe(Object.values(assign)[0]) ? 'שובצה' : 'שובץ'}.\nבפעם הבאה נמשיך מהמקום שעצרת.`,
-      buttons: [{label: 'כן, לשמור', main: true, act: () => finish('saved', () => onDraft(assign, plans))}, {label: 'לא, למחוק', act: () => {if (draft) onDraft(null, {}); onClose();}}]};
+      buttons: [{label: 'כן, לשמור', main: true, act: () => finish('saved', () => onDraft(assign, plans))}, {label: 'לא, למחוק', act: () => {if (draft) onDraft(null, {}); onClose();}}, {label: g('בוא נמשיך', 'בואי נמשיך'), act: back}]};
 
     // per role: who · their briefs · unavailable · where
     for (const t of tabs) {
@@ -308,7 +313,7 @@ export default function AssignWizard(props: AssignWizardProps) {
             <div className="aw-source">{!pl && !hover ? incoming(0) : <p className="aw-placed">{pl ? `הבריף ממוקם ${planDay(pl.date) === 'בהמשך' ? 'בהמשך' : 'ל' + planDay(pl.date)} · אפשר לגרור אותו למקום אחר` : ''}</p>}</div>
             <div className="aw-board">{dayTabs(id || '', d => q(d).length + (shown && planDay(shown.date) === d ? 1 : 0), placeDay, setDay)}
               <div className="aw-rows" ref={listRef}><div className="aw-scroll">{rows.map((x, i) => <Fragment key={x.id}>{at === i && incoming(i + 1)}{qRow(x, i + 1 + (at >= 0 && at <= i ? 1 : 0), id || '')}</Fragment>)}{at === rows.length && incoming(rows.length + 1)}{!rows.length && at < 0 && <p className="aw-empty">אין בריפים ליום הזה · אפשר לגרור לכאן</p>}</div></div></div></>,
-          buttons: [{label: 'קבעתי, נמשיך', main: true, off: !pl, act: () => push(nextStep(assign, plans))}, {label: g('רגע, בוא נחזור', 'רגע, בואי נחזור'), act: back}]};
+          buttons: [{label: 'קבעתי, נמשיך', main: true, off: !pl, act: backToTeam}, {label: g('רגע, בוא נחזור', 'רגע, בואי נחזור'), act: back}]};
       }
     }
     // farewells
