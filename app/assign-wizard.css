@@ -102,3 +102,5 @@
 .assign-wizard .aw-red{font-style:normal;color:#E5484D}
 .assign-wizard .tw-box-scroll .aw-tight span{display:block}
 .assign-wizard .tw-box-scroll p.aw-tight{margin-top:0}
+/* the short brief: paragraphs closer together */
+.task-wizard-layer>.assign-wizard .tw-box-scroll p+p{margin-top:8px}

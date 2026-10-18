@@ -217,10 +217,10 @@ export default function AssignWizard(props: AssignWizardProps) {
     S.paper = tight
       ? {key: 'paper', kind: 'mid', two: true, lay: {art: ['paper', 78, 64], title: 147, box: [221, 136], btn: 386}, k: `מה ${accFirst} ${ga('ביקש', 'ביקשה')}?`, p: `${b.client} · ${b.title}`,
         box: <><p><strong>מה צריך:</strong> {b.deliverables || '—'}<br/><strong>מועד ההגשה:</strong> <em className="aw-red">{whenShort}</em><br/><strong>צוות:</strong> {DEPT[b.department] || b.department}</p><p><strong>הרקע והמשימה:</strong> {b.background || '—'}</p></>,
-        buttons: [{label: 'ברור, נמשיך', main: true, act: () => push(afterPaper)}, {label: 'לבריף המלא', act: () => push('full')}, {label: g('רגע, בוא נחזור', 'רגע, בואי נחזור'), act: back}]}
+        buttons: [{label: 'ברור, נמשיך', main: true, act: () => push(afterPaper)}, {label: g('רגע, בוא נחזור', 'רגע, בואי נחזור'), act: back}]}
       : {key: 'paper', kind: 'mid', two: true, lay: {title: 69, box: [141, 216], btn: 386}, k: `${b.client} · ${b.title}`, p: `בריף ${DEPT[b.department] || b.department} · ${dueLine}`,
       box: <Rich text={`**הרקע והמשימה:** ${b.background || '—'}\n\n**תוצרים נדרשים:** ${b.deliverables || '—'}`}/>,
-      buttons: [{label: 'ברור, נמשיך', main: true, act: () => push(afterPaper)}, {label: 'לבריף המלא', act: () => push('full')}, {label: g('רגע, בוא נחזור', 'רגע, בואי נחזור'), act: back}]};
+      buttons: [{label: 'ברור, נמשיך', main: true, act: () => push(afterPaper)}, {label: g('רגע, בוא נחזור', 'רגע, בואי נחזור'), act: back}]};
     const custom = customFieldText(b.customValues);
     const links = (b.materials || '').split('\n').map(s => s.trim()).filter(Boolean);
     S.full = {key: 'full', kind: 'mid', icon: 'document', two: true, k: `בריף ${displayBriefNumber(b)} · סבב ${b.round}`, p: `כל מה ש${accFirst} ${ga('כתב', 'כתבה')} בבריף.`,
@@ -229,17 +229,17 @@ export default function AssignWizard(props: AssignWizardProps) {
     // what changed since the last round / what the account completed
     const prevFeedback = b.feedback || b.revision?.feedback || b.previousSummary || '';
     S.changes = draft && resubmitted
-      ? {key: 'changes', kind: 'mid', two: true, lay: {art: ['doc-search', 65, 68, 67], title: 147, box: [221, 136], btn: 386}, k: 'מה השתנה?', p: `זה מה ש${accFirst} ${ga('השלים', 'השלימה')}.`, box: <Rich text={`**ביקשת להשלים:** ${b.completionRequest?.text || draft.note || '—'}\n\n**הרקע עכשיו:** ${b.background || '—'}`}/>, buttons: [{label: 'ברור, נמשיך', main: true, act: () => push('check')}, {label: 'לבריף המלא', act: () => push('full')}, {label: g('רגע, בוא נחזור', 'רגע, בואי נחזור'), act: back}]}
-      : {key: 'changes', kind: 'mid', two: true, lay: {art: ['doc-search', 65, 68, 67], title: 147, box: [221, 136], btn: 386}, k: 'מה השתנה מהסבב הקודם?', p: `ההערות של הלקוח מסבב ${b.round - 1}.`, box: <Rich text={prevFeedback ? `**הלקוח ביקש:** ${prevFeedback}` : 'לא נרשמו הערות מהסבב הקודם.'}/>, buttons: [{label: 'ברור, נמשיך', main: true, act: () => push('check')}, {label: 'לבריף המלא', act: () => push('full')}, {label: g('רגע, בוא נחזור', 'רגע, בואי נחזור'), act: back}]};
+      ? {key: 'changes', kind: 'mid', two: true, lay: {art: ['doc-search', 65, 68, 67], title: 147, box: [221, 136], btn: 386}, k: 'מה השתנה?', p: `זה מה ש${accFirst} ${ga('השלים', 'השלימה')}.`, box: <Rich text={`**ביקשת להשלים:** ${b.completionRequest?.text || draft.note || '—'}\n\n**הרקע עכשיו:** ${b.background || '—'}`}/>, buttons: [{label: 'ברור, נמשיך', main: true, act: () => push('check')}, {label: g('רגע, בוא נחזור', 'רגע, בואי נחזור'), act: back}]}
+      : {key: 'changes', kind: 'mid', two: true, lay: {art: ['doc-search', 65, 68, 67], title: 147, box: [221, 136], btn: 386}, k: 'מה השתנה מהסבב הקודם?', p: `ההערות של הלקוח מסבב ${b.round - 1}.`, box: <Rich text={prevFeedback ? `**הלקוח ביקש:** ${prevFeedback}` : 'לא נרשמו הערות מהסבב הקודם.'}/>, buttons: [{label: 'ברור, נמשיך', main: true, act: () => push('check')}, {label: g('רגע, בוא נחזור', 'רגע, בואי נחזור'), act: back}]};
     // 3 · anything missing?
     const toTeam = combined ? 'split' : 'roles';
     S.check = {key: 'check', kind: 'open', lay: {art: ['research', 101, 130, 100], title: 253, btn: 339}, k: 'הכול ברור, או שחסר משהו?', p: `אפשר לבקש מ${accFirst} השלמות לפני שמשבצים.`, two: true,
-      buttons: [{label: 'ברור, משבצים', main: true, act: () => {setNoteOn(false); push(toTeam);}}, {label: 'חסר משהו', act: () => {if (!note && passed) setNote('מועד ההגשה עבר. אפשר לעדכן מועד חדש?'); push('write');}}]};
+      buttons: [{label: 'ברור, משבצים', main: true, act: () => {setNoteOn(false); push(toTeam);}}, {label: 'חסר משהו', act: () => {if (!note && passed) setNote('מועד ההגשה עבר. אפשר לעדכן מועד חדש?'); push('write');}}, {label: g('רגע, בוא נחזור', 'רגע, בואי נחזור'), act: back}]};
     S.write = {key: 'write', kind: 'mid', two: true, lay: {art: ['writing', 100, 41], title: 147, box: [221, 148], btn: 389}, k: 'מה חסר כדי להתקדם?', p: `ההבהרות יישלחו ל${accFirst}.`,
       box: <textarea className="aw-note" value={note} autoFocus onChange={e => setNote(e.target.value)} placeholder={g('כתוב', 'כתבי') + ' אילו פרטים צריך להשלים…'} aria-label="מה חסר כדי להתקדם"/>,
       buttons: [{label: 'כתבתי, נמשיך', main: true, off: !note.trim(), act: () => push('meanwhile')}, {label: g('רגע, בוא נחזור', 'רגע, בואי נחזור'), act: back}]};
     S.meanwhile = {key: 'meanwhile', kind: 'open', lay: {art: ['hourglass', 92, 112], title: 224, btn: 309}, k: 'בינתיים, לשבץ כבר את הצוות?', p: `או לחכות ש${accFirst} ${ga('ישלים', 'תשלים')}?`, two: true,
-      buttons: [{label: 'כן, משבצים', main: true, act: () => {setNoteOn(true); push(toTeam);}}, {label: 'נחכה להשלמות', act: () => finish('returned', () => onReturn(note))}]};
+      buttons: [{label: 'כן, משבצים', main: true, act: () => {setNoteOn(true); push(toTeam);}}, {label: 'נחכה להשלמות', act: () => finish('returned', () => onReturn(note))}, {label: g('רגע, בוא נחזור', 'רגע, בואי נחזור'), act: back}]};
     // combined brief
     S.split = {key: 'split', kind: 'open', two: true, lay: {art: ['data-transfer', 86, 115, 64], title: 203, text: 269, btn: 333}, k: 'זה בריף משולב.', p: 'אחרי האישור הוא יתפצל לשני בריפים.',
       text: ROLE_GROUPS.map(gr => {const r = b.roles.filter(x => gr.roles.includes(x)).map(props.roleLabel); return `${gr.label}: ${r.length > 1 ? r.slice(0, -1).join(', ') + ' ו' + r.at(-1) : r[0] || 'לא נבחרו תפקידים'}`;}).join('\n'),
