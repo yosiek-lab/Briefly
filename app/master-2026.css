@@ -229,3 +229,7 @@ html body .app-shell.dashboard-white-controls .dashboard-rail-tabs button[aria-s
 html body .app-shell .dashboard-rail-expand:not(#x):not(#y){background:transparent!important;border:0!important;box-shadow:none!important}
 html body .app-shell .dashboard-rail-tabbar:not(#x):not(#y){border-bottom-color:transparent}
 html body .app-shell .dashboard-rail-tabs button:not([aria-selected=true]):not(#x):not(#y){box-shadow:none!important;border-bottom-color:transparent!important}
+/* the settings button sits under the nav (SidebarFooter) and looks like the nav circles */
+html body .app-shell:not(.dashboard-white-controls) .nav-sidebar .reset-link:not(#x):not(#y){background:var(--m-lilac)!important;border-color:var(--m-lilac)!important;color:#fff!important}
+html body .app-shell:not(.dashboard-white-controls) .nav-sidebar .reset-link .pastel-icon:not(#x):not(#y),html body .app-shell:not(.dashboard-white-controls) .nav-sidebar .reset-link svg:not(#x):not(#y){color:#fff!important;stroke:#fff!important;filter:none!important}
+html body .app-shell:not(.dashboard-white-controls) .nav-sidebar .reset-link:is(.selected,[aria-current],[aria-pressed=true]):not(#x):not(#y){background:var(--m-purple)!important;border-color:var(--m-purple)!important}
