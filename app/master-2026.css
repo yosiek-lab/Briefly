@@ -106,12 +106,12 @@ html body .app-shell .personal-filter-row select:not(#x):not(#y){min-width:0!imp
 html body .app-shell.dashboard-white-controls .calendar-period-controls .pill-select-button:not(#x):not(#y),html body .app-shell.dashboard-white-controls .calendar-date-nav:not(#x):not(#y){background:#fff!important}
 html body .app-shell .calendar-person-tabs button:not(#x):not(#y){margin:0!important}
 /* statistics header: title + filter pills on one row, a line, then the note and the actions */
-html body .app-shell .manager-statistics .personal-head:not(#x):not(#y){display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid #D5DCDF;margin-bottom:14px}
-html body .app-shell.dashboard-white-controls .manager-statistics .personal-head:not(#x):not(#y){border-bottom-color:rgba(255,255,255,.35)}
-html body .app-shell .manager-statistics .personal-head .personal-filter-row:not(#x):not(#y){margin:0!important;padding:0!important;flex:0 1 auto}
-html body .app-shell .manager-statistics .personal-subhead:not(#x):not(#y){display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
-html body .app-shell .manager-statistics .personal-subhead .stats-note:not(#x):not(#y){margin:0!important}
-html body .app-shell .manager-statistics .personal-subhead .personal-head-actions:not(#x):not(#y){display:flex;gap:8px;align-items:center}
+html body .app-shell .personal-statistics .personal-head:not(#x):not(#y){display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid #D5DCDF;margin-bottom:14px}
+html body .app-shell.dashboard-white-controls .personal-statistics .personal-head:not(#x):not(#y){border-bottom-color:rgba(255,255,255,.35)}
+html body .app-shell .personal-statistics .personal-head .personal-filter-row:not(#x):not(#y){margin:0!important;padding:0!important;flex:0 1 auto}
+html body .app-shell .personal-statistics .personal-subhead:not(#x):not(#y){display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+html body .app-shell .personal-statistics .personal-subhead .stats-note:not(#x):not(#y){margin:0!important}
+html body .app-shell .personal-statistics .personal-subhead .personal-head-actions:not(#x):not(#y){display:flex;gap:8px;align-items:center}
 /* date pills: label, the date in semibold, a small square at the end */
 html body .app-shell .personal-filter-row .date-field:not(#x):not(#y){min-width:0!important;padding:0!important;gap:10px;justify-content:flex-start;height:28px;background:transparent!important;border:0!important;font-weight:600;color:var(--m-ink)}
 html body .app-shell .personal-filter-row .date-field-icon:not(#x):not(#y){width:12px;height:12px;stroke-width:1.5;opacity:1}
@@ -243,3 +243,283 @@ html body .app-shell :is(.personal-filter-row,.stats-filters,.stats-profile-cont
 html body .app-shell :is(.personal-filter-row,.stats-filters,.stats-profile-controls,.stats-subcontrols) label:is(:focus-within,:hover):not(#x):not(#y){outline:0!important;box-shadow:none!important}
 html body .app-shell :is(.v2-filter-trigger,.pill-select-button):is(:focus,:focus-visible):not(:focus-visible):not(#x):not(#y){outline:0!important}
 html body .app-shell :is(.v2-filter-trigger,.pill-select-button)[aria-expanded=true]:not(#x):not(#y){background:var(--m-lilac)!important;box-shadow:none!important;outline:0!important}
+
+/* A box standing alone in a two-up row spans the whole row, aligned with the boxes around it (Yosi, 18.10). */
+html body .app-shell :is(.pastel-section-pair,.brief-page-pair)>:only-child:not(#x){grid-column:1/-1;width:100%;max-width:none;flex:1 1 100%}
+
+/* Fill-in fields, per ASSETS (Yosi, 18.10): pale lilac fill, purple hairline, rounded, lilac placeholder, ink value. */
+html body :is([role=dialog],.modal,.modal-form,.profile-settings-modal,.settings-panel,.brief-form) :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]),textarea):not(.sr-only):not(#x):not(#y){background:var(--m-pale,#EEECFF)!important;border:1px solid var(--m-purple,#8B7CF6)!important;border-radius:14px!important;color:var(--m-ink,#4D4A4A)!important;box-shadow:none!important;transition:border-color .18s ease,box-shadow .18s ease,background-color .18s ease!important}
+html body :is([role=dialog],.modal,.modal-form,.profile-settings-modal,.settings-panel,.brief-form) :is(input,textarea):not(.sr-only):not(#x):not(#y)::placeholder{color:#A99DF9!important;opacity:1!important}
+html body :is([role=dialog],.modal,.modal-form,.profile-settings-modal,.settings-panel,.brief-form) :is(input,textarea):not([readonly]):not(:disabled):not(#x):not(#y):focus{outline:none!important;background:#fff!important;box-shadow:0 0 0 3px rgba(139,124,246,.18)!important}
+html body :is([role=dialog],.modal,.modal-form,.profile-settings-modal,.settings-panel,.brief-form) :is(input[readonly],input:disabled,textarea[readonly]):not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]):not(.sr-only):not(#x):not(#y):not(#z){background:var(--m-paler,#F4F3FF)!important;border-color:var(--m-lilac,#CBC4FB)!important;color:#8A86A0!important}
+
+/* Explanation bubble: dark purple with white text, above the icon, everywhere (Yosi, 18.10). */
+html body .app-title-tip:not(#x){background:var(--m-purple,#8B7CF6)!important;color:#fff!important;border:0!important;box-shadow:0 6px 18px rgba(139,124,246,.28)!important;border-radius:999px!important;padding:5px 12px 4px!important;font-size:12px!important;line-height:16px!important;white-space:nowrap;clip-path:none!important;opacity:0;transform:translateY(4px) scale(.96);transform-origin:var(--tip-arrow,50%) 100%;transition:opacity .18s ease,transform .22s cubic-bezier(.2,.8,.2,1)!important}
+html body .app-title-tip.is-below:not(#x){transform:translateY(-4px) scale(.96);transform-origin:var(--tip-arrow,50%) 0}
+html body .app-title-tip.is-on:not(#x){opacity:1;transform:none}
+html body .app-title-tip-arrow:not(#x){display:block!important;position:absolute;top:100%;bottom:auto;left:var(--tip-arrow,50%);width:10px;height:5px;margin-left:-5px;background:var(--m-purple,#8B7CF6)!important;clip-path:polygon(0 0,100% 0,50% 100%)}
+html body .app-title-tip.is-below .app-title-tip-arrow:not(#x){top:auto;bottom:100%;clip-path:polygon(50% 0,100% 100%,0 100%)}
+html body [data-tip]:hover::after{background:var(--m-purple,#8B7CF6)!important;color:#fff!important;border-radius:999px!important}
+html body .profile-alpha-fill:not(#x){min-width:58px}html body .profile-alpha-fill>span:not(#x){white-space:nowrap}
+
+/* ===== Rail messages per ASSETS (Yosi, 18.10) ===== */
+/* Personal message card */
+html body .app-shell .inbox-scroll>.attention-card:not(#x):not(#y){position:relative;display:block;padding:10px 14px 12px!important;border-radius:12px!important;background:var(--m-pale)!important;border:1px solid var(--m-line)!important;text-align:right;cursor:pointer;overflow:visible;transition:background-color .25s ease,box-shadow .25s ease}
+html body .app-shell .inbox-scroll>.attention-card:hover:not(#x):not(#y){box-shadow:0 4px 14px rgba(139,124,246,.14)!important}
+html body .app-shell .attention-card>.attention-icons:not(#x):not(#y){position:absolute;top:8px;left:10px;z-index:3;display:flex;flex-direction:row;align-items:center;gap:6px}
+html body .app-shell .attention-card>.attention-icons :is(.attention-toggle,.attention-dismiss):not(#x):not(#y){position:static!important;inset:auto!important;display:grid!important;place-items:center;width:20px!important;height:20px!important;padding:0!important;border:0!important;border-radius:50%!important;background:transparent!important;color:var(--m-purple)!important;box-shadow:none!important;cursor:pointer;transition:background-color .2s ease,transform .2s ease}
+html body .app-shell .attention-card>.attention-icons :is(.attention-toggle,.attention-dismiss):hover:not(#x):not(#y){background:rgba(139,124,246,.14)!important}
+html body .app-shell .attention-card>.attention-icons .attention-toggle svg:not(#x){transition:transform .3s ease}
+html body .app-shell .attention-card .attention-main:not(#x):not(#y){display:flex;flex-direction:column;gap:2px;min-width:0}
+html body .app-shell .attention-card .attention-main>.message-meta:not(#x):not(#y){display:block;font-size:11px!important;line-height:16px;color:var(--m-ink)!important;padding-inline-end:52px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .app-shell .attention-card .attention-main>strong:not(#x):not(#y){display:block;font-weight:500;font-size:14px;line-height:19px}
+html body .app-shell .attention-card .attention-main>strong .inbox-brief-link:not(#x):not(#y){padding:0;border:0;background:none;font:inherit;color:var(--m-purple)!important;text-align:right;cursor:pointer}
+html body .app-shell .attention-card .attention-unfold:not(#x):not(#y){display:flex;flex-direction:column;gap:12px;margin-top:4px;animation:m-unfold .38s cubic-bezier(.2,.8,.2,1) both}
+html body .app-shell .attention-card .attention-unfold>p:not(#x):not(#y){margin:0;font-size:14px;line-height:21px;color:var(--m-ink)}
+html body .app-shell .attention-card .inbox-reply:not(#x):not(#y){display:flex!important;flex-direction:column!important;gap:12px!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;width:100%}
+html body .app-shell .attention-card .inbox-reply textarea:not(#x):not(#y){display:block;width:100%!important;min-height:38px!important;height:38px;max-height:120px;padding:9px 12px!important;border-radius:10px!important;background:#fff!important;border:0!important;font:inherit;font-size:13px!important;line-height:20px;color:var(--m-ink)!important;resize:none;writing-mode:horizontal-tb!important;box-sizing:border-box}
+html body .app-shell .attention-card .inbox-reply textarea::placeholder{color:#A99DF9}
+html body .app-shell .attention-card .inbox-reply .inbox-message-actions:not(#x):not(#y){display:flex!important;align-items:center;justify-content:space-between;gap:8px;margin:0!important;flex-wrap:nowrap}
+html body .app-shell .attention-card .inbox-message-actions .is-chat-link:not(#x):not(#y){display:inline-flex;align-items:center;gap:6px;padding:0;border:0;background:none;font-size:13px!important;color:var(--m-purple)!important;white-space:nowrap;text-decoration:none!important}
+html body .app-shell .attention-card .inbox-reply-buttons:not(#x):not(#y){display:inline-flex;gap:6px;align-items:center}
+html body .app-shell .attention-card .inbox-reply-buttons>button:not(#x):not(#y){height:26px!important;min-width:68px;padding:0 16px!important;border-radius:999px!important;border:0!important;font-size:13px!important;line-height:1;color:#fff!important;white-space:nowrap;cursor:pointer;transition:filter .2s ease,transform .15s ease}
+html body .app-shell .attention-card .inbox-reply-buttons>.message-resolved:not(#x):not(#y){background:var(--m-lilac)!important}
+html body .app-shell .attention-card .inbox-reply-buttons>.message-send:not(#x):not(#y){background:var(--m-purple)!important}
+html body .app-shell .attention-card .inbox-reply-buttons>.message-send:disabled:not(#x):not(#y){opacity:1;filter:none}
+html body .app-shell .attention-card .inbox-reply-buttons>button:not(:disabled):hover:not(#x):not(#y){filter:brightness(1.05);transform:translateY(-1px)}
+/* Thread: a peek of the original behind the card while closed; opened, the original sits on top in green */
+html body .app-shell .inbox-scroll>.attention-card.is-thread:not(#x):not(#y){margin-top:6px;padding-bottom:0!important;overflow:visible}
+html body .app-shell .inbox-scroll>.attention-card.is-thread[data-expanded=false]:not(#x):not(#y)::before{content:'';position:absolute;inset:-7px -1px auto;height:24px;border:1px solid var(--m-line);border-radius:12px;background:var(--m-pale);z-index:-1}
+html body .app-shell .attention-card.is-thread .thread-prev:not(#x):not(#y){position:relative;display:flex;flex-direction:column;gap:2px;margin:0 0 -2px;padding:0 0 16px;background:none;animation:m-unfold .4s cubic-bezier(.2,.8,.2,1) both}
+html body .app-shell .attention-card.is-thread .thread-prev>.message-meta:not(#x){font-size:11px;color:var(--m-ink);padding-inline-end:30px}
+html body .app-shell .attention-card.is-thread .thread-prev>strong:not(#x){font-weight:500;font-size:14px;color:var(--m-purple)}
+html body .app-shell .attention-card.is-thread .thread-prev>p:not(#x){margin:0;font-size:14px;line-height:21px;color:var(--m-ink)}
+html body .app-shell .attention-card .attention-foot:not(#x):not(#y){display:flex;align-items:center;justify-content:space-between;margin:10px -14px 0;padding:5px 14px;min-height:24px;border-top:1px solid var(--m-line);border-radius:0 0 12px 12px;background:rgba(255,255,255,.85)}
+html body .app-shell .attention-card .attention-foot>button:not(#x):not(#y){display:inline-flex;align-items:center;gap:5px;padding:0;border:0;background:none;font-size:11px!important;line-height:1;color:var(--m-purple)!important;cursor:pointer}
+html body .app-shell .attention-card .attention-foot>.attention-thread-toggle:not(#x):not(#y){color:var(--m-ink)!important}
+html body .app-shell .attention-card .attention-foot>.attention-thread-toggle svg:not(#x){color:var(--m-purple)}
+
+/* Stacked updates: the newest card with the edges of the older ones below it; opened, the rest fall in one by one */
+html body .app-shell .assistant-scroll>div.notice-stack-card:not(#x):not(#y){position:relative;padding-bottom:0!important;overflow:visible}
+html body .app-shell .assistant-scroll>div.notice-stack-card.is-stack-closed.stack-n-1:not(#x):not(#y){margin-bottom:6px!important;box-shadow:0 6px 0 -3px #fff,0 6px 0 -2px var(--m-line)!important}
+html body .app-shell .assistant-scroll>div.notice-stack-card.is-stack-closed.stack-n-2:not(#x):not(#y){margin-bottom:12px!important;box-shadow:0 6px 0 -3px #fff,0 6px 0 -2px var(--m-line),0 12px 0 -6px #fff,0 12px 0 -5px var(--m-line)!important}
+html body .app-shell .assistant-scroll>div.notice-stack-card.is-stack-closed.stack-n-3:not(#x):not(#y){margin-bottom:18px!important;box-shadow:0 6px 0 -3px #fff,0 6px 0 -2px var(--m-line),0 12px 0 -6px #fff,0 12px 0 -5px var(--m-line),0 18px 0 -9px #fff,0 18px 0 -8px var(--m-line)!important}
+html body .app-shell .assistant-scroll>div.notice-stack-card>.notice-stack-foot:not(#x):not(#y){position:static!important;inset:auto!important;display:flex!important;align-items:center;justify-content:space-between;margin:10px -14px 0;padding:5px 14px;min-height:24px;border-top:1px solid var(--m-line);border-radius:0 0 12px 12px;background:rgba(255,255,255,.85);order:99}
+html body .app-shell .assistant-scroll>div.notice-stack-card>.notice-stack-foot>button:not(#x):not(#y){display:inline-flex!important;align-items:center;gap:5px;width:auto!important;height:auto!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;font-size:11px!important;line-height:1!important;color:var(--m-ink)!important;text-decoration:none!important;cursor:pointer;justify-self:auto!important}
+html body .app-shell .assistant-scroll>div.notice-stack-card>.notice-stack-foot>button svg:not(#x){color:var(--m-purple)}
+html body .app-shell .assistant-scroll>div.notice-stack-more:not(#x):not(#y){animation:m-stack-in .42s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc((var(--i,1) - 1) * 70ms)}
+@keyframes m-unfold{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes m-stack-in{from{opacity:0;transform:translateY(-14px) scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html body .app-shell :is(.attention-unfold,.thread-prev,.notice-stack-more){animation:none!important}}
+html body .app-shell .assistant-scroll>div:is(.notice-stack-card,.notice-stack-more)>.assistant-dismiss:not(#x):not(#y){inset:8px auto auto 10px!important}
+
+/* ===== Brief chat per ASSETS (Yosi, 18.10) ===== */
+html body .chat-popup-wrap .chat-popup-header:not(#x):not(#y){display:flex;align-items:flex-start;gap:12px}
+html body .chat-popup-wrap .chat-popup-icon:not(#x):not(#y){flex:none;color:var(--m-purple);display:grid;place-items:center;width:40px;height:40px}
+html body .chat-popup-wrap .chat-popup-heading:not(#x):not(#y){flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+html body .chat-popup-wrap .chat-popup-heading h2:not(#x):not(#y){font-size:20px!important;line-height:26px;margin:0}
+html body .chat-popup-wrap .chat-popup-heading small:not(#x):not(#y){font-size:11px;color:var(--m-ink)}
+html body .chat-popup-wrap .chat-message:not(#x):not(#y){position:relative;display:flex;flex-direction:column;gap:2px;padding:10px 14px 12px!important;border-radius:12px!important;background:#F5F6F9!important;text-align:right;animation:m-unfold .35s cubic-bezier(.2,.8,.2,1) both}
+html body .chat-popup-wrap .chat-message.private-message:not(#x):not(#y),html body .chat-popup-wrap .chat-message.chat-only-message:not(#x):not(#y){background:var(--m-pale)!important}
+html body .chat-popup-wrap .chat-message.thread-card:not(#x):not(#y){background:var(--m-pale)!important}html body .chat-popup-wrap .chat-message.thread-root:not(#x):not(#y){background:#ECF7EF!important}
+html body .chat-popup-wrap .chat-message.status-done:not(#x):not(#y){background:#ECF7EF!important}
+html body .chat-popup-wrap .chat-message.status-working:not(#x):not(#y){background:#EEF3FE!important}
+html body .chat-popup-wrap .chat-message .message-meta:not(#x):not(#y){padding-inline-end:28px}
+html body .chat-popup-wrap .chat-message .message-meta strong:not(#x){font-weight:400}
+html body .chat-popup-wrap .chat-message .chat-message-title:not(#x):not(#y){display:block;font-weight:500!important;font-size:14px;line-height:19px;color:var(--m-purple)!important}
+html body .chat-popup-wrap .chat-message>p:not(#x):not(#y){margin:0;font-size:14px;line-height:21px;color:var(--m-ink)}
+html body .chat-popup-wrap .chat-message-dismiss:not(#x):not(#y){position:absolute;top:8px;left:10px;display:grid;place-items:center;width:20px;height:20px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--m-purple)!important;cursor:pointer}
+html body .chat-popup-wrap .chat-message-dismiss:hover:not(#x):not(#y){background:rgba(139,124,246,.14)}
+html body .chat-popup-wrap .chat-message-actions:not(#x):not(#y){display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+html body .chat-popup-wrap .chat-message-buttons:not(#x):not(#y){display:inline-flex;gap:6px}
+html body .chat-popup-wrap .chat-message-buttons>button:not(#x):not(#y){height:24px!important;min-width:60px;padding:0 14px!important;border-radius:999px!important;border:0!important;font-size:12px!important;color:#fff!important;cursor:pointer}
+html body .chat-popup-wrap .chat-message-buttons>.message-resolved:not(#x):not(#y){background:var(--m-lilac)!important}
+html body .chat-popup-wrap .chat-message-buttons>.message-reply:not(#x):not(#y){background:var(--m-purple)!important}
+html body .chat-popup-wrap .chat-message-buttons>.message-reply:disabled:not(#x):not(#y){opacity:.5}
+html body .chat-popup-wrap .chat-thread-foot:not(#x):not(#y){display:flex;align-items:center;justify-content:space-between;margin:10px -14px -12px;padding:5px 14px;border-top:1px solid var(--m-line);border-radius:0 0 12px 12px;background:rgba(255,255,255,.85);font-size:11px;color:var(--m-ink)}
+html body .chat-popup-wrap .chat-thread-toggle:not(#x):not(#y){display:inline-flex;align-items:center;gap:4px;padding:0;border:0;background:none;font-size:11px!important;color:var(--m-ink)!important;cursor:pointer}
+html body .chat-popup-wrap .chat-thread-toggle svg:not(#x){color:var(--m-purple)}
+html body .chat-popup-wrap .chat-composer:not(#x):not(#y){display:flex;flex-direction:column;gap:8px;padding:10px 12px 12px!important}
+html body .chat-popup-wrap .chat-reply-quote:not(#x):not(#y){position:relative;display:flex;flex-direction:column;gap:2px;padding:4px 2px 0;text-align:right;animation:m-unfold .32s cubic-bezier(.2,.8,.2,1) both}
+html body .chat-popup-wrap .chat-reply-quote .message-meta:not(#x):not(#y){font-size:11px;color:var(--m-ink);padding-inline-end:28px}
+html body .chat-popup-wrap .chat-reply-quote strong:not(#x):not(#y){font-weight:500;font-size:14px;color:var(--m-purple)}
+html body .chat-popup-wrap .chat-reply-quote p:not(#x):not(#y){margin:0;font-size:14px;line-height:21px;color:var(--m-ink);max-height:63px;overflow:auto}
+html body .chat-popup-wrap .chat-reply-cancel:not(#x):not(#y){position:absolute;top:2px;left:0;display:grid;place-items:center;width:20px;height:20px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--m-purple)!important;cursor:pointer}
+html body .chat-popup-wrap .recipient-select:not(#x):not(#y){display:flex;justify-content:flex-start;margin:0}
+html body .chat-popup-wrap .recipient-pill:not(#x):not(#y),html body .chat-popup-wrap .chat-composer .recipient-picker-trigger:not(#x):not(#y){display:inline-flex;align-items:center;gap:6px;height:20px;padding:0 10px!important;border-radius:6px!important;background:var(--m-purple)!important;color:#fff!important;font-size:11px!important;line-height:1;white-space:nowrap}
+html body .chat-popup-wrap .composer-row:not(#x):not(#y){display:flex;align-items:stretch;gap:8px}
+html body .chat-popup-wrap .composer-row .message-textarea:not(#x):not(#y){flex:1;min-height:44px!important;padding:11px 14px!important;font-size:13px!important;resize:none}
+html body .chat-popup-wrap .composer-row .message-textarea::placeholder{color:#A99DF9}
+html body .chat-popup-wrap .composer-row :is(.send-button,.chat-attachment-icon):not(#x):not(#y){flex:none;display:grid;place-items:center;width:44px!important;height:44px!important;color:#fff!important;border-radius:10px!important}
+html body .chat-popup-wrap .composer-row .send-button:disabled:not(#x):not(#y){opacity:1}
+/* the popup itself rises softly from where it was opened */
+html body .chat-popup-wrap.is-floating .chat:not(#x):not(#y){animation:m-pop .34s cubic-bezier(.2,.8,.2,1) both}
+@keyframes m-pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+html body .chat-popup-wrap .chat-message .recipient-label:not(#x):not(#y){align-self:flex-start;width:auto!important;margin-top:6px;padding:2px 10px!important;border-radius:999px!important;background:#fff!important;font-size:11px!important;color:var(--m-ink)!important}
+/* The thin grey divider under every page head (title + filters), as in the masters (Yosi, 18.10). */
+html body .app-shell .main-column>.list-toolbar.desktop-list-controls:not(#x):not(#y){padding-bottom:16px;border-bottom:1px solid #D5DCDF}
+html body .app-shell.dashboard-white-controls .main-column>.list-toolbar.desktop-list-controls:not(#x):not(#y){border-bottom-color:rgba(255,255,255,.35)}
+html body .app-shell .personal-statistics .personal-head h1:not(#x):not(#y){white-space:nowrap}html body .app-shell .personal-statistics .personal-subhead .personal-filter-row.is-inline:not(#x):not(#y){margin:0!important;padding:0!important}html body .app-shell .personal-statistics .personal-head .personal-filter-row:not(#x):not(#y){flex-wrap:nowrap}
+html body .app-shell .personal-statistics .personal-head:not(#x):not(#y){flex-wrap:nowrap}html body .app-shell .personal-statistics .personal-head .personal-filter-row:not(#x):not(#y){gap:8px!important}
+html body .app-shell .main-column>.design-page-heading.is-team-heading:not(#x):not(#y){padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid #D5DCDF}html body .app-shell.dashboard-white-controls .main-column>.design-page-heading.is-team-heading:not(#x):not(#y){border-bottom-color:rgba(255,255,255,.35)}
+
+/* ===== People & clients menu per ASSETS (Yosi, 18.10) ===== */
+html body .app-shell .planning-people .pill-select-menu:has(.people-menu-v2):not(#x):not(#y){width:640px!important;padding:18px 22px 16px!important;border-radius:18px!important;background:#fff!important;border:0!important;box-shadow:0 12px 40px rgba(77,74,74,.14)!important;animation:m-pop .28s cubic-bezier(.2,.8,.2,1) both}
+html body .app-shell .people-menu-v2 .planning-people-tabs:not(#x):not(#y){display:flex;gap:0;border:0!important;margin-bottom:18px}
+html body .app-shell .people-menu-v2 .planning-people-tabs button:not(#x):not(#y){flex:1;padding:4px 6px 8px!important;border:0!important;border-bottom:3px solid var(--m-lilac)!important;border-radius:0!important;background:none!important;font-size:13px!important;color:var(--m-lilac)!important;text-align:center;white-space:nowrap;transition:color .2s ease,border-color .2s ease}
+html body .app-shell .people-menu-v2 .planning-people-tabs button::after{display:none!important}
+html body .app-shell .people-menu-v2 .planning-people-tabs button[aria-pressed=true]:not(#x):not(#y){color:var(--m-purple)!important;border-bottom-color:var(--m-purple)!important}
+html body .app-shell .people-menu-v2 .planning-people-tabs button:hover:not(#x):not(#y){color:var(--m-purple)!important}
+html body .app-shell .people-menu-v2 .people-grid:not(#x):not(#y){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 12px;max-height:280px;overflow:auto;padding:2px}
+html body .app-shell .people-menu-v2 .people-chip:not(#x):not(#y){display:flex;align-items:center;gap:8px;min-width:0;padding:6px 8px;border:0;border-radius:12px;background:transparent;text-align:right;cursor:pointer;transition:background-color .2s ease;animation:m-unfold .32s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 22ms)}
+html body .app-shell .people-menu-v2 .people-chip:hover:not(#x):not(#y){background:var(--m-paler)}
+html body .app-shell .people-menu-v2 .people-chip.is-picked:not(#x):not(#y){background:var(--m-pale)}
+html body .app-shell .people-menu-v2 .people-chip-avatar:not(#x):not(#y){flex:none;width:36px!important;height:36px!important;border-radius:50%;overflow:hidden}
+html body .app-shell .people-menu-v2 .people-chip-avatar.is-client:not(#x):not(#y){display:grid;place-items:center;background:var(--m-pale);color:var(--m-purple);font-size:15px}
+html body .app-shell .people-menu-v2 .people-chip-text:not(#x):not(#y){display:flex;flex-direction:column;min-width:0;line-height:1.2}
+html body .app-shell .people-menu-v2 .people-chip-text strong:not(#x):not(#y){font-weight:400;font-size:13px;color:var(--m-purple);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .app-shell .people-menu-v2 .people-chip-text small:not(#x):not(#y){font-size:10px;color:var(--m-ink)}
+html body .app-shell .people-menu-v2 .people-menu-foot:not(#x):not(#y){display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+html body .app-shell .people-menu-v2 .people-menu-foot button:not(#x):not(#y){height:28px;min-width:76px;padding:0 18px;border:0;border-radius:999px;font-size:13px;color:#fff;cursor:pointer;transition:filter .2s ease,transform .15s ease}
+html body .app-shell .people-menu-v2 .people-menu-foot .people-all:not(#x):not(#y){background:var(--m-purple)}
+html body .app-shell .people-menu-v2 .people-menu-foot .people-cancel:not(#x):not(#y){background:var(--m-lilac)}
+html body .app-shell .people-menu-v2 .people-menu-foot button:hover:not(#x):not(#y){filter:brightness(1.05);transform:translateY(-1px)}
+
+/* Rail thread, open (ASSETS 18.10): the original in green at the top, the reply lies over it in lilac with its own rounded top. */
+html body .app-shell .inbox-scroll>.attention-card.is-thread[data-expanded=true]:not(#x):not(#y){background:#ECF7EF!important}
+html body .app-shell .attention-card.is-thread[data-expanded=true]>.attention-main:not(#x):not(#y){position:relative;margin:0 -15px;padding:10px 14px 12px;background:var(--m-pale);border:1px solid var(--m-line);border-bottom:0;border-radius:12px 12px 0 0;animation:m-unfold .35s cubic-bezier(.2,.8,.2,1) both}
+html body .app-shell .attention-card.is-thread[data-expanded=true]>.attention-foot:not(#x):not(#y){margin-top:0;background:rgba(255,255,255,.85)}
+html body .app-shell .attention-card.is-thread[data-expanded=true]>.attention-main .attention-unfold:not(#x){margin-top:4px}
+/* Open stack (ASSETS 18.10): the cards follow one another closely, each tucked under the card above it. */
+html body .app-shell .assistant-scroll>div.notice-stack-card.is-stack-open:not(#x):not(#y){position:relative;z-index:6}
+html body .app-shell .assistant-scroll>div.notice-stack-more:not(#x):not(#y){position:relative;z-index:calc(6 - var(--i,1));margin-top:-24px!important;padding-top:26px!important}
+/* Brief chat (ASSETS 18.10): the composer floats over the end of the list, as wide as the messages, a little see-through with a blur. */
+html body .chat-popup-wrap .chat-scroll:not(#x):not(#y){padding-bottom:0!important;scrollbar-width:thin;scrollbar-color:var(--m-purple) var(--m-track)}
+html body .chat-popup-wrap .chat-scroll::-webkit-scrollbar{width:6px}
+html body .chat-popup-wrap .chat-scroll::-webkit-scrollbar-track{background:var(--m-track);border-radius:6px}
+html body .chat-popup-wrap .chat-scroll::-webkit-scrollbar-thumb{background:var(--m-purple);border-radius:6px}
+html body .chat-popup-wrap .chat-scroll>.chat-composer:not(#x):not(#y){position:sticky;bottom:0;z-index:5;flex:none;margin-top:4px;background:rgba(238,236,255,.78)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html body .chat-popup-wrap .chat-scroll>.chat-composer.is-reply:not(#x):not(#y){background:rgba(238,236,255,.9)!important}
+/* chat threads */
+html body .chat-popup-wrap .chat-thread:not(#x):not(#y){position:relative;display:flex;flex-direction:column}
+html body .chat-popup-wrap .chat-thread.is-stack:not(#x):not(#y){margin-top:7px}
+html body .chat-popup-wrap .chat-thread.is-stack:not(#x):not(#y)::before{content:'';position:absolute;inset:-7px 0 auto;height:24px;border:1px solid var(--m-line);border-radius:12px;background:var(--m-pale)}
+html body .chat-popup-wrap .chat-thread.is-open>.thread-reply:not(#x):not(#y){margin-top:-14px;z-index:1}
+html body .chat-popup-wrap .chat-thread.is-open>.thread-root:not(#x):not(#y){padding-bottom:26px!important}
+html body .chat-popup-wrap .chat-message>.chat-thread-toggle:not(#x):not(#y){position:absolute;top:8px;left:12px;z-index:2;display:inline-flex;align-items:center;gap:4px;padding:0;border:0;background:none;font-size:10px!important;color:var(--m-purple)!important;cursor:pointer}
+html body .chat-popup-wrap .chat-message>.chat-thread-toggle svg:not(#x){color:var(--m-purple)}
+html body .chat-popup-wrap .chat-message-buttons>.message-reply:not(#x):not(#y){min-width:76px}
+html body .app-shell .assistant-scroll>div.notice-stack-card.is-stack-open:not(#x):not(#y){margin-bottom:0!important}
+html body .app-shell .assistant-scroll>div.notice-stack-more>.assistant-dismiss:not(#x):not(#y){inset:22px auto auto 10px!important;z-index:auto!important}
+/* Brief chat — closer to Group 329 (Yosi, 18.10) */
+html body .chat-popup-wrap .chat-message:not(#x):not(#y){padding:12px 18px 14px!important;border-radius:14px!important;gap:3px}
+html body .chat-popup-wrap .chat-message .message-meta:not(#x):not(#y){font-size:12px!important;line-height:17px}
+html body .chat-popup-wrap .chat-message .chat-message-title:not(#x):not(#y),html body .chat-popup-wrap .chat-reply-quote strong:not(#x):not(#y){font-size:16px!important;line-height:22px}
+html body .chat-popup-wrap .chat-message>p:not(#x):not(#y),html body .chat-popup-wrap .chat-reply-quote p:not(#x):not(#y){font-size:16px!important;line-height:24px}
+html body .chat-popup-wrap .chat-message-actions:not(#x):not(#y){justify-content:flex-end;margin-top:10px}
+html body .chat-popup-wrap .chat-message-actions>span:empty{display:none}
+html body .chat-popup-wrap .chat-message-buttons>button:not(#x):not(#y){height:30px!important;min-width:96px!important;font-size:15px!important}
+html body .chat-popup-wrap .chat-message>.chat-thread-toggle:not(#x):not(#y){top:10px;left:14px;gap:10px}
+html body .chat-popup-wrap .chat-message>.chat-thread-toggle svg:not(#x){width:20px;height:20px}
+/* closed thread: the green original peeks out behind the top of the latest reply */
+html body .chat-popup-wrap .chat-thread.is-stack:not(#x):not(#y){margin-top:12px}
+html body .chat-popup-wrap .chat-thread.is-stack:not(#x):not(#y)::before{inset:-12px -2px auto;height:40px;border-radius:16px;background:#ECF7EF}
+html body .chat-popup-wrap .chat-thread.is-open>.thread-reply:not(#x):not(#y){margin-top:-16px}
+html body .chat-popup-wrap .chat-thread.is-open>.thread-root:not(#x):not(#y){padding-bottom:30px!important}
+html body .chat-popup-wrap .chat-thread.is-open>.thread-root .recipient-label:not(#x){display:none!important}
+/* composer */
+html body .chat-popup-wrap .chat-scroll>.chat-composer:not(#x):not(#y){padding:14px 16px 16px!important;border-radius:16px!important;gap:10px}
+html body .chat-popup-wrap .chat-reply-quote:not(#x):not(#y){padding:0}
+html body .chat-popup-wrap .chat-reply-cancel:not(#x):not(#y){top:-2px;width:24px;height:24px}
+html body .chat-popup-wrap .recipient-pill:not(#x):not(#y),html body .chat-popup-wrap .chat-composer .recipient-picker-trigger:not(#x):not(#y){height:28px!important;padding:0 12px!important;border-radius:6px!important;font-size:14px!important}
+html body .chat-popup-wrap .composer-row:not(#x):not(#y){gap:10px}
+html body .chat-popup-wrap .composer-row .message-textarea:not(#x):not(#y){min-height:62px!important;border-radius:10px!important;font-size:15px!important}
+html body .chat-popup-wrap .composer-row :is(.send-button,.chat-attachment-icon):not(#x):not(#y){width:56px!important;height:62px!important;border-radius:10px!important}
+/* The card peeking out behind a closed thread is a shadow layer, so its edge never crosses the text (Yosi, 18.10). */
+html body .app-shell .inbox-scroll>.attention-card.is-thread[data-expanded=false]:not(#x):not(#y)::before{display:none!important}
+html body .app-shell .inbox-scroll>.attention-card.is-thread[data-expanded=false]:not(#x):not(#y){margin-top:8px;box-shadow:0 -7px 0 -1px var(--m-pale),0 -7px 0 0 var(--m-line)!important}
+html body .chat-popup-wrap .chat-thread.is-stack:not(#x):not(#y)::before{display:none!important}
+html body .chat-popup-wrap .chat-thread.is-stack>.chat-message:not(#x):not(#y){box-shadow:0 -11px 0 -1px #ECF7EF,0 -11px 0 0 var(--m-line)!important}
+html body .chat-popup-wrap .chat-message.system-message:not(.status-done):not(.status-working):not(.thread-card):not(#x):not(#y){background:#F5F6F9!important}
+html body .app-shell .inbox-scroll>.attention-card.is-thread[data-expanded=false]:not(#x):not(#y)::before{clip-path:inset(0 0 calc(100% - 8px) 0)}
+html body .chat-popup-wrap .chat-scroll>.chat-composer.is-reply:not(#x):not(#y){border-top-left-radius:0!important;border-top-right-radius:0!important}
+/* Open stack = one box divided by lines (Yosi, 18.10); every X sits at the same top-left spot, open or closed. */
+html body .app-shell .assistant-scroll>div.notice-stack-card.is-stack-open:not(#x):not(#y){border-bottom-left-radius:0!important;border-bottom-right-radius:0!important}
+html body .app-shell .assistant-scroll>div.notice-stack-card.is-stack-open>.notice-stack-foot:not(#x):not(#y){border-radius:0}
+html body .app-shell .assistant-scroll>div.notice-stack-more:not(#x):not(#y){margin-top:-11px!important;padding-top:12px!important;border-radius:0!important;z-index:auto}
+html body .app-shell .assistant-scroll>div.notice-stack-more:not(:has(+ .notice-stack-more)):not(#x):not(#y){border-bottom-left-radius:12px!important;border-bottom-right-radius:12px!important}
+html body .app-shell .assistant-scroll>div:is(.notice-stack-card,.notice-stack-more,.assistant-reminder)>.assistant-dismiss:not(#x):not(#y){inset:8px auto auto 10px!important}
+/* Chat open thread = one box divided by a line (Yosi, 18.10) */
+html body .chat-popup-wrap .chat-thread.is-open>.thread-root:not(#x):not(#y){padding-bottom:14px!important;border-bottom-left-radius:0!important;border-bottom-right-radius:0!important}
+html body .chat-popup-wrap .chat-thread.is-open>.thread-reply:not(#x):not(#y){margin-top:-13px;border-radius:0!important}
+html body .chat-popup-wrap .chat-thread.is-open>.thread-reply:last-child:not(#x):not(#y){border-bottom-left-radius:14px!important;border-bottom-right-radius:14px!important}
+html body .chat-popup-wrap .chat-thread.is-open:not(#x):not(#y){gap:12px}
+/* Replying in a thread: the thread sticks to the composer, closed, with the green original peeking above */
+html body .chat-popup-wrap .chat-reply-quote:not(#x):not(#y){display:flex;flex-direction:column;gap:0}
+html body .chat-popup-wrap .chat-quote-tools:not(#x):not(#y){position:absolute;top:-2px;left:0;z-index:2;display:flex;align-items:center;gap:12px}
+html body .chat-popup-wrap .chat-quote-tools .chat-reply-cancel:not(#x):not(#y){position:static}
+html body .chat-popup-wrap .chat-quote-toggle:not(#x):not(#y){display:inline-flex;align-items:center;gap:10px;padding:0;border:0;background:none;font-size:10px!important;color:var(--m-purple)!important;cursor:pointer}
+html body .chat-popup-wrap .chat-quote-toggle svg:not(#x){width:20px;height:20px}
+html body .chat-popup-wrap .chat-quote-item:not(#x):not(#y){display:flex;flex-direction:column;gap:3px;text-align:right}
+html body .chat-popup-wrap .chat-quote-item .message-meta:not(#x):not(#y){font-size:12px;color:var(--m-ink);padding-inline-end:150px}
+html body .chat-popup-wrap .chat-quote-item strong:not(#x):not(#y){font-weight:500;font-size:16px;line-height:22px;color:var(--m-purple)}
+html body .chat-popup-wrap .chat-quote-item p:not(#x):not(#y){margin:0;font-size:16px;line-height:24px;color:var(--m-ink)}
+html body .chat-popup-wrap .chat-reply-quote.is-open:not(#x):not(#y){max-height:46vh;overflow:auto;margin:-14px -16px 0;padding:0}
+html body .chat-popup-wrap .chat-reply-quote.is-open .chat-quote-tools:not(#x):not(#y){top:12px;left:16px}
+html body .chat-popup-wrap .chat-reply-quote.is-open .chat-quote-item:not(#x):not(#y){padding:12px 18px 14px;border-bottom:1px solid var(--m-line);animation:m-unfold .32s cubic-bezier(.2,.8,.2,1) both}
+html body .chat-popup-wrap .chat-reply-quote.is-open .chat-quote-item.is-root:not(#x):not(#y){background:#ECF7EF}
+html body .chat-popup-wrap .chat-scroll>.chat-composer.has-thread:not(#x):not(#y){margin-top:16px}
+html body .chat-popup-wrap .chat-scroll>.chat-composer.has-thread:not(#x):not(#y)::before{content:'';position:absolute;inset:-12px -1px auto;height:13px;border:1px solid var(--m-line);border-bottom:0;border-radius:14px 14px 0 0;background:#ECF7EF}
+html body .chat-popup-wrap .chat-scroll>.chat-composer.has-thread-open:not(#x):not(#y){overflow:hidden}
+html body .chat-popup-wrap .chat-popup-icon:not(#x):not(#y),html body .chat-popup-wrap .chat-popup-icon *:not(#x):not(#y){color:var(--m-purple)!important;stroke:var(--m-purple)!important}
+html body .app-shell.dashboard-white-controls .chat-popup-wrap .chat-popup-icon:not(#x):not(#y),html body .app-shell.dashboard-white-controls .chat-popup-wrap .chat-popup-icon *:not(#x):not(#y){color:#fff!important;stroke:#fff!important}
+html body .chat-popup-wrap .chat-scroll>.chat-composer.has-thread-open:not(#x):not(#y){border-top-left-radius:16px!important;border-top-right-radius:16px!important;margin-top:12px}
+html body .chat-popup-wrap .chat-reply-quote.is-open .chat-quote-item:last-child:not(#x):not(#y){border-bottom:0}
+html body .chat-popup-wrap .chat-reply-quote.is-open:not(#x):not(#y){border-radius:15px 15px 0 0}html body .chat-popup-wrap .chat-reply-quote.is-open .chat-quote-item.is-root:not(#x):not(#y){border-radius:15px 15px 0 0}
+html body .chat-popup-wrap .chat-thread.is-open>.thread-reply:not(#x):not(#y):not(#z){margin:-13px 0 0!important}html body .chat-popup-wrap .chat-thread.is-open>.thread-root:not(#x):not(#y):not(#z){margin:0!important;border-radius:14px 14px 0 0!important}
+html body .chat-popup-wrap .chat-quote-item:not(#x):not(#y){position:relative}
+html body .chat-popup-wrap .chat-quote-item>.chat-quote-tools:not(#x):not(#y){top:-2px;left:0;flex-direction:row-reverse}
+html body .chat-popup-wrap .chat-reply-quote.is-open .chat-quote-item>.chat-quote-tools:not(#x):not(#y){top:12px;left:16px}
+/* Closed thread = the original's outline peeking above the front card, both with their own rounded tops (Yosi, 18.10). Drawn as an outer shadow so it never crosses the card. */
+html body .chat-popup-wrap .chat-scroll>.chat-composer.has-thread:not(#x):not(#y){margin-top:10px;border-top-left-radius:16px!important;border-top-right-radius:16px!important;box-shadow:0 -10px 0 -1px #ECF7EF,0 -10px 0 0 var(--m-line)!important}
+html body .chat-popup-wrap .chat-scroll>.chat-composer.has-thread:not(#x):not(#y)::before{display:none!important}
+html body .chat-popup-wrap .chat-scroll>.chat-composer.has-thread-open:not(#x):not(#y){margin-top:0}
+html body .app-shell .inbox-scroll>.attention-card.is-thread[data-expanded=false]:not(#x):not(#y){box-shadow:0 -8px 0 -1px var(--m-pale),0 -8px 0 0 var(--m-line)!important;margin-top:8px}
+html body .app-shell .inbox-scroll>.attention-card.is-thread[data-expanded=false]:not(#x):not(#y)::before{display:none!important}
+html body .chat-popup-wrap .chat-thread.is-stack:not(#x):not(#y){margin-top:10px}
+html body .chat-popup-wrap .chat-thread.is-stack:not(#x):not(#y)::before{display:none!important}
+html body .chat-popup-wrap .chat-thread.is-stack>.chat-message:not(#x):not(#y){box-shadow:0 -10px 0 -1px #ECF7EF,0 -10px 0 0 var(--m-line)!important}
+html body .app-shell .attention-card .attention-foot>.attention-thread-toggle:not(#x):not(#y):not(#z),html body .app-shell .assistant-scroll>div.notice-stack-card>.notice-stack-foot>.notice-stack-open:not(#x):not(#y):not(#z){color:var(--m-purple)!important}
+/* Longer threads: one outline per earlier message behind the closed card, up to three (Yosi, 18.10) */
+html body .app-shell .inbox-scroll>.attention-card.is-thread.thread-depth-2[data-expanded=false]:not(#x):not(#y){margin-top:16px;box-shadow:0 -8px 0 -1px var(--m-pale),0 -8px 0 0 var(--m-line),0 -16px 0 -1px var(--m-pale),0 -16px 0 0 var(--m-line)!important}
+html body .app-shell .inbox-scroll>.attention-card.is-thread.thread-depth-3[data-expanded=false]:not(#x):not(#y){margin-top:24px;box-shadow:0 -8px 0 -1px var(--m-pale),0 -8px 0 0 var(--m-line),0 -16px 0 -1px var(--m-pale),0 -16px 0 0 var(--m-line),0 -24px 0 -1px var(--m-pale),0 -24px 0 0 var(--m-line)!important}
+html body .chat-popup-wrap .chat-thread.is-stack.thread-depth-2:not(#x):not(#y){margin-top:20px}
+html body .chat-popup-wrap .chat-thread.is-stack.thread-depth-2>.chat-message:not(#x):not(#y){box-shadow:0 -10px 0 -1px var(--m-pale),0 -10px 0 0 var(--m-line),0 -20px 0 -1px #ECF7EF,0 -20px 0 0 var(--m-line)!important}
+html body .chat-popup-wrap .chat-thread.is-stack.thread-depth-3:not(#x):not(#y){margin-top:30px}
+html body .chat-popup-wrap .chat-thread.is-stack.thread-depth-3>.chat-message:not(#x):not(#y){box-shadow:0 -10px 0 -1px var(--m-pale),0 -10px 0 0 var(--m-line),0 -20px 0 -1px var(--m-pale),0 -20px 0 0 var(--m-line),0 -30px 0 -1px #ECF7EF,0 -30px 0 0 var(--m-line)!important}
+html body .chat-popup-wrap .chat-scroll>.chat-composer.has-thread.thread-depth-2:not(#x):not(#y){margin-top:20px;box-shadow:0 -10px 0 -1px var(--m-pale),0 -10px 0 0 var(--m-line),0 -20px 0 -1px #ECF7EF,0 -20px 0 0 var(--m-line)!important}
+html body .chat-popup-wrap .chat-scroll>.chat-composer.has-thread.thread-depth-3:not(#x):not(#y){margin-top:30px;box-shadow:0 -10px 0 -1px var(--m-pale),0 -10px 0 0 var(--m-line),0 -20px 0 -1px var(--m-pale),0 -20px 0 0 var(--m-line),0 -30px 0 -1px #ECF7EF,0 -30px 0 0 var(--m-line)!important}
+/* rail open thread with several earlier messages: the original in green, the ones after it in lilac, divided by lines */
+html body .app-shell .attention-card.is-thread .thread-prev.is-mid:not(#x):not(#y){margin:0 -15px;padding:10px 14px 16px;background:var(--m-pale);border:1px solid var(--m-line);border-bottom:0;border-radius:12px 12px 0 0}
+html body :is(.app-shell,.brief-modal) .chat-header .chat-header-icon:not(#x):not(#y),html body :is(.app-shell,.brief-modal) .chat-header .chat-header-icon *:not(#x):not(#y){color:var(--m-purple)!important;stroke:var(--m-purple)!important}
+html body :is(.app-shell,.brief-modal) .chat-header .chat-header-icon circle:not(#x):not(#y),html body :is(.app-shell,.brief-modal) .chat-header .chat-header-icon [fill]:not([fill=none]):not(#x):not(#y){fill:var(--m-purple)!important}
+html body .app-shell.dashboard-white-controls .chat-header .chat-header-icon:not(#x):not(#y),html body .app-shell.dashboard-white-controls .chat-header .chat-header-icon *:not(#x):not(#y){color:#fff!important;stroke:#fff!important}
+html body .app-shell .attention-card .inbox-reply textarea:not(#x):not(#y):not(#z){flex:none!important;max-height:40vh!important;overflow-y:auto!important;box-sizing:border-box}
+/* Threads: what I sent is green, what reached me is lilac — by direction, not by position (Yosi, 18.10) */
+html body .chat-popup-wrap .chat-message.thread-card:not(#x):not(#y):not(#z){background:var(--m-pale)!important}
+html body .chat-popup-wrap .chat-message.thread-card.mine:not(#x):not(#y):not(#z){background:#ECF7EF!important}
+html body .chat-popup-wrap .chat-reply-quote.is-open .chat-quote-item.is-in:not(#x):not(#y){background:var(--m-pale)}
+html body .chat-popup-wrap .chat-reply-quote.is-open .chat-quote-item.is-out:not(#x):not(#y){background:#ECF7EF}
+html body .chat-popup-wrap .chat-scroll>.chat-composer.has-thread:not(#x):not(#y){box-shadow:0 -10px 0 -1px var(--peek,#ECF7EF),0 -10px 0 0 var(--m-line)!important}
+html body .app-shell .inbox-scroll>.attention-card.is-thread[data-expanded=true]:not(#x):not(#y):not(#z){background:var(--m-pale)!important}
+html body .app-shell .attention-card.is-thread .thread-prev:not(#x):not(#y):not(#z){margin:0 -15px;padding:10px 14px 16px;border:1px solid var(--m-line);border-bottom:0;border-radius:12px 12px 0 0}
+html body .app-shell .attention-card.is-thread .thread-prev.is-root:not(#x):not(#y):not(#z){margin-top:-11px}
+html body .app-shell .attention-card.is-thread .thread-prev.is-out:not(#x):not(#y):not(#z){background:#ECF7EF}
+html body .app-shell .attention-card.is-thread .thread-prev.is-in:not(#x):not(#y):not(#z){background:var(--m-pale)}
+/* No green ring on the reply composer: typing fields stay white, a soft purple ring only while focused (Yosi, 18.10) */
+html body :is(.chat-popup-wrap,.app-shell) .chat-composer .message-textarea:not(#x):not(#y):not(#z),html body :is(.chat-popup-wrap,.app-shell) .chat-composer .message-textarea:is(:focus,:focus-visible):not(#x):not(#y):not(#z){border:0!important;outline:none!important;box-shadow:none!important}
+html body :is(.chat-popup-wrap,.app-shell) .chat-composer .message-textarea:is(:focus,:focus-visible):not(#x):not(#y):not(#z){box-shadow:0 0 0 2px rgba(139,124,246,.22)!important}
+html body .app-shell .attention-card .inbox-reply textarea:is(:focus,:focus-visible):not(#x):not(#y):not(#z){border:0!important;outline:none!important;box-shadow:0 0 0 2px rgba(139,124,246,.22)!important}
+/* Rail open thread: square joints between the messages; only the box's own top corners are round (Yosi, 18.10) */
+html body .app-shell .attention-card.is-thread .thread-prev.is-mid:not(#x):not(#y):not(#z),html body .app-shell .attention-card.is-thread[data-expanded=true]>.attention-main:not(#x):not(#y):not(#z){border-radius:0!important}
+html body .app-shell .attention-card.is-thread .thread-prev.is-root:not(#x):not(#y):not(#z){border-radius:12px 12px 0 0!important}

@@ -70,5 +70,5 @@ function AlphaBar({value,onChange}:{value:number;onChange:(v:number)=>void}){
  return <div className="profile-alpha-bar" data-no-tip><span className="profile-alpha-bar-label">שקיפות תיבות</span><div ref={ref} className="profile-alpha-track" role="slider" tabIndex={0} aria-label="שקיפות התיבות" aria-valuemin={Math.round(min*100)} aria-valuemax={100} aria-valuenow={pct} aria-valuetext={pct+'%'}
   onPointerDown={e=>{(e.target as HTMLElement).setPointerCapture?.(e.pointerId);setFrom(e.clientX);}} onPointerMove={e=>{if(e.buttons)setFrom(e.clientX);}}
   onKeyDown={e=>{const step=e.shiftKey?.1:.02;if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();onChange(Math.max(min,Math.round((value-step)*50)/50));}if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();onChange(Math.min(1,Math.round((value+step)*50)/50));}}}>
-  <span className="profile-alpha-fill" style={{width:`calc(34px + (100% - 34px) * ${fill})`}}><span>{pct}%</span></span></div></div>;
+  <span className="profile-alpha-fill" style={{width:`calc(58px + (100% - 58px) * ${fill})`}}><span>{pct}%</span></span></div></div>;
 }

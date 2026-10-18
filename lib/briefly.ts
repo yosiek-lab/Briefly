@@ -34,7 +34,7 @@ export interface Brief { trafficDraft?:TrafficDraft; parallelCompletion?:boolean
 export type BriefContent=Pick<Brief,'briefNumber'|'client'|'title'|'background'|'task'|'deliverables'|'materials'|'deadline'|'department'|'roles'|'roleTasks'|'approvers'|'informed'|'customValues'>;
 export interface BriefRevision {approvalRequired?:boolean;completionRequest?:CompletionRequest;content:BriefContent; status:'draft'|'pending'|'returned'; feedback:string; submittedAt:string; notificationId?:string;}
 export interface Member { workflowValues?:Record<string,Record<string,string>>;id:string; name:string; role:string; active:boolean; reason:string; notes:string; absences:{type:string; from:string; to:string; note:string}[]; }
-export interface DemoState {demoTrafficSystemNotices1?:boolean;demoTrafficStackExample1?:boolean;demoTrafficStackExample2?:boolean;demoApproversTrimmed1?:boolean;demoTrafficAttentionExtra1?:boolean;demoStoryTimes1?:boolean;demoManagerApproversSeeded2?:boolean;demoDailyDistributionVersion?:number;demoTrafficRemindersSeeded?:boolean;demoTrafficBalanceVersion?:number;demoTrafficMessagesCurated?:boolean;workPlanSeparated?:boolean;oversightChatsSeeded?:boolean;oversightExamplesSeeded?:boolean;demoPriorityMixSeeded?:boolean;demoWorkTimesRepaired?:boolean; workloadExamplesSeeded?:boolean; reviewDemoSeeded?:boolean; returnedSeen?:Record<string,string[]>; studioExamplesSeeded?:boolean; creativeExamplesSeeded?:boolean; demoScenario?:DemoScenario; analytics?:AnalyticsStore; organization?:Organization; audit?:AuditEvent[]; dismissedAssistant?:Record<string,string[]>; demoRoundChatSeeded?:boolean; demoAttentionSeeded?:boolean; trafficSeen?:Record<string,string[]>; completedSeen?:Record<string,string[]>; memberOrders?:Record<string,number[]>; statusChatBackfilled?:boolean; deadlineRefresh?:string; demoScheduleSnapshot?:Record<string,{deadline:string;priorityDate?:string;revisionDeadline?:string;manualDeadline?:boolean;manualPriority?:boolean;manualRevision?:boolean}>; demoAbsenceSnapshot?:Record<string,{from:string;to:string;manual?:boolean}>; version:1; briefs:Brief[]; members:Member[]; nextId:number; pendingSeen:string; }
+export interface DemoState {demoTrafficThread1?:boolean;demoTrafficSystemNotices1?:boolean;demoTrafficStackExample1?:boolean;demoTrafficStackExample2?:boolean;demoApproversTrimmed1?:boolean;demoTrafficAttentionExtra1?:boolean;demoStoryTimes1?:boolean;demoManagerApproversSeeded2?:boolean;demoDailyDistributionVersion?:number;demoTrafficRemindersSeeded?:boolean;demoTrafficBalanceVersion?:number;demoTrafficMessagesCurated?:boolean;workPlanSeparated?:boolean;oversightChatsSeeded?:boolean;oversightExamplesSeeded?:boolean;demoPriorityMixSeeded?:boolean;demoWorkTimesRepaired?:boolean; workloadExamplesSeeded?:boolean; reviewDemoSeeded?:boolean; returnedSeen?:Record<string,string[]>; studioExamplesSeeded?:boolean; creativeExamplesSeeded?:boolean; demoScenario?:DemoScenario; analytics?:AnalyticsStore; organization?:Organization; audit?:AuditEvent[]; dismissedAssistant?:Record<string,string[]>; demoRoundChatSeeded?:boolean; demoAttentionSeeded?:boolean; trafficSeen?:Record<string,string[]>; completedSeen?:Record<string,string[]>; memberOrders?:Record<string,number[]>; statusChatBackfilled?:boolean; deadlineRefresh?:string; demoScheduleSnapshot?:Record<string,{deadline:string;priorityDate?:string;revisionDeadline?:string;manualDeadline?:boolean;manualPriority?:boolean;manualRevision?:boolean}>; demoAbsenceSnapshot?:Record<string,{from:string;to:string;manual?:boolean}>; version:1; briefs:Brief[]; members:Member[]; nextId:number; pendingSeen:string; }
 export const USERS:Record<UserId,{name:string;full:string;role:string;letter:string;color:string}> = {traffic2:{name:'דנה לוין',full:'דנה לוין',role:'טראפיק',letter:'ד',color:'#b5d4ff'},trafficManager:{name:'מיכל רז',full:'מיכל רז',role:'מנהלת טראפיק',letter:'מ',color:'#e1c9ee'},account2:{name:'נועה לוי',full:'נועה לוי',role:'ניהול לקוח',letter:'נ',color:'#f5d3b5'},manager:{name:'יעל כהן',full:'יעל כהן',role:'מנהלת לקוחות',letter:'י',color:'#e1c9ee'},traffic:{name:'מאיה רוזן',full:'מאיה רוזן',role:'טראפיק',letter:'מ',color:'#d2f477'},account:{name:'רעות ברק',full:'רעות ברק',role:'ניהול לקוח',letter:'ר',color:'#b5d4ff'},art:{name:'יניב אשואל',full:'יניב אשואל',role:'ארט',letter:'י',color:'#d4bff7'},copy:{name:'דניאל גולן',full:'דניאל גולן',role:'קופירייטרים',letter:'ד',color:'#ffd5a5'}};
 export const ACCOUNTS:AccountId[]=['account','account2'];
 // Demo-only client permissions and default routing. Account portfolios may overlap.
@@ -173,7 +173,7 @@ export function isWeekendDate(value:string){if(!value)return false;const wd=new 
 export function nextWorkday(value:string){if(!isWeekendDate(value))return value;const d=new Date(value.slice(0,10)+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+(d.getUTCDay()===5?2:1));return d.toISOString().slice(0,10)+value.slice(10);}
 export const WEEKEND_DEADLINE_ERROR='מועד ההגשה נופל ביום שישי או שבת. יש לבחור יום בין ראשון לחמישי.';
 function skipWeekendDeadlines(state:DemoState):DemoState{let changed=false;const today=dateAt().slice(0,10);const briefs=state.briefs.map(b=>{if((b.stage==='closed'||b.stage==='completed')&&b.deadline.slice(0,10)<today)return b;const deadline=nextWorkday(b.deadline),priorityDate=b.priorityDate&&nextWorkday(b.priorityDate);if(deadline===b.deadline&&priorityDate===b.priorityDate)return b;changed=true;return {...b,deadline,...(b.priorityDate?{priorityDate}:{})};});return changed?{...state,briefs}:state;}
-export function normalizeState(s:DemoState):DemoState{return unsplitPendingCombined(mergeTaskIntoBackground(dropRepeatedPulse(assignClientOwners(skipWeekendDeadlines(enrichDemoSummaries(ensureTrafficSystemNotices(ensureTrafficStackExample(trimDemoApprovers(ensureTrafficAttentionExtra(spreadSeedTimes(ensureInformedExamples(seedManagerApprovers(normalizeStateBase(s))))))))))))));}
+export function normalizeState(s:DemoState):DemoState{return unsplitPendingCombined(mergeTaskIntoBackground(dropRepeatedPulse(assignClientOwners(skipWeekendDeadlines(enrichDemoSummaries(ensureTrafficSystemNotices(ensureTrafficStackExample(trimDemoApprovers(ensureTrafficThreadExample(ensureTrafficAttentionExtra(spreadSeedTimes(ensureInformedExamples(seedManagerApprovers(normalizeStateBase(s)))))))))))))));}
 // The general task now lives inside the background: one box for the background and the overall task.
 // A combined brief splits only when the traffic approves it: parts made at submission (older saves) are folded back into the parent.
 function unsplitPendingCombined(s:DemoState):DemoState{
@@ -2031,6 +2031,22 @@ function ensureTrafficAttentionExtra(s:DemoState,now=Date.now()):DemoState{
  return {...s,briefs,demoTrafficAttentionExtra1:true};
 }
 
+// Demo only: one reply thread per traffic manager — the traffic asked the art a question and the answer waits in
+// "הודעות להתייחסות" with the original above it (ASSETS 18.10).
+function ensureTrafficThreadExample(s:DemoState,now=Date.now()):DemoState{
+ if(s.demoTrafficThread1)return s;
+ let briefs=s.briefs;
+ for(const traffic of ['traffic','traffic2'] as UserId[]){
+  const b=briefs.filter(b=>b.stage==='active'&&!b.splitIds?.length&&!b.frozen&&briefTraffic(b)===traffic&&b.assignees['ארט']).sort((a,b)=>b.id-a.id)[0];if(!b)continue;
+  const art=memberUser(b.assignees['ארט']);const first=s.members.find(m=>m.id===b.assignees['ארט'])?.name.split(' ')[0]||'';
+  const t0=new Date(officeBack(now,190)).toISOString(),t1=new Date(officeBack(now,52)).toISOString();
+  const q:Message={id:'thread-q-'+b.id,author:traffic,recipient:art,text:`${first}, יש שתי חלופות קצרות לכותרת הסטורי. איזו מהן נוכל להעביר לאישור הלקוח לפני התאמת העיצוב?`,time:t0,resolved:true,round:b.round};
+  const r:Message={id:'thread-r-'+b.id,author:art,recipient:traffic,text:'החלופה השנייה עובדת טוב יותר בגודל הסטורי. אפשר להעביר אותה ללקוח, ואני מתאים את העיצוב כבר היום.',time:t1,resolved:false,round:b.round,replyTo:q.id};
+  briefs=briefs.map(x=>x.id===b.id?{...x,messages:[...x.messages,q,r].sort((a,c)=>Date.parse(a.time)-Date.parse(c.time))}:x);
+ }
+ return {...s,briefs,demoTrafficThread1:true};
+}
+
 // Demo only (approved by Yosi): approvers stay on a few example briefs only (a creative director, the studio manager
 // and an art review of studio work). Everywhere else the brief has no approvers and no approval requests. Runs once.
 const APPROVER_EXAMPLES={ids:[4325,4323],keys:['studio-art-review']};
@@ -2216,4 +2232,24 @@ export function demoPulse(s:DemoState,viewer:UserId,kind:'update'|'message',n:nu
   const name=USERS[author].full,[m,f]=PULSE_UPDATES[(n+Math.floor(k/candidates.length))%pool],text=name+' '+(addressesAsFemale(name,author)?f:m);
   if(said(brief,text))continue;return sendInfoNotice(s,brief.id,author,[viewer],text);}
  return s;
+}
+
+// Demo only: every time the app is opened the open briefs are dealt out again over the coming work days,
+// most of them landing on today and tomorrow, so each visit starts with a fresh, busy-but-real picture. Yosi, 18.10.
+export function scatterDemoDeadlines(state:DemoState,rand:()=>number=Math.random):DemoState{
+ const days:string[]=[];let d=nextWorkday(dateAt(0,'12:00')).slice(0,10);
+ while(days.length<7){days.push(d);const n=new Date(d+'T12:00:00Z');n.setUTCDate(n.getUTCDate()+1);d=nextWorkday(n.toISOString().slice(0,10)+'T12:00').slice(0,10);}
+ const weights=[30,24,13,11,9,7,6];const total=weights.reduce((a,b)=>a+b,0);
+ const pick=()=>{let r=rand()*total;for(let i=0;i<weights.length;i++){r-=weights[i];if(r<0)return i;}return 0;};
+ const hours=['10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00'];
+ const nowH=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jerusalem',hour:'2-digit',hour12:false}).format(new Date()));
+ const briefs=state.briefs.map(b=>{
+  if(b.stage==='closed'||b.stage==='completed'||b.demoKey?.startsWith('analytics-'))return b;
+  const i=pick(),day=days[i];
+  const pool=day===dateAt().slice(0,10)?hours.filter(h=>Number(h.slice(0,2))>nowH):hours;
+  const hour=(pool.length?pool:hours.slice(-1))[Math.floor(rand()*(pool.length||1))];
+  const deadline=day+'T'+hour;
+  return {...b,deadline,...(b.priorityDate?{priorityDate:deadline}:{})};
+ });
+ return {...state,briefs};
 }
