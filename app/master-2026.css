@@ -102,7 +102,7 @@ html body .app-shell .personal-kpis article strong:not(#x):not(#y){font-size:44p
 html body .app-shell .metric-panel.wide .recharts-yAxis:not(#x){display:none!important}
 html body .app-shell .calendar-person-tabs:not(#x):not(#y){gap:0!important}
 html body .app-shell .metric-panel.wide :is(.recharts-yAxis-tick-labels,.recharts-cartesian-grid):not(#x){display:none!important}
-html body .app-shell .personal-filter-row select:not(#x):not(#y){field-sizing:content;min-width:0!important}
+html body .app-shell .personal-filter-row select:not(#x):not(#y){min-width:0!important}
 html body .app-shell.dashboard-white-controls .calendar-period-controls .pill-select-button:not(#x):not(#y),html body .app-shell.dashboard-white-controls .calendar-date-nav:not(#x):not(#y){background:#fff!important}
 html body .app-shell .calendar-person-tabs button:not(#x):not(#y){margin:0!important}
 /* statistics header: title + filter pills on one row, a line, then the note and the actions */
@@ -235,3 +235,11 @@ html body .app-shell:not(.dashboard-white-controls) .nav-sidebar .reset-link .pa
 html body .app-shell:not(.dashboard-white-controls) .nav-sidebar .reset-link:is(.selected,[aria-current],[aria-pressed=true]):not(#x):not(#y){background:var(--m-purple)!important;border-color:var(--m-purple)!important}
 /* dark: nav circles without an outline, like the light ones */
 html body .app-shell.dashboard-white-controls :is(.v2-nav-icons button,.nav-sidebar .reset-link):not(#x):not(#y){border-color:transparent!important;box-shadow:none!important;outline:0}
+/* selects inside pills: no inner oval, ring or hover fill — the pill itself is the control */
+html body .app-shell :is(.personal-filter-row,.stats-filters,.stats-profile-controls,.stats-subcontrols,.planning-filters) label :is(select,input,.date-field):not(#x):not(#y),
+html body .app-shell :is(.personal-filter-row,.stats-filters,.stats-profile-controls,.stats-subcontrols,.planning-filters) label :is(select,input,.date-field):is(:hover,:focus,:focus-visible,[data-menu-open]):not(#x):not(#y){outline:0!important;box-shadow:none!important;background:transparent!important;border:0!important;border-radius:0!important}
+html body .app-shell :is(.personal-filter-row,.stats-filters,.stats-profile-controls,.stats-subcontrols) label:not(#x):not(#y){cursor:pointer;flex-direction:row!important;align-items:center;gap:4px;height:30px;padding:0 16px;border-radius:999px;background:var(--m-lilac);color:var(--m-ink);font-size:12px;white-space:nowrap;width:auto!important;flex:0 0 auto!important}
+html body .app-shell :is(.personal-filter-row,.stats-filters,.stats-profile-controls,.stats-subcontrols) label select:not(#x):not(#y){appearance:none;-webkit-appearance:none;background-image:none!important;padding:0!important;height:28px;min-height:0!important;font-weight:600;color:var(--m-ink)!important;font-size:12px;field-sizing:fixed}
+html body .app-shell :is(.personal-filter-row,.stats-filters,.stats-profile-controls,.stats-subcontrols) label:is(:focus-within,:hover):not(#x):not(#y){outline:0!important;box-shadow:none!important}
+html body .app-shell :is(.v2-filter-trigger,.pill-select-button):is(:focus,:focus-visible):not(:focus-visible):not(#x):not(#y){outline:0!important}
+html body .app-shell :is(.v2-filter-trigger,.pill-select-button)[aria-expanded=true]:not(#x):not(#y){background:var(--m-lilac)!important;box-shadow:none!important;outline:0!important}
