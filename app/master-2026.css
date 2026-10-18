@@ -1,6 +1,6 @@
 /* ===== Briefly · masters (Figma "מאסטרים · בהיר וכהה" + ASSETS 01), Yosi 16.10 =====
    Purple is the accent everywhere; black text is #4D4A4A; lilac pills; counts and badges in purple, not red. */
-:root{--m-ink:#4D4A4A;--m-purple:#8B7CF6;--m-lilac:#CBC4FB;--m-lilac-2:#DCD7FD;--m-pale:#EEECFF;--m-paler:#F4F3FF;--m-line:rgba(139,124,246,.45);--m-track:#EEEBFD}
+:root{--m-ink:#4D4A4A;--m-purple:#8B7CF6;--m-lilac:#CBC4FB;--m-lilac-2:#CBC4FB;--m-pale:#EEECFF;--m-paler:#F4F3FF;--m-line:rgba(139,124,246,.45);--m-track:#EEECFF}
 
 /* ---------- top tabs: counts as purple circles ---------- */
 html body .app-shell .design-top-tabs .design-tab-count:not(#x):not(#y){background:transparent!important;border:1px solid var(--m-purple)!important;color:var(--m-purple)!important;font-weight:400}
@@ -188,7 +188,7 @@ html body .app-shell .pill-select-button:not(#x):not(#y){background:var(--m-lila
 html body .app-shell .pill-select-button :is(svg,img,.design-icon,.pill-select-chevron):not(#x):not(#y){display:none!important}
 /* two-option switches (ASSETS "אלמנטים כהים / בהירים"): pale track, the chosen half lilac, both halves equal */
 html body .app-shell .planning-mine:not(#x):not(#y){display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:0;border:0!important;border-radius:999px;background:var(--m-pale)!important;box-shadow:none!important;overflow:hidden}
-html body .app-shell .planning-mine button:not(#x):not(#y){height:30px;padding:0 18px;border:0!important;border-radius:999px!important;background:transparent!important;color:#A99DF9!important;box-shadow:none!important}
+html body .app-shell .planning-mine button:not(#x):not(#y){height:30px;padding:0 18px;border:0!important;border-radius:999px!important;background:transparent!important;color:#CBC4FB!important;box-shadow:none!important}
 html body .app-shell .planning-mine button[aria-pressed=true]:not(#x):not(#y){background:var(--m-lilac)!important;color:var(--m-ink)!important}
 /* primary actions are purple (the old green buttons) */
 html body .app-shell .btn.green:not(#x):not(#y){background:var(--m-purple)!important;border-color:var(--m-purple)!important;color:#fff!important}
@@ -210,3 +210,22 @@ html body .brief-modal .assign-layout>.assign-tabs>button .assign-check:not(#x):
 html body .brief-modal .assign-layout>.assign-tabs>button[data-assigned=true] .assign-check:not(#x):not(#y){background:var(--m-purple)!important}
 html body :is(.brief-modal,[role=dialog]) .btn.green:not(#x):not(#y){background:var(--m-purple)!important;border-color:var(--m-purple)!important;color:#fff!important}
 html body :is(.brief-modal,[role=dialog]) .pill-select-button:not(#x):not(#y){background:var(--m-lilac)!important;border:0!important;color:var(--m-ink)!important}
+
+/* ---------- round 18.10 ---------- */
+/* row deadline: room for "20.10, 14:30" */
+@media(min-width:1101px){html body .app-shell.figma-design .brief-card .brief-banner .brief-badges>.pill.brief-deadline:not(#x):not(#y){width:132px!important;min-width:132px!important;max-width:132px!important;flex:0 0 132px!important}}
+/* rail icons (X, open/close, the two-panels switch) are purple; white on a dark panel */
+html body .app-shell .first-view-inbox :is(.attention-toggle,.attention-dismiss):not(#x):not(#y),html body .app-shell :is(.inbox,.assistant) :is(.attention-toggle,.attention-dismiss,.notice-stack-toggle,button[aria-label^="הסרת"],button[aria-label^="סגירת"],button[aria-label^="פתיחת"]):not(#x):not(#y){color:var(--m-purple)!important}
+html body .app-shell :is(.rail-expand,.dashboard-rail-expand) img:not(#x):not(#y){filter:brightness(0) saturate(100%) invert(55%) sepia(62%) saturate(2700%) hue-rotate(222deg) brightness(99%) contrast(94%)!important}
+html body .app-shell.dashboard-white-controls :is(.rail-expand,.dashboard-rail-expand) img:not(#x):not(#y){filter:brightness(0) invert(1)!important}
+/* single-panel rail tabs: the chosen tab dark purple with the line, the other light purple */
+html body .app-shell .dashboard-rail-tabs button:not(#x):not(#y){color:var(--m-lilac)!important}
+html body .app-shell .dashboard-rail-tabs button[aria-selected=true]:not(#x):not(#y){color:var(--m-purple)!important}
+html body .app-shell .dashboard-rail-tabs button :is(svg,.anim-icon):not(#x):not(#y){color:inherit!important;stroke:currentColor!important}
+html body .app-shell .dashboard-rail-tabs button .dashboard-tab-icon i:not(#x):not(#y){background:var(--m-purple)!important;color:#fff!important}
+html body .app-shell .dashboard-rail-tabs button:not([aria-selected=true]) .dashboard-tab-icon i:not(#x):not(#y){background:var(--m-lilac)!important}
+html body .app-shell.dashboard-white-controls .dashboard-rail-tabs button:not(#x):not(#y){color:rgba(255,255,255,.55)!important}
+html body .app-shell.dashboard-white-controls .dashboard-rail-tabs button[aria-selected=true]:not(#x):not(#y){color:#fff!important}
+html body .app-shell .dashboard-rail-expand:not(#x):not(#y){background:transparent!important;border:0!important;box-shadow:none!important}
+html body .app-shell .dashboard-rail-tabbar:not(#x):not(#y){border-bottom-color:transparent}
+html body .app-shell .dashboard-rail-tabs button:not([aria-selected=true]):not(#x):not(#y){box-shadow:none!important;border-bottom-color:transparent!important}

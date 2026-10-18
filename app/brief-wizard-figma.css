@@ -21,7 +21,7 @@
 .brief-wizard-layer>.brief-wizard .wz-title>span{display:block}
 .brief-wizard-layer>.brief-wizard .wz-title .wz-title-accent{color:#8B7CF6}
 .brief-wizard-layer>.brief-wizard:is(.is-approval,.is-informed,.is-review,.is-exit,.is-sent) .wz-title{font-size:22px!important;line-height:30px!important}
-.brief-wizard-layer>.brief-wizard:is(.is-approval,.is-informed,.is-review,.is-exit) .wz-title .wz-title-accent{color:#5B4BC4}
+.brief-wizard-layer>.brief-wizard:is(.is-approval,.is-informed,.is-review,.is-exit) .wz-title .wz-title-accent{color:#8B7CF6}
 .brief-wizard-layer>.brief-wizard .wz-actions{display:flex!important;flex-direction:row;gap:19px!important;width:max-content;justify-content:flex-start}
 .brief-wizard-layer>.brief-wizard .wz-btn{box-sizing:border-box;width:119px;min-width:0!important;height:30px;padding:2px 0 0!important;font-size:14px!important;line-height:1!important;letter-spacing:-.3px;color:#fff}
 .brief-wizard-layer>.brief-wizard .wz-btn.is-soft,.brief-wizard-layer>.brief-wizard .wz-btn.is-soft:disabled{background:rgba(139,124,246,.45)!important;opacity:1!important}
@@ -69,13 +69,13 @@
 .brief-wizard-layer>.brief-wizard .bw-tabs{position:absolute;right:0;top:0;display:flex!important;gap:4px!important}
 .brief-wizard-layer>.brief-wizard .bw-tab{box-sizing:border-box;width:112px!important;min-width:0!important;height:46px!important;padding:0 7px 18px!important;align-items:center;gap:4px!important;border-radius:6px!important;background:#F4F6F7!important;color:#888!important;font-size:13px!important;letter-spacing:-.3px;line-height:1!important;justify-content:flex-start!important}
 .brief-wizard-layer>.brief-wizard .bw-tab:has(.bw-tab-wide),.brief-wizard-layer>.brief-wizard .bw-tab.is-wide{width:124px!important}
-.brief-wizard-layer>.brief-wizard .bw-tab.is-on{background:#F3F2FE!important;color:#4C4C4C!important}
+.brief-wizard-layer>.brief-wizard .bw-tab.is-on{background:#EEECFF!important;color:#4C4C4C!important}
 .brief-wizard-layer>.brief-wizard .bw-tab.is-focus{background:#CBC4FB!important;color:#4C4C4C!important}
 .brief-wizard-layer>.brief-wizard .bw-tab .bw-box{width:15.5px!important;height:14px!important;border:0!important;border-radius:2px!important;background:#D5DCDF!important;margin-top:1px}
 .brief-wizard-layer>.brief-wizard .bw-tab.is-on .bw-box{background:#CBC4FB!important}
 .brief-wizard-layer>.brief-wizard .bw-tab.is-focus .bw-box{background:#EEECFF!important}
 .brief-wizard-layer>.brief-wizard .bw-tab .bw-box svg{stroke:#4C4C4C!important;width:8px;height:6px}
-.brief-wizard-layer>.brief-wizard .wz-box.bw-task{position:absolute!important;left:0;top:28px;height:127px!important;background:#F3F2FE!important;border-radius:6px!important;z-index:1}
+.brief-wizard-layer>.brief-wizard .wz-box.bw-task{position:absolute!important;left:0;top:28px;height:127px!important;background:#EEECFF!important;border-radius:6px!important;z-index:1}
 .brief-wizard-layer>.brief-wizard .wz-box.bw-task.is-empty{background:#fff!important;border-color:#D5DCDF!important}
 .brief-wizard-layer>.brief-wizard .wz-box.bw-task strong{position:absolute;right:16px;top:11px;font-size:13px!important;line-height:18.6px;font-weight:600;color:#4C4C4C}
 .brief-wizard-layer>.brief-wizard .wz-box.bw-task textarea{inset:29px 16px 10px 16px!important;font-size:13px!important;color:#4D4A4A}
@@ -175,18 +175,18 @@ html body .app-shell.figma-design .chat-popup-wrap>.summary-composer.is-review{z
 .brief-wizard .bw-dp-cal{width:262px;padding:14px 14px 10px;box-sizing:border-box}
 .brief-wizard .bw-dp-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .brief-wizard .bw-dp-head strong{font-size:15px;font-weight:500;color:#4D4A4A;letter-spacing:-.2px}
-.brief-wizard .bw-dp-nav{width:28px;height:28px;border:0;border-radius:8px;background:#F3F2FE;display:grid;place-items:center;cursor:pointer;color:#5B4BC4;transition:background-color .15s}
-.brief-wizard .bw-dp-nav:hover{background:#E6E2FD}
+.brief-wizard .bw-dp-nav{width:28px;height:28px;border:0;border-radius:8px;background:#EEECFF;display:grid;place-items:center;cursor:pointer;color:#8B7CF6;transition:background-color .15s}
+.brief-wizard .bw-dp-nav:hover{background:#EEECFF}
 .brief-wizard .bw-dp-nav:disabled{opacity:.35;cursor:default;background:#F4F6F7}
 .brief-wizard .bw-dp-nav svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .brief-wizard .bw-dp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
 .brief-wizard .bw-dp-dow{font-size:11px;line-height:22px;text-align:center;color:#8F92A6}
 .brief-wizard .bw-dp-dow.is-weekend{color:#C7CAD5}
 .brief-wizard .bw-dp-day{height:32px;border:0;border-radius:8px;background:none;font:inherit;font-size:13px;line-height:1;padding-top:2px;color:#4D4A4A;cursor:pointer;transition:background-color .12s,color .12s}
-.brief-wizard .bw-dp-day:hover:not(:disabled){background:#F3F2FE;color:#5B4BC4}
+.brief-wizard .bw-dp-day:hover:not(:disabled){background:#EEECFF;color:#8B7CF6}
 .brief-wizard .bw-dp-day.is-out{color:#B9BDC8}
 .brief-wizard .bw-dp-day:disabled{color:#D5D8E0;cursor:default}
-.brief-wizard .bw-dp-day.is-today{box-shadow:inset 0 0 0 1px #CBC4FB;color:#5B4BC4}
+.brief-wizard .bw-dp-day.is-today{box-shadow:inset 0 0 0 1px #CBC4FB;color:#8B7CF6}
 .brief-wizard .bw-dp-day.is-on{background:#8B7CF6!important;color:#fff!important;box-shadow:none}
 .brief-wizard .bw-dp-foot{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px solid #EEF0F4}
 .brief-wizard .bw-dp-foot button{border:0;background:none;padding:2px 0;font:inherit;font-size:12px;color:#0088FF;cursor:pointer}
@@ -194,7 +194,7 @@ html body .app-shell.figma-design .chat-popup-wrap>.summary-composer.is-review{z
 .brief-wizard .bw-dp-times{width:76px;max-height:300px;overflow-y:auto;padding:12px 8px;box-sizing:border-box;background:#F8F7FF;border-right:1px solid #EEF0F4;display:flex;flex-direction:column;gap:3px;scrollbar-width:thin}
 .brief-wizard .bw-dp-times::-webkit-scrollbar{width:4px!important}
 .brief-wizard .bw-dp-time{flex:none;height:28px;border:0;border-radius:7px;background:none;font:inherit;font-size:13px;line-height:1;padding-top:2px;color:#4C4C4C;cursor:pointer;direction:ltr}
-.brief-wizard .bw-dp-time:hover{background:#ECE9FE;color:#5B4BC4}
+.brief-wizard .bw-dp-time:hover{background:#ECE9FE;color:#8B7CF6}
 .brief-wizard .bw-dp-time.is-on{background:#8B7CF6;color:#fff}
 .brief-wizard .bw-dp{top:auto;bottom:calc(100% + 6px)}
 .brief-wizard .bw-dp-times{max-height:none;contain:size;align-self:stretch}

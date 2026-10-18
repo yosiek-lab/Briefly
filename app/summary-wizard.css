@@ -27,7 +27,7 @@
 .summary-wizard .wz-title.is-md{font-size:20px;line-height:26px}
 .summary-wizard .wz-title.is-lg{font-size:22px;line-height:30px}
 .summary-wizard .wz-title .wz-title-accent{color:#8B7CF6}
-.summary-wizard .wz-title.is-lg .wz-title-accent{color:#5B4BC4}
+.summary-wizard .wz-title.is-lg .wz-title-accent{color:#8B7CF6}
 .summary-wizard.is-intro .wz-title{margin-top:35px}
 .summary-wizard:is(.is-review,.is-approval) .wz-title{margin-top:19px}
 .summary-wizard .wz-text{margin:12px 0 0;max-width:520px;font-size:14px;line-height:18.6px;color:#4C4C4C;text-align:center}
@@ -204,7 +204,7 @@
 .brief-wizard .bw-checks.is-approvers{margin-top:26px;gap:16px}
 .brief-wizard .bw-check{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;width:142px;height:33px;box-sizing:border-box;padding:0 10px 0 12px;border:1px solid rgba(139,124,246,.45);border-radius:6px;background:#fff;font:inherit;font-size:14px;color:rgba(139,124,246,.7);cursor:pointer;transition:border-color .2s,color .2s}
 .brief-wizard .bw-checks.is-approvers .bw-check{width:120px;height:31px}
-.brief-wizard .bw-check.is-on{border-color:#8B7CF6;color:#5B4BC4}
+.brief-wizard .bw-check.is-on{border-color:#8B7CF6;color:#8B7CF6}
 .brief-wizard .bw-box{flex:none;width:15px;height:15px;box-sizing:border-box;border:1px solid #8F92A6;border-radius:3px;display:grid;place-items:center;background:#fff;transition:background-color .2s,border-color .2s}
 .brief-wizard .is-on>.bw-box{background:#8B7CF6;border-color:#8B7CF6}
 .brief-wizard .bw-box svg{width:9px;height:7px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:14;stroke-dashoffset:14;animation:bw-tick .25s ease-out forwards}
@@ -216,11 +216,11 @@
 .brief-wizard .bw-team{margin-top:14px;width:511px}
 .brief-wizard .bw-tabs{display:flex;gap:4px;justify-content:flex-start}
 .brief-wizard .bw-tab{display:inline-flex;align-items:center;gap:8px;min-width:112px;height:28px;box-sizing:border-box;padding:0 12px;border:0;border-radius:6px 6px 0 0;background:#F2F3F6;font:inherit;font-size:14px;color:#4C4C4C;cursor:pointer;transition:background-color .2s}
-.brief-wizard .bw-tab.is-on{background:#E6E2FD}
+.brief-wizard .bw-tab.is-on{background:#EEECFF}
 .brief-wizard .bw-tab.is-focus{background:#CBC4FB}
 .brief-wizard .bw-tab .bw-box{border-color:#B9BDC8}
 .brief-wizard .bw-tab.is-on .bw-box{background:#fff;border-color:#fff}
-.brief-wizard .bw-tab.is-on .bw-box svg{stroke:#5B4BC4}
+.brief-wizard .bw-tab.is-on .bw-box svg{stroke:#8B7CF6}
 .brief-wizard .wz-box.bw-task{margin-top:0;width:511px;height:118px;border-radius:0 0 6px 6px}
 .brief-wizard .wz-box.bw-task.is-empty{background:#fff;border-color:#D5DCDF}
 .brief-wizard .wz-box.bw-task strong{font-size:14px;font-weight:600}
@@ -281,7 +281,7 @@
 /* team tabs per Figma: grey unchecked (filled grey box), lavender checked, deeper lavender in focus */
 .brief-wizard .bw-tab{color:#4C4C4C}
 .brief-wizard .bw-tab:not(.is-on) .bw-box{background:#D5DCDF;border-color:#D5DCDF}
-.brief-wizard .bw-tab.is-on{background:#EEEBFD;color:#4D4A4A}
+.brief-wizard .bw-tab.is-on{background:#EEECFF;color:#4D4A4A}
 .brief-wizard .bw-tab.is-on .bw-box{background:#CBC4FB;border-color:#CBC4FB}
 .brief-wizard .bw-tab.is-on .bw-box svg{stroke:#4D4A4A}
 .brief-wizard .bw-tab.is-focus{background:#CBC4FB}
@@ -347,7 +347,7 @@
 .brief-wizard .bw-sbox .wz-file-input{margin-top:4px;height:26px;border:1px solid rgba(139,124,246,.45);border-radius:4px;padding:0 8px;font:inherit;font-size:12px;background:#fff;outline:0}
 /* client menu per Figma */
 .brief-wizard .bw-menu{min-width:180px!important;padding:8px!important;gap:4px!important;border-radius:8px!important;border-color:#D5DFE4!important}
-.brief-wizard .bw-menu button{background:#F3F2FE!important;height:25px;border-radius:4px!important;font-size:14px!important;color:#4C4C4C!important}
+.brief-wizard .bw-menu button{background:#EEECFF!important;height:25px;border-radius:4px!important;font-size:14px!important;color:#4C4C4C!important}
 .brief-wizard .bw-menu [aria-selected=true] button,.brief-wizard .bw-menu button:hover{background:#CBC4FB!important}
 /* team: empty state shows the first role's question in a white box */
 .brief-wizard .wz-box.bw-task.is-empty textarea{background:transparent;cursor:default}
@@ -379,5 +379,5 @@ html body .task-card-modal.has-wz-tools .modal-header-actions .wz-tools{position
 html body .brief-wizard-layer>.brief-wizard .wz-dots:not(#x),html body .summary-wizard:not(.brief-wizard) .wz-dots:not(#x){translate:0 -4px}
 html body .task-wizard-layer>.task-wizard .tw-dots:not(#x){translate:0 -6px}
 /* QA round 2: secondary wizard buttons a deeper lilac so the white label reads */
-html body :is(.summary-wizard,.brief-wizard,.task-wizard) .wz-btn.is-soft:not(#x),html body :is(.summary-wizard,.brief-wizard,.task-wizard) .wz-btn.is-soft:disabled:not(#x){background:#A597F8!important}
+html body :is(.summary-wizard,.brief-wizard,.task-wizard) .wz-btn.is-soft:not(#x),html body :is(.summary-wizard,.brief-wizard,.task-wizard) .wz-btn.is-soft:disabled:not(#x){background:#CBC4FB!important}
 html body :is(.summary-wizard,.brief-wizard,.task-wizard) .wz-btn.is-soft:not(:disabled):hover:not(#x){background:#9585F5!important}

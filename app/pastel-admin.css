@@ -1,5 +1,5 @@
 /* Pastel admin (Figma frames 14–14g). Scoped to the admin app. */
-.admin-app{--pa-ink:#4D4A4A;--pa-ink2:#666E82;--pa-muted:#7A8194;--pa-soft:#F5F6F9;--pa-line:#E3E5EC;--pa-lilac:#8B7CF6;--pa-lilac-ink:#5B4BC4;--pa-lilac-soft:#EEEBFD;font-family:Polin,system-ui,sans-serif!important}
+.admin-app{--pa-ink:#4D4A4A;--pa-ink2:#666E82;--pa-muted:#7A8194;--pa-soft:#F5F6F9;--pa-line:#E3E5EC;--pa-lilac:#8B7CF6;--pa-lilac-ink:#8B7CF6;--pa-lilac-soft:#EEECFF;font-family:Polin,system-ui,sans-serif!important}
 .admin-app [role=tabpanel]{background:rgba(255,255,255,.9)!important;border-radius:16px!important;padding:22px 24px!important;box-shadow:0 8px 32px rgba(77,74,74,.06)!important;backdrop-filter:blur(24px);border:0!important}
 
 /* header: greeting like the dashboards */
@@ -23,7 +23,7 @@
 .admin-app .admin-pastel-title p{font-size:14px!important;color:var(--pa-ink2)!important;margin:4px 0 0!important;line-height:20px}
 .admin-app .admin-pastel-actions{display:flex;gap:8px;flex-wrap:wrap}
 .admin-app .admin-soft-button{display:inline-flex!important;align-items:center;gap:6px;height:32px;padding:0 14px!important;border-radius:16px!important;background:var(--pa-lilac-soft)!important;color:var(--pa-lilac-ink)!important;font-size:12px!important;border:0!important;cursor:pointer;font-family:inherit;white-space:nowrap}
-.admin-app .admin-soft-button:hover{background:#E4DFFD!important}
+.admin-app .admin-soft-button:hover{background:#EEECFF!important}
 .admin-app .admin-section-title{display:none!important}
 
 /* team cards */
@@ -126,7 +126,7 @@
 .admin-app [role=tabpanel]{overflow-y:auto}
 
 /* admin windows (Figma 36a–36h) */
-[data-slot=dialog-content].admin-modal{--pa-ink:#4D4A4A;--pa-ink2:#666E82;--pa-soft:#F5F6F9;--pa-line:#E3E5EC;--pa-lilac:#8B7CF6;--pa-lilac-ink:#5B4BC4;--pa-lilac-soft:#EEEBFD;width:min(740px,calc(100vw - 32px))!important;max-width:740px!important;padding:24px!important;border-radius:22px!important;border:1px solid #D5DFE4!important;background:rgba(255,255,255,.96)!important;color:var(--pa-ink)!important;gap:16px!important;font-family:Polin,system-ui,sans-serif!important;box-shadow:0 20px 60px rgba(77,74,74,.12)!important}
+[data-slot=dialog-content].admin-modal{--pa-ink:#4D4A4A;--pa-ink2:#666E82;--pa-soft:#F5F6F9;--pa-line:#E3E5EC;--pa-lilac:#8B7CF6;--pa-lilac-ink:#8B7CF6;--pa-lilac-soft:#EEECFF;width:min(740px,calc(100vw - 32px))!important;max-width:740px!important;padding:24px!important;border-radius:22px!important;border:1px solid #D5DFE4!important;background:rgba(255,255,255,.96)!important;color:var(--pa-ink)!important;gap:16px!important;font-family:Polin,system-ui,sans-serif!important;box-shadow:0 20px 60px rgba(77,74,74,.12)!important}
 [data-slot=dialog-content].admin-modal [data-slot=dialog-title]{font-size:22px!important;font-weight:400!important;line-height:30px!important;margin:0 0 -9px!important;padding-inline-end:48px;text-align:right}
 [data-slot=dialog-content].admin-modal .admin-modal-subtitle{font-size:18px;line-height:24px;color:var(--pa-ink);margin:0}
 [data-slot=dialog-content].admin-modal [data-slot=dialog-close]{left:24px!important;right:auto!important;top:24px!important;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#7A8194;opacity:1}
@@ -228,7 +228,7 @@
 .personal-statistics.no-insights .statistics-insight-rail{display:none!important}
 .personal-statistics.no-insights{grid-template-columns:minmax(0,1fr)!important}
 .admin-app .admin-permission-stats{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:#fff;font-size:13px}
-.admin-app .admin-text-link{border:0;background:none;padding:0;color:#5B4BC4;text-decoration:underline;font-size:13px;font-family:inherit;cursor:pointer}
+.admin-app .admin-text-link{border:0;background:none;padding:0;color:#8B7CF6;text-decoration:underline;font-size:13px;font-family:inherit;cursor:pointer}
 [data-slot=dialog-content].admin-modal.admin-modal-wide{width:min(1180px,calc(100vw - 32px))!important;max-width:1180px!important;max-height:92dvh;overflow:auto}
 .admin-modal-wide .stats-settings-tabs{display:flex;gap:22px;border-bottom:1px solid var(--pa-line);padding-bottom:0;flex-wrap:wrap}
 .admin-modal-wide .stats-settings-tab{display:flex;align-items:center;gap:7px;padding-bottom:8px;border-bottom:2px solid transparent}
@@ -251,15 +251,15 @@
 .admin-modal-wide .stats-preview-box{background:#fff;border-radius:12px;padding:14px;flex:1;min-height:260px}
 .admin-modal-wide .stats-preview-kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .admin-modal-wide .stats-preview-kpis>div{display:flex;flex-direction:column;gap:6px;padding:20px 16px;border-radius:12px;background:#F5F6F9}
-.admin-modal-wide .stats-preview-kpis>div:nth-child(1){background:#EEEBFD}.admin-modal-wide .stats-preview-kpis>div:nth-child(2){background:#E8F3D8}.admin-modal-wide .stats-preview-kpis>div:nth-child(4){background:#E3EAFE}
+.admin-modal-wide .stats-preview-kpis>div:nth-child(1){background:#EEECFF}.admin-modal-wide .stats-preview-kpis>div:nth-child(2){background:#E8F3D8}.admin-modal-wide .stats-preview-kpis>div:nth-child(4){background:#E3EAFE}
 .admin-modal-wide .stats-preview-kpis small,.admin-modal-wide .stats-preview-kpis span{font-size:12px;color:var(--pa-ink2)}
 .admin-modal-wide .stats-preview-kpis strong{font-size:28px;font-weight:400}
 .admin-modal-wide .stats-preview-bars{display:flex;align-items:flex-end;gap:14px;height:230px;padding:10px 20px}
-.admin-modal-wide .stats-preview-bars i{flex:1;border-radius:8px 8px 3px 3px;background:#A593F2}
+.admin-modal-wide .stats-preview-bars i{flex:1;border-radius:8px 8px 3px 3px;background:#8B7CF6}
 .admin-modal-wide .stats-preview-bars.chart i:nth-child(even){background:#8EA5F3}
 .admin-modal-wide .stats-preview-list{display:flex;flex-direction:column;gap:10px}
 .admin-modal-wide .stats-preview-list>div{display:flex;flex-direction:column;gap:5px;font-size:12px;padding:10px 12px;border-radius:10px;background:#F5F6F9}
-.admin-modal-wide .stats-preview-list i{display:block;height:6px;border-radius:3px;background:#A593F2}
+.admin-modal-wide .stats-preview-list i{display:block;height:6px;border-radius:3px;background:#8B7CF6}
 .admin-modal-wide .stats-settings-footer{display:flex;justify-content:space-between!important;align-items:center}
 .admin-modal-wide .stats-settings-footer span{font-size:12px;color:var(--pa-ink2)}
 
@@ -277,7 +277,7 @@
 .admin-app [aria-label="נושאי הסטטיסטיקה"] button[aria-pressed=true],.admin-app [aria-label="נושאי הסטטיסטיקה"] button[aria-selected=true],.admin-app [aria-label="נושאי הסטטיסטיקה"] button.selected{background:#fff!important;color:#4D4A4A!important;box-shadow:0 1px 3px rgba(77,74,74,.08)!important}
 .admin-app [aria-label="תקופת סטטיסטיקה"]{background:none!important;border:0!important;gap:4px!important;padding:0!important}
 .admin-app [aria-label="תקופת סטטיסטיקה"] button{border:0!important;background:none!important;color:#4D4A4A!important;height:28px!important;padding:0 12px!important;border-radius:14px!important;font-size:12px!important}
-.admin-app [aria-label="תקופת סטטיסטיקה"] button[aria-pressed=true]{background:#EEEBFD!important;color:#5B4BC4!important}
+.admin-app [aria-label="תקופת סטטיסטיקה"] button[aria-pressed=true]{background:#EEECFF!important;color:#8B7CF6!important}
 .admin-app .statistics-workspace select{background-color:#fff!important;border:1px solid #E3E5EC!important;border-radius:16px!important;min-height:30px!important;height:30px!important;font-size:12px!important;color:#4D4A4A!important}
 .admin-app .statistics-workspace input[type=date]{background:#fff!important;border:1px solid #E3E5EC!important;border-radius:16px!important;height:30px!important;font-size:12px!important}
 .admin-app .statistics-workspace .metric-panel{background:#F5F6F9!important;border:0!important;border-radius:16px!important;box-shadow:none!important}
@@ -286,7 +286,7 @@
 .admin-app .statistics-header-nav .personal-view-tabs,.figma-design.personal-stats-view .statistics-header-nav .personal-view-tabs{background:rgba(255,255,255,.7)!important;box-shadow:none!important;border:0!important;padding:4px!important;gap:2px!important;height:40px!important;border-radius:20px!important}
 .admin-app .statistics-header-nav .personal-view-tabs button,.figma-design.personal-stats-view .statistics-header-nav .personal-view-tabs button{background:none!important;border:0!important;color:#4D4A4A!important;height:32px!important;border-radius:16px!important;font-size:12px!important}
 .admin-app .statistics-header-nav .personal-view-tabs button[aria-pressed=true],.figma-design.personal-stats-view .statistics-header-nav .personal-view-tabs button[aria-pressed=true]{background:#fff!important;color:#4D4A4A!important;border:0!important;box-shadow:0 1px 3px rgba(77,74,74,.08)!important}
-.admin-app .statistics-workspace [role=group]:not(.personal-view-tabs) button[aria-pressed=true]{background:#EEEBFD!important;color:#5B4BC4!important;border-color:transparent!important}
+.admin-app .statistics-workspace [role=group]:not(.personal-view-tabs) button[aria-pressed=true]{background:#EEECFF!important;color:#8B7CF6!important;border-color:transparent!important}
 .admin-app .statistics-workspace [role=group]:not(.personal-view-tabs){background:#F5F6F9!important;border:0!important;box-shadow:none!important}
 .admin-app .statistics-workspace [aria-label="תקופת סטטיסטיקה"]{background:none!important}
 /* Statistics topic bar = the same bar as the dashboard tabs: one translucent white track, the active topic a full-height

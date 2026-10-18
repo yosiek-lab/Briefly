@@ -13,6 +13,8 @@ export function enableTitleTooltips(){
   t.style.left=left+'px';t.style.top=top+'px';t.classList.remove('is-left','is-right');t.classList.add(side);t.style.visibility='';requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.add('is-on')));};
  document.addEventListener('mouseover',e=>{const el=(e.target as Element|null)?.closest?.('[title],[data-tip-title]') as HTMLElement|null;if(el===owner)return;hide();if(!el||!el.getAttribute('title')&&!el.hasAttribute('data-tip-title'))return;
   if(el.closest('svg')&&el.tagName.toLowerCase()!=='svg')return;
+  // Icons explain nothing on hover: an icon-only control shows no tip (its aria-label stays). Yosi, 18.10.
+  if(!(el.textContent||'').trim()){el.removeAttribute('title');return;}
   // Statistics pages (every dashboard): no hover text boxes. Yosi, 11.10.
   if(el.closest('[data-no-tip],.statistics-workspace,.admin-statistics,.statistics-page')){el.removeAttribute('title');return;}
   // A tip that only repeats what is already written on the element (a file name and its link, a label) is dropped,

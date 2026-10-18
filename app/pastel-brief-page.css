@@ -15,7 +15,7 @@
 .app-shell.figma-design .traffic-brief-scroll .pastel-section{display:flex;flex-direction:column;flex:none;min-width:0;background:var(--p-box);border-radius:12px;overflow:hidden}
 .app-shell.figma-design .traffic-brief-scroll details.pastel-section>summary{list-style:none;cursor:pointer}
 .app-shell.figma-design .traffic-brief-scroll details.pastel-section>summary::-webkit-details-marker{display:none}
-.app-shell.figma-design .traffic-brief-scroll details.pastel-section>summary:hover{background:#E6E2FC}
+.app-shell.figma-design .traffic-brief-scroll details.pastel-section>summary:hover{background:#EEECFF}
 .app-shell.figma-design .traffic-brief-scroll .pastel-section-head{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 16px 0 22px;background:var(--p-select-soft);color:var(--p-select-text)}
 .app-shell.figma-design .traffic-brief-scroll .pastel-section-head h3{flex:1;margin:0;font-size:17px;font-weight:400;color:var(--p-select-text)}
 .app-shell.figma-design .traffic-brief-scroll .pastel-section-head .pastel-icon{width:24px;height:24px;flex:none;color:var(--p-select-text)}

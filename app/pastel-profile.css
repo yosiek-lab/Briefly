@@ -8,13 +8,13 @@
 .profile-settings-modal .profile-photo-editor{display:flex;flex-direction:column;align-items:center;gap:12px}
 .profile-settings-modal .profile-photo-preview{width:94px!important;height:94px!important;border-radius:50%!important;border:1px solid #D5DFE4}
 .profile-settings-modal .profile-photo-editor .btn{height:30px!important;min-height:30px!important;padding:0 20px!important;border:0!important;border-radius:999px!important;background:#8B7CF6!important;color:#fff!important;font-size:12px!important;box-shadow:none!important}
-.profile-settings-modal .profile-photo-editor .text-link{font-size:12px;color:#5B4BC4!important;text-decoration:underline;background:none;border:0}
+.profile-settings-modal .profile-photo-editor .text-link{font-size:12px;color:#8B7CF6!important;text-decoration:underline;background:none;border:0}
 .profile-settings-modal .profile-fields{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px 14px!important}
 .profile-settings-modal .profile-fields label{display:flex!important;flex-direction:column!important;gap:6px!important;font-size:12px!important;font-weight:400!important;color:#4D4A4A!important}
 .profile-settings-modal .profile-fields label.wide{grid-column:1/-1}
 .profile-settings-modal .profile-fields input{height:44px!important;padding:0 12px!important;border:1px solid #D5DFE4!important;border-radius:12px!important;background:#fff!important;font:inherit!important;font-size:12px!important;color:#4D4A4A!important;box-shadow:none!important}
 .profile-settings-modal .profile-fields input[readonly]{border-color:transparent!important;background:#F5F6F9!important;color:#9AA1B2!important}
-.profile-settings-modal .profile-fields input:focus-visible{outline:2px solid #CFC6FA!important;outline-offset:0}
+.profile-settings-modal .profile-fields input:focus-visible{outline:2px solid #CBC4FB!important;outline-offset:0}
 .profile-settings-modal .profile-explainer{font-size:12px;color:#666E82}
 /* dashboard design */
 .profile-appearance-modal .profile-settings-scroll{display:grid!important;grid-template-rows:auto minmax(0,1fr);gap:14px!important}
@@ -32,21 +32,21 @@
 .profile-appearance-modal .profile-background-grid>button>span,.profile-appearance-modal .profile-personal-item>button>span{position:absolute;inset:auto 0 0 0;padding:18px 8px 7px!important;background:linear-gradient(to top,rgba(77,74,74,.62),rgba(77,74,74,0))!important;color:#fff!important;font-size:12px!important;text-align:center}
 .profile-appearance-modal .profile-background-grid>button.selected,.profile-appearance-modal .profile-personal-item>button.selected{box-shadow:0 0 0 2px #fff,0 0 0 4px #8B7CF6!important}
 .profile-appearance-modal .profile-library-title{grid-column:1/-1;margin:6px 0 0;font-size:14px;font-weight:400;color:#4D4A4A}
-.profile-appearance-modal .profile-background-upload{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-style:dashed!important;color:#5B4BC4;font-size:12px}
+.profile-appearance-modal .profile-background-upload{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-style:dashed!important;color:#8B7CF6;font-size:12px}
 /* footer */
 .profile-settings-modal .modal-actions{display:flex!important;align-items:center;justify-content:space-between!important;gap:12px;margin:0!important;padding:0!important;border:0!important;background:none!important}
 .profile-settings-modal .modal-actions>.btn{height:30px!important;min-height:30px!important;padding:0 20px!important;border:0!important;border-radius:999px!important;background:#8B7CF6!important;color:#fff!important;font:inherit;font-size:12px!important;box-shadow:none!important}
-.profile-settings-modal .modal-actions>.btn.profile-design-button{background:#EEEBFD!important;color:#5B4BC4!important}
+.profile-settings-modal .modal-actions>.btn.profile-design-button{background:#EEECFF!important;color:#8B7CF6!important}
 .profile-settings-modal .profile-footer-mode{display:inline-flex!important;align-items:stretch;height:30px;padding:0!important;gap:0!important;border:1px solid #D5DFE4!important;border-radius:999px!important;background:#fff!important;overflow:hidden;box-shadow:none!important}
 .profile-settings-modal .profile-footer-mode button{height:100%!important;min-height:0!important;margin:0!important;padding:0 14px!important;border:0!important;border-radius:999px!important;background:transparent!important;color:#4D4A4A!important;font:inherit;font-size:12px!important;box-shadow:none!important}
-.profile-settings-modal .profile-footer-mode button[aria-pressed=true]{background:#EEEBFD!important;color:#5B4BC4!important}
+.profile-settings-modal .profile-footer-mode button[aria-pressed=true]{background:#EEECFF!important;color:#8B7CF6!important}
 @media(max-width:740px){.profile-settings-modal .profile-fields{grid-template-columns:minmax(0,1fr)!important}.profile-appearance-modal .profile-background-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 .profile-appearance-modal .profile-background-grid>button.selected,.profile-appearance-modal .profile-personal-item>button.selected,.profile-appearance-modal .profile-color-grid>button.selected{outline:0!important;border-color:#fff!important}
 /* לשון פנייה: two pills in the profile fields grid */
 .profile-fields .profile-address{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--p-text-2,#666E82)}
 .profile-fields .profile-address-options{display:flex;gap:6px;height:38px;align-items:center}
 .profile-fields .profile-address-options button{flex:1;height:34px;border:1px solid #D5DCDF;border-radius:999px;background:#fff;font:inherit;font-size:13px;color:#4D4A4A;cursor:pointer}
-.profile-fields .profile-address-options button[aria-pressed=true]{background:#EEEBFD;border-color:#8B7CF6;color:#5B4BC4}
+.profile-fields .profile-address-options button[aria-pressed=true]{background:#EEECFF;border-color:#8B7CF6;color:#8B7CF6}
 /* address toggle: same shape as the fields around it (44px, 12px corners). Yosi, 11.10 */
 html body .profile-settings-modal .profile-fields .profile-address-options:not(#x){height:44px;gap:8px}
 html body .profile-settings-modal .profile-fields .profile-address-options:not(#x) button{height:44px;border-radius:12px;border:1px solid #D5DFE4;font-size:12px}

@@ -16,8 +16,8 @@
   --p-icon-2:#7A8194;
   /* lilac */
   --p-primary:#8B7CF6;
-  --p-select-text:#5B4BC4;
-  --p-select-soft:#EEEBFD;
+  --p-select-text:#8B7CF6;
+  --p-select-soft:#EEECFF;
   /* surfaces & lines */
   --p-box:#F5F6F9;
   --p-track:#E3E5EC;
@@ -36,7 +36,7 @@
   /* charts */
   --p-chart-blue:#8EA5F3;
   --p-chart-mint:#6CC493;
-  --p-chart-lilac:#A593F2;
+  --p-chart-lilac:#8B7CF6;
   --p-chart-peach:#EC9563;
   /* calendar events */
   --p-ev-vacation:#E3EAFE;
