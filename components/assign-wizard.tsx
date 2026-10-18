@@ -227,10 +227,12 @@ export default function AssignWizard(props: AssignWizardProps) {
       box: <Rich text={[`**הרקע והמשימה:** ${b.background || '—'}`, ...b.roles.filter(r => b.roleTasks?.[r]).map(r => `**הנחיות ל${props.roleLabel(r)}:** ${b.roleTasks[r]}`), `**תוצרים נדרשים:** ${b.deliverables || '—'}`, custom ? `**פרטים נוספים:** ${custom}` : '', `**קישורים וחומרים:** ${links.length ? links.join('\n') : 'לא צורפו חומרים.'}`].filter(Boolean).join('\n\n')}/>,
       buttons: [{label: 'חזרה לתקציר', main: true, act: back}]};
     // what changed since the last round / what the account completed
-    const prevFeedback = b.feedback || b.revision?.feedback || b.previousSummary || '';
+    const prevFeedback = (b.feedback || b.revision?.feedback || '').trim();
+    const prevSummary = (b.previousSummary || '').split('\n').filter((l, i) => !(i === 0 && /^סיכום סבב/.test(l))).join('\n').trim();
+    const recall = [prevSummary ? `**סיכום סבב ${b.round - 1}**\n${prevSummary}` : ''].filter(Boolean).join('\n\n') || 'לא נשמר סיכום לסבב הקודם.';
     S.changes = draft && resubmitted
       ? {key: 'changes', kind: 'mid', two: true, lay: {art: ['doc-search', 65, 68, 67], title: 147, box: [221, 136], btn: 386}, k: 'מה השתנה?', p: `זה מה ש${accFirst} ${ga('השלים', 'השלימה')}.`, box: <Rich text={`**ביקשת להשלים:** ${b.completionRequest?.text || draft.note || '—'}\n\n**הרקע עכשיו:** ${b.background || '—'}`}/>, buttons: [{label: 'ברור, נמשיך', main: true, act: () => push('check')}, {label: g('רגע, בוא נחזור', 'רגע, בואי נחזור'), act: back}]}
-      : {key: 'changes', kind: 'mid', two: true, lay: {art: ['doc-search', 65, 68, 67], title: 147, box: [221, 136], btn: 386}, k: 'מה השתנה מהסבב הקודם?', p: `ההערות של הלקוח מסבב ${b.round - 1}.`, box: <Rich text={prevFeedback ? `**הלקוח ביקש:** ${prevFeedback}` : 'לא נרשמו הערות מהסבב הקודם.'}/>, buttons: [{label: 'ברור, נמשיך', main: true, act: () => push('check')}, {label: g('רגע, בוא נחזור', 'רגע, בואי נחזור'), act: back}]};
+      : {key: 'changes', kind: 'mid', two: true, lay: {art: ['doc-search', 65, 68, 67], title: 147, box: [221, 136], btn: 386}, k: 'לפני שממשיכים לשיבוץ', p: `${g('בוא', 'בואי')} ניזכר מה היה בסבב הקודם.`, box: <Rich text={recall}/>, buttons: [{label: 'ברור, נמשיך', main: true, act: () => push('check')}, {label: g('רגע, בוא נחזור', 'רגע, בואי נחזור'), act: back}]};
     // 3 · anything missing?
     const toTeam = combined ? 'split' : 'roles';
     S.check = {key: 'check', kind: 'open', lay: {art: ['research', 101, 130, 100], title: 253, btn: 339}, k: 'הכול ברור, או שחסר משהו?', p: `אפשר לבקש מ${accFirst} השלמות לפני שמשבצים.`, two: true,
