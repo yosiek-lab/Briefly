@@ -210,7 +210,7 @@ export default function AssignWizard(props: AssignWizardProps) {
     if (draft && resubmitted) {p = `${accFirst} ${ga('השלים', 'השלימה')} את הפרטים בבריף ${b.title}.`; main = g('יאללה, בוא נראה', 'יאללה, בואי נראה');}
     else if (rounds) {p = `${accFirst} ${ga('שלח', 'שלחה')} את סבב ${b.round} של ${b.title}.`; main = g('יאללה, בוא נראה', 'יאללה, בואי נראה');}
     else if (draft) {p = `נמשיך מהמקום שעצרת ב${b.title}?`; main = 'כן, נמשיך';}
-    const sunArt = (w: number, y: number): Lay['art'] => greet[1] === 'sun' ? ['sun', w, y] : ['/task-icons/' + greet[1], Math.round(w * .78), y + Math.round(w * .11)];
+    const sunArt = (w: number, y: number): Lay['art'] => greet[1] === 'sun' ? ['sun', w, y] : ['task:' + greet[1], Math.round(w * .78), y + Math.round(w * .11)];
     const openLay: Lay = draft && resubmitted ? {art: sunArt(156, 79), title: 235, btn: 319} : rounds ? {art: sunArt(152, 94), title: 246, btn: 336} : {art: sunArt(116, 92), title: 239, btn: 329};
     S.open = {key: 'open', kind: 'open', lay: openLay, k: greet[0], p, two: true, buttons: [{label: main, main: true, act: () => push('paper')}, {label: 'בעצם, לא עכשיו', act: onClose}]};
     // 2 · the brief in short
@@ -355,7 +355,7 @@ export default function AssignWizard(props: AssignWizardProps) {
       {s.kind !== 'bye' && <WizardTools onStart={stack.length > 1 ? () => {setDir(-1); setDay(''); setStack(['open']);} : undefined} onForm={onForm} formLabel="מילוי כטופס"/>}
       {showDots && <Dots current={lastDot.current} total={dotKeys.length}/>}
       <div key={s.key} className={'wz-stage tw-stage ' + (dir > 0 ? 'is-fwd' : 'is-back')}>
-        {s.lay?.art ? <div className="tw-art aw-art" style={{top: s.lay.art[2], width: s.lay.art[1], height: s.lay.art[3] || s.lay.art[1], left: (631 - s.lay.art[1]) / 2}}><img src={(s.lay.art[0].startsWith('/') ? s.lay.art[0] : '/assign-icons/' + s.lay.art[0]) + '.svg'} alt="" aria-hidden="true"/></div>
+        {s.lay?.art ? <div className="tw-art aw-art" style={{top: s.lay.art[2], width: s.lay.art[1], height: s.lay.art[3] || s.lay.art[1], left: (631 - s.lay.art[1]) / 2}}><img src={(s.lay.art[0].startsWith('task:') ? '/task-icons/' + s.lay.art[0].slice(5) : '/assign-icons/' + s.lay.art[0]) + '.svg'} alt="" aria-hidden="true"/></div>
           : s.icon && <div className="tw-art"><img src={'/task-icons/' + s.icon + '.svg'} alt="" aria-hidden="true"/></div>}
         {titled && <h2 ref={titleRef} style={s.lay ? {top: s.lay.title} : undefined} className={'tw-title' + (two ? ' is-lines' : '')}><span>{s.k}</span>{two ? null : ' '}<span className={'tw-accent' + (s.urgent ? ' is-urgent' : '')}>{s.p.trim()}</span></h2>}
         {s.text && <p className="aw-text" style={s.lay?.text !== undefined ? {top: s.lay.text} : undefined}>{s.text}</p>}
