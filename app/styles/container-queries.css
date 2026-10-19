@@ -1,0 +1,191 @@
+/* Container queries and reduced motion, carried over as written */
+@layer app.responsive.verbatim {
+@media (prefers-reduced-motion: reduce) {
+  .shimmer {
+    -webkit-text-fill-color: currentColor;
+    background-image: none;
+    animation: none;
+  }
+}
+
+@container statistics-chart (width <= 420px) {
+  .statistics-workspace .workflow-timings > .stats-bars {
+    grid-template-columns: minmax(0, 1fr) minmax(55px, max-content);
+  }
+
+  .statistics-workspace .workflow-timings .stats-bar-label small {
+    white-space: normal;
+  }
+}
+
+@container statistics-chart (width >= 421px) {
+  .statistics-workspace .metric-horizontal:not(.stats-brief-bars) {
+    grid-template-columns: max-content minmax(60px, 1fr) max-content;
+    align-items: center;
+  }
+
+  .statistics-workspace .metric-horizontal:not(.stats-brief-bars) > .metric-horizontal-row:where(:not(.statistics-workspace .team-compare-grid .metric-horizontal-row > div)), .statistics-workspace .metric-horizontal:not(.stats-brief-bars) .metric-horizontal-row > div:where(:not(.statistics-workspace .team-compare-grid .metric-horizontal-row > div)) {
+    align-items: center;
+  }
+
+  .statistics-workspace .metric-horizontal:not(.stats-brief-bars) .metric-horizontal-row > div > strong {
+    white-space: nowrap;
+  }
+
+  .statistics-workspace .metric-horizontal:not(.stats-brief-bars) .metric-horizontal-row > div > strong:where(:not(.statistics-workspace .team-compare-grid .metric-horizontal-row > div)) {
+    flex: none;
+  }
+}
+
+@container statistics-chart (width <= 420px) {
+  .statistics-workspace :is(.stats-bars, .metric-horizontal, .stats-round-bars):where(:not(.stats-client-detail-grid .stats-bars > button, .statistics-workspace .stats-bars > button, .statistics-workspace .workflow-timings > .stats-bars, .statistics-workspace .workflow-events .stats-bars, .statistics-workspace .stats-round-bars > button, .statistics-workspace .workflow-chart .stats-bars, .statistics-workspace .stats-grid .stats-bars.stats-brief-bars, .statistics-workspace .metric-horizontal.stats-brief-bars, .statistics-workspace .stats-bars.stats-brief-bars, .statistics-workspace .stats-period-charts .stats-bars > button)), .statistics-workspace .workflow-timings > .stats-bars:where(:not(.stats-client-detail-grid .stats-bars > button, .statistics-workspace .stats-bars > button, .statistics-workspace .workflow-timings > .stats-bars, .statistics-workspace .workflow-events .stats-bars, .statistics-workspace .stats-round-bars > button, .statistics-workspace .workflow-chart .stats-bars, .statistics-workspace .stats-grid .stats-bars.stats-brief-bars, .statistics-workspace .metric-horizontal.stats-brief-bars, .statistics-workspace .stats-bars.stats-brief-bars, .statistics-workspace .stats-period-charts .stats-bars > button)), .statistics-workspace .workflow-events .stats-bars:where(:not(.stats-client-detail-grid .stats-bars > button, .statistics-workspace .stats-bars > button, .statistics-workspace .workflow-timings > .stats-bars, .statistics-workspace .workflow-events .stats-bars, .statistics-workspace .stats-round-bars > button, .statistics-workspace .workflow-chart .stats-bars, .statistics-workspace .stats-grid .stats-bars.stats-brief-bars, .statistics-workspace .metric-horizontal.stats-brief-bars, .statistics-workspace .stats-bars.stats-brief-bars, .statistics-workspace .stats-period-charts .stats-bars > button)) {
+    grid-template-columns: minmax(0, 1fr) minmax(55px, max-content);
+  }
+
+  .statistics-workspace :is(.stats-bars > button, .stats-bars > .review-stat-bar, .metric-horizontal-row, .stats-round-bars > button) > :first-child:where(:not(.statistics-workspace .team-compare-grid .metric-horizontal-row > :first-child, .statistics-workspace .workflow-chart .stats-bars > .review-stat-bar)) {
+    grid-column: 1 / -1;
+  }
+
+  .statistics-workspace .stats-group-chart {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .statistics-workspace .stats-group-row {
+    row-gap: 6px;
+  }
+
+  .statistics-workspace .personal-summary-metric:where(:not(.app-shell.figma-design .statistics-workspace .personal-summary-metric, .admin-app .statistics-workspace .personal-summary-metric)) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .statistics-workspace .personal-summary-metric > small {
+    grid-column: 1 / -1;
+  }
+}
+
+@container statistics-chart (width <= 520px) {
+  .statistics-workspace .metric-horizontal-row > div:where(:not(.statistics-workspace .metric-horizontal > .metric-horizontal-row, .statistics-workspace .stats-brief-bars .metric-horizontal-row > div, .statistics-workspace .stats-brief-bars .metric-horizontal-row > div > strong, .statistics-workspace .stats-brief-bars .metric-horizontal-row > div > small, .statistics-workspace .team-compare-grid .metric-horizontal-row, .statistics-workspace .team-compare-grid .metric-horizontal-row > div)) {
+    display: block;
+  }
+
+  .statistics-workspace .metric-horizontal-row > div > small:where(:not(.statistics-workspace .stats-brief-bars .metric-horizontal-row > div > small, .statistics-workspace .team-compare-grid .metric-horizontal-row strong, .statistics-workspace .team-compare-grid .metric-horizontal-row small, .statistics-workspace .team-compare-grid .metric-horizontal-row b, .statistics-workspace .metric-horizontal.stats-brief-bars .metric-horizontal-row > div)) {
+    white-space: normal;
+  }
+
+  .statistics-workspace .metric-horizontal-row > div > small:where(:not(.statistics-workspace .metric-horizontal > .metric-horizontal-row, .statistics-workspace .stats-brief-bars .metric-horizontal-row > div > small, .statistics-workspace .team-compare-grid .metric-horizontal-row > div > small)) {
+    margin-top: 2px;
+  }
+
+  .statistics-workspace .metric-donut-large {
+    gap: 16px;
+  }
+
+  .statistics-workspace .metric-donut-large > div:first-child {
+    flex-basis: 240px;
+    width: 240px;
+    max-width: none;
+    height: 280px;
+  }
+
+  .statistics-workspace .stats-panel > .stats-ring:where(:not(.statistics-workspace .stats-deadline-panel > .stats-ring)) {
+    flex-wrap: wrap;
+  }
+
+  .statistics-workspace .stats-panel > .stats-ring {
+    gap: 20px;
+  }
+
+  .statistics-workspace .stats-panel > .stats-ring .stats-ring-visual:where(:not(.statistics-workspace .stats-deadline-panel > .stats-ring .stats-ring-visual)) {
+    flex-basis: 220px;
+    width: 220px;
+    height: 220px;
+  }
+}
+
+@container statistics-chart (width <= 420px) {
+  .statistics-workspace :is(.stats-bars, .metric-horizontal, .stats-round-bars):where(:not(.stats-client-detail-grid .stats-bars > button, .statistics-workspace .stats-bars > button, .statistics-workspace .workflow-timings > .stats-bars, .statistics-workspace .workflow-events .stats-bars, .statistics-workspace .stats-round-bars > button, .statistics-workspace .workflow-chart .stats-bars, .statistics-workspace .stats-grid .stats-bars.stats-brief-bars, .statistics-workspace .metric-horizontal.stats-brief-bars, .statistics-workspace .stats-bars.stats-brief-bars, .statistics-workspace .stats-period-charts .stats-bars > button)), .statistics-workspace .workflow-timings > .stats-bars:where(:not(.stats-client-detail-grid .stats-bars > button, .statistics-workspace .stats-bars > button, .statistics-workspace .workflow-timings > .stats-bars, .statistics-workspace .workflow-events .stats-bars, .statistics-workspace .stats-round-bars > button, .statistics-workspace .workflow-chart .stats-bars, .statistics-workspace .stats-grid .stats-bars.stats-brief-bars, .statistics-workspace .metric-horizontal.stats-brief-bars, .statistics-workspace .stats-bars.stats-brief-bars, .statistics-workspace .stats-period-charts .stats-bars > button)), .statistics-workspace .workflow-events .stats-bars:where(:not(.stats-client-detail-grid .stats-bars > button, .statistics-workspace .stats-bars > button, .statistics-workspace .workflow-timings > .stats-bars, .statistics-workspace .workflow-events .stats-bars, .statistics-workspace .stats-round-bars > button, .statistics-workspace .workflow-chart .stats-bars, .statistics-workspace .stats-grid .stats-bars.stats-brief-bars, .statistics-workspace .metric-horizontal.stats-brief-bars, .statistics-workspace .stats-bars.stats-brief-bars, .statistics-workspace .stats-period-charts .stats-bars > button)) {
+    grid-template-columns: minmax(0, 1fr) minmax(55px, max-content);
+  }
+
+  .statistics-workspace .stats-group-chart {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .statistics-workspace .metric-donut-large:where(:not(.statistics-workspace .metric-donut-large > div:first-child)) {
+    flex-direction: column;
+  }
+
+  .statistics-workspace .metric-donut-large .metric-donut-legend:where(:not(html body .statistics-workspace .metric-donut .metric-donut-legend)) {
+    flex: none;
+    width: 100%;
+    max-width: 240px;
+  }
+}
+
+@container statistics-chart (width >= 521px) {
+  .statistics-workspace .stats-bar-label {
+    justify-content: space-between;
+  }
+
+  .statistics-workspace .stats-bar-label:where(:not(.statistics-workspace .stats-bar-label)) {
+    align-items: baseline;
+  }
+
+  .statistics-workspace .stats-bar-label:where(:not(html body :is(.statistics-workspace, .admin-app) .stats-bar-label)) {
+    gap: 12px;
+  }
+
+  .statistics-workspace .stats-bar-label:where(:not(.statistics-workspace .stats-brief-bars .stats-bar-label, .statistics-workspace .stats-brief-bars .stats-bar-label > span, .statistics-workspace .stats-brief-bars .stats-bar-label > small, .statistics-workspace .stats-bar-label, .statistics-workspace .stats-bar-label > small, .statistics-workspace .stats-grid .stats-brief-bars .stats-bar-label, .statistics-workspace .stats-grid .stats-brief-bars .stats-bar-label > :is(span, small), .statistics-workspace .stats-brief-bars .stats-bar-label, .statistics-workspace .stats-brief-bars .stats-bar-label > :is(span, small))) {
+    display: flex;
+  }
+
+  .statistics-workspace .stats-bar-label > span {
+    flex: 1;
+  }
+
+  .statistics-workspace .stats-bar-label > span:where(:not(.statistics-workspace :is(.stats-bar-label, .metric-horizontal-row > div, .stats-round-bars > button > strong))) {
+    min-width: 0;
+  }
+
+  .statistics-workspace .stats-bar-label > small:where(:not(.statistics-workspace :is(.stats-bar-label, .metric-horizontal-row > div, .stats-round-bars > button > strong), .statistics-workspace :is(.stats-bar-label, .metric-horizontal-row > div, .stats-round-bars > button > strong, .stats-group-row > button), .statistics-workspace .stats-brief-bars .stats-bar-label)) {
+    overflow-wrap: break-word;
+  }
+
+  .statistics-workspace .stats-bar-label > small {
+    flex: 0 auto;
+  }
+
+  .statistics-workspace .stats-bar-label > small:where(:not(.statistics-workspace .stats-brief-bars .stats-bar-label > small)) {
+    max-width: 45%;
+  }
+
+  .statistics-workspace .stats-bar-label > small:where(:not(html body :is(.statistics-workspace, .admin-app) .stats-bar-label > small, .statistics-workspace .stats-brief-bars .stats-bar-label > small, .statistics-workspace .stats-bar-label > small)) {
+    margin: 0;
+  }
+}
+
+@container statistics-chart (width <= 420px) {
+  .statistics-workspace :is(.stats-bars, .metric-horizontal, .stats-round-bars):where(:not(.stats-client-detail-grid .stats-bars > button, .statistics-workspace .stats-bars > button, .statistics-workspace .workflow-timings > .stats-bars, .statistics-workspace .workflow-events .stats-bars, .statistics-workspace .stats-round-bars > button, .statistics-workspace .workflow-chart .stats-bars, .statistics-workspace .stats-grid .stats-bars.stats-brief-bars, .statistics-workspace .metric-horizontal.stats-brief-bars, .statistics-workspace .stats-bars.stats-brief-bars, .statistics-workspace .stats-period-charts .stats-bars > button)), .statistics-workspace .workflow-timings > .stats-bars:where(:not(.stats-client-detail-grid .stats-bars > button, .statistics-workspace .stats-bars > button, .statistics-workspace .workflow-timings > .stats-bars, .statistics-workspace .workflow-events .stats-bars, .statistics-workspace .stats-round-bars > button, .statistics-workspace .workflow-chart .stats-bars, .statistics-workspace .stats-grid .stats-bars.stats-brief-bars, .statistics-workspace .metric-horizontal.stats-brief-bars, .statistics-workspace .stats-bars.stats-brief-bars, .statistics-workspace .stats-period-charts .stats-bars > button)), .statistics-workspace .workflow-events .stats-bars:where(:not(.stats-client-detail-grid .stats-bars > button, .statistics-workspace .stats-bars > button, .statistics-workspace .workflow-timings > .stats-bars, .statistics-workspace .workflow-events .stats-bars, .statistics-workspace .stats-round-bars > button, .statistics-workspace .workflow-chart .stats-bars, .statistics-workspace .stats-grid .stats-bars.stats-brief-bars, .statistics-workspace .metric-horizontal.stats-brief-bars, .statistics-workspace .stats-bars.stats-brief-bars, .statistics-workspace .stats-period-charts .stats-bars > button)) {
+    grid-template-columns: minmax(0, 1fr) minmax(55px, max-content);
+  }
+
+  .statistics-workspace .stats-deadline-panel > .stats-ring {
+    gap: 14px;
+  }
+
+  .statistics-workspace .stats-deadline-facts:where(:not(.statistics-workspace .stats-deadline-facts > :is(div, button))) {
+    gap: 6px;
+  }
+
+  .statistics-workspace .stats-deadline-facts > :is(div, button) {
+    padding: 9px 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shell :is(.attention-unfold, .thread-prev, .notice-stack-more) {
+    animation: none;
+  }
+}
+
+}

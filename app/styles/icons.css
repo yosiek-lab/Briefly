@@ -1,0 +1,1205 @@
+/* Icon helpers */
+
+@layer app.components {
+  /* .design-icon */
+  .design-icon {
+    vertical-align: middle;
+    flex-shrink: 0;
+    max-width: none;
+    display: inline-block;
+  }
+  main .design-icon {
+    width: auto;
+    max-width: 15px;
+    height: auto;
+    max-height: 10px;
+    display: none;
+    transform: rotate(180deg);
+  }
+  .app-shell.dashboard-white-controls .header-search .design-icon {
+    filter: brightness(0)invert();
+  }
+  .app-shell.figma-design:not(.dashboard-white-controls) .design-icon:first-child {
+    filter: var(--dashboard-icon-filter);
+  }
+
+  /* .icon-button */
+  .icon-button {
+    cursor: pointer;
+    font-synthesis: none;
+    letter-spacing: normal;
+    font-variation-settings: normal;
+    color: #fff;
+    flex-shrink: 0;
+    justify-content: center;
+    align-items: center;
+    width: 28px;
+    height: 28px;
+    font-family: Polin,Arial,sans-serif;
+    display: flex;
+  }
+  .brief-modal .icon-button {
+    touch-action: manipulation;
+    color: var(--p-icon-2);
+    box-shadow: none;
+    background: 0 0;
+    border: 0;
+    position: absolute;
+    top: -2px;
+    left: -4px;
+  }
+  .icon-button:nth-child(4) {
+    border-radius: 50%;
+  }
+  .icon-button.chat-popup-close {
+    stroke: #8a90a0;
+    transition: background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out),opacity var(--dur-fast) var(--ease-out);
+    flex-grow: 0;
+    flex-basis: auto;
+    align-self: flex-start;
+  }
+  .task-card-modal .icon-button {
+    border-radius: 50%;
+  }
+  .pastel-brief-form .icon-button {
+    border-radius: 14px;
+  }
+  .summary-view-modal .icon-button {
+    letter-spacing: normal;
+  }
+  .brief-modal:has(.staff-picker-list) .icon-button {
+    border-radius: 50%;
+  }
+  .app-shell:not(.dashboard-white-controls) .icon-button {
+    color: #8a90a0;
+  }
+  .icon-button:not(.avatar):not(.app-shell *):not(.pastel-brief-form *) {
+    border-radius: 50%;
+  }
+
+  /* .lucide-chevron-down */
+  .lucide-chevron-down {
+    transition: none;
+    animation: auto none;
+  }
+  .expand .lucide-chevron-down {
+    display: none;
+  }
+  .assistant .lucide-chevron-down {
+    color: var(--m-purple);
+    flex: none;
+  }
+  .admin-header .lucide-chevron-down {
+    display: none;
+  }
+  .brief-badges .lucide-chevron-down {
+    flex: none;
+    display: none;
+  }
+  .pastel-forms .lucide-chevron-down {
+    flex: none;
+  }
+  .attention-foot .lucide-chevron-down {
+    color: var(--m-purple);
+  }
+  .header-profile .lucide-chevron-down {
+    display: none;
+  }
+  .attention-icons .lucide-chevron-down {
+    flex: none;
+    display: block;
+  }
+  .chat-quote-item .lucide-chevron-down {
+    width: 20px;
+    height: 20px;
+  }
+  .task-card-modal .lucide-chevron-down {
+    letter-spacing: normal;
+  }
+  .recipient-select .lucide-chevron-down {
+    stroke: #fff;
+    color: #fff;
+  }
+  .pill-select-button > .lucide-chevron-down {
+    display: none;
+  }
+  .chat-popup-wrap .chat-message .lucide-chevron-down {
+    color: var(--m-purple);
+    width: 20px;
+    height: 20px;
+  }
+  .pane-workspace .lucide-chevron-down:not(.recipient-picker-trigger *) {
+    color: #08f;
+  }
+  .lucide-chevron-down:is(.metric-panel, .metric-panel *, article, article *) {
+    font-weight: 400;
+    scale: .92;
+  }
+
+  /* .lucide-chevron-down > path */
+  .lucide-chevron-down > path:is(.task-card-modal *) {
+    letter-spacing: normal;
+  }
+  .lucide-chevron-down > path:is(.recipient-select *) {
+    stroke: #fff;
+    color: #fff;
+  }
+  .lucide-chevron-down > path:is(.metric-panel, .metric-panel *, article, article *) {
+    font-weight: 400;
+  }
+
+  /* .lucide-chevron-left */
+  .lucide-chevron-left {
+    transition: none;
+    animation: auto none;
+  }
+
+  /* .lucide-chevron-right */
+  .lucide-chevron-right {
+    transition: none;
+    animation: auto none;
+  }
+
+  /* .lucide-chevron-up */
+  .lucide-chevron-up {
+    transition: none;
+    animation: auto none;
+  }
+  .assistant .lucide-chevron-up {
+    color: var(--m-purple);
+    flex: none;
+  }
+  .pane-side .lucide-chevron-up {
+    color: #08f;
+  }
+  .chat-popup .lucide-chevron-up {
+    width: 20px;
+    height: 20px;
+  }
+  .attention-foot .lucide-chevron-up {
+    color: var(--m-purple);
+  }
+  .attention-icons .lucide-chevron-up {
+    flex: none;
+    display: block;
+  }
+  .task-card-modal .lucide-chevron-up {
+    letter-spacing: normal;
+  }
+  .chat-popup-wrap .chat-message .lucide-chevron-up {
+    color: var(--m-purple);
+  }
+
+  /* .lucide-chevron-up > path */
+  .lucide-chevron-up > path:is(.task-card-modal *) {
+    letter-spacing: normal;
+  }
+
+  /* .lucide-x */
+  .lucide-x {
+    transition: none;
+    animation: auto none;
+  }
+
+  /* .pastel-icon */
+  .pastel-icon {
+    mask: var(--pastel-icon) center/contain no-repeat;
+    background: currentColor;
+    flex: none;
+    width: 25px;
+    height: 25px;
+    display: inline-block;
+  }
+  nav .pastel-icon {
+    color: inherit;
+  }
+  .chat .pastel-icon {
+    display: inline-flex;
+  }
+  .pastel-icon.is-due {
+    color: #c9404a;
+    display: block;
+  }
+  footer .pastel-icon {
+    color: #fff;
+    display: inline-flex;
+  }
+  .wz-tool .pastel-icon {
+    width: 26px;
+    height: 26px;
+    color: inherit;
+    display: block;
+  }
+  .crew-row .pastel-icon {
+    color: var(--m-purple);
+  }
+  .pastel-icon.anim-icon {
+    background: 0 0;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    mask: none;
+  }
+  .wz-stage .pastel-icon {
+    width: 26px;
+    height: 26px;
+    display: inline-flex;
+  }
+  .admin-app .pastel-icon {
+    display: inline-flex;
+  }
+  .team-edit .pastel-icon {
+    width: 20px;
+    height: 20px;
+  }
+  .text-link .pastel-icon {
+    width: 18px;
+    height: 18px;
+  }
+  .pastel-icon.anim-icon-x {
+    width: 26px;
+    height: 26px;
+    transition: none;
+    animation: auto none;
+    display: inline-flex;
+  }
+  .reset-link .pastel-icon {
+    width: 26px;
+    height: 26px;
+  }
+  .assign-swap .pastel-icon {
+    width: 16px;
+    height: 16px;
+  }
+  .chat-scroll .pastel-icon {
+    width: 26px;
+    height: 26px;
+  }
+  .nav-sidebar .pastel-icon {
+    display: inline-flex;
+  }
+  .pastel-icon.refresh-icon {
+    object-fit: contain;
+    max-width: none;
+    display: inline-flex;
+  }
+  .summary-box .pastel-icon {
+    color: #fff;
+    display: inline-flex;
+  }
+  .brief-banner .pastel-icon {
+    font-weight: 400;
+  }
+  .chat-message .pastel-icon {
+    color: inherit;
+  }
+  .inbox-scroll .pastel-icon {
+    width: 26px;
+    height: 26px;
+    color: inherit;
+  }
+  .v2-nav-icons .pastel-icon {
+    width: 26px;
+    height: 26px;
+  }
+  .handover-card .pastel-icon {
+    width: 22px;
+    height: 22px;
+  }
+  .pastel-icon.admin-nav-icon {
+    width: 24px;
+    height: 24px;
+  }
+  .pastel-icon.anim-icon-chat {
+    display: inline-flex;
+  }
+  .row-icon-info .pastel-icon {
+    color: var(--m-ink);
+  }
+  .row-task-card .pastel-icon {
+    width: 24px;
+    height: 24px;
+  }
+  .pastel-icon.pastel-icon-org {
+    --pastel-icon: url(/pastel-icons/org.svg);
+  }
+  .pastel-icon.pastel-icon-pen {
+    --pastel-icon: url(/pastel-icons/pen.svg);
+  }
+  .pastel-icon.status-anim-red {
+    color: #c9404a;
+  }
+  .summary-wizard .pastel-icon {
+    color: inherit;
+  }
+  .chat-popup-wrap .pastel-icon {
+    width: 26px;
+    height: 26px;
+  }
+  .pastel-icon.anim-icon-shield {
+    --pastel-icon: url(/pastel-icons/shield.svg);
+  }
+  .pastel-icon.chat-header-icon {
+    width: 40px;
+    height: 40px;
+  }
+  .pastel-icon.pastel-icon-bell {
+    --pastel-icon: url(/pastel-icons/bell.svg);
+    width: 26px;
+    height: 26px;
+  }
+  .pastel-icon.pastel-icon-chat {
+    --pastel-icon: url(/pastel-icons/chat.svg);
+  }
+  .pastel-icon.pastel-icon-form {
+    --pastel-icon: url(/pastel-icons/form.svg);
+  }
+  .pastel-icon.pastel-icon-info {
+    --pastel-icon: url(/pastel-icons/info.svg);
+    width: 18px;
+    height: 18px;
+  }
+  .pastel-icon.pastel-icon-plus {
+    --pastel-icon: url(/pastel-icons/plus.svg);
+  }
+  .pastel-icon.pastel-icon-swap {
+    --pastel-icon: url(/pastel-icons/swap.svg);
+  }
+  .pastel-icon.pastel-icon-task {
+    --pastel-icon: url(/pastel-icons/task.svg);
+  }
+  .pastel-icon.pastel-icon-team {
+    --pastel-icon: url(/pastel-icons/team.svg);
+  }
+  .row-chat-button .pastel-icon {
+    width: 27px;
+    height: 27px;
+    display: inline-flex;
+  }
+  .row-icon-finish .pastel-icon {
+    color: var(--m-ink);
+  }
+  .row-icon-update .pastel-icon {
+    color: var(--m-ink);
+  }
+  .assistant-scroll .pastel-icon {
+    color: inherit;
+  }
+  .pastel-icon:not(:first-child) {
+    color: var(--p-ink);
+    width: 22px;
+    height: 22px;
+  }
+  .pastel-icon.chat-waiting-icon {
+    color: inherit;
+  }
+  .pastel-icon.pastel-icon-brush {
+    --pastel-icon: url(/pastel-icons/brush.svg);
+    color: var(--p-select-text);
+  }
+  .pastel-icon.pastel-icon-clock {
+    --pastel-icon: url(/pastel-icons/clock.svg);
+    color: var(--m-ink);
+    width: 18px;
+    height: 18px;
+  }
+  .pastel-icon.pastel-icon-links {
+    --pastel-icon: url(/pastel-icons/links.svg);
+    color: var(--p-select-text);
+  }
+  .pastel-icon.pastel-icon-stats {
+    --pastel-icon: url(/pastel-icons/stats.svg);
+  }
+  .pastel-icon.pastel-icon-users {
+    --pastel-icon: url(/pastel-icons/users.svg);
+  }
+  .summary-composer .pastel-icon {
+    letter-spacing: normal;
+  }
+  .brief-card.frozen .pastel-icon {
+    color: var(--p-frozen-ink);
+  }
+  .pastel-icon.anim-icon-settings {
+    --pastel-icon: url(/pastel-icons/settings.svg);
+  }
+  .pastel-icon.pastel-icon-briefs {
+    --pastel-icon: url(/pastel-icons/briefs.svg);
+    display: inline-flex;
+  }
+  .pastel-icon.pastel-icon-folder {
+    --pastel-icon: url(/pastel-icons/folder.svg);
+    width: 22px;
+    height: 22px;
+  }
+  .row-icon-approval .pastel-icon {
+    color: var(--m-ink);
+  }
+  .brief-page-heading .pastel-icon {
+    pointer-events: auto;
+    width: 26px;
+    height: 26px;
+    display: inline-flex;
+  }
+  .dashboard-tab-icon .pastel-icon {
+    width: 26px;
+    height: 26px;
+    color: inherit;
+    stroke: currentColor;
+  }
+  .pastel-icon.anim-icon-user-plus {
+    color: var(--m-ink);
+  }
+  .pastel-icon.pastel-icon-archive {
+    --pastel-icon: url(/pastel-icons/archive.svg);
+  }
+  .pastel-icon.pastel-icon-history {
+    --pastel-icon: url(/pastel-icons/history.svg);
+    color: var(--p-select-text);
+  }
+  .pastel-icon.pastel-icon-missing {
+    --pastel-icon: url(/pastel-icons/missing.svg);
+    width: 24px;
+    height: 24px;
+  }
+  .summary-view-modal .pastel-icon {
+    letter-spacing: normal;
+  }
+  .traffic-mobile-nav .pastel-icon {
+    width: 26px;
+    height: 26px;
+  }
+  .pastel-icon.pastel-icon-building {
+    --pastel-icon: url(/pastel-icons/building.svg);
+  }
+  .pastel-icon.pastel-icon-calendar {
+    --pastel-icon: url(/pastel-icons/calendar.svg);
+  }
+  .pastel-icon.pastel-icon-planning {
+    --pastel-icon: url(/pastel-icons/planning.svg);
+    width: 41px;
+    height: 44px;
+    mask: var(--pastel-icon) center/contain no-repeat;
+    background-color: var(--m-ink);
+  }
+  .pastel-section-head .pastel-icon {
+    width: 21.6px;
+    height: 21.6px;
+  }
+  .traffic-brief-close .pastel-icon {
+    color: inherit;
+  }
+  .admin-statistics-view .pastel-icon {
+    color: var(--m-ink);
+  }
+  .dashboard-rail-panels .pastel-icon {
+    display: inline-flex;
+  }
+  .pastel-icon.pastel-icon-background {
+    --pastel-icon: url(/pastel-icons/background.svg);
+  }
+  .row-icon-summary-view .pastel-icon {
+    color: var(--m-ink);
+  }
+  .pastel-icon.statistics-insight-anim {
+    box-sizing: border-box;
+    width: 36px;
+    height: 36px;
+    font-weight: 400;
+    display: inline-flex;
+  }
+  .summary-composer-close .pastel-icon {
+    color: #7a8194;
+  }
+  .brief-modal .pastel-icon.anim-icon-x {
+    color: inherit;
+  }
+  .pastel-icon.pastel-icon-deliverables {
+    --pastel-icon: url(/pastel-icons/deliverables.svg);
+    color: var(--p-select-text);
+  }
+  .row-icon-revision-alert .pastel-icon {
+    color: var(--m-ink);
+  }
+  .pastel-icon.pastel-icon-brief-details {
+    --pastel-icon: url(/pastel-icons/brief-details.svg);
+    color: var(--p-select-text);
+  }
+  .pastel-icon.pastel-icon-history-admin {
+    --pastel-icon: url(/pastel-icons/history-admin.svg);
+  }
+  .v2-rail-heading .pastel-icon.anim-icon {
+    width: 39px;
+    height: 39px;
+  }
+  .pane-workspace .pastel-icon:not(:empty) {
+    display: inline-flex;
+  }
+  .brief-card .pastel-icon.brief-status-symbol {
+    object-fit: contain;
+    flex: 0 0 var(--brief-status-icon-size);
+    min-width: var(--brief-status-icon-size);
+    max-width: var(--brief-status-icon-size);
+    min-height: var(--brief-status-icon-size);
+    max-height: var(--brief-status-icon-size);
+    transform: none;
+  }
+  .pastel-icon:not(:last-child).pastel-icon-pen {
+    color: var(--p-select-text);
+  }
+  .brief-banner .pastel-icon.brief-status-symbol {
+    width: 24px;
+    height: 24px;
+  }
+  .task-card-modal .pastel-icon.pastel-icon-team {
+    color: var(--p-select-text);
+  }
+  .traffic-brief-scroll .pastel-icon:not(:empty) {
+    width: 24px;
+    height: 24px;
+  }
+  .app-shell.figma-design .team-brief-end .pastel-icon {
+    display: inline-flex;
+  }
+  .pastel-icon:not(:last-child).pastel-icon-background {
+    color: var(--p-select-text);
+  }
+  .brief-card:not(.frozen) .pastel-icon.pastel-icon-chat {
+    color: inherit;
+  }
+  .traffic-v2 .brief-badges .v2-action-icon .pastel-icon {
+    display: block;
+  }
+  .traffic-v2 .v2-nav-icons button.selected .pastel-icon {
+    filter: none;
+  }
+  .brief-card:not(.frozen) .pastel-icon[class*="status-"] {
+    display: block;
+  }
+  .dashboard-white-controls .pastel-icon.pastel-icon-plus {
+    color: inherit;
+  }
+  .brief-card:not(.frozen) .pastel-icon.pastel-icon-briefs {
+    color: inherit;
+  }
+  .brief-card.new-assignment .pastel-icon[class*="status-"] {
+    color: var(--m-ink);
+  }
+  .dashboard-white-controls .pastel-icon.pastel-icon-settings {
+    color: inherit;
+  }
+  .dashboard-white-controls .statistics-workspace .pastel-icon {
+    color: #fff;
+  }
+  .app-shell.dashboard-white-controls .chat-header .pastel-icon {
+    color: #fff;
+  }
+  .app-shell.dashboard-white-controls .chat-composer .pastel-icon {
+    color: var(--m-ink);
+  }
+  .brief-modal .assign-section > .pastel-section-head .pastel-icon {
+    color: #4c4c4c;
+  }
+  .app-shell:not(.dashboard-white-controls) .nav-sidebar .pastel-icon {
+    color: #fff;
+    filter: none;
+  }
+  .app-shell.dashboard-white-controls .chat-header .pastel-icon.chat-header-icon {
+    stroke: #fff;
+  }
+  .app-shell:not(.dashboard-white-controls) .nav-sidebar .reset-link .pastel-icon {
+    stroke: #fff;
+  }
+  .app-shell:not(.dashboard-white-controls) .statistics-insight-icon .pastel-icon {
+    color: var(--m-ink);
+  }
+  .pastel-icon.anim-icon-x:not(.dashboard-white-controls *):not([role="dialog"] *) {
+    color: inherit;
+  }
+  .app-shell.dashboard-white-controls .chat-popup-wrap .chat-popup-icon .pastel-icon {
+    stroke: #fff;
+  }
+  .app-shell.figma-design:not(.dashboard-white-controls) .pastel-icon.chat-header-icon {
+    color: var(--m-purple);
+    stroke: var(--m-purple);
+  }
+  .chat .pastel-icon:not(.chat-scroll *):not(.dashboard-white-controls *):not(button *) {
+    stroke: var(--m-purple);
+  }
+  .app-shell.figma-design.dashboard-white-controls .v2-rail-heading .pastel-icon.anim-icon {
+    color: #fff;
+  }
+  .app-shell:not(.dashboard-white-controls) .v2-rail-heading .pastel-icon.rail-heading-icon {
+    filter: none;
+    color: var(--m-purple);
+  }
+  .chat .pastel-icon:not(.dashboard-white-controls *):not(.anim-icon-x):not(.chat-header *) {
+    color: #fff;
+  }
+  .figma-design.traffic-v2 .brief-card.frozen > .brief-banner .pastel-icon.brief-status-symbol {
+    filter: none;
+  }
+  span .pastel-icon:not(:last-child):not(.refresh-icon):not(.is-due):not(.brief-card.frozen *) {
+    color: var(--m-ink);
+  }
+  .crew-row[data-status="done"] .pastel-icon:is(.metric-panel, .metric-panel *, article, article *) {
+    width: var(--brief-status-icon-size);
+    height: var(--brief-status-icon-size);
+  }
+  .app-shell.figma-design .brief-page-team:not(.team-state-none) > .pastel-section-head .pastel-icon {
+    color: var(--p-ink);
+  }
+  .figma-design.traffic-v2 .brief-card.frozen .brief-banner .brief-badges > .brief-deadline .pastel-icon {
+    display: none;
+  }
+  .figma-design.traffic-v2 .brief-card.frozen .brief-banner .brief-badges > .row-icon-summary .pastel-icon {
+    visibility: hidden;
+  }
+  .app-shell.dashboard-white-controls .v2-nav-icons button.selected:not(.manager-scope-button) .pastel-icon {
+    color: var(--m-purple);
+  }
+  .figma-design .brief-card:not(.frozen):not(.other-traffic-brief) > .brief-banner .pastel-icon.status-anim-ink {
+    color: var(--m-ink);
+  }
+  .nav-sidebar .pastel-icon:not(.app-shell.figma-design:not(.dashboard-white-controls) *):not(button.selected *) {
+    color: inherit;
+  }
+  .traffic-v2 .pastel-icon:last-child:not(button *):not(.dashboard-white-controls *):not(.chat-scroll *):not(.figma-design.personal-stats-view *) {
+    color: var(--m-purple);
+  }
+
+  /* .pastel-icon > div */
+  .pastel-icon > div {
+    pointer-events: none;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    display: flex;
+  }
+  .pastel-icon > div:is(.anim-icon-x *) {
+    transition: none;
+    animation: auto none;
+  }
+  .pastel-icon > div:is(.brief-banner *) {
+    font-weight: 400;
+  }
+  .pastel-icon > div:is(.summary-composer *) {
+    letter-spacing: normal;
+  }
+  .pastel-icon > div:is(.brief-card.frozen *) {
+    color: var(--p-frozen-ink);
+  }
+  .pastel-icon > div:is(.brief-page-heading *) {
+    pointer-events: auto;
+  }
+  .pastel-icon > div:is(.summary-view-modal *) {
+    letter-spacing: normal;
+  }
+  .pastel-icon > div:is(.statistics-workspace *) {
+    box-sizing: border-box;
+  }
+  .pastel-icon > div:is(.app-shell.dashboard-white-controls .chat-header .chat-header-icon *) {
+    color: #fff;
+    stroke: #fff;
+  }
+  .pastel-icon > div:is(.app-shell.dashboard-white-controls .chat-popup-wrap .chat-popup-icon *) {
+    color: #fff;
+    stroke: #fff;
+  }
+  .pastel-icon > div:is(.chat *):not(.chat-scroll *):not(.dashboard-white-controls *):not(button *) {
+    color: var(--m-purple);
+    stroke: var(--m-purple);
+  }
+
+  /* .pastel-icon > div > svg */
+  .pastel-icon > div > svg {
+    width: 100%;
+    height: 100%;
+    stroke-width: var(--anim-stroke,1.75);
+    overflow: visible;
+  }
+  .pastel-icon > div > svg:is(.reset-link *) {
+    width: 23.4px;
+    height: 23.4px;
+  }
+  .pastel-icon > div > svg:is(.anim-icon-x *) {
+    transition: none;
+    animation: auto none;
+  }
+  .pastel-icon > div > svg:is(.nav-sidebar *) {
+    fill: none;
+  }
+  .pastel-icon > div > svg:is(.brief-banner *) {
+    flex: none;
+    min-width: 0;
+    max-width: none;
+    max-height: none;
+    font-weight: 400;
+    scale: .92;
+  }
+  .pastel-icon > div > svg:is(.v2-nav-icons *) {
+    stroke: currentColor;
+    width: 26px;
+    height: 26px;
+  }
+  .pastel-icon > div > svg:is(.row-icon-info *) {
+    stroke-width: 1.75px;
+    width: 26.5px;
+    height: 26.5px;
+  }
+  .pastel-icon > div > svg:is(.row-task-card *) {
+    stroke-width: 1.75px;
+    width: 26.5px;
+    height: 26.5px;
+  }
+  .pastel-icon > div > svg:is(.brief-deadline *) {
+    stroke-width: 1.75px;
+    width: 26.5px;
+    height: 26.5px;
+  }
+  .pastel-icon > div > svg:is(.row-chat-button *) {
+    stroke-width: 1.575px;
+    width: 29.45px;
+    height: 29.45px;
+  }
+  .pastel-icon > div > svg:is(.row-icon-finish *) {
+    stroke-width: 1.75px;
+    width: 26.5px;
+    height: 26.5px;
+  }
+  .pastel-icon > div > svg:is(.row-icon-update *) {
+    stroke-width: 1.75px;
+    width: 26.5px;
+    height: 26.5px;
+    display: block;
+  }
+  .pastel-icon > div > svg:is(.v2-rail-heading *) {
+    fill: none;
+    stroke-width: 1.75px;
+    flex: none;
+    width: 39px;
+    max-width: none;
+    height: 39px;
+    max-height: none;
+  }
+  .pastel-icon > div > svg:is(.chat-header-icon *) {
+    stroke-width: 1.5px;
+    flex: none;
+    width: 40px;
+    max-width: none;
+    height: 40px;
+  }
+  .pastel-icon > div > svg:is(.row-icon-summary *) {
+    stroke-width: 1.75px;
+    width: 26.5px;
+    height: 26.5px;
+  }
+  .pastel-icon > div > svg:is(.summary-composer *) {
+    letter-spacing: normal;
+  }
+  .pastel-icon > div > svg:is(.brief-card.frozen *) {
+    color: var(--p-frozen-ink);
+  }
+  .pastel-icon > div > svg:is(.row-icon-approval *) {
+    stroke-width: 1.75px;
+    width: 26.5px;
+    height: 26.5px;
+  }
+  .pastel-icon > div > svg:is(.anim-icon-settings *) {
+    stroke-width: 1.95px;
+    flex: none;
+    max-width: none;
+  }
+  .pastel-icon > div > svg:is(.brief-page-heading *) {
+    pointer-events: auto;
+  }
+  .pastel-icon > div > svg:is(.dashboard-tab-icon *) {
+    object-fit: contain;
+    color: inherit;
+    stroke: currentColor;
+  }
+  .pastel-icon > div > svg:is(.summary-view-modal *) {
+    letter-spacing: normal;
+  }
+  .pastel-icon > div > svg:is(.anim-icon-user-plus *) {
+    stroke-width: 1.575px;
+    width: 29.45px;
+    height: 29.45px;
+  }
+  .pastel-icon > div > svg:is(.traffic-brief-close *) {
+    stroke-width: 2px;
+    width: 20px;
+    height: 20px;
+  }
+  .pastel-icon > div > svg:is(.statistics-workspace *) {
+    box-sizing: border-box;
+    stroke-width: 1.6px;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    margin-top: 3px;
+  }
+  .pastel-icon > div > svg:is(.admin-statistics-view *) {
+    stroke: var(--m-ink);
+    color: var(--m-ink);
+  }
+  .pastel-icon > div > svg:is(.row-icon-summary-view *) {
+    stroke-width: 1.75px;
+    width: 26.5px;
+    height: 26.5px;
+  }
+  .pastel-icon > div > svg:is(.admin-personal-settings *) {
+    width: 21.5px;
+    height: 21.5px;
+  }
+  .pastel-icon > div > svg:is(.admin-nav-icon.anim-icon-shield *) {
+    stroke-width: 1.585px;
+    flex: none;
+    width: 26.5px;
+    max-width: none;
+    height: 26.5px;
+  }
+  .pastel-icon > div > svg:is(.traffic-v2 .brief-badges .v2-action-icon *) {
+    stroke: currentColor;
+  }
+  .pastel-icon > div > svg:is(.dashboard-white-controls .statistics-workspace *) {
+    stroke: #fff;
+    color: #fff;
+  }
+  .pastel-icon > div > svg:is(.app-shell.dashboard-white-controls .chat-header *) {
+    stroke: #fff;
+    color: #fff;
+  }
+  .pastel-icon > div > svg:has(> :nth-child(3):last-child):is(.brief-card.frozen *) {
+    stroke-width: 1.75px;
+    width: 26.5px;
+    height: 26.5px;
+  }
+  .pastel-icon > div > svg:is(.app-shell.dashboard-white-controls .v2-rail-heading *) {
+    stroke: #fff;
+    color: #fff;
+  }
+  .pastel-icon > div > svg:is(.app-shell:not(.dashboard-white-controls) .v2-rail-heading *) {
+    stroke: var(--m-purple);
+  }
+  .pastel-icon > div > svg:is(.app-shell.figma-design.dashboard-white-controls .nav-sidebar *) {
+    stroke: currentColor;
+  }
+  .pastel-icon > div > svg:has(> :nth-child(3):last-child):is(.admin-app.dashboard-personalized *) {
+    stroke-width: 1.75px;
+    width: 24px;
+    height: 24px;
+  }
+  .pastel-icon > div > svg:is(.app-shell:not(.dashboard-white-controls) .nav-sidebar .reset-link *) {
+    stroke: #fff;
+    color: #fff;
+    filter: none;
+  }
+  .pastel-icon > div > svg:is(.app-shell:not(.dashboard-white-controls) .statistics-insight-icon *) {
+    stroke: var(--m-purple);
+    color: var(--m-purple);
+  }
+  .pastel-icon > div > svg:has(> :nth-child(2):last-child):is(.brief-day-layout.with-day-navigation *) {
+    stroke-width: 1.75px;
+    width: 26.5px;
+    height: 26.5px;
+  }
+  .pastel-icon > div > svg:not(.avatar):not(button *):not(.dashboard-white-controls *):not(main *):not(.chat-scroll *) {
+    stroke: var(--m-purple);
+  }
+  .pastel-icon > div > svg:is(.main-column *):not(.row-chat-button *):not(:has(> :nth-child(3):last-child)):not(:has(> :nth-child(2):last-child)) {
+    stroke-width: 1.75px;
+    width: 26.5px;
+    height: 26.5px;
+  }
+  .pastel-icon > div > svg:is(button *):not(.app-shell *):not([role="dialog"] *):not(:has(> :nth-child(2):last-child)):not(.anim-icon-settings *) {
+    stroke-width: 1.75px;
+  }
+  .pastel-icon > div > svg:is(.chat-popup-wrap *):not(.chat-scroll *):not(.dashboard-white-controls *):not(.anim-icon-chat *):not([role="dialog"] *) {
+    color: #8a90a0;
+    stroke: #8a90a0;
+  }
+  .pastel-icon > div > svg:is(.admin-app.dashboard-personalized *):not(:has(> :nth-child(2):last-child)):not(.admin-personal-settings *):not(.admin-statistics-view *) {
+    width: 24px;
+    height: 24px;
+  }
+  .pastel-icon > div > svg:is(.app-shell.figma-design:not(.dashboard-white-controls) *):not(button *):not(.right-rail:not(.chat-rail) *):not(:has(> :nth-child(3):last-child)):not(form *) {
+    color: var(--m-purple);
+  }
+
+  /* .pastel-icon > div > svg > circle */
+  .pastel-icon > div > svg > circle:is(.pane-side *) {
+    pointer-events: auto;
+  }
+  .pastel-icon > div > svg > circle:is(.brief-card.frozen *) {
+    color: var(--p-frozen-ink);
+  }
+  .pastel-icon > div > svg > circle:is(.metric-panel, .metric-panel *, article, article *) {
+    font-weight: 400;
+  }
+
+  /* .pastel-icon > div > svg > g */
+  .pastel-icon > div > svg > g:is(.summary-composer *) {
+    letter-spacing: normal;
+  }
+  .pastel-icon > div > svg > g:is(.brief-card.frozen *) {
+    color: var(--p-frozen-ink);
+  }
+  .pastel-icon > div > svg > g:is(.brief-page-heading *) {
+    pointer-events: auto;
+  }
+  .pastel-icon > div > svg > g:is(.metric-panel, .metric-panel *, article, article *) {
+    font-weight: 400;
+  }
+  .pastel-icon > div > svg > g:is(.app-shell.dashboard-white-controls .v2-rail-heading *) {
+    stroke: #fff;
+    color: #fff;
+  }
+  .pastel-icon > div > svg > g:is(.app-shell.dashboard-white-controls .dashboard-rail-tabs *) {
+    stroke: #fff;
+    color: #fff;
+  }
+
+  /* .pastel-icon > div > svg > g > circle */
+  .pastel-icon > div > svg > g > circle:is(.dashboard-white-controls *) {
+    stroke: #fff;
+    color: #fff;
+  }
+
+  /* .pastel-icon > div > svg > g > g */
+  .pastel-icon > div > svg > g > g:is(form *) {
+    letter-spacing: normal;
+  }
+
+  /* .pastel-icon > div > svg > g > g > path */
+  .pastel-icon > div > svg > g > g > path:is(form *) {
+    letter-spacing: normal;
+  }
+
+  /* .pastel-icon > div > svg > g > line */
+  .pastel-icon > div > svg > g > line {
+    font-weight: 400;
+  }
+
+  /* .pastel-icon > div > svg > g > path */
+  .pastel-icon > div > svg > g > path:is(.summary-composer *) {
+    letter-spacing: normal;
+  }
+  .pastel-icon > div > svg > g > path:is(.brief-card.frozen *) {
+    color: var(--p-frozen-ink);
+  }
+  .pastel-icon > div > svg > g > path:is(.brief-page-heading *) {
+    pointer-events: auto;
+  }
+  .pastel-icon > div > svg > g > path:is(.metric-panel, .metric-panel *, article, article *) {
+    font-weight: 400;
+  }
+  .pastel-icon > div > svg > g > path:is(.app-shell.dashboard-white-controls .v2-rail-heading *) {
+    stroke: #fff;
+    color: #fff;
+  }
+  .pastel-icon > div > svg > g > path:is(.app-shell.dashboard-white-controls .dashboard-rail-tabs *) {
+    stroke: #fff;
+    color: #fff;
+  }
+
+  /* .pastel-icon > div > svg > line */
+  .pastel-icon > div > svg > line:is(.brief-card.frozen *) {
+    color: var(--p-frozen-ink);
+  }
+  .pastel-icon > div > svg > line:is(.metric-panel, .metric-panel *, article, article *) {
+    font-weight: 400;
+  }
+
+  /* .pastel-icon > div > svg > path */
+  .pastel-icon > div > svg > path:is(.anim-icon-x *) {
+    transition: none;
+    animation: auto none;
+  }
+  .pastel-icon > div > svg > path:is(.brief-banner *) {
+    font-weight: 400;
+  }
+  .pastel-icon > div > svg > path:is(.summary-composer *) {
+    letter-spacing: normal;
+  }
+  .pastel-icon > div > svg > path:is(.brief-card.frozen *) {
+    color: var(--p-frozen-ink);
+  }
+  .pastel-icon > div > svg > path:is(.summary-view-modal *) {
+    letter-spacing: normal;
+  }
+  .pastel-icon > div > svg > path:is(.statistics-workspace *) {
+    box-sizing: border-box;
+  }
+  .pastel-icon > div > svg > path:is(.admin-statistics-view *) {
+    stroke: var(--m-ink);
+    color: var(--m-ink);
+  }
+  .pastel-icon > div > svg > path:not(:first-child):is(.row-chat-button *) {
+    stroke: #e5636a;
+    stroke-width: 2.6px;
+  }
+  .pastel-icon > div > svg > path:is(.dashboard-white-controls .statistics-workspace *) {
+    stroke: #fff;
+    color: #fff;
+  }
+  .pastel-icon > div > svg > path:not(:first-child):is(.chat-header.chat-header-anim *) {
+    stroke-width: 2.4px;
+  }
+  .pastel-icon > div > svg > path:is(.app-shell.dashboard-white-controls .chat-header *) {
+    stroke: #fff;
+    color: #fff;
+  }
+  .pastel-icon > div > svg > path:is(.app-shell.dashboard-white-controls .v2-rail-heading *) {
+    stroke: #fff;
+    color: #fff;
+  }
+  .pastel-icon > div > svg > path:is(.app-shell.dashboard-white-controls .dashboard-rail-tabs *) {
+    stroke: #fff;
+    color: #fff;
+  }
+  .pastel-icon > div > svg > path:is(.app-shell:not(.dashboard-white-controls) .statistics-insight-icon *) {
+    stroke: var(--m-purple);
+    color: var(--m-purple);
+  }
+  .pastel-icon > div > svg > path:is(.app-shell *):not(button *):not(.dashboard-white-controls *):not(.right-rail:not(.chat-rail) *):not(.chat-scroll *) {
+    stroke: var(--m-purple);
+    color: var(--m-purple);
+  }
+
+  /* .pastel-icon > div > svg > rect */
+  .pastel-icon > div > svg > rect:is(.pill *) {
+    font-weight: 400;
+  }
+}
+
+@layer app.responsive.max-740 {
+@media (width <= 740px) {
+  /* .lucide-chevron-down */
+  .header-profile .lucide-chevron-down {
+    display: none;
+  }
+  .attention-icons .lucide-chevron-down {
+    display: block;
+  }
+  .pill-select-button > .lucide-chevron-down {
+    display: none;
+  }
+  .traffic-mobile-identity .lucide-chevron-down {
+    display: none;
+  }
+  .lucide-chevron-down:is(.metric-panel, .metric-panel *, article, article *) {
+    display: none;
+  }
+
+  /* .pastel-icon */
+  .pastel-icon.refresh-icon {
+    display: inline-flex;
+  }
+
+  /* .pastel-icon > div > svg */
+  .pastel-icon > div > svg:is(.row-icon-update *) {
+    margin: 0;
+    display: block;
+  }
+}
+}
+
+@layer app.responsive.min-1101 {
+@media (width >= 1101px) {
+  /* .design-icon */
+  .design-icon {
+    max-width: none;
+  }
+  main .design-icon {
+    width: auto;
+    max-width: 15px;
+    height: auto;
+    max-height: 10px;
+  }
+  .design-icon:first-child {
+    width: auto;
+    max-width: 16px;
+    height: auto;
+    max-height: 16px;
+  }
+}
+}
+
+@layer app.states {
+  /* .icon-button */
+  .brief-modal .icon-button:hover {
+    background: var(--p-select-soft);
+    color: var(--p-select-text);
+    border-radius: 50%;
+  }
+  .brief-modal .icon-button:focus-visible {
+    outline-offset: 2px;
+    outline: 2px solid #2877ed;
+  }
+
+  /* .pastel-icon */
+  .admin-personal-settings:hover .pastel-icon {
+    color: var(--m-purple);
+  }
+  .admin-personal-settings:focus-visible .pastel-icon {
+    color: var(--m-purple);
+  }
+  .dashboard-white-controls .pastel-icon:is(.reset-link:hover *) {
+    color: var(--m-purple);
+  }
+  .dashboard-white-controls .pastel-icon:is(.v2-create-brief:hover *) {
+    color: var(--m-purple);
+  }
+  .dashboard-white-controls .pastel-icon:is(.v2-create-brief:active *) {
+    color: var(--m-purple);
+  }
+  .dashboard-white-controls .pastel-icon:is(.reset-link:focus-visible *) {
+    color: var(--m-purple);
+  }
+  .dashboard-white-controls .pastel-icon:is(.v2-create-brief:focus-visible *) {
+    color: var(--m-purple);
+  }
+  button:not(.selected) .pastel-icon:is([data-slot="tooltip-trigger"]:hover *) {
+    color: var(--m-purple);
+  }
+  button:not(.selected) .pastel-icon:is([data-slot="tooltip-trigger"]:focus-visible *) {
+    color: var(--m-purple);
+  }
+  .dashboard-white-controls .pastel-icon.pastel-icon-plus:is(.v2-nav-icons > button:hover *) {
+    color: var(--m-purple);
+  }
+  .dashboard-white-controls .pastel-icon.pastel-icon-plus:is(.v2-nav-icons > button:active *) {
+    color: var(--m-purple);
+  }
+  .dashboard-white-controls .pastel-icon.pastel-icon-plus:is(.v2-nav-icons > button:focus-visible *) {
+    color: var(--m-purple);
+  }
+  .v2-archive-button:hover .pastel-icon:not(.avatar):not(.app-shell.figma-design:not(.dashboard-white-controls) *):not(button.selected *) {
+    color: var(--m-purple);
+  }
+  .v2-archive-button:active .pastel-icon:not(.avatar):not(.app-shell.figma-design:not(.dashboard-white-controls) *):not(button.selected *) {
+    color: var(--m-purple);
+  }
+  .v2-nav-icons > button:hover .pastel-icon:not(.avatar):not(.app-shell.figma-design:not(.dashboard-white-controls) *):not(button.selected *) {
+    color: var(--m-purple);
+  }
+  .v2-nav-icons > button:active .pastel-icon:not(.avatar):not(.app-shell.figma-design:not(.dashboard-white-controls) *):not(button.selected *) {
+    color: var(--m-purple);
+  }
+  .v2-archive-button:focus-visible .pastel-icon:not(.avatar):not(.app-shell.figma-design:not(.dashboard-white-controls) *):not(button.selected *) {
+    color: var(--m-purple);
+  }
+  .v2-nav-icons > button:focus-visible .pastel-icon:not(.avatar):not(.app-shell.figma-design:not(.dashboard-white-controls) *):not(button.selected *) {
+    color: var(--m-purple);
+  }
+  .personal-stats-nav:hover .pastel-icon:not(.avatar):not(.app-shell.figma-design:not(.dashboard-white-controls) *):not(.figma-design.personal-stats-view *) {
+    color: var(--m-purple);
+  }
+  .personal-stats-nav:active .pastel-icon:not(.avatar):not(.app-shell.figma-design:not(.dashboard-white-controls) *):not(.figma-design.personal-stats-view *) {
+    color: var(--m-purple);
+  }
+  .personal-stats-nav:focus-visible .pastel-icon:not(.avatar):not(.app-shell.figma-design:not(.dashboard-white-controls) *):not(.figma-design.personal-stats-view *) {
+    color: var(--m-purple);
+  }
+}

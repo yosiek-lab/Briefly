@@ -1,0 +1,104 @@
+@layer app.patches {
+  :is(.figma-design :is(.brief-list, .team-list, .inbox-scroll, .assistant-scroll, .chat-scroll, .traffic-brief-scroll, .full-brief-scroll)).chat-scroll {
+    padding-inline-end: 14px;
+  }
+
+  :is(:is(.figma-design, .admin-app) :is(.brief-list, .team-list, .inbox-scroll, .assistant-scroll, .chat-scroll, .traffic-brief-scroll, .full-brief-scroll, .calendar-days-scroll, .statistics-scroll, .statistics-insight-scroll, .member-job-list)).chat-scroll {
+    padding-inline-end: 18px;
+  }
+
+  @media (width <= 740px) {
+    :is(:is(.figma-design, .admin-app) :is(.brief-list, .team-list, .inbox-scroll, .assistant-scroll, .chat-scroll, .traffic-brief-scroll, .full-brief-scroll, .calendar-days-scroll, .statistics-scroll, .statistics-insight-scroll, .member-job-list)).chat-scroll {
+      padding-inline-end: 12px;
+    }
+  }
+
+  :is(html body :is(.figma-design, .admin-app) :is(.brief-list, .team-list, .inbox-scroll, .assistant-scroll, .chat-scroll, .traffic-brief-scroll, .full-brief-scroll, .calendar-days-scroll, .statistics-scroll, .statistics-insight-scroll)).chat-scroll, :is(html body :is(.figma-design, .admin-app) :is(.brief-list, .team-list, .inbox-scroll, .assistant-scroll, .chat-scroll, .traffic-brief-scroll, .full-brief-scroll, .calendar-days-scroll, .statistics-scroll, .statistics-insight-scroll)[data-overflow]).chat-scroll {
+    padding-left: 9px !important;
+  }
+
+  :is(html body :is(.figma-design, .admin-app) .chat-scroll).chat-scroll, :is(html body :is(.figma-design, .admin-app) .chat-scroll[data-overflow]).chat-scroll {
+    padding-left: 4px !important;
+  }
+
+  :is(.figma-design .chat-scroll).chat-scroll {
+    padding-block-end: 22px;
+    padding-inline-end: 0 !important;
+  }
+
+  :is(.figma-design .chat-scroll[data-overflow="true"]).chat-scroll, :is(.app-shell.figma-design .chat .chat-scroll).chat-scroll {
+    padding-inline-end: 12px !important;
+  }
+
+  :is(html body .chat-popup-wrap .chat-scroll:not(#x):not(#y)).chat-scroll {
+    padding-bottom: 0 !important;
+  }
+
+  :is(html body .app-shell .attention-card .attention-main > .message-meta:not(#x):not(#y)).message-meta {
+    padding-inline-end: 52px;
+  }
+
+  :is(html body .app-shell .attention-card.is-thread .thread-prev > .message-meta:not(#x)).message-meta {
+    padding-inline-end: 30px;
+  }
+
+  :is(html body .chat-popup-wrap .chat-message .message-meta:not(#x):not(#y)).message-meta, :is(html body .chat-popup-wrap .chat-reply-quote .message-meta:not(#x):not(#y)).message-meta {
+    padding-inline-end: 28px;
+  }
+
+  :is(html body .chat-popup-wrap .chat-quote-item .message-meta:not(#x):not(#y)).message-meta {
+    padding-inline-end: 150px;
+  }
+
+  .workspace-body.workspace-body {
+    grid-template-columns: minmax(0, 1fr) minmax(290px, 340px);
+  }
+
+  :is(.art-shell:not(.split-demo) .workspace-body).workspace-body {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+
+  @media (width >= 1550px) {
+    .workspace-body.workspace-body {
+      grid-template-columns: minmax(0, 1fr) 356px;
+    }
+  }
+
+  @media (width <= 1250px) {
+    .workspace-body.workspace-body, :is(.art-shell:not(.split-demo) .workspace-body).workspace-body {
+      grid-template-columns: minmax(0, 1fr) 290px;
+    }
+  }
+
+  @media (width <= 980px) {
+    .workspace-body.workspace-body, :is(.art-shell:not(.split-demo) .workspace-body).workspace-body {
+      grid-template-columns: minmax(0, 1fr) 255px;
+    }
+  }
+
+  :is(.traffic-v2 .workspace-body).workspace-body {
+    grid-template-columns: minmax(0, 1fr) 396px;
+  }
+
+  @media (width <= 1200px) {
+    :is(.traffic-v2 .workspace-body).workspace-body {
+      grid-template-columns: minmax(0, 1fr) 300px;
+    }
+  }
+
+  @media (width >= 741px) {
+    :is(.traffic-v2:not(.split-demo) .workspace-body).workspace-body {
+      grid-template-columns: minmax(0,1fr) var(--dashboard-rail, 396px);
+    }
+  }
+
+  @media (width >= 1101px) {
+    :is(.figma-design:not(.split-demo) .workspace-body).workspace-body {
+      grid-template-columns: minmax(0,1fr) var(--design-rail-width);
+    }
+  }
+
+  .statistics-workspace .stats-filters .date-field > input {
+    padding-left: 14px;
+  }
+}

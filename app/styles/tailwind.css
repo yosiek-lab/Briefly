@@ -1,0 +1,7 @@
+/* Framework: Tailwind, animation utilities and shadcn helpers. Loaded before the app layers in index.css. */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "../../vendor/shadcn-tailwind-4.13.0.css";
+@source not "./*.css";
+@custom-variant dark (&:is(.dark *));
+@theme inline {--color-background:var(--background);--color-foreground:var(--foreground);--color-card:var(--card);--color-card-foreground:var(--foreground);--color-popover:var(--card);--color-popover-foreground:var(--foreground);--color-primary:var(--primary);--color-primary-foreground:var(--foreground);--color-secondary:var(--muted);--color-secondary-foreground:var(--foreground);--color-muted:var(--muted);--color-muted-foreground:#6a7b81;--color-accent:var(--muted);--color-accent-foreground:var(--foreground);--color-destructive:#DF4A4D;--color-border:var(--border);--color-input:var(--border);--color-ring:#a8c965;--color-sidebar:#fff;--color-sidebar-foreground:var(--foreground);--color-sidebar-accent:#d2f477;--color-sidebar-accent-foreground:var(--foreground);--color-sidebar-border:var(--border);--radius-lg:14px;--radius-md:10px;--radius-sm:8px;}

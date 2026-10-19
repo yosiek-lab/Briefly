@@ -1,0 +1,54 @@
+/* Keyframes */
+@keyframes chat-pop-in{0%{opacity:0;transform:translateY(14px)scale(.985)}to{opacity:1;transform:none}}
+
+@keyframes summary-card-in{0%{opacity:0;transform:translateY(24px)scale(.96)}to{opacity:1;transform:none}}
+
+@keyframes popup-veil-in{0%{opacity:0}to{opacity:1}}
+
+@keyframes popup-in{0%{opacity:0;transform:translateY(14px)scale(.96)}to{opacity:1;transform:none}}
+
+@keyframes round-panel-in{0%{opacity:0}to{opacity:1}}
+
+@keyframes pastel-scrim-in{0%{opacity:0}to{opacity:1}}
+
+@keyframes wz-draw{to{stroke-dashoffset:0}}
+
+@keyframes wz-fade{to{opacity:1}}
+
+@keyframes wz-card-in{0%{opacity:0;transform:translateY(10px)scale(.97)}to{opacity:1;transform:none}}
+
+@keyframes wz-in-fwd{0%{opacity:0;transform:translate(-30px)}to{opacity:1;transform:none}}
+
+@keyframes wz-in-back{0%{opacity:0;transform:translate(30px)}to{opacity:1;transform:none}}
+
+@keyframes wz-dot-pop{0%{transform:scale(.6)}to{transform:scale(1)}}
+
+@keyframes wz-float{0%{transform:translateY(0)}to{transform:translateY(-4px)}}
+
+@keyframes wz-wiggle{0%,to{transform:rotate(0)}25%{transform:rotate(-7deg)}55%{transform:rotate(5deg)}80%{transform:rotate(-2deg)}}
+
+@keyframes wz-write{0%,to{transform:translate(0)rotate(0)}20%{transform:translate(-4px,3px)rotate(-5deg)}40%{transform:translate(-9px,1px)rotate(-2deg)}60%{transform:translate(-13px,4px)rotate(-6deg)}80%{transform:translate(-6px,1px)rotate(-1deg)}}
+
+@keyframes wz-rays{0%,to{opacity:.35;transform:scale(.92)}50%{opacity:1;transform:scale(1.06)}}
+
+@keyframes wz-paper{0%,to{transform:translateY(0)}45%,60%{transform:translateY(-9px)}}
+
+@keyframes wz-flap{0%,to{transform:skew(0)scaleY(1)}45%,60%{transform:skew(-8deg)scaleY(.9)}}
+
+@keyframes wz-fade-up{0%{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+@keyframes bw-tick{to{stroke-dashoffset:0}}
+
+@keyframes bw-pen{0%,to{transform:rotate(0)translate(0)}25%{transform:rotate(-4deg)translate(-2px,1px)}50%{transform:rotate(2deg)translate(-4px)}75%{transform:rotate(-3deg)translate(-1px,2px)}}
+
+@keyframes bw-tick-loop{0%{opacity:1}12%,55%{opacity:0}68%,to{opacity:1}}
+
+@keyframes tw-art-in{0%{opacity:0;transform:translateY(8px)scale(.94)}to{opacity:1;transform:none}}
+
+@keyframes pastel-reveal{0%{opacity:0;clip-path:inset(0 0 100%)}55%{opacity:.75}to{opacity:1;clip-path:inset(0)}}
+
+@keyframes row-in{0%{opacity:0;filter:blur(5px);transform:translateY(10px)}60%{filter:blur()}to{opacity:1;filter:none;transform:none}}
+
+@keyframes m-unfold{0%{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+@keyframes m-stack-in{0%{opacity:0;transform:translateY(-14px)scale(.97)}to{opacity:1;transform:none}}
