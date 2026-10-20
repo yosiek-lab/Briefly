@@ -10,13 +10,12 @@ export interface UpdateCardProps {
   at: Date;
   title: ReactNode;
   body: ReactNode;
-  outline?: boolean;
   onClose?: () => void;
 }
 
-export function UpdateCard({type, at, title, body, outline = false, onClose}: UpdateCardProps) {
+export function UpdateCard({type, at, title, body, onClose}: UpdateCardProps) {
   return (
-    <article className="bv2-update" data-type={type} data-outline={outline ? '' : undefined}>
+    <article className="bv2-update" data-type={type}>
       <div className="bv2-update-header"><span className="bv2-text-update-header">{formatCardTime(at)}</span></div>
       <div className="bv2-card-content">
         <p className="bv2-text-update-title bv2-trim" dir="auto">{title}</p>

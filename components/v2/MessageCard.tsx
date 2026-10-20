@@ -1,6 +1,7 @@
 import {useLayoutEffect, useRef, useState, type ReactNode} from 'react';
 import {Avatar, type AvatarImage} from './Avatar';
-import {ChatIcon, ChevronCardIcon, CloseIcon} from './icons';
+import {AnimatedIcon} from '@/components/AnimatedIcon';
+import {ChevronCardIcon, CloseIcon} from './icons';
 
 export type MessageCardState = 'collapsed' | 'open' | 'thread-closed' | 'thread-open' | 'system' | 'private';
 export type SystemTone = 'blue' | 'green' | 'gray';
@@ -24,8 +25,6 @@ export interface MessageCardProps {
   earlier?: CardMessage;
   /** Brief title, e.g. "נובה מרקט · קולקציית החורף". Figma boolean "Title". */
   title?: ReactNode;
-  /** Thin #666 outline. Off by default (no-outline direction). */
-  outline?: boolean;
   replyPlaceholder?: string;
   onToggle?: () => void;
   onClose?: () => void;
@@ -66,7 +65,7 @@ function ReplyForm({placeholder, onSend, onHandled, onOpenChat}: {placeholder: s
     <form className="bv2-card-form" onSubmit={e => { e.preventDefault(); if (text.trim()) { onSend?.(text.trim()); setText(''); } }}>
       <ReplyField placeholder={placeholder} value={text} onChange={setText}/>
       <div className="bv2-card-buttons">
-        <button type="button" className="bv2-open-chat bv2-text-button-label" onClick={onOpenChat}><ChatIcon/>פתיחה בצ’אט</button>
+        <button type="button" className="bv2-open-chat bv2-text-button-label" onClick={onOpenChat}><AnimatedIcon name="chat" className="bv2-anim"/>פתיחה בצ’אט</button>
         <span className="bv2-spacer"/>
         <button type="button" className="bv2-btn bv2-text-button-label" data-kind="handled" onClick={onHandled}>טופל</button>
         <button type="submit" className="bv2-btn bv2-text-button-label" data-kind="send" disabled={!text.trim()}>שלח/י</button>
@@ -78,7 +77,7 @@ function ReplyForm({placeholder, onSend, onHandled, onOpenChat}: {placeholder: s
 const TONE: Record<MessageCardState, string> = {collapsed: 'collapsed', open: 'open', 'thread-closed': 'open', 'thread-open': 'open', system: 'system', private: 'private'};
 
 export function MessageCard(props: MessageCardProps) {
-  const {state, tone = 'blue', message, earlier, title, outline = false, replyPlaceholder = 'כתבו הודעה…', onToggle, onClose, onSend, onHandled, onOpenChat} = props;
+  const {state, tone = 'blue', message, earlier, title, replyPlaceholder = 'כתבו הודעה…', onToggle, onClose, onSend, onHandled, onOpenChat} = props;
   const isSystem = state === 'system';
   const isThread = state === 'thread-closed' || state === 'thread-open';
   const showBody = state === 'open' || state === 'thread-open' || isSystem;
@@ -90,7 +89,7 @@ export function MessageCard(props: MessageCardProps) {
   const first = state === 'thread-open' && earlier ? earlier : message;
 
   const card = (
-    <article className="bv2-card" data-tone={isSystem ? `system-${tone}` : TONE[state]} data-outline={outline ? '' : undefined} aria-expanded={showChevron ? expanded : undefined}>
+    <article className="bv2-card" data-tone={isSystem ? `system-${tone}` : TONE[state]} aria-expanded={showChevron ? expanded : undefined}>
       <Header message={first}/>
       {showBody ? (
         <div className="bv2-card-content">
@@ -111,5 +110,5 @@ export function MessageCard(props: MessageCardProps) {
     </article>
   );
   if (state !== 'thread-closed') return card;
-  return <div className="bv2-thread" data-outline={outline ? '' : undefined}>{card}</div>;
+  return <div className="bv2-thread">{card}</div>;
 }

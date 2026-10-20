@@ -5,4 +5,4 @@ export {Avatar, type AvatarProps, type AvatarSize, type AvatarImage} from './Ava
 export {CountCircle, Badge, formatCount, type CountCircleProps, type CountCircleState, type BadgeProps} from './CountCircle';
 export {MessageCard, formatCardTime, type MessageCardProps, type MessageCardState, type SystemTone, type CardMessage, type MessageAuthor} from './MessageCard';
 export {UpdateCard, type UpdateCardProps, type UpdateCardType} from './UpdateCard';
-export {BriefRow, BriefDrawer, AccountDrawerCard, TeamDrawerCard, type BriefRowProps, type BriefRowStatus, type DrawerPerson, type AccountDrawerCardProps, type TeamDrawerCardProps} from './BriefRow';
+export {BriefRow, BriefDrawer, AccountDrawerCard, TeamDrawerCard, StatusBar, type BriefRowProps, type BriefRowStatus, type TeamStatus, type StatusBarProps, type DrawerPerson, type DrawerDetail, type AccountDrawerCardProps, type TeamDrawerCardProps} from './BriefRow';

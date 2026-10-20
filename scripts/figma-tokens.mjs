@@ -50,7 +50,9 @@ for (const id of col.variableIds) {
     val = t.valuesByMode[tc.defaultModeId];
   }
   if (val && typeof val === 'object' && 'r' in val) val = '#' + hex(val.r) + hex(val.g) + hex(val.b) + (val.a !== undefined && val.a < 1 ? hex(val.a) : '');
-  out.variables.push({ n: v.name, t: v.resolvedType, v: val, a: alias });
+  const e = { n: v.name, t: v.resolvedType, v: val, a: alias };
+  if (v.description) e.d = v.description;
+  out.variables.push(e);
 }
 for (const s of await figma.getLocalTextStylesAsync()) {
   if (!s.name.startsWith('Briefly RED/')) continue;
@@ -101,7 +103,7 @@ export function generate(data) {
   const heads = [...groups.keys()].sort((a, b) => (order.indexOf(a) + 99) % 99 - (order.indexOf(b) + 99) % 99);
   for (const head of heads) {
     L.push(`  /* ${head} */`);
-    for (const v of groups.get(head)) L.push(`  ${propName(v.n)}: ${cssValue(v)};`);
+    for (const v of groups.get(head)) L.push(`  ${propName(v.n)}: ${cssValue(v)};${v.d ? ` /* ${v.d.replace(/\*\//g, '')} */` : ''}`);
   }
   L.push('  /* effect styles */');
   for (const s of data.effectStyles || []) {

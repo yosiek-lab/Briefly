@@ -17,12 +17,16 @@
     --bv2-row-number-width: 20.6px;     /* Figma Brief row number column */
     --bv2-row-dot: 5.39px;              /* Figma Icon/Dot */
     --bv2-header-height: 22px;          /* card header line box (Figma Header frame height) */
-    --bv2-card-action: 19px;            /* Figma card Chevron / Close hit box */
+    --bv2-card-corner: 8px;             /* card corner actions inset (Figma Actions frame at 8,8; space/card/actions-inset was removed) */
+    --bv2-row-label-gap: 8px;           /* icon -> hover label gap (space/tooltip/pad-x was removed) */
     --bv2-badge-pad-x: 2px;             /* lets "99+" grow the badge past the 20px circle */
     /* Figma's number-optical pad (2.48) makes the "1" ink sit as far from the right edge as the chevron ink from the
        left, for a full-size digit. 'Polin V2' digits are 87%, so the "1" right side bearing (0.138em) shrinks by 13%. */
     --bv2-digit-bearing-fix: calc(0.138em * 0.13);
-    --bv2-icon-stroke: 1.75;            /* lucide-animated stroke in a 24 viewBox = Figma 1.89 at 26 */
+    /* Figma: icon slots sm 20 / md 24, stroke 1.5 on screen (size/icon/* descriptions; stroke is not a variable).
+       The app's animated icons draw in a 24 viewBox, so 1.5px on screen is 1.8 units at 20px and 1.5 at 24px. */
+    --bv2-icon-stroke-sm: 1.8;
+    --bv2-icon-stroke-md: 1.5;
     --bv2-motion-label: .55s cubic-bezier(.45, 0, .25, 1);
     --bv2-motion-fade: .25s;
     --bv2-motion-grow: .2s ease;
@@ -51,10 +55,12 @@
 
   /* ---------- Icons ---------- */
   .bv2 .bv2-svg { display: block; flex: none; color: var(--v2-color-icon-default); overflow: visible; }
+  /* The app's animated icons (components/AnimatedIcon) in a sm 20 slot; add data-size="md" on a wrapper for 24. */
   .bv2 .bv2-anim { display: inline-flex; flex: none; align-items: center; justify-content: center; position: relative;
-    inline-size: var(--v2-size-row-icon); block-size: var(--v2-size-row-icon); color: var(--v2-color-icon-default); }
+    inline-size: var(--v2-size-icon-sm); block-size: var(--v2-size-icon-sm); color: var(--v2-color-icon-default); --bv2-anim-stroke: var(--bv2-icon-stroke-sm); }
+  .bv2 [data-icon-size='md'] .bv2-anim { inline-size: var(--v2-size-icon-md); block-size: var(--v2-size-icon-md); --bv2-anim-stroke: var(--bv2-icon-stroke-md); }
   .bv2 .bv2-anim > div { inline-size: 100%; block-size: 100%; display: flex; align-items: center; justify-content: center; }
-  .bv2 .bv2-anim > div > svg { inline-size: 100%; block-size: 100%; stroke-width: var(--anim-stroke, var(--bv2-icon-stroke)); overflow: visible; }
+  .bv2 .bv2-anim > div > svg { inline-size: 100%; block-size: 100%; stroke-width: var(--anim-stroke, var(--bv2-anim-stroke)); overflow: visible; }
 
   /* ---------- Avatar ---------- */
   .bv2 .bv2-avatar { position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center;
@@ -79,8 +85,9 @@
     background: var(--v2-color-count-bg); color: var(--v2-color-text-primary);
     font-family: var(--v2-font-family-num); font-size: var(--v2-text-menu-count-size); line-height: var(--v2-text-menu-count-line-height);
     font-weight: var(--v2-text-menu-count-weight); letter-spacing: var(--v2-text-menu-count-tracking); }
-  .bv2 .bv2-count[data-state='active'] { color: var(--v2-color-accent); }
+  .bv2 .bv2-count[data-state='active'], .bv2 .bv2-count[data-state='plus'] { color: var(--v2-color-accent); }
   .bv2 .bv2-count[data-state='pending'] { background: var(--v2-color-accent); color: var(--v2-color-text-on-accent); }
+  .bv2 .bv2-count > svg { display: block; color: inherit; }
   .bv2 .bv2-badge { flex: none; display: inline-flex; align-items: center; justify-content: center;
     min-inline-size: var(--v2-size-count); block-size: var(--v2-size-count); padding-inline: var(--bv2-badge-pad-x);
     border-radius: var(--v2-radius-pill); background: var(--v2-color-accent); color: var(--v2-color-text-on-accent);
@@ -95,57 +102,53 @@
   .bv2 .bv2-btn[data-kind='handled'] { background: var(--v2-color-button-handled); min-inline-size: var(--bv2-button-handled-width); }
   .bv2 .bv2-btn:disabled { cursor: default; }
   .bv2 .bv2-open-chat { display: inline-flex; align-items: center; gap: var(--v2-space-button-gap); block-size: var(--bv2-open-chat-height); color: var(--v2-color-text-primary); }
-  .bv2 .bv2-open-chat .bv2-anim { inline-size: var(--v2-size-chevron); block-size: var(--v2-size-chevron); }
 
   /* ---------- Message card ---------- */
   .bv2 .bv2-card { position: relative; inline-size: var(--v2-size-card-width); display: flex; flex-direction: column; gap: var(--v2-space-card-header-title);
     padding: var(--v2-space-card-pad-top) var(--v2-space-card-pad-x) var(--v2-space-card-pad-bottom);
     border-radius: var(--v2-radius-card); background: var(--bv2-card-bg);
     box-shadow: var(--v2-effect-card-shadow); -webkit-backdrop-filter: blur(var(--v2-effect-card-blur)); backdrop-filter: blur(var(--v2-effect-card-blur)); }
-  .bv2 .bv2-card[data-outline] { outline: var(--v2-stroke-card-outline) solid var(--v2-color-card-outline); outline-offset: calc(var(--v2-stroke-card-outline) * -1); }
   .bv2 .bv2-card[data-tone='collapsed'] { --bv2-card-bg: var(--v2-color-card-collapsed); }
   .bv2 .bv2-card[data-tone='open'] { --bv2-card-bg: var(--v2-color-card-open); }
   .bv2 .bv2-card[data-tone='private'] { --bv2-card-bg: var(--v2-color-card-private); }
   .bv2 .bv2-card[data-tone='system-blue'] { --bv2-card-bg: var(--v2-color-card-system-blue); }
   .bv2 .bv2-card[data-tone='system-green'] { --bv2-card-bg: var(--v2-color-card-system-green); }
   .bv2 .bv2-card[data-tone='system-gray'] { --bv2-card-bg: var(--v2-color-card-system-gray); }
-  .bv2 .bv2-card-header { display: flex; align-items: center; gap: var(--v2-space-card-avatar-header); block-size: var(--bv2-header-height);
+  .bv2 .bv2-card-header { display: flex; align-items: center; gap: var(--v2-space-avatar-text); block-size: var(--bv2-header-height);
     padding-inline-end: var(--v2-space-card-header-pad-left); white-space: nowrap; overflow: visible; }
   .bv2 .bv2-card-content { display: flex; flex-direction: column; gap: var(--v2-space-card-title-body); }
-  .bv2 .bv2-card-actions { position: absolute; inset-block-start: var(--v2-space-card-actions-inset); left: var(--v2-space-card-actions-inset);
+  /* Corner actions: 20px slots touching (gap 0), 6.5 inks about 12 apart. */
+  .bv2 .bv2-card-actions { position: absolute; inset-block-start: var(--bv2-card-corner); left: var(--bv2-card-corner);
     display: flex; direction: ltr; gap: var(--v2-space-card-actions-gap); align-items: center; }
-  .bv2 .bv2-icon-btn { display: inline-flex; align-items: center; justify-content: center; inline-size: var(--bv2-icon-btn); block-size: var(--bv2-icon-btn);
-    --bv2-icon-btn: var(--bv2-card-action); color: var(--v2-color-icon-default); border-radius: var(--v2-radius-compose-button); }
-  .bv2 .bv2-icon-btn:focus-visible, .bv2 .bv2-btn:focus-visible, .bv2 .bv2-open-chat:focus-visible, .bv2 .bv2-row-icon:focus-visible, .bv2 .bv2-row-chevron:focus-visible {
+  .bv2 .bv2-icon-btn { display: inline-flex; align-items: center; justify-content: center; inline-size: var(--v2-size-icon-sm); block-size: var(--v2-size-icon-sm);
+    color: var(--v2-color-icon-default); border-radius: var(--v2-radius-compose-button); }
+  .bv2 .bv2-icon-btn:focus-visible, .bv2 .bv2-btn:focus-visible, .bv2 .bv2-open-chat:focus-visible, .bv2 .bv2-row-icon:focus-visible, .bv2 .bv2-row-chevron:focus-visible, .bv2 .bv2-drawer-slot:focus-visible {
     outline: var(--v2-stroke-divider) solid var(--v2-color-accent); outline-offset: var(--v2-stroke-divider); }
   .bv2 .bv2-card-divider { block-size: calc(var(--v2-space-card-thread-divider-top) + var(--v2-space-card-thread-divider-bottom));
-    padding-block-start: calc(var(--v2-space-card-thread-divider-top) - var(--v2-stroke-card-outline)); }
-  .bv2 .bv2-card-divider::before { content: ''; display: block; block-size: var(--v2-stroke-card-outline); background: var(--v2-color-divider); }
+    padding-block-start: calc(var(--v2-space-card-thread-divider-top) - var(--v2-stroke-thread-divider)); }
+  .bv2 .bv2-card-divider::before { content: ''; display: block; block-size: var(--v2-stroke-thread-divider); background: var(--v2-color-divider); }
   .bv2 .bv2-card-form { display: flex; flex-direction: column; gap: var(--v2-space-card-form-gap); padding-block-start: var(--v2-space-card-form-top); }
   .bv2 .bv2-reply { display: block; inline-size: 100%; min-block-size: var(--v2-size-field-height); resize: none; overflow: hidden;
     padding: var(--v2-space-field-pad-y) var(--v2-space-field-pad-x); border: 0; border-radius: var(--v2-radius-field);
     background: var(--v2-color-field-reply); color: var(--v2-color-text-primary); field-sizing: content; transition: height var(--bv2-motion-grow); }
   .bv2 .bv2-reply::placeholder { color: var(--v2-color-text-placeholder); opacity: 1; }
-  .bv2 .bv2-reply:focus { outline: var(--v2-stroke-card-outline) solid var(--v2-color-card-outline); }
+  .bv2 .bv2-reply:focus { outline: var(--v2-stroke-hairline) solid var(--v2-color-divider); }
   .bv2 .bv2-card-buttons { display: flex; align-items: center; gap: var(--v2-space-button-gap); block-size: var(--bv2-open-chat-height); }
   .bv2 .bv2-card-buttons > .bv2-spacer { flex: 1 0 0; }
   /* Thread closed: a second card edge peeks above the card. */
   .bv2 .bv2-thread { position: relative; inline-size: var(--v2-size-card-width); padding-block-start: var(--v2-space-card-thread-peek); }
   .bv2 .bv2-thread::before { content: ''; position: absolute; inset: 0; border-radius: var(--v2-radius-card); background: var(--v2-color-card-thread-back);
     box-shadow: var(--v2-effect-card-shadow); }
-  .bv2 .bv2-thread[data-outline]::before { outline: var(--v2-stroke-card-outline) solid var(--v2-color-card-outline); outline-offset: calc(var(--v2-stroke-card-outline) * -1); }
   .bv2 .bv2-thread > .bv2-card { inline-size: 100%; }
 
   /* ---------- Update card ---------- */
   .bv2 .bv2-update { position: relative; inline-size: var(--v2-size-update-width); display: flex; flex-direction: column; gap: var(--v2-space-card-header-title);
     padding: var(--v2-space-update-pad-y) var(--v2-space-card-pad-x); border-radius: var(--v2-radius-update); background: var(--bv2-update-bg);
     box-shadow: var(--v2-effect-card-shadow); -webkit-backdrop-filter: blur(var(--v2-effect-card-blur)); backdrop-filter: blur(var(--v2-effect-card-blur)); }
-  .bv2 .bv2-update[data-outline] { outline: var(--v2-stroke-card-outline) solid var(--v2-color-card-outline); outline-offset: calc(var(--v2-stroke-card-outline) * -1); }
   .bv2 .bv2-update[data-type='done'] { --bv2-update-bg: var(--v2-color-update-done); }
   .bv2 .bv2-update[data-type='urgent'] { --bv2-update-bg: var(--v2-color-update-urgent); }
   .bv2 .bv2-update[data-type='done-light'] { --bv2-update-bg: var(--v2-color-update-done-light); }
   .bv2 .bv2-update-header { display: flex; align-items: center; block-size: var(--bv2-header-height); }
-  .bv2 .bv2-update .bv2-card-actions { inset-block-start: var(--v2-space-update-x-top); }
 
   /* ---------- Brief row ---------- */
   .bv2 .bv2-row { inline-size: 100%; display: flex; flex-direction: column; border-radius: var(--v2-radius-row); background: var(--bv2-row-bg); }
@@ -161,7 +164,7 @@
   .bv2 .bv2-row-dot { inline-size: var(--bv2-row-dot); block-size: var(--bv2-row-dot); }
   /* The left group is laid out left-to-right, exactly like the Figma frame: chevron, deadline, clock, icons. */
   .bv2 .bv2-row-left { display: flex; direction: ltr; align-items: center; gap: var(--v2-space-row-chevron-deadline); }
-  .bv2 .bv2-row-chevron { display: inline-flex; align-items: center; justify-content: center; inline-size: var(--v2-size-chevron); block-size: var(--v2-size-chevron); color: var(--v2-color-icon-default); }
+  .bv2 .bv2-row-chevron { display: inline-flex; align-items: center; justify-content: center; inline-size: var(--v2-size-icon-sm); block-size: var(--v2-size-icon-sm); color: var(--v2-color-icon-default); }
   .bv2 .bv2-row-chevron > svg { transition: transform var(--bv2-motion-label); }
   .bv2 .bv2-row[data-expanded] .bv2-row-chevron > svg { transform: rotate(180deg); }
   .bv2 .bv2-row-deadline-group { display: flex; align-items: center; gap: var(--v2-space-row-deadline-clock); }
@@ -174,28 +177,37 @@
   /* Hover label: slides open to the RIGHT of the icon (the group is LTR, so the label follows the icon). */
   .bv2 .bv2-row-label { display: grid; grid-template-columns: 0fr; transition: grid-template-columns var(--bv2-motion-label); pointer-events: none; }
   .bv2 .bv2-row-label > span { overflow: hidden; direction: rtl; opacity: 0; padding-inline: 0; transition: opacity var(--bv2-motion-fade), padding var(--bv2-motion-label); }
-  .bv2 .bv2-row-icon:is(:hover, :focus-visible) .bv2-row-label, .bv2 .bv2-row-icon[data-show-label] .bv2-row-label { grid-template-columns: 1fr; }
-  .bv2 .bv2-row-icon:is(:hover, :focus-visible) .bv2-row-label > span, .bv2 .bv2-row-icon[data-show-label] .bv2-row-label > span { opacity: 1; padding-inline: var(--v2-space-tooltip-pad-x) 0; }
-  .bv2 .bv2-row-icon[data-unread] { color: var(--v2-color-icon-accent); }
+  .bv2 :is(.bv2-row-icon, .bv2-drawer-slot):is(:hover, :focus-visible) .bv2-row-label, .bv2 [data-show-label] .bv2-row-label { grid-template-columns: 1fr; }
+  .bv2 :is(.bv2-row-icon, .bv2-drawer-slot):is(:hover, :focus-visible) .bv2-row-label > span, .bv2 [data-show-label] .bv2-row-label > span { opacity: 1; padding-inline: var(--bv2-row-label-gap) 0; }
 
-  /* Drawer of an expanded row */
-  .bv2 .bv2-drawer { display: flex; gap: var(--v2-space-drawer-gap); align-items: stretch; padding: var(--v2-space-drawer-pad);
+  /* ---------- Drawer of an expanded row: fixed 3-column grid, account card in the right column ---------- */
+  .bv2 .bv2-drawer { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--v2-space-drawer-gap); padding: var(--v2-space-drawer-pad);
     background: var(--v2-color-row-drawer); border-end-start-radius: var(--v2-radius-row); border-end-end-radius: var(--v2-radius-row); }
-  .bv2 .bv2-drawer-card { flex: 1 0 0; min-inline-size: 0; display: flex; flex-direction: column; gap: var(--v2-space-drawer-card-gap);
+  .bv2 .bv2-drawer-card { min-inline-size: 0; display: flex; flex-direction: column; gap: var(--v2-space-drawer-card-gap);
     padding: var(--v2-space-drawer-card-pad-top) var(--v2-space-drawer-card-pad-x) var(--v2-space-drawer-card-pad-bottom);
     border-radius: var(--v2-radius-card); background: var(--v2-color-row-drawer-card); }
-  .bv2 .bv2-drawer-head { display: flex; align-items: center; gap: var(--v2-space-heading-icon-gap); }
-  .bv2 .bv2-drawer-person { flex: 1 0 0; min-inline-size: 0; display: flex; align-items: center; gap: var(--v2-space-card-avatar-header); }
+  .bv2 .bv2-drawer-head { display: flex; align-items: center; gap: var(--v2-space-heading-icon-gap);
+    padding-inline: var(--v2-space-drawer-header-inset) var(--v2-space-drawer-header-inset-icon); }
+  .bv2 .bv2-drawer-person { flex: 1 0 0; min-inline-size: 0; display: flex; align-items: center; gap: var(--v2-space-avatar-text); }
   .bv2 .bv2-drawer-person > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .bv2 .bv2-drawer-slot { display: inline-flex; align-items: center; justify-content: center; inline-size: var(--v2-size-drawer-icon-slot); block-size: var(--v2-size-drawer-icon-slot); }
-  .bv2 .bv2-drawer-details { display: flex; flex-direction: column; gap: var(--v2-space-drawer-detail-gap); }
-  .bv2 .bv2-status-bar { position: relative; block-size: var(--v2-size-status-bar-height); border-radius: var(--v2-radius-pill); overflow: hidden;
-    background: var(--v2-color-status-track); }
-  /* Progress grows from the right (RTL); the label is centred on the filled part, like Figma. */
-  .bv2 .bv2-status-bar > i { position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: var(--bv2-progress); border-radius: var(--v2-radius-pill);
-    background: var(--bv2-row-bg); display: flex; align-items: center; justify-content: center; font-style: normal; white-space: nowrap; }
-  .bv2 .bv2-drawer-dates { display: flex; }
-  .bv2 .bv2-drawer-dates > span { flex: 1 0 0; min-inline-size: 0; white-space: nowrap; }
-  .bv2 .bv2-drawer-dates > span:nth-child(2) { text-align: center; }
-  .bv2 .bv2-drawer-dates > span:nth-child(3) { text-align: left; }
+  /* Icon slot at the top-left; its hover label ("מעבר לבריף") opens to the right of the icon. */
+  .bv2 .bv2-drawer-slot { display: inline-flex; direction: ltr; align-items: center; block-size: var(--v2-size-drawer-icon-slot); color: var(--v2-color-icon-default); }
+  .bv2 .bv2-drawer-slot > svg { inline-size: var(--v2-size-drawer-icon-slot); block-size: var(--v2-size-drawer-icon-slot); }
+  .bv2 .bv2-drawer-details { display: flex; gap: var(--v2-space-drawer-detail-columns); padding-inline-start: var(--v2-space-drawer-header-inset); }
+  .bv2 .bv2-drawer-details > div { display: flex; flex-direction: column; gap: var(--v2-space-drawer-detail-line-gap); }
+  .bv2 .bv2-drawer-details > div:first-child { flex: none; white-space: nowrap; }
+  .bv2 .bv2-drawer-details > div:last-child { flex: 1 0 0; min-inline-size: 0; }
+  .bv2 .bv2-drawer-status { display: flex; flex-direction: column; gap: var(--v2-space-drawer-bar-dates); }
+  /* Status bar: three equal thirds. The fill covers whole thirds from the right; the label sits in the third at its tip. */
+  .bv2 .bv2-status-bar { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); block-size: var(--v2-size-status-bar-height);
+    border-radius: var(--v2-radius-pill); overflow: hidden; background: var(--v2-color-status-track); }
+  .bv2 .bv2-status-bar > i { position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: calc(100% * var(--bv2-thirds) / 3);
+    border-radius: var(--v2-radius-pill); background: var(--bv2-status-fill); }
+  .bv2 .bv2-status-bar > span { position: relative; grid-row: 1; grid-column: var(--bv2-label-third); display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+  .bv2 .bv2-status-bar[data-status='waiting'], .bv2 .bv2-status-bar[data-status='approval-pending'] { --bv2-status-fill: var(--v2-color-status-waiting); }
+  .bv2 .bv2-status-bar[data-status='working'] { --bv2-status-fill: var(--v2-color-row-working); }
+  .bv2 .bv2-status-bar[data-status='approval-revisions'] { --bv2-status-fill: var(--v2-color-status-revision); }
+  .bv2 .bv2-status-bar:is([data-status='done'], [data-status='approved']) { --bv2-status-fill: var(--v2-color-row-done); }
+  .bv2 .bv2-drawer-dates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); text-align: center; }
+  .bv2 .bv2-drawer-dates > span { min-inline-size: 0; white-space: nowrap; }
 }

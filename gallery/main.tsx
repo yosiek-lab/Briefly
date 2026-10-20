@@ -75,7 +75,7 @@ function Gallery() {
         <p className="bv2-text-panel-subtitle">כל הרכיבים בכל המצבים, מתוך ה־Design System בפיגמה (AVAojFzIFdIBnEZxLHicMr). טוקנים: app/styles/tokens.css.</p>
       </header>
 
-      <Section title="Message card" note="אווטאר מימין לשורת ״מאת״, חץ ו־X בפינה השמאלית העליונה, ללא קו מתאר (אפשר outline).">
+      <Section title="Message card" note="אווטאר מימין לשורת ״מאת״, חץ ו־X בפינה השמאלית העליונה (משבצות 20 צמודות, דיו 6.5), רווח אווטאר–טקסט 7, ללא קו מתאר.">
         {CARD_STATES.map(c => (
           <Item key={c.state} label={c.label} id={c.id}>
             <MessageCard state={c.state} title={`${nova} · קולקציית החורף`}
@@ -89,8 +89,6 @@ function Gallery() {
               message={{at: tone === 'green' ? at(19, 10, 17, 4) : at(13, 10, 15, 46), body: tone === 'green' ? 'אלון כרמי סיים עבודה.' : 'אלון כרמי התחיל/חידש עבודה.'}}/>
           </Item>
         ))}
-        <Item label="Open + outline"><MessageCard state="open" outline title={`${nova} · קולקציית החורף`} message={{from: yaniv, at: at(11, 10, 14, 5), body: 'החומרים מעודכנים. אם חסר משהו, כתבו כאן ונשלים.'}}/></Item>
-        <Item label="Thread closed + outline"><MessageCard state="thread-closed" outline title={`${nova} · קולקציית החורף`} message={{from: yaniv, at: at(11, 10, 14, 5)}}/></Item>
         <Item label="אינטראקטיבי (חץ, תיבת תשובה שגדלה, שליחה)"><InteractiveCard/></Item>
       </Section>
 
@@ -98,7 +96,6 @@ function Gallery() {
         <Item label="Done"><UpdateCard type="done" at={at(30, 9, 16, 40)} title="לומינה - השקת קולקציית הסתיו בדיגיטל" body="איתי רוזן סיים עבודה."/></Item>
         <Item label="Urgent"><UpdateCard type="urgent" at={at(30, 9, 16, 40)} title="לומינה - השקת קולקציית הסתיו בדיגיטל" body="מאיה, סיכומי הביצוע של איתי רוזן ואלון כרמי ועומר דגן עדיין חסרים."/></Item>
         <Item label="Done light"><UpdateCard type="done-light" at={at(30, 9, 16, 40)} title="לומינה - השקת קולקציית הסתיו בדיגיטל" body="מאיה, סיכומי הביצוע של איתי רוזן ואלון כרמי ועומר דגן עדיין חסרים."/></Item>
-        <Item label="Done + outline"><UpdateCard type="done" outline at={at(30, 9, 16, 40)} title="לומינה - השקת קולקציית הסתיו בדיגיטל" body="איתי רוזן סיים עבודה."/></Item>
       </Section>
 
       <Section title="Brief row" note="מספר ״1.״ ב־RTL (הנקודה משמאל לספרה), עמודת דדליין ברוחב קבוע, שעון אפור 8px מהטקסט, אייקונים מונפשים של האפליקציה, תווית ריחוף מימין לאייקון.">
@@ -108,9 +105,9 @@ function Gallery() {
         <Item label="Working · expanded (drawer)" id="cmp-row-expanded" wide>
           <BriefRow status="working" index={1} client={nova} title="מבצעי סוף השבוע" deadline={{day: 'היום', time: '14:00'}} expanded>
             <BriefDrawer>
-              <AccountDrawerCard person={reut} details={[{label: 'מס בריף', value: '4325'}, {label: 'סוג', value: 'קריאייטיב'}, {label: 'סבב', value: '1'}, {label: 'טראפיק', value: maya.name}, {label: 'הערות', value: 'אין הערות'}]}/>
-              <TeamDrawerCard person={dana} status="working" statusLabel="בעבודה" progress={0.55} assignedAt="19.10 · 11:29" startedAt="19.10 · 11:43"/>
-              <TeamDrawerCard person={shani} status="working" statusLabel="בעבודה" progress={0.55} assignedAt="19.10 · 11:29" startedAt="19.10 · 11:43"/>
+              <AccountDrawerCard person={reut} details={[{label: 'מס בריף', value: '4325'}, {label: 'סוג', value: 'קריאייטיב'}, {label: 'סבב', value: '1'}]} aside={[{label: 'טראפיק', value: maya.name}, {label: 'הערות', value: 'אין הערות'}]}/>
+              <TeamDrawerCard person={dana} status="working" assignedAt="19.10 · 11:29" startedAt="19.10 · 11:43"/>
+              <TeamDrawerCard person={shani} status="working" assignedAt="19.10 · 11:29" startedAt="19.10 · 11:43"/>
             </BriefDrawer>
           </BriefRow>
         </Item>
@@ -123,8 +120,8 @@ function Gallery() {
                 hourglass={r.hourglass ? {label: 'מחכים לאישור'} : undefined}
                 chat={r.chat ? {label: r.chat === 'unread' ? 'יש לך הודעה' : 'צ׳אט', unread: r.chat === 'unread'} : undefined}>
                 <BriefDrawer>
-                  <AccountDrawerCard person={reut} details={[{label: 'מס בריף', value: String(4325 + i)}, {label: 'סבב', value: '1'}, {label: 'הערות', value: 'אין הערות'}]}/>
-                  <TeamDrawerCard person={dana} status={r.status} statusLabel={r.status === 'done' ? 'הסתיים' : r.status === 'waiting' ? 'ממתין' : 'בעבודה'} progress={r.status === 'done' ? 1 : r.status === 'waiting' ? 0.3 : 0.55} assignedAt="19.10 · 11:29" startedAt="19.10 · 11:43" finishedAt={r.status === 'done' ? '20.10 · 09:12' : undefined}/>
+                  <AccountDrawerCard person={reut} details={[{label: 'מס בריף', value: String(4325 + i)}, {label: 'סבב', value: '1'}]} aside={[{label: 'טראפיק', value: maya.name}, {label: 'הערות', value: r.status === 'waiting' ? 'ממתין להשלמות!' : 'אין הערות'}]}/>
+                  <TeamDrawerCard person={dana} status={r.status}  assignedAt="19.10 · 11:29" startedAt="19.10 · 11:43" finishedAt={r.status === 'done' ? '20.10 · 09:12' : undefined}/>
                 </BriefDrawer>
               </BriefRow>
             ))}
@@ -135,9 +132,29 @@ function Gallery() {
         </Item>
       </Section>
 
+      <Section title="Team card · Status bar" note="מודל השלישים: ממתין 1/3, בעבודה 2/3, הסתיים 3/3; מצבי מאשר: ריק, ממתין, בתיקונים, מאושר. גרסה קומפקטית: תווית 12.">
+        <Item label="Drawer · Team=5 (two rows, includes an approver)" wide>
+          <div className="bv2-row" data-status="working">
+            <BriefDrawer>
+              <AccountDrawerCard person={reut} details={[{label: 'מס בריף', value: '4325'}, {label: 'סוג', value: 'קריאייטיב'}, {label: 'סבב', value: '2'}]} aside={[{label: 'טראפיק', value: maya.name}, {label: 'הערות', value: 'ממתין להשלמות!'}]}/>
+              <TeamDrawerCard person={dana} status="waiting" assignedAt="19.10 · 11:29"/>
+              <TeamDrawerCard person={shani} status="working" assignedAt="19.10 · 11:29" startedAt="19.10 · 11:43"/>
+              <TeamDrawerCard person={{...yaniv, role: USERS.art.role}} status="done" assignedAt="19.10 · 11:29" startedAt="19.10 · 11:43" finishedAt="20.10 · 09:12"/>
+              <TeamDrawerCard person={{...maya, role: 'קריאייטיב'}} approver status="approval-revisions" sentAt="20.10 · 10:05"/>
+            </BriefDrawer>
+          </div>
+        </Item>
+        {(['approval-empty', 'approval-pending', 'approval-revisions', 'approved'] as const).map(st => (
+          <Item key={st} label={`Approver · ${st}`}>
+            <div className="g-team"><TeamDrawerCard person={{...maya, role: 'קריאייטיב'}} approver status={st} sentAt="20.10 · 10:05" approvedAt="20.10 · 12:30"/></div>
+          </Item>
+        ))}
+        <Item label="Compact (label 12)"><div className="g-team"><TeamDrawerCard person={dana} compact status="working" assignedAt="19.10 · 11:29" startedAt="19.10 · 11:43"/></div></Item>
+      </Section>
+
       <Section title="Count circle · Badge" note="'Polin V2 Num': ספרות במרכז העיגול, בגודל 100%. ״99+״ בבידוד LTR.">
-        <Item label="Count circle: Active / Pending / Default (on the canvas colour)" id="cmp-count">
-          <div className="g-inline" dir="ltr"><CountCircle state="active" count={25}/><CountCircle state="pending" count={3}/><CountCircle state="default" count={12}/></div>
+        <Item label="Count circle: Active / Pending / Default / Plus (on the canvas colour)" id="cmp-count">
+          <div className="g-inline" dir="ltr"><CountCircle state="active" count={25}/><CountCircle state="pending" count={3}/><CountCircle state="default" count={12}/><CountCircle state="plus"/></div>
         </Item>
         <Item label="Count circle 99+"><div className="g-inline"><CountCircle state="active" count={140}/><CountCircle state="pending" count={100}/></div></Item>
         <Item label="Badge"><div className="g-inline"><Badge count={6}/><Badge count={12}/><Badge count={250}/></div></Item>
