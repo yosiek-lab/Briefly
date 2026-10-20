@@ -212,6 +212,7 @@
   }
   nav .pastel-icon {
     color: inherit;
+    display: inline-flex;
   }
   .chat .pastel-icon {
     display: inline-flex;
@@ -221,7 +222,6 @@
     display: block;
   }
   footer .pastel-icon {
-    color: #fff;
     display: inline-flex;
   }
   .wz-tool .pastel-icon {
@@ -243,9 +243,6 @@
   .wz-stage .pastel-icon {
     width: 26px;
     height: 26px;
-    display: inline-flex;
-  }
-  .admin-app .pastel-icon {
     display: inline-flex;
   }
   .team-edit .pastel-icon {
@@ -284,7 +281,6 @@
     display: inline-flex;
   }
   .summary-box .pastel-icon {
-    color: #fff;
     display: inline-flex;
   }
   .brief-banner .pastel-icon {
@@ -294,6 +290,11 @@
     color: inherit;
   }
   .inbox-scroll .pastel-icon {
+    width: 26px;
+    height: 26px;
+    color: inherit;
+  }
+  .pastel-forms .pastel-icon {
     width: 26px;
     height: 26px;
     color: inherit;
@@ -413,9 +414,6 @@
   .pastel-icon.pastel-icon-users {
     --pastel-icon: url(/pastel-icons/users.svg);
   }
-  .summary-composer .pastel-icon {
-    letter-spacing: normal;
-  }
   .brief-card.frozen .pastel-icon {
     color: var(--p-frozen-ink);
   }
@@ -488,9 +486,6 @@
   .traffic-brief-close .pastel-icon {
     color: inherit;
   }
-  .admin-statistics-view .pastel-icon {
-    color: var(--m-ink);
-  }
   .dashboard-rail-panels .pastel-icon {
     display: inline-flex;
   }
@@ -506,9 +501,6 @@
     height: 36px;
     font-weight: 400;
     display: inline-flex;
-  }
-  .summary-composer-close .pastel-icon {
-    color: #7a8194;
   }
   .brief-modal .pastel-icon.anim-icon-x {
     color: inherit;
@@ -557,11 +549,20 @@
     width: 24px;
     height: 24px;
   }
+  .app-shell.figma-design .summary-box .pastel-icon {
+    color: #fff;
+  }
+  .app-shell.figma-design .summary-send .pastel-icon {
+    color: #fff;
+  }
   .app-shell.figma-design .team-brief-end .pastel-icon {
     display: inline-flex;
   }
   .pastel-icon:not(:last-child).pastel-icon-background {
     color: var(--p-select-text);
+  }
+  .app-shell.figma-design .summary-composer .pastel-icon {
+    letter-spacing: normal;
   }
   .brief-card:not(.frozen) .pastel-icon.pastel-icon-chat {
     color: inherit;
@@ -586,6 +587,9 @@
   }
   .dashboard-white-controls .pastel-icon.pastel-icon-settings {
     color: inherit;
+  }
+  .app-shell.figma-design .summary-composer-close .pastel-icon {
+    color: #7a8194;
   }
   .dashboard-white-controls .statistics-workspace .pastel-icon {
     color: #fff;
@@ -663,6 +667,9 @@
   .nav-sidebar .pastel-icon:not(.app-shell.figma-design:not(.dashboard-white-controls) *):not(button.selected *) {
     color: inherit;
   }
+  .pastel-icon:not(.avatar):not(.app-shell *):not(button *):not(.brief-modal *):not(.dashboard-white-controls *) {
+    color: var(--m-ink);
+  }
   .traffic-v2 .pastel-icon:last-child:not(button *):not(.dashboard-white-controls *):not(.chat-scroll *):not(.figma-design.personal-stats-view *) {
     color: var(--m-purple);
   }
@@ -683,9 +690,6 @@
   .pastel-icon > div:is(.brief-banner *) {
     font-weight: 400;
   }
-  .pastel-icon > div:is(.summary-composer *) {
-    letter-spacing: normal;
-  }
   .pastel-icon > div:is(.brief-card.frozen *) {
     color: var(--p-frozen-ink);
   }
@@ -697,6 +701,9 @@
   }
   .pastel-icon > div:is(.statistics-workspace *) {
     box-sizing: border-box;
+  }
+  .pastel-icon > div:is(.app-shell.figma-design .summary-composer *) {
+    letter-spacing: normal;
   }
   .pastel-icon > div:is(.app-shell.dashboard-white-controls .chat-header .chat-header-icon *) {
     color: #fff;
@@ -794,9 +801,6 @@
     width: 26.5px;
     height: 26.5px;
   }
-  .pastel-icon > div > svg:is(.summary-composer *) {
-    letter-spacing: normal;
-  }
   .pastel-icon > div > svg:is(.brief-card.frozen *) {
     color: var(--p-frozen-ink);
   }
@@ -839,10 +843,6 @@
     height: 36px;
     margin-top: 3px;
   }
-  .pastel-icon > div > svg:is(.admin-statistics-view *) {
-    stroke: var(--m-ink);
-    color: var(--m-ink);
-  }
   .pastel-icon > div > svg:is(.row-icon-summary-view *) {
     stroke-width: 1.75px;
     width: 26.5px;
@@ -858,6 +858,9 @@
     width: 26.5px;
     max-width: none;
     height: 26.5px;
+  }
+  .pastel-icon > div > svg:is(.app-shell.figma-design .summary-composer *) {
+    letter-spacing: normal;
   }
   .pastel-icon > div > svg:is(.traffic-v2 .brief-badges .v2-action-icon *) {
     stroke: currentColor;
@@ -904,6 +907,10 @@
     width: 26.5px;
     height: 26.5px;
   }
+  .pastel-icon > div > svg:not(.avatar):not(.app-shell *):not(button *):not(.dashboard-white-controls *) {
+    stroke: var(--m-ink);
+    color: var(--m-ink);
+  }
   .pastel-icon > div > svg:not(.avatar):not(button *):not(.dashboard-white-controls *):not(main *):not(.chat-scroll *) {
     stroke: var(--m-purple);
   }
@@ -912,16 +919,14 @@
     width: 26.5px;
     height: 26.5px;
   }
-  .pastel-icon > div > svg:is(button *):not(.app-shell *):not([role="dialog"] *):not(:has(> :nth-child(2):last-child)):not(.anim-icon-settings *) {
+  .pastel-icon > div > svg:is(.admin-app.dashboard-personalized *):not(:has(> :nth-child(2):last-child)):not(main *):not(.admin-personal-settings *) {
     stroke-width: 1.75px;
-  }
-  .pastel-icon > div > svg:is(.chat-popup-wrap *):not(.chat-scroll *):not(.dashboard-white-controls *):not(.anim-icon-chat *):not([role="dialog"] *) {
-    color: #8a90a0;
-    stroke: #8a90a0;
-  }
-  .pastel-icon > div > svg:is(.admin-app.dashboard-personalized *):not(:has(> :nth-child(2):last-child)):not(.admin-personal-settings *):not(.admin-statistics-view *) {
     width: 24px;
     height: 24px;
+  }
+  .pastel-icon > div > svg:is(.chat-popup-wrap *):not(.chat-scroll *):not(.dashboard-white-controls *):not([role="dialog"] *):not(.anim-icon-chat *) {
+    color: #8a90a0;
+    stroke: #8a90a0;
   }
   .pastel-icon > div > svg:is(.app-shell.figma-design:not(.dashboard-white-controls) *):not(button *):not(.right-rail:not(.chat-rail) *):not(:has(> :nth-child(3):last-child)):not(form *) {
     color: var(--m-purple);
@@ -939,14 +944,14 @@
   }
 
   /* .pastel-icon > div > svg > g */
-  .pastel-icon > div > svg > g:is(.summary-composer *) {
-    letter-spacing: normal;
-  }
   .pastel-icon > div > svg > g:is(.brief-card.frozen *) {
     color: var(--p-frozen-ink);
   }
   .pastel-icon > div > svg > g:is(.brief-page-heading *) {
     pointer-events: auto;
+  }
+  .pastel-icon > div > svg > g:is(.app-shell.figma-design .summary-composer *) {
+    letter-spacing: normal;
   }
   .pastel-icon > div > svg > g:is(.metric-panel, .metric-panel *, article, article *) {
     font-weight: 400;
@@ -982,14 +987,14 @@
   }
 
   /* .pastel-icon > div > svg > g > path */
-  .pastel-icon > div > svg > g > path:is(.summary-composer *) {
-    letter-spacing: normal;
-  }
   .pastel-icon > div > svg > g > path:is(.brief-card.frozen *) {
     color: var(--p-frozen-ink);
   }
   .pastel-icon > div > svg > g > path:is(.brief-page-heading *) {
     pointer-events: auto;
+  }
+  .pastel-icon > div > svg > g > path:is(.app-shell.figma-design .summary-composer *) {
+    letter-spacing: normal;
   }
   .pastel-icon > div > svg > g > path:is(.metric-panel, .metric-panel *, article, article *) {
     font-weight: 400;
@@ -1019,9 +1024,6 @@
   .pastel-icon > div > svg > path:is(.brief-banner *) {
     font-weight: 400;
   }
-  .pastel-icon > div > svg > path:is(.summary-composer *) {
-    letter-spacing: normal;
-  }
   .pastel-icon > div > svg > path:is(.brief-card.frozen *) {
     color: var(--p-frozen-ink);
   }
@@ -1031,13 +1033,12 @@
   .pastel-icon > div > svg > path:is(.statistics-workspace *) {
     box-sizing: border-box;
   }
-  .pastel-icon > div > svg > path:is(.admin-statistics-view *) {
-    stroke: var(--m-ink);
-    color: var(--m-ink);
-  }
   .pastel-icon > div > svg > path:not(:first-child):is(.row-chat-button *) {
     stroke: #e5636a;
     stroke-width: 2.6px;
+  }
+  .pastel-icon > div > svg > path:is(.app-shell.figma-design .summary-composer *) {
+    letter-spacing: normal;
   }
   .pastel-icon > div > svg > path:is(.dashboard-white-controls .statistics-workspace *) {
     stroke: #fff;
@@ -1061,6 +1062,10 @@
   .pastel-icon > div > svg > path:is(.app-shell:not(.dashboard-white-controls) .statistics-insight-icon *) {
     stroke: var(--m-purple);
     color: var(--m-purple);
+  }
+  .pastel-icon > div > svg > path:not(.avatar):not(.app-shell *):not(button *):not(.dashboard-white-controls *) {
+    stroke: var(--m-ink);
+    color: var(--m-ink);
   }
   .pastel-icon > div > svg > path:is(.app-shell *):not(button *):not(.dashboard-white-controls *):not(.right-rail:not(.chat-rail) *):not(.chat-scroll *) {
     stroke: var(--m-purple);

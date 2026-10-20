@@ -213,6 +213,9 @@
   .workspace-body {
     gap: 15px;
   }
+  .workspace-body:has(.people-menu-v2) {
+    gap: 0;
+  }
   .workspace-body:has(.team-state.sick) {
     gap: 0;
   }
@@ -282,7 +285,13 @@
   .workspace-body:has(.avatar) {
     gap: 0;
   }
+  .workspace-body:has(.people-menu-v2) {
+    gap: 0;
+  }
   .workspace-body:has(select:nth-child(2):last-child) {
+    gap: 0;
+  }
+  .traffic-v2.mobile-panel-messages .workspace-body:nth-child(2n) {
     gap: 0;
   }
   .workspace-body:not(.avatar):not(.art-shell:not(.split-demo) *) {

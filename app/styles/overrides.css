@@ -70,7 +70,8 @@ select:not([multiple]):not([size]):not(:lang(ae), :lang(ar), :lang(arc), :lang(b
   }
 }
 
-:is(textarea, input):focus::placeholder {
+/* Placeholders disappear on focus, except inside dialogs and panels where they stay as a hint */
+:is(textarea, input):not(:is([role="dialog"], .modal, .modal-form, .profile-settings-modal, .settings-panel, .brief-form) *):focus::placeholder {
   color: #0000 !important;
   opacity: 0 !important;
 }

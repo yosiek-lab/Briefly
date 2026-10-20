@@ -227,9 +227,129 @@
     transform: translate(calc(6px - 50%));
   }
 
+  /* .v2-hover-menu */
+  .v2-hover-menu {
+    text-align: right;
+    z-index: 80;
+    color: var(--m-ink);
+    background: #fff;
+    border: 1px solid #e2e4ea;
+    border-radius: 12px;
+    width: max-content;
+    min-width: 128px;
+    max-width: 230px;
+    padding: 6px;
+    position: absolute;
+    top: 0;
+    box-shadow: 0 10px 30px #29334524;
+  }
+  .v2-hover-menu:has(.avatar) {
+    left: 100%;
+  }
+  .v2-menu-wrap.side-bottom .v2-hover-menu {
+    top: 100%;
+    right: 0;
+  }
+
+  /* .v2-hover-menu > button */
+  .v2-hover-menu > button {
+    cursor: pointer;
+    text-wrap-mode: nowrap;
+    text-align: right;
+    white-space-collapse: collapse;
+    font-synthesis: none;
+    letter-spacing: normal;
+    font-variation-settings: normal;
+    color: var(--m-ink);
+    direction: rtl;
+    border-radius: 8px;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    min-height: 0;
+    padding: 8px 12px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 400;
+    display: flex;
+  }
+  .v2-hover-menu > button:is(main *) {
+    transition: background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out),opacity var(--dur-fast) var(--ease-out);
+  }
+  .v2-hover-menu > button.v2-person-choice {
+    text-wrap-mode: wrap;
+  }
+  .v2-hover-menu > button.v2-menu-selected:is(.dashboard-white-controls *) {
+    color: var(--m-purple);
+  }
+  .v2-hover-menu > button.v2-menu-selected:is(.v2-menu-wrap.side-bottom *) {
+    color: var(--m-purple);
+  }
+  .v2-hover-menu > button:is(.app-shell:not(.dashboard-white-controls) .nav-sidebar *) {
+    color: #fff;
+  }
+
   /* .v2-legacy-nav */
   .v2-legacy-nav {
     display: none;
+  }
+
+  /* .v2-menu-selected */
+  .v2-menu-selected {
+    cursor: pointer;
+    text-wrap-mode: nowrap;
+    text-align: right;
+    white-space-collapse: collapse;
+    font-synthesis: none;
+    letter-spacing: normal;
+    font-variation-settings: normal;
+    color: var(--m-purple);
+    background-color: var(--m-track);
+    background-image: initial;
+    background-position-x: initial;
+    background-position-y: initial;
+    background-size: initial;
+    background-repeat: initial;
+    background-attachment: initial;
+    background-origin: initial;
+    background-clip: initial;
+    direction: rtl;
+    border-radius: 8px;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    min-height: 0;
+    padding: 8px 12px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 400;
+    display: flex;
+  }
+  .app-shell .v2-menu-selected {
+    transition: background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out),opacity var(--dur-fast) var(--ease-out);
+  }
+  .v2-menu-selected.v2-person-choice {
+    text-wrap-mode: wrap;
+    background-color: var(--m-purple);
+    justify-items: center;
+    gap: 9px;
+    height: auto;
+    position: relative;
+  }
+  .app-shell.dashboard-white-controls .v2-nav-icons .v2-menu-selected {
+    box-shadow: none;
+    border-color: #0000;
+    outline: 0;
+  }
+  .app-shell:not(.dashboard-white-controls) .nav-sidebar .v2-menu-selected {
+    color: #fff;
+    border-color: var(--m-purple);
+  }
+
+  /* .v2-menu-selected > span */
+  .v2-menu-selected > span:nth-child(2) {
+    min-width: 0;
+    line-height: 1.4;
   }
 
   /* .v2-menu-wrap */
@@ -398,6 +518,15 @@
     left: calc(50% + 6px);
   }
 
+  /* .v2-hover-menu */
+  .v2-hover-menu {
+    right: 0;
+  }
+  .v2-hover-menu:has(.avatar) {
+    left: auto;
+    right: 100%;
+  }
+
   /* .v2-menu-wrap */
   .v2-menu-wrap:has(.manager-scope-button) {
     order: -1;
@@ -460,6 +589,25 @@
     outline-offset: 3px;
     border-radius: 8px;
     outline: 2px solid #2e2e2e;
+  }
+
+  /* .v2-hover-menu > button */
+  .v2-hover-menu > button[class=""]:focus {
+    background: #f5f6f9;
+  }
+  .v2-hover-menu > button[class=""]:hover {
+    background: #f5f6f9;
+  }
+  .v2-hover-menu > button[class=""]:focus-visible {
+    background: #f5f6f9;
+  }
+
+  /* .v2-menu-selected */
+  .v2-menu-selected.v2-person-choice:focus-visible {
+    outline-offset: 3px;
+  }
+  .app-shell:not(.dashboard-white-controls) .nav-sidebar .v2-menu-selected:focus-visible {
+    outline: 2px solid #08f;
   }
 
   /* .v2-nav-icons > button */

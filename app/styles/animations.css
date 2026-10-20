@@ -1,4 +1,6 @@
 /* Keyframes */
+@keyframes exit{to{opacity:var(--tw-exit-opacity,1);transform:translate3d(var(--tw-exit-translate-x,0),var(--tw-exit-translate-y,0),0)scale3d(var(--tw-exit-scale,1),var(--tw-exit-scale,1),var(--tw-exit-scale,1))rotate(var(--tw-exit-rotate,0));filter:blur(var(--tw-exit-blur,0))}}
+
 @keyframes chat-pop-in{0%{opacity:0;transform:translateY(14px)scale(.985)}to{opacity:1;transform:none}}
 
 @keyframes summary-card-in{0%{opacity:0;transform:translateY(24px)scale(.96)}to{opacity:1;transform:none}}
@@ -35,6 +37,18 @@
 
 @keyframes wz-flap{0%,to{transform:skew(0)scaleY(1)}45%,60%{transform:skew(-8deg)scaleY(.9)}}
 
+@keyframes wz-pop{0%{transform:scale(0)}to{transform:scale(1)}}
+
+@keyframes wz-stamp{0%,to{transform:translateY(-14px)}38%{transform:translateY(-14px)}50%{transform:translateY(0)scaleY(.93)}58%{transform:translateY(0)scaleY(1)}75%{transform:translateY(-14px)}}
+
+@keyframes wz-shake{0%{transform:translate(-1px)rotate(-.6deg)}to{transform:translate(1px)rotate(.6deg)}}
+
+@keyframes wz-flame{0%{opacity:.35;transform:scaleY(.6)}to{opacity:1;transform:scaleY(1.15)}}
+
+@keyframes wz-launch{0%{transform:translateY(0)}15%{transform:translateY(8px)}to{opacity:0;transform:translateY(-560px)scaleY(1.08)}}
+
+@keyframes wz-cloud{to{opacity:0;transform:translateY(70px)}}
+
 @keyframes wz-fade-up{0%{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
 @keyframes bw-tick{to{stroke-dashoffset:0}}
@@ -43,7 +57,21 @@
 
 @keyframes bw-tick-loop{0%{opacity:1}12%,55%{opacity:0}68%,to{opacity:1}}
 
+@keyframes bw-bar{0%,to{transform:scaleY(1)}22%{transform:scaleY(.35)}44%,to{transform:scaleY(1)}}
+
+@keyframes bw-scribble{0%,10%{stroke-dashoffset:0}35%,45%{stroke-dashoffset:1px}75%,to{stroke-dashoffset:0}}
+
+@keyframes bw-swap-out{0%,20%,85%,to{opacity:1}40%,65%{opacity:0}}
+
+@keyframes bw-swap-in{0%,20%,85%,to{opacity:0}40%,65%{opacity:1}}
+
+@keyframes bw-step{0%,to{transform:translate(0)}30%{transform:translate(3px,-5px)}55%{transform:translate(1px)}}
+
+@keyframes bw-speed{0%{stroke-dashoffset:0;opacity:1}45%{stroke-dashoffset:-1px;opacity:0}46%{stroke-dashoffset:1px;opacity:0}to{stroke-dashoffset:0;opacity:1}}
+
 @keyframes tw-art-in{0%{opacity:0;transform:translateY(8px)scale(.94)}to{opacity:1;transform:none}}
+
+@keyframes tw-bye-in{0%{opacity:0;transform:scale(.6)rotate(-8deg)}to{opacity:1;transform:none}}
 
 @keyframes pastel-reveal{0%{opacity:0;clip-path:inset(0 0 100%)}55%{opacity:.75}to{opacity:1;clip-path:inset(0)}}
 
@@ -52,3 +80,5 @@
 @keyframes m-unfold{0%{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 
 @keyframes m-stack-in{0%{opacity:0;transform:translateY(-14px)scale(.97)}to{opacity:1;transform:none}}
+
+@keyframes m-pop{0%{opacity:0;transform:translateY(10px)scale(.98)}to{opacity:1;transform:none}}

@@ -30,9 +30,6 @@
 
   .statistics-workspace .metric-horizontal:not(.stats-brief-bars) .metric-horizontal-row > div > strong {
     white-space: nowrap;
-  }
-
-  .statistics-workspace .metric-horizontal:not(.stats-brief-bars) .metric-horizontal-row > div > strong:where(:not(.statistics-workspace .team-compare-grid .metric-horizontal-row > div)) {
     flex: none;
   }
 }
@@ -87,11 +84,8 @@
     height: 280px;
   }
 
-  .statistics-workspace .stats-panel > .stats-ring:where(:not(.statistics-workspace .stats-deadline-panel > .stats-ring)) {
-    flex-wrap: wrap;
-  }
-
   .statistics-workspace .stats-panel > .stats-ring {
+    flex-wrap: wrap;
     gap: 20px;
   }
 
@@ -111,7 +105,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .statistics-workspace .metric-donut-large:where(:not(.statistics-workspace .metric-donut-large > div:first-child)) {
+  .statistics-workspace .metric-donut-large {
     flex-direction: column;
   }
 
@@ -147,7 +141,7 @@
     min-width: 0;
   }
 
-  .statistics-workspace .stats-bar-label > small:where(:not(.statistics-workspace :is(.stats-bar-label, .metric-horizontal-row > div, .stats-round-bars > button > strong), .statistics-workspace :is(.stats-bar-label, .metric-horizontal-row > div, .stats-round-bars > button > strong, .stats-group-row > button), .statistics-workspace .stats-brief-bars .stats-bar-label)) {
+  .statistics-workspace .stats-bar-label > small:where(:not(.statistics-workspace :is(.stats-bar-label, .metric-horizontal-row > div, .stats-round-bars > button > strong), .statistics-workspace :is(.stats-bar-label, .metric-horizontal-row > div, .stats-round-bars > button > strong, .stats-group-row > button))) {
     overflow-wrap: break-word;
   }
 

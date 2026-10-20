@@ -513,6 +513,137 @@
     gap: 10px;
     display: grid;
   }
+  .pc-grid.day {
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  /* .people-all */
+  .people-all {
+    font-synthesis: none;
+    letter-spacing: normal;
+    font-variation-settings: normal;
+    color: #fff;
+    cursor: pointer;
+    background: var(--m-purple);
+    border: 0;
+    border-radius: 999px;
+    min-width: 76px;
+    height: 28px;
+    padding: 0 18px;
+    font-family: Polin,Arial,sans-serif;
+    font-size: 13px;
+    transition: filter .2s,transform .15s;
+  }
+
+  /* .people-cancel */
+  .people-cancel {
+    font-synthesis: none;
+    letter-spacing: normal;
+    font-variation-settings: normal;
+    color: #fff;
+    cursor: pointer;
+    background: var(--m-lilac);
+    border: 0;
+    border-radius: 999px;
+    min-width: 76px;
+    height: 28px;
+    padding: 0 18px;
+    font-family: Polin,Arial,sans-serif;
+    font-size: 13px;
+    transition: filter .2s,transform .15s;
+  }
+
+  /* .people-chip */
+  .people-chip {
+    font-synthesis: none;
+    letter-spacing: normal;
+    font-variation-settings: normal;
+    text-align: right;
+    cursor: pointer;
+    min-width: 0;
+    animation-name: m-unfold;
+    animation-duration: .32s;
+    animation-timing-function: cubic-bezier(.2,.8,.2,1);
+    animation-iteration-count: 1;
+    animation-direction: normal;
+    animation-play-state: running;
+    animation-fill-mode: both;
+    animation-timeline: auto;
+    animation-range: normal;
+    animation-delay: calc(var(--i,0) * 22ms);
+    background: 0 0;
+    border: 0;
+    border-radius: 12px;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    font-family: Polin,Arial,sans-serif;
+    transition: background-color .2s;
+    display: flex;
+  }
+
+  /* .people-chip-avatar */
+  .people-chip-avatar {
+    width: 36px;
+    height: 36px;
+    color: var(--m-purple);
+    border-radius: 50%;
+    flex: none;
+    align-items: center;
+    display: grid;
+    overflow: hidden;
+  }
+  .people-chip-avatar.is-client {
+    background: var(--m-pale);
+    justify-items: center;
+    font-size: 15px;
+  }
+  .people-chip-avatar.user-avatar {
+    color: #2e2e2e;
+    display: inline-flex;
+  }
+
+  /* .people-chip-text */
+  .people-chip-text {
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.2;
+    display: flex;
+  }
+
+  /* .people-chip-text > small */
+  .people-chip-text > small {
+    color: var(--m-ink);
+    font-size: 10px;
+  }
+
+  /* .people-chip-text > strong */
+  .people-chip-text > strong {
+    color: var(--m-purple);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 13px;
+    font-weight: 400;
+    overflow: hidden;
+  }
+
+  /* .people-grid */
+  .people-grid {
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 14px 12px;
+    max-height: 280px;
+    padding: 2px;
+    display: grid;
+    overflow: auto;
+  }
+
+  /* .people-menu-foot */
+  .people-menu-foot {
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
+    display: flex;
+  }
 
   /* .planning-filters */
   .planning-filters {
@@ -585,6 +716,64 @@
     font-family: inherit;
     font-size: 12px;
     text-decoration: underline;
+  }
+
+  /* .planning-people-tabs */
+  .planning-people-tabs {
+    border: 0;
+    gap: 0;
+    margin-bottom: 18px;
+    display: flex;
+  }
+
+  /* .planning-people-tabs > button */
+  .planning-people-tabs > button {
+    font-synthesis: none;
+    letter-spacing: normal;
+    font-style: inherit;
+    font-variant: inherit;
+    font-weight: inherit;
+    font-stretch: inherit;
+    line-height: inherit;
+    font-optical-sizing: inherit;
+    font-size-adjust: inherit;
+    font-kerning: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    cursor: pointer;
+    text-align: center;
+    white-space: nowrap;
+    border-top: 0;
+    border-left: 0;
+    border-right: 0;
+    border-image: initial;
+    border-bottom: 3px solid var(--m-lilac);
+    color: var(--m-lilac);
+    background: 0 0;
+    border-radius: 0;
+    flex: 1;
+    padding: 4px 6px 8px;
+    font-family: inherit;
+    font-size: 13px;
+    transition: color .2s,border-color .2s;
+    position: relative;
+  }
+  .planning-people-tabs > button::after {
+    display: none;
+  }
+  .planning-people-tabs > button[aria-pressed="true"] {
+    color: var(--m-purple);
+    border-bottom-color: var(--m-purple);
+  }
+  .planning-people-tabs > button[aria-pressed="true"]::after {
+    content: "";
+    background: var(--m-purple);
+    border-radius: 2px;
+    height: 3px;
+    position: absolute;
+    bottom: -1px;
+    left: -4px;
+    right: -4px;
   }
 
   /* .planning-rail */
@@ -694,5 +883,27 @@
   /* .pc-brief */
   .pc-brief:hover {
     filter: brightness(.97);
+  }
+
+  /* .people-all */
+  .people-all:hover {
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+  }
+
+  /* .people-cancel */
+  .people-cancel:hover {
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+  }
+
+  /* .people-chip */
+  .people-chip:hover {
+    background: var(--m-paler);
+  }
+
+  /* .planning-people-tabs > button */
+  .planning-people-tabs > button:hover {
+    color: var(--m-purple);
   }
 }

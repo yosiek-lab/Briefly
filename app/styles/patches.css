@@ -98,7 +98,95 @@
     }
   }
 
-  .statistics-workspace .stats-filters .date-field > input {
-    padding-left: 14px;
+  :is(.modal-scroll input):is(.date-field > input) {
+    padding: 11px 13px;
+  }
+
+  :is(.stats-query input):is(.date-field > input) {
+    padding-right: 37px;
+  }
+
+  :is(.profile-fields input):is(.date-field > input) {
+    padding: 9px 12px;
+  }
+
+  :is(.statistics-workspace .stats-filters input):is(.date-field > input) {
+    padding: 0 14px;
+  }
+
+  :is(.statistics-workspace :is(.stats-filters, .personal-filter-row, .stats-profile-controls, .stats-subcontrols) label :is(select, input)):is(.date-field > input) {
+    padding-inline-start: var(--filter-content-inset);
+  }
+
+  :is(.workflow-runtime-fields input):is(.date-field > input) {
+    padding: 6px 9px;
+  }
+
+  :is(.workflow-field-form input):is(.date-field > input) {
+    padding: 6px 11px;
+  }
+
+  :is(.manager-statistics .personal-filter-row input):is(.date-field > input) {
+    padding: 0 12px;
+  }
+
+  :is(.stats-individual-tools .stats-ask input):is(.date-field > input) {
+    padding: 0 10px;
+  }
+
+  :is(html body .statistics-workspace .stats-profile-filter-row :is(input, .stats-more)):is(.date-field > input) {
+    padding-block: 0 !important;
+  }
+
+  :is(.app-shell.figma-design .summary-attach-add input):is(.date-field > input) {
+    padding: 0 10px;
+  }
+
+  .date-field:is(.date-field > input) {
+    padding: 0 12px;
+  }
+
+  :is(.date-field > input):is(.date-field > input), :is(.brief-wizard .bw-form .bw-sbox :is(input:not(.wz-file-input), select)):is(.date-field > input) {
+    padding: 0;
+  }
+
+  :is(.admin-app .admin-search input):is(.date-field > input) {
+    padding: 0 !important;
+  }
+
+  :is(.admin-app .admin-filter-bar input[type="date"]):is(.date-field > input) {
+    padding: 0 14px !important;
+  }
+
+  :is([data-slot="dialog-content"].admin-modal input:not([type="checkbox"]):not([type="radio"])):is(.date-field > input) {
+    padding: 0 13px !important;
+  }
+
+  :is(.pastel-brief-form :is(input[data-slot="input"], select, textarea)):is(.date-field > input) {
+    padding: 9px 12px !important;
+  }
+
+  :is(.profile-settings-modal .profile-fields input):is(.date-field > input) {
+    padding: 0 12px !important;
+  }
+
+  :is(html body .app-shell .header-search input:not(#x):not(#y)):is(.date-field > input) {
+    padding-right: 36px !important;
+  }
+
+  :is(html body .app-shell .personal-filter-row label :is(select, input, .date-field, .menu-select, button):not(#x):not(#y)):is(.date-field > input) {
+    padding: 0 2px !important;
+  }
+
+  :is(html body .app-shell .personal-filter-row .date-field:not(#x):not(#y)):is(.date-field > input) {
+    padding: 0 !important;
+  }
+
+  :is(html body .app-shell .manager-statistics .personal-filter-row label:has(.date-field):not(#x):not(#y)):is(.date-field > input) {
+    padding-left: 12px;
+  }
+
+  :is(html body .app-shell .manager-statistics .personal-filter-row .date-field:not(#x):not(#y)):is(.date-field > input) {
+    padding: 0 !important;
   }
 }

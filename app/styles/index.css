@@ -3,10 +3,11 @@
    app.components  every component, one file per area
    app.responsive  media-query adjustments, one sub-layer per breakpoint (in order)
    app.states      hover / focus / active
+   app.legacy      screens not captured yet, original rules as written
    app.patches     a few properties kept exactly as originally written (direction-dependent spacing)
    app.overrides   global resets that must win */
-@layer app.base, app.components, app.responsive, app.states, app.patches, app.overrides;
-@layer app.responsive.max-1250, app.responsive.max-980, app.responsive.max-740, app.responsive.max-740-touch-coarse, app.responsive.min-741, app.responsive.max-1200, app.responsive.max-850, app.responsive.min-851-max-1500, app.responsive.min-741-max-1200, app.responsive.min-1600, app.responsive.max-1000, app.responsive.max-1100, app.responsive.min-1800, app.responsive.max-1050, app.responsive.min-1101, app.responsive.min-1101-max-1690, app.responsive.min-1101-max-1350, app.responsive.supports-selector-webkit-scrollbar, app.responsive.min-1351, app.responsive.max-900, app.responsive.max-1190, app.responsive.max-1450, app.responsive.max-1600, app.responsive.hmax-640-max-900, app.responsive.hmax-919, app.responsive.hmin-641-min-901, app.responsive.max-1200-max-1250, app.responsive.max-1200-max-740, app.responsive.max-1200-min-741, app.responsive.max-1100-max-740, app.responsive.max-1100-min-741, app.responsive.min-1101-min-741, app.responsive.verbatim;
+@layer app.base, app.components, app.responsive, app.states, app.legacy, app.patches, app.overrides;
+@layer app.responsive.max-1250, app.responsive.max-980, app.responsive.max-740, app.responsive.max-740-touch-coarse, app.responsive.min-741, app.responsive.max-1200, app.responsive.max-850, app.responsive.min-851-max-1500, app.responsive.min-741-max-1200, app.responsive.min-1600, app.responsive.max-1000, app.responsive.max-1100, app.responsive.min-1800, app.responsive.max-1050, app.responsive.min-1101, app.responsive.min-1101-max-1690, app.responsive.min-1101-max-1350, app.responsive.supports-selector-webkit-scrollbar, app.responsive.min-1351, app.responsive.max-600, app.responsive.max-900, app.responsive.max-1190, app.responsive.max-1500, app.responsive.max-1450, app.responsive.max-1600, app.responsive.hmax-640-max-900, app.responsive.hmax-919, app.responsive.hmin-641-min-901, app.responsive.max-1200-max-1250, app.responsive.max-1200-max-740, app.responsive.max-1200-min-741, app.responsive.max-1100-max-740, app.responsive.max-1100-min-741, app.responsive.max-1050-max-740, app.responsive.min-1101-min-741, app.responsive.max-1500-max-1100, app.responsive.verbatim;
 @import "./fonts.css";
 @import "./animations.css";
 @import "./base.css";
@@ -26,5 +27,6 @@
 @import "./wizards.css";
 @import "./components.css";
 @import "./container-queries.css";
+@import "./legacy.css";
 @import "./patches.css";
 @import "./overrides.css";

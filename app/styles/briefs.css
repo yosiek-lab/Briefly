@@ -653,19 +653,12 @@
     box-shadow: 0 8px 12px #2933451f;
   }
   .brief-modal.pastel-review-modal {
+    color: var(--p-ink);
     max-height: calc(100dvh - 48px);
   }
   .brief-modal.complete-assign-modal {
     height: min(780px,100dvh - 48px);
     max-height: calc(100dvh - 48px);
-  }
-  .brief-modal:has(.modal-client-logo) {
-    color: var(--p-ink);
-    border-color: #ffffffb3;
-    border-radius: 24px;
-    width: min(740px,100vw - 32px);
-    max-width: 740px;
-    box-shadow: 0 12px 40px #29334524;
   }
   .brief-modal:has(.staff-picker-list) {
     border-color: #ffffffb3;
@@ -676,11 +669,26 @@
     max-height: calc(100dvh - 48px);
     box-shadow: 0 12px 40px #29334524;
   }
+  .brief-modal:has(.modal-header-actions) {
+    border-color: #ffffffb3;
+    border-radius: 24px;
+    width: min(740px,100vw - 32px);
+    max-width: 740px;
+    box-shadow: 0 12px 40px #29334524;
+  }
   .brief-modal:has(.missing-assignment-note) {
     height: min(780px,100dvh - 48px);
   }
   .brief-modal:has(.avatar):has(button:nth-child(2)) {
     height: min(780px,100dvh - 48px);
+  }
+  .brief-modal:not(:first-child):has(.modal-client-logo) {
+    color: var(--p-ink);
+    border-color: #ffffffb3;
+    border-radius: 24px;
+    width: min(740px,100vw - 32px);
+    max-width: 740px;
+    box-shadow: 0 12px 40px #29334524;
   }
   .brief-modal:has(button:nth-child(2)):not(:first-child) {
     box-shadow: 0 12px 40px #29334524;
@@ -688,7 +696,7 @@
   .brief-modal:not(.avatar):not(.pastel-brief-form):not(:last-child) {
     color: var(--p-ink);
   }
-  .brief-modal:not(.avatar):not(:has(.avatar)):not(.pastel-brief-form):not(:last-child) {
+  .brief-modal:not(.avatar):not(.pastel-brief-form):not(:has(.avatar)):not(:last-child) {
     border-color: #ffffffb3;
     border-radius: 24px;
     width: min(740px,100vw - 32px);
@@ -948,12 +956,12 @@
     justify-content: flex-end;
     padding: 0;
   }
-  .crew-surface-waiting .crew-bar-fill {
-    width: 116px;
-  }
   .crew-surface-working .crew-bar-fill {
     background-color: #c9d7fb;
     width: calc(50% + 58px);
+  }
+  .crew-row[data-status="waiting"] .crew-bar-fill {
+    width: 116px;
   }
 
   /* .crew-bar-label */
@@ -970,13 +978,17 @@
     right: auto;
     transform: translateY(-50%);
   }
-  .crew-surface-waiting .crew-bar-label {
-    left: auto;
-    right: 18px;
-  }
   .crew-surface-working .crew-bar-label {
     left: 50%;
     transform: translate(-50%,-50%);
+  }
+  .brief-card.brief-pending-view .crew-bar-label {
+    left: 50%;
+    transform: translate(-50%,-50%);
+  }
+  .crew-row[data-status="waiting"] .crew-bar-label {
+    left: auto;
+    right: 18px;
   }
 
   /* .crew-dot */
@@ -1005,17 +1017,33 @@
     display: grid;
   }
   div > .crew-icon-button {
+    color: var(--m-purple);
+  }
+  details .crew-icon-button {
     font-synthesis: none;
     letter-spacing: normal;
     font-variation-settings: normal;
     transition: background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out),opacity var(--dur-fast) var(--ease-out);
-    color: var(--m-purple);
     font-family: Polin,Arial,sans-serif;
   }
-  .crew-icon-button.is-info {
+  .crew-icon-button.summary-missing {
     cursor: pointer;
     width: 28px;
     height: 28px;
+  }
+  .crew-surface-done .crew-icon-button {
+    font-synthesis: none;
+    letter-spacing: normal;
+    font-variation-settings: normal;
+    transition: background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out),opacity var(--dur-fast) var(--ease-out);
+    font-family: Polin,Arial,sans-serif;
+  }
+  .brief-day-layout.with-day-navigation .crew-icon-button {
+    font-synthesis: none;
+    letter-spacing: normal;
+    font-variation-settings: normal;
+    transition: background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out),opacity var(--dur-fast) var(--ease-out);
+    font-family: Polin,Arial,sans-serif;
   }
 
   /* .crew-person */
@@ -1081,6 +1109,9 @@
   }
   .crew-row.crew-surface-working {
     --fill-left: 33.333%;
+  }
+  .crew-row[data-status="empty"] {
+    --fill-left: 0%;
   }
 
   /* .crew-rows */
@@ -1829,6 +1860,9 @@
   .traffic-v2.mobile-panel-messages .pill.red {
     position: static;
   }
+  .brief-card:has(.brief-details) .pill.yellow {
+    position: static;
+  }
   .brief-card.frozen .pill:not(.brief-deadline) {
     color: var(--p-frozen-ink);
   }
@@ -1838,6 +1872,12 @@
   .brief-card.new-pending .pill.brief-deadline.red {
     max-width: 160px;
     top: 0;
+    overflow: hidden;
+  }
+  .brief-card:has(.brief-details) .pill:nth-child(2) {
+    max-width: 160px;
+    top: 0;
+    left: 151px;
     overflow: hidden;
   }
   .brief-card.brief-pending-view .pill:not(.row-icon) {
@@ -1977,8 +2017,91 @@
     padding-inline: 16px;
     font-size: 12px;
   }
+  .pill-select-button:not(:last-child) {
+    outline: 0;
+  }
   .app-shell.dashboard-white-controls .calendar-period-controls .pill-select-button {
     background-color: #fff;
+  }
+
+  /* .pill-select-menu */
+  .pill-select-menu {
+    z-index: 60;
+    top: calc(100% + 6px);
+    background: #fff;
+    border: 1px solid #e2e4ea;
+    border-radius: 12px;
+    min-width: 100%;
+    padding: 6px;
+    position: absolute;
+    inset-inline-start: 0;
+    box-shadow: 0 10px 30px #29334524;
+  }
+  .pill-select-menu:has(strong) {
+    background: #fff;
+    border: 0;
+    border-radius: 18px;
+    width: 640px;
+    padding: 18px 22px 16px;
+    animation: .28s cubic-bezier(.2,.8,.2,1) both m-pop;
+    inset-inline: auto 0;
+    box-shadow: 0 12px 40px #4d4a4a24;
+  }
+  .pill-select-menu:nth-child(n+4) {
+    z-index: 1000;
+    inset-inline-start: auto;
+  }
+
+  /* .pill-select-menu > ul */
+  .pill-select-menu > ul {
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+  }
+
+  /* .pill-select-menu > ul > li > button */
+  .pill-select-menu > ul > li > button {
+    font-synthesis: none;
+    letter-spacing: normal;
+    text-align: right;
+    width: 100%;
+    font-style: inherit;
+    font-variant: inherit;
+    font-weight: inherit;
+    font-stretch: inherit;
+    line-height: inherit;
+    font-optical-sizing: inherit;
+    font-size-adjust: inherit;
+    font-kerning: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    color: var(--m-ink);
+    white-space: nowrap;
+    cursor: pointer;
+    background: 0 0;
+    border: 0;
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-family: inherit;
+    font-size: 12px;
+    display: block;
+  }
+  .pill-select-menu > ul > li > button:is(main *) {
+    transition: background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out),opacity var(--dur-fast) var(--ease-out);
+  }
+  .pill-select-menu > ul > li > button:is([role="dialog"] *) {
+    padding-top: 8px;
+    padding-bottom: 8px;
+    font-size: 13px;
+  }
+  .pill-select-menu > ul > li > button[aria-selected="true"] {
+    color: var(--m-purple);
+    background-position-x: initial;
+    background-position-y: initial;
+    background-color: var(--m-track);
   }
 
   /* .pill-select-sizer */
@@ -2666,6 +2789,9 @@
     padding: 4px 16px;
     font-size: 12px;
   }
+  .app-shell .v2-filter-trigger[aria-expanded="true"] {
+    outline: 0;
+  }
   .app-shell.figma-design.dashboard-white-controls .team-box .v2-filter-trigger {
     color: #4c4c4c;
     background-color: #fff;
@@ -2771,6 +2897,23 @@
     padding-right: 2px;
   }
 
+  /* .brief-details */
+  .brief-details {
+    flex-direction: column;
+  }
+
+  /* .brief-details > p */
+  .brief-details > p {
+    color: #2e2e2e;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .brief-details > p:not(:empty) {
+    color: #2e2e2e;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
   /* .brief-group */
   .brief-group {
     gap: 7px;
@@ -2792,7 +2935,14 @@
 
   /* .brief-modal */
   .brief-modal {
+    padding: 16px;
     overflow: hidden;
+  }
+  .brief-modal:has(.avatar) {
+    padding: 24px;
+  }
+  .brief-modal.pastel-brief-form {
+    padding: 20px;
   }
 
   /* .brief-name */
@@ -2819,9 +2969,45 @@
     line-height: 1.3;
   }
 
+  /* .crew-person */
+  .crew-person {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  /* .crew-person > strong */
+  .crew-person > strong {
+    min-width: 0;
+  }
+
+  /* .crew-role */
+  .crew-role {
+    min-width: 45px;
+  }
+  .crew-row .crew-role {
+    flex: none;
+    min-width: 0;
+  }
+
+  /* .crew-row */
+  .crew-row {
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+
   /* .design-list-title */
   .design-list-title.calendar-title {
     flex-basis: 100%;
+  }
+
+  /* .detail-bottom */
+  .detail-bottom {
+    flex-wrap: wrap;
+  }
+
+  /* .detail-brief-links */
+  .detail-brief-links {
+    gap: 12px;
   }
 
   /* .list-toolbar */
@@ -2838,6 +3024,12 @@
     padding: 4px 9px;
     font-size: 12px;
     line-height: 20px;
+  }
+  .pill.green {
+    border-radius: 30px;
+    align-items: center;
+    gap: 5px;
+    display: inline-flex;
   }
   .pill.rh-pill {
     justify-items: center;
@@ -2898,9 +3090,6 @@
     overflow: hidden;
     transform: none;
   }
-  .brief-card.new-assignment .pill:not(.row-icon) {
-    transform: none;
-  }
   .brief-badges > .pill:not(.row-icon):first-child {
     white-space: nowrap;
     transform: none;
@@ -2916,23 +3105,17 @@
     overflow: hidden;
     transform: none;
   }
-  .figma-design .brief-card.frozen .brief-badges > .pill.brief-deadline {
-    white-space: nowrap;
-    top: 50%;
-    left: 114px;
-    overflow: hidden;
-    transform: none;
-  }
-  .pill:not(.avatar):not(:not(.brief-deadline)):not(.art-shell:not(.split-demo) *) {
-    white-space: nowrap;
-  }
   .traffic-v2:not(.traffic-role) .brief-banner .brief-badges > .pill.brief-deadline {
     top: auto;
     left: auto;
     overflow: visible;
   }
   .pill:not(.avatar):not(:not(.brief-deadline)):not(.traffic-v2:not(.traffic-role) *) {
+    white-space: nowrap;
     overflow: hidden;
+  }
+  .traffic-v2:not(.traffic-role) .brief-badges > .pill:not(.row-icon):nth-child(2):not(:last-child) {
+    transform: none;
   }
   .pill:not(.avatar):not(:not(:first-child)):not(:not(.brief-deadline)):not(.traffic-v2:not(.traffic-role) *) {
     left: 82px;
@@ -2942,11 +3125,9 @@
     left: 114px;
     overflow: hidden;
   }
-  .pill:not(.avatar):not(:not(.brief-deadline)):not(.art-shell:not(.split-demo) *):not(.brief-card.brief-pending-view *) {
-    transform: none;
-  }
   .pill:not(.avatar):not(:not(.brief-deadline)):not(.traffic-v2:not(.traffic-role) *):not(.brief-card.brief-pending-view *) {
     top: 50%;
+    transform: none;
   }
   .pill:not(.avatar):not(:not(.brief-deadline)):not(.traffic-v2:not(.traffic-role) *):not(:first-child):not(.brief-card.brief-pending-view *) {
     left: 114px;
@@ -3118,6 +3299,9 @@
   .brief-banner[data-draggable="true"] .pill {
     left: 145px;
   }
+  .brief-card:has(.brief-details) .pill:nth-child(2) {
+    left: 145px;
+  }
   .brief-badges:has(> .row-needs-completion) > .pill.brief-deadline {
     left: auto;
   }
@@ -3127,7 +3311,7 @@
   .traffic-v2.studio-manager-role .brief-banner .brief-badges > .pill:nth-child(2).brief-deadline {
     left: 145px;
   }
-  .pill:not(.avatar):not(:not(.brief-deadline)):not(.traffic-v2:not(.traffic-role) *):not(:nth-child(2)) {
+  .pill:not(.avatar):not(.traffic-v2:not(.traffic-role) *):not(:not(.brief-deadline)):not(:nth-child(2)) {
     left: 105px;
   }
   .figma-design.traffic-v2 .brief-card.brief-pending-view .brief-banner .brief-badges > .pill:nth-child(2).row-text-pill.red {
@@ -3574,6 +3758,20 @@
 }
 }
 
+@layer app.responsive.max-1050-max-740 {
+@media (width <= 1050px) {
+@media (width <= 740px) {
+  /* .brief-modal */
+  .brief-modal.pastel-brief-form {
+    padding: 20px;
+  }
+  .brief-modal:has(.modal-client-logo) {
+    padding: 16px;
+  }
+}
+}
+}
+
 @layer app.states {
   /* .brief-banner */
   .brief-banner:hover {
@@ -3626,7 +3824,7 @@
     box-shadow: none;
     background: 0 0;
   }
-  .crew-icon-button.is-info:hover {
+  .crew-icon-button:nth-child(2):hover {
     color: var(--p-ink,var(--m-ink));
   }
 
@@ -3710,9 +3908,23 @@
   .traffic-v2.mobile-panel-messages .pill.row-icon:focus-visible {
     font-size: 16px;
   }
+  /* Row icon buttons go back to full icon size while hovered, focused or pressed (at narrow widths they rest at 14px) */
+  .figma-design.traffic-v2 .brief-card .brief-banner .brief-badges > .pill.row-icon:not(.row-needs-completion, .brief-stage-action, .row-text-pill):is(:hover, :focus-visible, :active) {
+    font-size: 16px;
+  }
   .brief-day-layout.with-day-navigation .pill.row-icon:focus-visible {
     box-shadow: none;
     line-height: 1.25;
+  }
+
+  /* .pill-select-button */
+  .v2-filters .pill-select-button:hover {
+    background: #bfb6fa;
+  }
+
+  /* .pill-select-menu > ul > li > button */
+  .pill-select-menu > ul > li > button:not([aria-selected="true"]):hover {
+    background: #f5f6f9;
   }
 
   /* .placement-close */
@@ -3807,11 +4019,11 @@
     background-origin: initial;
     background-clip: initial;
   }
-  .v2-filter-trigger:not(.avatar):hover:not(.desktop-list-controls *):not(.dashboard-white-controls *):not(.brief-modal *) {
+  .v2-filter-trigger:not(.avatar):hover:not(.desktop-list-controls *):not(.brief-modal *):not(.dashboard-white-controls *) {
     background-color: var(--p-select-soft);
     color: var(--p-select-text);
   }
-  .v2-filter-trigger:not(.avatar):active:not(.desktop-list-controls *):not(.dashboard-white-controls *):not(.brief-modal *) {
+  .v2-filter-trigger:not(.avatar):active:not(.desktop-list-controls *):not(.brief-modal *):not(.dashboard-white-controls *) {
     background-color: var(--p-select-soft);
     color: var(--p-select-text);
   }
