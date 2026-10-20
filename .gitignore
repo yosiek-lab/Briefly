@@ -46,3 +46,4 @@ next-env.d.ts
 /work/
 dist-hosted
 /dist-clean/
+/dist-gallery

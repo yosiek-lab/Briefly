@@ -1,0 +1,22 @@
+/* Gallery page chrome only (not part of the component library). Uses the v2 tokens. */
+@layer v2.gallery {
+  html, body { margin: 0; background: var(--g-canvas, #ececec); }
+  .bv2.g-page { min-height: 100vh; background: var(--v2-color-bg-canvas); padding: var(--v2-space-main-pad-top) var(--v2-space-main-pad-right) var(--v2-space-main-pad-bottom) var(--v2-space-main-pad-left);
+    display: flex; flex-direction: column; gap: var(--v2-space-layout-gap); }
+  .bv2 .g-head { display: flex; flex-direction: column; gap: var(--v2-space-heading-title-subtitle); }
+  .bv2 .g-section { background: var(--v2-color-bg-panel); border-radius: var(--v2-radius-panel); padding: var(--v2-space-side-pad-y) var(--v2-space-side-pad-x);
+    box-shadow: var(--v2-effect-panel-shadow); display: flex; flex-direction: column; gap: var(--v2-space-heading-title-subtitle); }
+  .bv2 .g-note { margin-block-end: var(--v2-space-heading-icon-gap); }
+  .bv2 .g-items { display: flex; flex-wrap: wrap; gap: var(--v2-space-layout-gap); align-items: flex-start; }
+  .bv2 .g-item { margin: 0; display: flex; flex-direction: column; gap: var(--v2-space-heading-icon-gap); }
+  .bv2 .g-item.g-wide { inline-size: 100%; }
+  /* Screenshot frames: a few px of canvas around each component (Figma screenshots include the shadow). */
+  .bv2 .g-shot { padding: var(--v2-space-card-actions-inset); align-self: flex-start; }
+  .bv2 .g-wide > .g-shot { align-self: stretch; inline-size: calc(var(--v2-size-row-width) + 2 * var(--v2-space-card-actions-inset)); max-inline-size: 100%; }
+  .bv2 #cmp-count { background: var(--v2-color-bg-canvas); border-radius: var(--v2-radius-menu-pill); }
+  .bv2 .g-rows { display: flex; flex-direction: column; gap: var(--v2-space-row-gap); }
+  .bv2 .g-inline { display: flex; gap: var(--v2-space-row-gap); align-items: center; }
+  .bv2 .g-accent { background: var(--v2-color-accent); padding: var(--v2-space-card-actions-inset); border-radius: var(--v2-radius-menu-pill); }
+  .bv2 .g-row-hover .bv2-row-icon .bv2-row-label { grid-template-columns: 1fr; }
+  .bv2 .g-row-hover .bv2-row-icon .bv2-row-label > span { opacity: 1; padding-inline: var(--v2-space-tooltip-pad-x) 0; }
+}
