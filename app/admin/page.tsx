@@ -1,7 +1,7 @@
 'use client';
 import {reconcileWorkflowNotifications} from '@/lib/notification-policy';
 import MenuSelect from '@/components/menu-select';
-import {userHref,homeHref} from '@/lib/app-routes';
+import {userHref,homeHref,readStored} from '@/lib/app-routes';
 import SingleOpenDetails from '@/components/single-open-details';
 import {useEffect,useState,type ReactNode,type FormEvent} from 'react';
 import {Settings,FileSliders,ChevronDown,Archive,Monitor,BarChart3,Users,Building2,ShieldCheck,History,LayoutDashboard,Plus,Search,ArrowLeft,Pencil,Check,Network,Eye,AlertCircle,X,ArrowLeftRight} from 'lucide-react';
@@ -48,7 +48,7 @@ export default function Admin(){
  const [data,setData]=useState<DemoState|null>(null),[tab,setTab]=useState('overview'),[search,setSearch]=useState(''),[roleFilter,setRoleFilter]=useState('all'),[teamFilter,setTeamFilter]=useState('all'),[stateFilter,setStateFilter]=useState('active'),[edit,setEdit]=useState<Edit>(null),[notice,setNotice]=useState(''),[storageError,setStorageError]=useState(false);
  // Warm the demo statistics while the admin is idle, so the statistics tab opens without a pause.
  useEffect(()=>{if(!data)return;const w=window as unknown as {requestIdleCallback?:(f:()=>void,o?:{timeout:number})=>number};const run=()=>{try{demoAnalytics(data,new Date(statsDayKey(Date.now())+'T12:00:00'));}catch{/* ignore */}};const t=window.setTimeout(()=>w.requestIdleCallback?w.requestIdleCallback(run,{timeout:5000}):run(),1500);return()=>window.clearTimeout(t);},[data]);
- useEffect(()=>{const requested=new URLSearchParams(window.location.search).get('tab');if(requested==='teams')setTab('overview');else if(requested&&sections.some(s=>s.id===requested))setTab(requested);try{const raw=localStorage.getItem(STORE),s=raw?JSON.parse(raw):null;setData(s?.version===1?normalizeState(s):seed());}catch{setStorageError(true);setData(seed());}},[]);
+ useEffect(()=>{const requested=new URLSearchParams(window.location.search).get('tab');if(requested==='teams')setTab('overview');else if(requested&&sections.some(s=>s.id===requested))setTab(requested);try{const raw=readStored(STORE),s=raw?JSON.parse(raw):null;setData(s?.version===1?normalizeState(s):seed());}catch{setStorageError(true);setData(seed());}},[]);
  useEffect(()=>{if(data)try{const text=JSON.stringify(data);if(localStorage.getItem(STORE)!==text)localStorage.setItem(STORE,text);}catch{setStorageError(true);}},[data]);
  useEffect(()=>{const listen=(e:StorageEvent)=>{if(e.key===STORE&&e.newValue)try{setData(normalizeState(JSON.parse(e.newValue)));}catch{}};window.addEventListener('storage',listen);return()=>window.removeEventListener('storage',listen);},[]);
  useEffect(()=>{if(!notice)return;const t=setTimeout(()=>setNotice(''),4500);return()=>clearTimeout(t);},[notice]);

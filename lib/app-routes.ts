@@ -7,3 +7,9 @@ export function isAdminRoute(){return window.location.pathname.replace(/\/$/,'')
 export const adminHref=()=>HASH_ROUTES?'#admin':'/admin';
 export const userHref=(id:string)=>HASH_ROUTES?'#user.'+encodeURIComponent(id):'/?user='+encodeURIComponent(id)+'&preview=1';
 export const homeHref=()=>HASH_ROUTES?'#home':'/';
+
+// The hosted copy serves public files relative to the page (./staff/…). Data saved by a build that used
+// root paths (/staff/…) would point outside the artifact, so stored state is read back with relative paths.
+const PUBLIC_DIRS='assign-icons|backgrounds|brief-status-icons|client-logos|design-icons|figma-icons|figma-refresh|file-icons|fonts|pastel-icons|rail-icons|staff|summary-icons|task-icons';
+const ROOT_PATH=new RegExp('"/('+PUBLIC_DIRS+')/','g');
+export function readStored(key:string){const raw=localStorage.getItem(key);return raw&&HASH_ROUTES?raw.replace(ROOT_PATH,'"./$1/'):raw;}

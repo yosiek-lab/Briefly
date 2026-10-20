@@ -2,7 +2,7 @@
 import DateField from '@/components/date-field';
 import {PLAN_DAYS,dateForPlanDay,planDay,memberPlanDay,memberPlanDate,memberQueue,sharedPlanDay,sharedPlanRanks,compareSharedPlan,canPlanMember,placeMemberBrief,approveWithMemberPlans,approveWithCompletion,type PlanDay,type TeamPlacement,type MemberPlacement} from '@/lib/work-planning';
 import MenuSelect from '@/components/menu-select';
-import {routeParams,adminHref} from '@/lib/app-routes';
+import {routeParams,adminHref,readStored} from '@/lib/app-routes';
 import MemberPlacementDialog from '@/components/member-placement-dialog';
 import TaskWizard from '@/components/task-wizard';
 import AssignWizard from '@/components/assign-wizard';
@@ -277,7 +277,7 @@ export default function Home(){
  const scopedAccount:AccountScope=isAccountManager?(!canOverview&&accountScope==='all'?managedAccounts(persona)[0]||persona:accountScope):persona;
  const accountOwners=isAccountManager?managedAccounts(persona):ACCOUNTS;
  useEffect(()=>{setExpandedMemberGroups([]);},[group,persona,view]);
- useEffect(()=>{try{const saved=localStorage.getItem(STORE);const parsed=saved?JSON.parse(saved):null;const loaded=parsed?.version===1&&Array.isArray(parsed.briefs)&&Array.isArray(parsed.members)?normalizeState(parsed):seed();setData(loaded);const params=routeParams(),id=params.get('user');if(id&&loaded.organization?.users.some(u=>u.id===id&&u.active)){if(userRole(id)==='admin'){window.location.href=adminHref();return;}setUser(id);setTrafficScope(userRole(id)==='traffic'?id:'all');setGroup('priority');setStarted(true);}}catch{setData(seed());setStorageError(true);}},[]);
+ useEffect(()=>{try{const saved=readStored(STORE);const parsed=saved?JSON.parse(saved):null;const loaded=parsed?.version===1&&Array.isArray(parsed.briefs)&&Array.isArray(parsed.members)?normalizeState(parsed):seed();setData(loaded);const params=routeParams(),id=params.get('user');if(id&&loaded.organization?.users.some(u=>u.id===id&&u.active)){if(userRole(id)==='admin'){window.location.href=adminHref();return;}setUser(id);setTrafficScope(userRole(id)==='traffic'?id:'all');setGroup('priority');setStarted(true);}}catch{setData(seed());setStorageError(true);}},[]);
  // A state that arrived from another open copy of the demo (another tab or frame) is not written back:
  // writing it back made two open copies echo each other's saves, and the screen kept redrawing.
  const fromOtherCopy=useRef<DemoState|null>(null);
