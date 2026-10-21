@@ -1,13 +1,13 @@
 import type {CSSProperties} from 'react';
 
-export type AvatarSize = 'sm' | 'md' | 'lg';
+export type AvatarSize = 'row' | 'sm' | 'md' | 'lg';
 /** A single photo (object-fit: cover) or one cell of a sprite sheet (the demo portraits are 4x4). */
 export type AvatarImage = string | {src: string; index: number; cols?: number; rows?: number};
 
 export interface AvatarProps {
   name: string;
   image?: AvatarImage | null;
-  /** sm 22 (cards), md 24 (on the red dashboard button), lg 60 (side menu). */
+  /** row 19.5 (brief-row owner, = the clock ink), sm 22 (cards, menus), md 24 (on the red dashboard button), lg 60 (side menu). */
   size?: AvatarSize;
   /** 1px ring outside the circle: default #666, white on red surfaces, or none. */
   ring?: 'default' | 'white' | 'none';

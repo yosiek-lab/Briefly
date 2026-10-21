@@ -61,7 +61,7 @@ const CARD_STATES: {state: MessageCardState; label: string; id?: string}[] = [
 function Gallery() {
   const [expanded, setExpanded] = useState<number[]>([2]);
   const toggle = (i: number) => setExpanded(e => (e.includes(i) ? e.filter(x => x !== i) : [...e, i]));
-  const rows: {status: BriefRowStatus; title: string; client: string; day: string; time: string; pencil?: boolean; hourglass?: boolean; chat?: 'read' | 'unread'}[] = [
+  const rows: {status: Exclude<BriefRowStatus, 'draft'>; title: string; client: string; day: string; time: string; pencil?: boolean; hourglass?: boolean; chat?: 'read' | 'unread'}[] = [
     {status: 'working', client: nova, title: 'מבצעי סוף השבוע', day: 'היום', time: '14:00'},
     {status: 'done', client: nova, title: 'מבצעי סוף השבוע', day: 'היום', time: '14:00', pencil: true},
     {status: 'working', client: CLIENTS[3].name, title: 'קמפיין קפה קר לדרך', day: 'מחר', time: '17:00', chat: 'unread'},
@@ -110,6 +110,19 @@ function Gallery() {
               <TeamDrawerCard person={shani} status="working" assignedAt="19.10 · 11:29" startedAt="19.10 · 11:43"/>
             </BriefDrawer>
           </BriefRow>
+        </Item>
+        <Item label="כל האייקונים דולקים + בעלת הבריף (דשבורד משותף) · 4137:13272" id="cmp-row-all" wide>
+          <BriefRow status="working" index={1} client={nova} title="מבצעי סוף השבוע" deadline={{day: 'היום', time: '14:00'}} owner={maya}
+            icons={[
+              {name: 'chat', label: 'צ׳אט'}, {name: 'transfer', label: 'העברה לטראפיקית'}, {name: 'pencil', label: 'שנסגור ת׳בריף?'},
+              {name: 'hourglass', label: 'מחכים לאישור'}, {name: 'summary', label: 'סיכום ביצוע'}, {name: 'summary-missing', label: 'חסרים סיכומים'},
+              {name: 'task', label: 'מחכים לסיכום ביצוע'}, {name: 'approve', label: 'אישור ביצוע'}, {name: 'alert', label: 'הבריף עודכן'},
+            ]}/>
+        </Item>
+        <Item label="מספרים 9 ו־10 (הכותרות מיושרות, 6 בין הנקודה לכותרת)" id="cmp-row-numbers" wide>
+          <div className="g-rows">
+            {[9, 10, 99].map(n => <BriefRow key={n} status="waiting" index={n} client={nova} title="מבצעי סוף השבוע" deadline={{day: 'מחר', time: '17:00'}} owner={maya} icons={[{name: 'chat', label: 'צ׳אט'}]}/>)}
+          </div>
         </Item>
         <Item label="כל הסטטוסים והאייקונים (לחיצה על החץ פותחת)" wide>
           <div className="g-rows">

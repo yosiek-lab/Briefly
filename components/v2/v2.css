@@ -14,15 +14,32 @@
     --bv2-button-send-width: 74px;      /* Figma Button/Send fixed width */
     --bv2-button-handled-width: 67px;   /* Figma Button/Handled fixed width */
     --bv2-open-chat-height: 30px;       /* Figma Button/Open in chat height (row of card buttons) */
-    --bv2-row-number-width: 20.6px;     /* Figma Brief row number column */
+    --bv2-row-number-width: 20.6px;     /* Figma Brief row number column (fits "99.") */
+    --bv2-row-number-title: 6px;        /* approved: number ink (the dot) -> title, constant for 1-99 */
+    --bv2-row-dot-lsb: 0.028em;         /* 'Polin V2' "." left side bearing (0.45 at 16, measured) */
+    --bv2-row-owner-size: 19.5px;       /* Figma Owner avatar = the clock's ink */
+    --bv2-icon-stroke-screen: 1.5;      /* icon stroke on screen (Figma) */
+    /* Row icon inks (Figma slot widths, matched by measuring the app icons in the browser). */
+    --bv2-ink-clock: 19.5px; --bv2-ink-chat: 19.5px; --bv2-ink-transfer: 19.05px; --bv2-ink-pencil: 19.5px;
+    --bv2-ink-hourglass: 14.1px; --bv2-ink-summary: 15.9px; --bv2-ink-summary-missing: 15.9px; --bv2-ink-task: 15.5px;
+    --bv2-ink-approve: 19.5px; --bv2-ink-alert: 19.5px; --bv2-ink-pause: 19.5px; --bv2-ink-assign: 19.5px; --bv2-ink-delete: 17.7px;
     --bv2-row-dot: 5.39px;              /* Figma Icon/Dot */
+    --bv2-menu-people-width: 168px;     /* Figma Menu "Filter · Traffic" and the transfer picker */
+    --bv2-menu-avatar-item-height: 30px;/* Figma Menu item Kind=Avatar */
+    --bv2-menu-avatar-item-pad-y: 4px;  /* Figma Menu item Kind=Avatar (padding 4/10) */
+    --bv2-menu-title-height: 22px;      /* Figma popover Title row */
+    --bv2-menu-title-gap: 3px;          /* Figma transfer picker "Title gap" */
+    --bv2-menu-divider-pad: 4px 8px;    /* Figma Menu Divider frame padding */
+    --bv2-menu-offset: 6px;             /* Figma example H: pill bottom -> menu top */
+    --bv2-menu-text-disabled: #999999;  /* Figma transfer picker: current owner text (no variable) */
+    --bv2-menu-avatar-disabled: 0.5;    /* Figma transfer picker: current owner avatar opacity */
+    --bv2-menu-shadow: 0 2px 4px rgb(41 51 69 / 0.04); /* Figma Menu drop shadow (Briefly RED/Card) */
+    --bv2-toast-bg: var(--v2-primitive-gray-666666); /* Figma color/topbutton/active (not exported) */
+    --bv2-toast-pad: 7px 14px;          /* Figma Toast padding */
     --bv2-header-height: 22px;          /* card header line box (Figma Header frame height) */
     --bv2-card-corner: 8px;             /* card corner actions inset (Figma Actions frame at 8,8; space/card/actions-inset was removed) */
     --bv2-row-label-gap: 8px;           /* icon -> hover label gap (space/tooltip/pad-x was removed) */
     --bv2-badge-pad-x: 2px;             /* lets "99+" grow the badge past the 20px circle */
-    /* Figma's number-optical pad (2.48) makes the "1" ink sit as far from the right edge as the chevron ink from the
-       left, for a full-size digit. 'Polin V2' digits are 87%, so the "1" right side bearing (0.138em) shrinks by 13%. */
-    --bv2-digit-bearing-fix: calc(0.138em * 0.13);
     /* Figma: icon slots sm 20 / md 24, stroke 1.5 on screen (size/icon/* descriptions; stroke is not a variable).
        The app's animated icons draw in a 24 viewBox, so 1.5px on screen is 1.8 units at 20px and 1.5 at 24px. */
     --bv2-icon-stroke-sm: 1.8;
@@ -67,6 +84,8 @@
     inline-size: var(--bv2-avatar-size); block-size: var(--bv2-avatar-size); border-radius: var(--v2-radius-pill);
     background: var(--v2-primitive-white-ffffff); overflow: hidden;
     box-shadow: 0 0 0 var(--v2-stroke-avatar-ring) var(--bv2-avatar-ring); --bv2-avatar-ring: var(--v2-color-avatar-ring); }
+  .bv2 .bv2-avatar[data-size='row'] { --bv2-avatar-size: var(--bv2-row-owner-size);
+    box-shadow: 0 0 0 calc(var(--v2-stroke-avatar-ring) * 19.5 / 22) var(--bv2-avatar-ring); }
   .bv2 .bv2-avatar[data-size='sm'] { --bv2-avatar-size: var(--v2-size-avatar-sm); }
   .bv2 .bv2-avatar[data-size='md'] { --bv2-avatar-size: var(--v2-size-avatar-md); }
   .bv2 .bv2-avatar[data-size='lg'] { --bv2-avatar-size: var(--v2-size-avatar-lg); }
@@ -154,31 +173,110 @@
   .bv2 .bv2-row { inline-size: 100%; display: flex; flex-direction: column; border-radius: var(--v2-radius-row); background: var(--bv2-row-bg); }
   .bv2 .bv2-row[data-status='working'] { --bv2-row-bg: var(--v2-color-row-working); }
   .bv2 .bv2-row[data-status='done'] { --bv2-row-bg: var(--v2-color-row-done); }
-  .bv2 .bv2-row[data-status='waiting'] { --bv2-row-bg: var(--v2-color-row-waiting); }
-  .bv2 .bv2-row-head { display: flex; align-items: center; justify-content: space-between; block-size: var(--v2-size-row-height);
-    padding-inline: var(--v2-space-row-inline); white-space: nowrap; }
+  .bv2 .bv2-row:is([data-status='waiting'], [data-status='draft']) { --bv2-row-bg: var(--v2-color-row-waiting); }
+  .bv2 .bv2-row-head { display: flex; align-items: center; justify-content: space-between; gap: var(--v2-space-row-gap); block-size: var(--v2-size-row-height);
+    padding-inline: var(--v2-space-row-inline); white-space: nowrap; cursor: pointer;
+    font-size: var(--v2-text-row-text-size); line-height: var(--v2-text-row-text-line-height); letter-spacing: var(--v2-text-row-text-tracking); }
+  /* Right group (RTL): owner avatar (shared dashboards), number, client • title. Figma "Brief": gap 4. */
   .bv2 .bv2-row-brief { display: flex; align-items: center; gap: var(--v2-space-row-number-gap); min-inline-size: 0; }
-  .bv2 .bv2-row-number { flex: none; box-sizing: content-box; inline-size: var(--bv2-row-number-width); padding-inline-start: calc(var(--v2-space-row-number-optical) + var(--bv2-digit-bearing-fix)); }
-  .bv2 .bv2-row-name { display: flex; align-items: center; gap: var(--v2-space-row-dot-gap); min-inline-size: 0; }
+  /* Figma "Owner": 4 padding toward the number + the 4 gap = 8 from the avatar to the number column. */
+  .bv2 .bv2-row-owner { flex: none; display: flex; align-items: center; padding-inline-end: var(--v2-space-row-number-gap); }
+  /* Number: a fixed column that fits "99.", text aligned toward the title (left), so every title starts at the same x
+     and the dot ink stays the same distance from it for 1–99. Figma "Number wrap" keeps its 2.48 optical pad on the right. */
+  .bv2 .bv2-row-number { flex: none; box-sizing: content-box; inline-size: var(--bv2-row-number-width); padding-inline-start: var(--v2-space-row-number-optical);
+    text-align: left;
+    margin-inline-end: calc(var(--bv2-row-number-title) - var(--v2-space-row-number-gap) - var(--bv2-row-dot-lsb)); }
+  .bv2 .bv2-row-name { display: flex; align-items: center; gap: var(--v2-space-row-dot-gap); min-inline-size: 0; text-align: inherit; }
   .bv2 .bv2-row-name > span { overflow: hidden; text-overflow: ellipsis; }
   .bv2 .bv2-row-dot { inline-size: var(--bv2-row-dot); block-size: var(--bv2-row-dot); }
   /* The left group is laid out left-to-right, exactly like the Figma frame: chevron, deadline, clock, icons. */
-  .bv2 .bv2-row-left { display: flex; direction: ltr; align-items: center; gap: var(--v2-space-row-chevron-deadline); }
+  .bv2 .bv2-row-left { flex: none; display: flex; direction: ltr; align-items: center; gap: var(--v2-space-row-chevron-deadline); }
   .bv2 .bv2-row-chevron { display: inline-flex; align-items: center; justify-content: center; inline-size: var(--v2-size-icon-sm); block-size: var(--v2-size-icon-sm); color: var(--v2-color-icon-default); }
   .bv2 .bv2-row-chevron > svg { transition: transform var(--bv2-motion-label); }
   .bv2 .bv2-row[data-expanded] .bv2-row-chevron > svg { transform: rotate(180deg); }
   .bv2 .bv2-row-deadline-group { display: flex; align-items: center; gap: var(--v2-space-row-deadline-clock); }
-  .bv2 .bv2-row-deadline { inline-size: var(--v2-size-row-deadline-col); display: flex; justify-content: flex-end; overflow: hidden; }
+  .bv2 .bv2-row-deadline { inline-size: var(--v2-size-row-deadline-col); display: flex; justify-content: flex-end; overflow: hidden;
+    font-size: var(--v2-text-row-deadline-day-size); line-height: var(--v2-text-row-deadline-day-line-height); }
   .bv2 .bv2-row-deadline > span { direction: rtl; }
   .bv2 .bv2-row-deadline .bv2-row-day { font-size: var(--v2-text-row-deadline-day-size); line-height: var(--v2-text-row-deadline-day-line-height); }
   .bv2 .bv2-row-deadline .bv2-row-time { font-size: var(--v2-text-row-deadline-time-size); line-height: var(--v2-text-row-deadline-time-line-height); }
+  /* Icon cluster: every slot is exactly as wide as its icon's ink, so the 22 gap is ink-to-ink. */
   .bv2 .bv2-row-icons { display: flex; align-items: center; gap: var(--v2-space-row-icon-gap); }
   .bv2 .bv2-row-icon { display: inline-flex; align-items: center; color: var(--v2-color-icon-default); }
+  .bv2 .bv2-row-icon[data-tone='accent'] { color: var(--v2-color-icon-accent); }
+  .bv2 .bv2-row-slot { flex: none; display: flex; align-items: center; justify-content: center; overflow: visible;
+    inline-size: var(--bv2-ink); block-size: var(--v2-size-icon-sm); color: inherit; }
+  .bv2 .bv2-row-slot > :is(.bv2-anim, .bv2-svg) { color: inherit; }
+  /* Row icon slots. The app's animated icons (24 viewBox) are drawn at Figma's glyph boxes: 21.6 (inset -4%) for the
+     circle / pencil / hourglass / clipboard set, 24 (inset -10%) for chat, with 1.5 on screen. Inks measured in the browser. */
+  .bv2 .bv2-row-slot > .bv2-anim { --bv2-glyph: 1.08; inline-size: calc(var(--v2-size-icon-sm) * var(--bv2-glyph)); block-size: calc(var(--v2-size-icon-sm) * var(--bv2-glyph));
+    --bv2-anim-stroke: calc(var(--bv2-icon-stroke-screen) * 24 / (20 * var(--bv2-glyph))); }
+  .bv2 [data-icon='chat'] > .bv2-row-slot > .bv2-anim { --bv2-glyph: 1.2; }
+  .bv2 [data-icon='clock'] { --bv2-ink: var(--bv2-ink-clock); }
+  .bv2 [data-icon='chat'] { --bv2-ink: var(--bv2-ink-chat); }
+  .bv2 [data-icon='transfer'] { --bv2-ink: var(--bv2-ink-transfer); }
+  .bv2 [data-icon='pencil'] { --bv2-ink: var(--bv2-ink-pencil); }
+  .bv2 [data-icon='hourglass'] { --bv2-ink: var(--bv2-ink-hourglass); }
+  .bv2 [data-icon='summary'] { --bv2-ink: var(--bv2-ink-summary); }
+  .bv2 [data-icon='summary-missing'] { --bv2-ink: var(--bv2-ink-summary-missing); }
+  .bv2 [data-icon='task'] { --bv2-ink: var(--bv2-ink-task); }
+  .bv2 [data-icon='approve'] { --bv2-ink: var(--bv2-ink-approve); }
+  .bv2 [data-icon='alert'] { --bv2-ink: var(--bv2-ink-alert); }
+  .bv2 [data-icon='pause'] { --bv2-ink: var(--bv2-ink-pause); }
+  .bv2 :is([data-icon='assign'], [data-icon='missing']) { --bv2-ink: var(--bv2-ink-assign); }
+  .bv2 [data-icon='delete'] { --bv2-ink: var(--bv2-ink-delete); }
   /* Hover label: slides open to the RIGHT of the icon (the group is LTR, so the label follows the icon). */
   .bv2 .bv2-row-label { display: grid; grid-template-columns: 0fr; transition: grid-template-columns var(--bv2-motion-label); pointer-events: none; }
   .bv2 .bv2-row-label > span { overflow: hidden; direction: rtl; opacity: 0; padding-inline: 0; transition: opacity var(--bv2-motion-fade), padding var(--bv2-motion-label); }
-  .bv2 :is(.bv2-row-icon, .bv2-drawer-slot):is(:hover, :focus-visible) .bv2-row-label, .bv2 [data-show-label] .bv2-row-label { grid-template-columns: 1fr; }
-  .bv2 :is(.bv2-row-icon, .bv2-drawer-slot):is(:hover, :focus-visible) .bv2-row-label > span, .bv2 [data-show-label] .bv2-row-label > span { opacity: 1; padding-inline: var(--bv2-row-label-gap) 0; }
+  .bv2 :is(.bv2-row-icon, .bv2-drawer-slot):not([data-no-label]):is(:hover, :focus-visible) .bv2-row-label, .bv2 [data-show-label] .bv2-row-label { grid-template-columns: 1fr; }
+  .bv2 :is(.bv2-row-icon, .bv2-drawer-slot):not([data-no-label]):is(:hover, :focus-visible) .bv2-row-label > span, .bv2 [data-show-label] .bv2-row-label > span { opacity: 1; padding-inline: var(--bv2-row-label-gap) 0; }
+
+  /* App integration: the extra "טראפיק" pill must not run over the list title on narrow screens; the pills wrap instead. */
+  .list-toolbar:has(.traffic-filter) .v2-filters { flex: 0 1 auto; flex-wrap: wrap; min-inline-size: 0; }
+
+  /* The app's list item that hosts a v2 row: no hairline border around the collapsed row (the expanded drawer keeps the app's). */
+  .brief-card.bv2-brief-card:not(:has(> .brief-details)) { border-width: 0; }
+
+  /* ---------- Menu · people (filter "טראפיק" and the transfer picker) ---------- */
+  .bv2 .bv2-menu { inline-size: var(--bv2-menu-people-width); display: flex; flex-direction: column; padding: var(--v2-space-menu-pad);
+    background: var(--v2-color-menu-bg); border: var(--v2-stroke-hairline) solid var(--v2-color-menu-outline); border-radius: var(--v2-radius-menu);
+    box-shadow: var(--bv2-menu-shadow); -webkit-backdrop-filter: blur(var(--v2-effect-card-blur)); backdrop-filter: blur(var(--v2-effect-card-blur)); text-align: start; }
+  .bv2 .bv2-menu-title { display: flex; align-items: center; block-size: var(--bv2-menu-title-height); padding-inline: var(--v2-space-menu-item-pad-x); overflow: hidden; white-space: nowrap; }
+  .bv2 .bv2-menu-title-gap { block-size: var(--bv2-menu-title-gap); }
+  .bv2 .bv2-menu-entry { display: flex; flex-direction: column; }
+  .bv2 .bv2-menu-item { display: flex; align-items: center; gap: var(--v2-space-menu-item-gap); inline-size: 100%; block-size: var(--bv2-menu-avatar-item-height);
+    padding: var(--bv2-menu-avatar-item-pad-y) var(--v2-space-menu-item-pad-x); border-radius: var(--v2-radius-menu-item); color: var(--v2-color-text-primary); text-align: start; }
+  .bv2 .bv2-menu-item:is(:hover, :focus, [data-selected]):not([aria-disabled='true']) { background: var(--v2-color-menu-item-hover); outline: none; }
+  .bv2 .bv2-menu-item[aria-disabled='true'] { cursor: default; color: var(--bv2-menu-text-disabled); }
+  .bv2 .bv2-menu-item[aria-disabled='true'] .bv2-menu-lead { opacity: var(--bv2-menu-avatar-disabled); }
+  .bv2 .bv2-menu-lead { flex: none; display: flex; }
+  .bv2 .bv2-menu-label { flex: 1 0 0; min-inline-size: 0; }
+  /* Count circle: gray on rest rows, white on the hover / selected row (Menu item Count boolean). */
+  .bv2 .bv2-menu-item .bv2-count { background: var(--v2-color-menu-item-hover); }
+  .bv2 .bv2-menu-item:is(:hover, :focus, [data-selected]) .bv2-count { background: var(--v2-color-count-bg); }
+  .bv2 .bv2-menu-divider { padding: var(--bv2-menu-divider-pad); }
+  .bv2 .bv2-menu-divider::before { content: ''; display: block; block-size: var(--v2-stroke-hairline); background: var(--v2-color-menu-outline); }
+  /* Long names: full -> "דניאלה ז." (FitName) -> ellipsis. */
+  .bv2 .bv2-fit-name { position: relative; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bv2 .bv2-fit-probe { position: absolute; inset-block-start: 0; inset-inline-start: 0; visibility: hidden; white-space: nowrap; pointer-events: none; }
+  /* The traffic filter menu hangs under its pill, right edges aligned (RTL start). */
+  .bv2.bv2-menu-anchor { position: absolute; inset-block-start: calc(100% + var(--bv2-menu-offset)); inset-inline-start: 0; z-index: 60; }
+  /* Hover bridge over the 6px gap, so moving from the pill to the menu keeps it open. */
+  .bv2.bv2-menu-anchor::before { content: ''; position: absolute; inset-inline: 0; inset-block-end: 100%; block-size: var(--bv2-menu-offset); }
+  /* No room inside the box (the pill is the last filter): the menu keeps the pill's other edge instead. */
+  .bv2.bv2-menu-anchor[data-align='end'] { inset-inline-start: auto; inset-inline-end: 0; }
+  /* The transfer picker is positioned by the page (fixed, under the icon). */
+  .bv2.bv2-popover-layer { position: fixed; z-index: 80; transform: translateX(-50%); margin-block-start: var(--bv2-menu-offset); }
+
+  /* ---------- Toast ---------- */
+  .bv2 .bv2-toast { display: inline-flex; align-items: center; gap: var(--v2-space-button-gap); padding: var(--bv2-toast-pad); border-radius: var(--v2-radius-pill);
+    background: var(--bv2-toast-bg); color: var(--v2-color-text-on-accent); white-space: nowrap; box-shadow: var(--bv2-menu-shadow);
+    -webkit-backdrop-filter: blur(var(--v2-effect-card-blur)); backdrop-filter: blur(var(--v2-effect-card-blur)); }
+  .bv2 .bv2-toast-action { font-weight: 500; text-decoration: underline; text-decoration-skip-ink: auto; text-underline-position: from-font; color: inherit; }
+  .bv2 .bv2-toast-action:focus-visible { outline: var(--v2-stroke-divider) solid var(--v2-color-text-on-accent); outline-offset: var(--v2-stroke-divider); border-radius: var(--v2-radius-menu-item); }
+  /* At the bottom of the box (the dashboard panel), centred. */
+  .bv2.bv2-toast-host { position: absolute; inset-inline: 0; inset-block-end: var(--v2-space-main-pad-bottom); display: flex; justify-content: center; pointer-events: none; z-index: 70; }
+  .bv2.bv2-toast-host > * { pointer-events: auto; }
 
   /* ---------- Drawer of an expanded row: fixed 3-column grid, account card in the right column ---------- */
   .bv2 .bv2-drawer { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--v2-space-drawer-gap); padding: var(--v2-space-drawer-pad);

@@ -1,62 +1,114 @@
-import type {CSSProperties, ReactNode} from 'react';
+import type {CSSProperties, MouseEvent, ReactNode} from 'react';
 // The app's own animated icons, so the row keeps the original hover / idle animations.
 import {AnimatedIcon, type AnimatedIconName} from '@/components/AnimatedIcon';
 import {Avatar, type AvatarImage} from './Avatar';
-import {BriefDocIcon, ChevronDownIcon, DotIcon, SwapIcon} from './icons';
+import {BriefDocIcon, ChevronDownIcon, DotIcon, SummaryMissingIcon, SwapIcon, SwapRowIcon, TaskRowIcon} from './icons';
 
-export type BriefRowStatus = 'working' | 'done' | 'waiting';
+export type BriefRowStatus = 'working' | 'done' | 'waiting' | 'draft';
+
+/** Row icons (Figma booleans). The Figma set first, then app states Figma has no boolean for (kept so no action is lost). */
+export type BriefRowIconName =
+  | 'chat' | 'transfer' | 'pencil' | 'hourglass' | 'summary' | 'summary-missing' | 'task' | 'approve' | 'alert'
+  | 'pause' | 'assign' | 'missing' | 'delete';
+
+/** Figma order, from the deadline outward: clock, chat, transfer, pencil, hourglass, summary, summary missing, task, approve, alert. */
+const ICON_ORDER: BriefRowIconName[] = ['chat', 'transfer', 'pencil', 'hourglass', 'summary', 'summary-missing', 'task', 'approve', 'alert', 'pause', 'assign', 'missing', 'delete'];
+
+export interface BriefRowIcon {
+  name: BriefRowIconName;
+  /** Hover label (slides open next to the icon) and accessible name. */
+  label: string;
+  onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
+  /** Chat: a message is waiting (chat-more icon, looping). */
+  unread?: boolean;
+  /** accent = red (returned / destructive). */
+  tone?: 'accent';
+  /** The icon opened a popover (aria-expanded). */
+  expanded?: boolean;
+  /** Hide the sliding hover label (e.g. while its popover is open). */
+  noLabel?: boolean;
+}
+
+export interface BriefRowOwner { name: string; image?: AvatarImage | null }
 
 export interface BriefRowProps {
-  /** Row fill: working blue, done green, waiting gray. */
+  /** Row fill: working blue, done green, waiting gray (draft uses the waiting gray). */
   status: BriefRowStatus;
   /** Position in the list, shown as "1." (RTL, so the dot sits left of the digit). */
   index: number;
   client: string;
   title: string;
   /** Deadline split like the app: day word ("היום", "מחר", "12.10") and time ("14:00"). */
-  deadline: {day: string; time: string};
+  deadline: {day: string; time: string; title?: string};
   expanded?: boolean;
   onToggle?: () => void;
-  /** Optional row icons (Figma booleans Pencil / Hourglass / Chat). */
+  /** Figma boolean "Owner · shared dashboard": the brief's traffic owner, before the number. Shared dashboards only. */
+  owner?: BriefRowOwner;
+  /** Row icons; rendered in the Figma order whatever the array order. */
+  icons?: BriefRowIcon[];
+  /** Shorthands for the three original booleans (Pencil / Hourglass / Chat). */
   pencil?: {label: string; onClick?: () => void};
   hourglass?: {label: string; onClick?: () => void};
   chat?: {label: string; unread?: boolean; onClick?: () => void};
   onOpen?: () => void;
+  /** Accessible name of the brief name button (defaults to client · title). */
+  openLabel?: string;
   /** Content of the expanded drawer (usually <BriefDrawer>). */
   children?: ReactNode;
 }
 
-function RowIcon({name, label, unread, onClick, loop}: {name: AnimatedIconName; label: string; unread?: boolean; onClick?: () => void; loop?: number}) {
+const ANIMATED: Partial<Record<BriefRowIconName, AnimatedIconName>> = {
+  pencil: 'pencil', hourglass: 'hourglass', summary: 'clipboard-check', approve: 'circle-check', alert: 'alert-circle',
+  pause: 'pause-circle', assign: 'user-plus', missing: 'user-plus', delete: 'trash',
+};
+
+function IconGlyph({icon}: {icon: BriefRowIcon}) {
+  if (icon.name === 'chat') return <AnimatedIcon key={icon.unread ? 'chat-more' : 'chat'} name={icon.unread ? 'chat-more' : 'chat'} className="bv2-anim" loop={icon.unread ? 1700 : undefined}/>;
+  if (icon.name === 'transfer') return <SwapRowIcon/>;
+  if (icon.name === 'summary-missing') return <SummaryMissingIcon/>;
+  if (icon.name === 'task') return <TaskRowIcon/>;
+  return <AnimatedIcon key={icon.name} name={ANIMATED[icon.name]!} className="bv2-anim"/>;
+}
+
+/** One icon in its ink-wide slot (data-icon sets the slot width; see v2.css "Row icon slots"). */
+function RowIcon({icon}: {icon: BriefRowIcon}) {
   return (
-    <button type="button" className="bv2-row-icon" aria-label={label} data-unread={unread ? '' : undefined} onClick={e => { e.stopPropagation(); onClick?.(); }}>
-      <AnimatedIcon key={name} name={name} className="bv2-anim" loop={loop}/>
-      <span className="bv2-row-label" aria-hidden><span className="bv2-text-card-body-chat">{label}</span></span>
+    <button type="button" className="bv2-row-icon" data-icon={icon.name} data-tone={icon.tone} aria-label={icon.label}
+      aria-expanded={icon.expanded} aria-haspopup={icon.expanded === undefined ? undefined : 'menu'} data-unread={icon.unread ? '' : undefined}
+      data-no-label={icon.noLabel ? '' : undefined}
+      onClick={e => { e.stopPropagation(); icon.onClick?.(e); }}>
+      <span className="bv2-row-slot"><IconGlyph icon={icon}/></span>
+      <span className="bv2-row-label" aria-hidden><span className="bv2-text-card-body-chat">{icon.label}</span></span>
     </button>
   );
 }
 
-export function BriefRow({status, index, client, title, deadline, expanded = false, onToggle, pencil, hourglass, chat, onOpen, children}: BriefRowProps) {
+export function BriefRow({status, index, client, title, deadline, expanded = false, onToggle, owner, icons = [], pencil, hourglass, chat, onOpen, openLabel, children}: BriefRowProps) {
+  const all: BriefRowIcon[] = [...icons];
+  if (chat) all.push({name: 'chat', label: chat.label, unread: chat.unread, onClick: chat.onClick});
+  if (pencil) all.push({name: 'pencil', ...pencil});
+  if (hourglass) all.push({name: 'hourglass', ...hourglass});
+  const ordered = all.map((icon, i) => ({icon, i})).sort((a, b) => ICON_ORDER.indexOf(a.icon.name) - ICON_ORDER.indexOf(b.icon.name) || a.i - b.i).map(x => x.icon);
   return (
     <article className="bv2-row" data-status={status} data-expanded={expanded ? '' : undefined}>
       <div className="bv2-row-head" onClick={onOpen}>
         <div className="bv2-row-brief">
+          {owner && <span className="bv2-row-owner"><Avatar name={owner.name} image={owner.image} size="row"/></span>}
           <span className="bv2-row-number bv2-text-row-text" dir="rtl">{index}.</span>
-          <span className="bv2-row-name bv2-text-row-text">
+          <button type="button" className="bv2-row-name bv2-text-row-text" aria-label={openLabel ?? `${client} · ${title}`} onClick={e => { e.stopPropagation(); onOpen?.(); }}>
             <span dir="auto">{client}</span>
             <DotIcon/>
             <span dir="auto">{title}</span>
-          </span>
+          </button>
         </div>
         <div className="bv2-row-left">
           <button type="button" className="bv2-row-chevron" aria-expanded={expanded} aria-label={expanded ? 'סגירת פרטי הבריף' : 'פתיחת פרטי הבריף'}
             onClick={e => { e.stopPropagation(); onToggle?.(); }}><ChevronDownIcon/></button>
           <div className="bv2-row-deadline-group">
-            <span className="bv2-row-deadline"><span><span className="bv2-row-day">{deadline.day}, </span><span className="bv2-row-time">{deadline.time}</span></span></span>
+            <span className="bv2-row-deadline" title={deadline.title}><span><span className="bv2-row-day">{deadline.day}{deadline.time ? ', ' : ''}</span><span className="bv2-row-time">{deadline.time}</span></span></span>
             <div className="bv2-row-icons">
-              <span className="bv2-row-icon anim-host" aria-hidden><AnimatedIcon name="clock" className="bv2-anim"/></span>
-              {pencil && <RowIcon name="pencil" {...pencil}/>}
-              {hourglass && <RowIcon name="hourglass" {...hourglass}/>}
-              {chat && <RowIcon name={chat.unread ? 'chat-more' : 'chat'} label={chat.label} unread={chat.unread} onClick={chat.onClick} loop={chat.unread ? 1700 : undefined}/>}
+              <span className="bv2-row-icon anim-host" data-icon="clock" aria-hidden><span className="bv2-row-slot"><AnimatedIcon name="clock" className="bv2-anim"/></span></span>
+              {ordered.map((icon, i) => <RowIcon key={icon.name + i} icon={icon}/>)}
             </div>
           </div>
         </div>
