@@ -14,7 +14,6 @@
     --bv2-button-send-width: 74px;      /* Figma Button/Send fixed width */
     --bv2-button-handled-width: 67px;   /* Figma Button/Handled fixed width */
     --bv2-open-chat-height: 30px;       /* Figma Button/Open in chat height (row of card buttons) */
-    --bv2-row-number-width: 20.6px;     /* Figma Brief row number column (fits "99.") */
     --bv2-row-number-title: 6px;        /* approved: number ink (the dot) -> title, constant for 1-99 */
     --bv2-row-dot-lsb: 0.028em;         /* 'Polin V2' "." left side bearing (0.45 at 16, measured) */
     --bv2-row-owner-size: 19.5px;       /* Figma Owner avatar = the clock's ink */
@@ -24,6 +23,7 @@
     --bv2-ink-hourglass: 14.1px; --bv2-ink-summary: 15.9px; --bv2-ink-summary-missing: 15.9px; --bv2-ink-task: 15.5px;
     --bv2-ink-approve: 19.5px; --bv2-ink-alert: 19.5px; --bv2-ink-pause: 19.5px; --bv2-ink-assign: 19.5px; --bv2-ink-delete: 17.7px;
     --bv2-row-dot: 5.39px;              /* Figma Icon/Dot */
+    --bv2-row-deadline-min: 5.3875em;   /* Figma size/row/deadline-col 86.2 at the 16px deadline text, in em so it follows the font */
     --bv2-menu-people-width: 168px;     /* Figma Menu "Filter · Traffic" and the transfer picker */
     --bv2-menu-avatar-item-height: 30px;/* Figma Menu item Kind=Avatar */
     --bv2-menu-avatar-item-pad-y: 4px;  /* Figma Menu item Kind=Avatar (padding 4/10) */
@@ -183,9 +183,12 @@
   .bv2 .bv2-row-owner { flex: none; display: flex; align-items: center; padding-inline-end: var(--v2-space-row-number-gap); }
   /* Number: a fixed column that fits "99.", text aligned toward the title (left), so every title starts at the same x
      and the dot ink stays the same distance from it for 1–99. Figma "Number wrap" keeps its 2.48 optical pad on the right. */
-  .bv2 .bv2-row-number { flex: none; box-sizing: content-box; inline-size: var(--bv2-row-number-width); padding-inline-start: var(--v2-space-row-number-optical);
-    text-align: left;
+  /* Width = a hidden "00." in the same font (Figma's 20.6 in Polin), tabular digits, so "1."–"99." fit and line up. */
+  .bv2 .bv2-row-number { flex: none; display: inline-grid; box-sizing: content-box; padding-inline-start: var(--v2-space-row-number-optical);
+    font-variant-numeric: tabular-nums;
     margin-inline-end: calc(var(--bv2-row-number-title) - var(--v2-space-row-number-gap) - var(--bv2-row-dot-lsb)); }
+  .bv2 .bv2-row-number > span { grid-area: 1 / 1; justify-self: left; }
+  .bv2 .bv2-row-number-sizer { visibility: hidden; }
   .bv2 .bv2-row-name { display: flex; align-items: center; gap: var(--v2-space-row-dot-gap); min-inline-size: 0; text-align: inherit; }
   .bv2 .bv2-row-name > span { overflow: hidden; text-overflow: ellipsis; }
   .bv2 .bv2-row-dot { inline-size: var(--bv2-row-dot); block-size: var(--bv2-row-dot); }
@@ -195,7 +198,9 @@
   .bv2 .bv2-row-chevron > svg { transition: transform var(--bv2-motion-label); }
   .bv2 .bv2-row[data-expanded] .bv2-row-chevron > svg { transform: rotate(180deg); }
   .bv2 .bv2-row-deadline-group { display: flex; align-items: center; gap: var(--v2-space-row-deadline-clock); }
-  .bv2 .bv2-row-deadline { inline-size: var(--v2-size-row-deadline-col); display: flex; justify-content: flex-end; overflow: hidden;
+  /* Deadline: Figma's 86.2 column as a minimum, scaled with the text (86.2 at 16px), never clipped or overlapping:
+     a wider font grows the column toward the chevron instead of running into the clock. */
+  .bv2 .bv2-row-deadline { flex: none; min-inline-size: var(--bv2-row-deadline-min); display: flex; justify-content: flex-end;
     font-size: var(--v2-text-row-deadline-day-size); line-height: var(--v2-text-row-deadline-day-line-height); }
   .bv2 .bv2-row-deadline > span { direction: rtl; }
   .bv2 .bv2-row-deadline .bv2-row-day { font-size: var(--v2-text-row-deadline-day-size); line-height: var(--v2-text-row-deadline-day-line-height); }

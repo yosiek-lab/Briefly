@@ -94,7 +94,9 @@ export function BriefRow({status, index, client, title, deadline, expanded = fal
       <div className="bv2-row-head" onClick={onOpen}>
         <div className="bv2-row-brief">
           {owner && <span className="bv2-row-owner"><Avatar name={owner.name} image={owner.image} size="row"/></span>}
-          <span className="bv2-row-number bv2-text-row-text" dir="rtl">{index}.</span>
+          {/* The hidden "00." sizes the column from the font that actually renders it, so every row's column is the
+              same width (titles aligned) and the number never overflows into the title, even with a fallback font. */}
+          <span className="bv2-row-number bv2-text-row-text" dir="rtl"><span className="bv2-row-number-sizer" aria-hidden>00.</span><span className="bv2-row-number-text">{index}.</span></span>
           <button type="button" className="bv2-row-name bv2-text-row-text" aria-label={openLabel ?? `${client} · ${title}`} onClick={e => { e.stopPropagation(); onOpen?.(); }}>
             <span dir="auto">{client}</span>
             <DotIcon/>

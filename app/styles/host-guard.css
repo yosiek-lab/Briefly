@@ -1,0 +1,11 @@
+/* Host guard (unlayered, loaded last).
+   The hosted copy is served inside a document skeleton that adds its own unlayered base CSS
+   (body { font: 14px -apple-system… ; background; color }, img { max-width: 100% }, :root padding / box-sizing).
+   Unlayered rules beat every @layer, so they overrode the app's body font (system font instead of the app's)
+   and squeezed the v2 avatar sprite to one cell wide (the "rainbow" circles).
+   `revert-layer` in unlayered styles rolls each property back to the app's own layered value, so in a normal
+   build (no skeleton) these rules change nothing. */
+:root { color-scheme: revert-layer; box-sizing: revert-layer; padding-top: revert-layer; padding-bottom: revert-layer; }
+html { scroll-padding-top: revert-layer; }
+body { margin: revert-layer; padding: revert-layer; font: revert-layer; background: revert-layer; color: revert-layer; }
+img { max-width: revert-layer; }
