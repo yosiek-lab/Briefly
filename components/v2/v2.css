@@ -205,6 +205,8 @@
   .bv2 .bv2-row-deadline > span { direction: rtl; }
   .bv2 .bv2-row-deadline .bv2-row-day { font-size: var(--v2-text-row-deadline-day-size); line-height: var(--v2-text-row-deadline-day-line-height); }
   .bv2 .bv2-row-deadline .bv2-row-time { font-size: var(--v2-text-row-deadline-time-size); line-height: var(--v2-text-row-deadline-time-line-height); }
+  /* A date in place of the day word ("26.10") takes the time style, so all deadline digits share one size (Yosi, 22.10). */
+  .bv2 .bv2-row-deadline .bv2-row-day-date { font-size: var(--v2-text-row-deadline-time-size); line-height: var(--v2-text-row-deadline-time-line-height); }
   /* Icon cluster: every slot is exactly as wide as its icon's ink, so the 22 gap is ink-to-ink. */
   .bv2 .bv2-row-icons { display: flex; align-items: center; gap: var(--v2-space-row-icon-gap); }
   .bv2 .bv2-row-icon { display: inline-flex; align-items: center; color: var(--v2-color-icon-default); }

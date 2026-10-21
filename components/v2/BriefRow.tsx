@@ -107,7 +107,7 @@ export function BriefRow({status, index, client, title, deadline, expanded = fal
           <button type="button" className="bv2-row-chevron" aria-expanded={expanded} aria-label={expanded ? 'סגירת פרטי הבריף' : 'פתיחת פרטי הבריף'}
             onClick={e => { e.stopPropagation(); onToggle?.(); }}><ChevronDownIcon/></button>
           <div className="bv2-row-deadline-group">
-            <span className="bv2-row-deadline" title={deadline.title}><span><span className="bv2-row-day">{deadline.day}{deadline.time ? ', ' : ''}</span><span className="bv2-row-time">{deadline.time}</span></span></span>
+            <span className="bv2-row-deadline" title={deadline.title}><span><span className={/\d/.test(deadline.day) ? 'bv2-row-day bv2-row-day-date' : 'bv2-row-day'}>{deadline.day}{deadline.time ? ', ' : ''}</span><span className="bv2-row-time">{deadline.time}</span></span></span>
             <div className="bv2-row-icons">
               <span className="bv2-row-icon anim-host" data-icon="clock" aria-hidden><span className="bv2-row-slot"><AnimatedIcon name="clock" className="bv2-anim"/></span></span>
               {ordered.map((icon, i) => <RowIcon key={icon.name + i} icon={icon}/>)}
