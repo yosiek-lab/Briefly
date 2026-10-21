@@ -1,6 +1,6 @@
 import type {ReactNode} from 'react';
 
-// Rule (Yosi, 22.10): in text that mixes Hebrew and digits, the digits are 2px smaller than the Hebrew,
+// Rule (Yosi, 22.10): in text that mixes Hebrew and digits, the digits are 2px smaller than the Hebrew (1px when the Hebrew is 13px or less),
 // at a whole pixel size (not a percentage, so Windows renders them sharp). Polin's digits are taller than
 // its Hebrew letters; this evens them out. Digit-only strings (times, counts, row numbers) keep their own style.
 const HEBREW = /[֐-׿]/;

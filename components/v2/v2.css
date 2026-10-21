@@ -70,7 +70,8 @@
   /* Numbers with signs ("99+", "12.10") keep their visual order inside RTL text. */
   .bv2 .bv2-num { unicode-bidi: isolate; direction: ltr; }
   /* Mixed Hebrew + digits: digits 2px smaller, at a whole-pixel size (MixedText.tsx, Yosi 22.10). */
-  .bv2 .bv2-num { font-size: calc(1em - 2px); }
+  /* -2px when the Hebrew is 14px or more, -1px when it is 13px or less. */
+  .bv2 .bv2-num { font-size: calc(1em - 1px - clamp(0px, 1em - 13px, 1px)); }
 
   /* ---------- Icons ---------- */
   .bv2 .bv2-svg { display: block; flex: none; color: var(--v2-color-icon-default); overflow: visible; }
