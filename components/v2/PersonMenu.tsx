@@ -1,4 +1,5 @@
 import {useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode} from 'react';
+import {mixed} from './MixedText';
 import {Avatar, type AvatarImage} from './Avatar';
 import {CountCircle} from './CountCircle';
 
@@ -79,7 +80,7 @@ export function PersonMenu({items, title, label, className, style, autoFocus, on
   };
   return (
     <div ref={ref} className={'bv2-menu' + (className ? ' ' + className : '')} style={style} role="menu" aria-label={label} dir="rtl" onKeyDown={onKey}>
-      {title && <><div className="bv2-menu-title bv2-text-card-body-chat">{title}</div><div className="bv2-menu-title-gap" aria-hidden/></>}
+      {title && <><div className="bv2-menu-title bv2-text-card-body-chat">{mixed(title)}</div><div className="bv2-menu-title-gap" aria-hidden/></>}
       {items.map(item => (
         <div key={item.value} className="bv2-menu-entry">
           <button type="button" role="menuitem" className="bv2-menu-item" data-kind={item.person ? 'avatar' : 'text'}

@@ -1,4 +1,5 @@
 import type {CSSProperties, MouseEvent, ReactNode} from 'react';
+import {mixed} from './MixedText';
 // The app's own animated icons, so the row keeps the original hover / idle animations.
 import {AnimatedIcon, type AnimatedIconName} from '@/components/AnimatedIcon';
 import {Avatar, type AvatarImage} from './Avatar';
@@ -98,9 +99,9 @@ export function BriefRow({status, index, client, title, deadline, expanded = fal
               same width (titles aligned) and the number never overflows into the title, even with a fallback font. */}
           <span className="bv2-row-number bv2-text-row-text" dir="rtl"><span className="bv2-row-number-sizer" aria-hidden>00.</span><span className="bv2-row-number-text">{index}.</span></span>
           <button type="button" className="bv2-row-name bv2-text-row-text" aria-label={openLabel ?? `${client} · ${title}`} onClick={e => { e.stopPropagation(); onOpen?.(); }}>
-            <span dir="auto">{client}</span>
+            <span dir="auto">{mixed(client)}</span>
             <DotIcon/>
-            <span dir="auto">{title}</span>
+            <span dir="auto">{mixed(title)}</span>
           </button>
         </div>
         <div className="bv2-row-left">

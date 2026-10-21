@@ -1,4 +1,5 @@
 import {useLayoutEffect, useRef, useState, type ReactNode} from 'react';
+import {mixed} from './MixedText';
 import {Avatar, type AvatarImage} from './Avatar';
 import {AnimatedIcon} from '@/components/AnimatedIcon';
 import {ChevronCardIcon, CloseIcon} from './icons';
@@ -42,7 +43,7 @@ function Header({message}: {message: CardMessage}) {
   return (
     <div className="bv2-card-header">
       {message.from && <Avatar name={message.from.name} image={message.from.image} size="sm"/>}
-      <span className="bv2-text-card-header" dir="rtl">{label} · {formatCardTime(message.at)}</span>
+      <span className="bv2-text-card-header" dir="rtl">{mixed(`${label} · ${formatCardTime(message.at)}`)}</span>
     </div>
   );
 }
@@ -85,7 +86,7 @@ export function MessageCard(props: MessageCardProps) {
   const showChevron = !isSystem;
   const showClose = !isThread;
   const expanded = state === 'open' || state === 'thread-open';
-  const titleEl = title != null && <p className="bv2-text-card-title bv2-trim" dir="auto">{title}</p>;
+  const titleEl = title != null && <p className="bv2-text-card-title bv2-trim" dir="auto">{mixed(title)}</p>;
   const first = state === 'thread-open' && earlier ? earlier : message;
 
   const card = (
@@ -94,13 +95,13 @@ export function MessageCard(props: MessageCardProps) {
       {showBody ? (
         <div className="bv2-card-content">
           {titleEl}
-          {first.body != null && <p className="bv2-text-card-body bv2-trim" dir="auto">{first.body}</p>}
+          {first.body != null && <p className="bv2-text-card-body bv2-trim" dir="auto">{mixed(first.body)}</p>}
         </div>
       ) : titleEl}
       {state === 'thread-open' && earlier && <>
         <div className="bv2-card-divider" role="separator"/>
         <Header message={message}/>
-        {message.body != null && <p className="bv2-text-card-body bv2-trim" dir="auto">{message.body}</p>}
+        {message.body != null && <p className="bv2-text-card-body bv2-trim" dir="auto">{mixed(message.body)}</p>}
       </>}
       {showReply && <ReplyForm placeholder={replyPlaceholder} onSend={onSend} onHandled={onHandled} onOpenChat={onOpenChat}/>}
       <div className="bv2-card-actions">
