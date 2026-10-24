@@ -1,0 +1,118 @@
+/* Figma "Design System" skin: red / gray language. Loaded last so it wins.
+   Rules from Figma: no black text (all #666), red only for primary, active and alerts,
+   brief states blue/green/gray, AI = lilac. */
+@layer app.overrides {
+  :root {
+    --foreground: #666666;
+    --brief-ink: #666666;
+    --brief-alert: #e85356;
+    --p-ink: #666666;
+    --p-text-2: #999999;
+    --p-icon-2: #666666;
+    --p-primary: #e85356;
+    --p-primary-2: #f19a9c;
+    --p-select-text: #e85356;
+    --p-select-soft: #fbe4e5;
+    --p-box: #f4f4f4;
+    --p-track: #d9d8d9;
+    --p-outline: #e6e6e6;
+    --p-today-col: #fdf2f2;
+    --p-late: #e85356;
+    --p-dot: #e85356;
+    --p-st-waiting: #e4e4e4;
+    --p-st-working: #d2ddfb;
+    --p-st-done: #cff2da;
+    --p-st-missing: #fbe4e5;
+    --p-st-frozen: #e2e3e8;
+    --p-chart-lilac: #8b7cf6;
+    --p-reminder: #f4f4f4;
+    --p-panel: #ffffffeb;
+    --m-ink: #666666;
+    --m-purple: #e85356;
+    --m-lilac: #f3b7b8;
+    --m-lilac-2: #f3b7b8;
+    --m-pale: #fbe4e5;
+    --m-paler: #fdf2f2;
+    --m-line: #e8535673;
+    --m-track: #f4f4f4;
+    --ai: #8b7cf6;
+    --ai-soft: #f2edfb;
+  }
+}
+
+/* ---- Side menu as in Figma: white card, avatar + greeting, icon + label rows, folder pills ---- */
+@layer app.overrides {
+  .app-shell .nav-sidebar {
+    width: 214px; min-width: 214px; height: calc(100dvh - 24px); margin: 12px 0 12px 12px;
+    background: #fff; border-radius: 20px; box-shadow: 0 4px 24px #0000000d;
+    padding: 24px 20px 22px; align-items: stretch; gap: 0; color: #666;
+  }
+  .app-shell .nav-sidebar [data-slot="sidebar-content"] { padding-top: 0; gap: 0; flex: 1; overflow: visible; }
+  .app-shell .nav-sidebar [data-slot="sidebar-header"] { order: 5; margin-top: auto; align-items: center; padding: 0; }
+  .app-shell .nav-sidebar [data-slot="sidebar-header"] .v2-brand-mark { width: 76px; height: auto; }
+  .app-shell .nav-sidebar [data-slot="sidebar-footer"] { padding: 0; margin-top: 14px; border-top: 1px solid #e6e6e6; padding-top: 14px; }
+  .app-shell .nav-sidebar [data-slot="sidebar-footer"] > strong, .app-shell .nav-sidebar [data-slot="sidebar-footer"] > small { display: none; }
+  .fd-side-profile { display: flex; flex-direction: column; align-items: center; gap: 4px; padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid #e6e6e6; text-align: center; }
+  .fd-side-profile > :first-child { width: 72px !important; height: 72px !important; margin-bottom: 8px; }
+  .fd-side-profile strong { font: 500 20px/1.2 Polin, Arial, sans-serif; color: #e85356; }
+  .fd-side-profile small { font: 400 13px/1.3 Polin, Arial, sans-serif; color: #999; }
+  .app-shell .workspace-header .header-profile { display: none !important; }
+  .app-shell .v2-nav-icons { align-items: stretch; gap: 6px; }
+  .app-shell .v2-nav-icons > button, .app-shell .nav-sidebar .reset-link {
+    width: 100% !important; height: 36px !important; display: flex !important; flex-direction: row; justify-content: flex-start; align-items: center;
+    gap: 12px; padding: 0 4px; background: transparent !important; border: 0 !important; border-radius: 10px; color: #666 !important; box-shadow: none !important;
+  }
+  .app-shell .v2-nav-icons > button::after, .app-shell .nav-sidebar .reset-link::after {
+    content: attr(aria-label); font: 400 15px/1 Polin, Arial, sans-serif; color: #666; white-space: nowrap;
+  }
+  .app-shell .v2-nav-icons > button.selected::after, .app-shell .v2-nav-icons > button[aria-current="page"]::after { color: #e85356; }
+  .app-shell .v2-nav-icons > button:hover { background: #f4f4f4 !important; }
+  .app-shell .v2-nav-icons > button .pastel-icon, .app-shell .v2-nav-icons > button svg, .app-shell .nav-sidebar .reset-link .pastel-icon { color: #666 !important; --pastel-stroke: #666; }
+  .app-shell .v2-nav-icons > button.selected .pastel-icon, .app-shell .v2-nav-icons > button.selected svg { color: #e85356 !important; }
+  .app-shell .v2-nav-icons .v2-create-brief { background: #666 !important; color: #fff !important; border-radius: 10px; height: 34px !important; margin-bottom: 10px; justify-content: center; }
+  .app-shell .v2-nav-icons .v2-create-brief::after { color: #fff; }
+  .app-shell .v2-nav-icons .manager-scope-button { background: #666 !important; border-radius: 10px; height: 34px !important; margin-bottom: 10px; }
+  .app-shell .v2-nav-icons .manager-scope-button::after { color: #fff; }
+  .app-shell .dashboard-notification-dot { position: absolute; top: 6px; right: 18px; }
+  .fd-side-folders { display: flex; flex-direction: column; gap: 6px; padding: 2px 0 8px; }
+  .fd-folder-pill { display: flex; align-items: center; justify-content: space-between; height: 30px; padding: 0 6px 0 12px; border-radius: 9px; border: 0; background: #f4f4f4; color: #666; font: 400 13px/1 Polin, Arial, sans-serif; cursor: pointer; position: relative; }
+  .fd-folder-pill .fd-folder-label { order: -1; }
+  .fd-folder-pill .fd-folder-count { min-width: 20px; height: 20px; border-radius: 10px; background: #fff; color: #666; font-size: 11px; display: grid; place-items: center; padding: 0 5px; }
+  .fd-folder-pill.is-active { background: #e85356; color: #fff; }
+  .fd-folder-pill.is-active .fd-folder-count { color: #e85356; }
+  .fd-folder-dot { position: absolute; left: -3px; top: -3px; width: 8px; height: 8px; border-radius: 4px; background: #e85356; }
+  .app-shell .workspace-header .design-top-tabs:not(:has(.design-team-tab)) { display: none !important; }
+}
+@layer app.overrides {
+  .app-shell { --workspace-nav-width: 238px !important; grid-template-columns: 238px minmax(0,1fr) !important; }
+  .app-shell .nav-sidebar { margin: 12px 12px 12px 12px; }
+}
+@layer app.overrides {
+  .fd-side-profile .profile { display: flex; flex-direction: column; align-items: center; background: none; border: 0; padding: 0; cursor: pointer; }
+  .fd-side-profile .profile > span, .fd-side-profile .profile > svg { display: none; }
+  .fd-side-profile .profile .avatar, .fd-side-profile .profile .user-avatar { width: 72px !important; height: 72px !important; }
+  .fd-side-profile > :first-child { width: auto !important; height: auto !important; }
+  .app-shell .nav-sidebar [data-slot="sidebar-footer"] { order: 4; }
+  .app-shell .nav-sidebar [data-slot="sidebar-header"] { order: 6; margin-top: 16px; }
+  .app-shell .nav-sidebar [data-slot="sidebar-content"] { order: 1; }
+  .app-shell .v2-nav-icons .v2-menu-wrap { width: 100%; }
+  .app-shell .v2-nav-icons .manager-scope-button { width: 100% !important; display: flex !important; flex-direction: row; align-items: center; gap: 8px; padding: 0 6px 0 10px; color: #fff !important; }
+  .app-shell .v2-nav-icons .manager-scope-button::after { content: none !important; }
+  .app-shell .v2-nav-icons .manager-scope-button .avatar, .app-shell .v2-nav-icons .manager-scope-button .user-avatar { width: 24px !important; height: 24px !important; }
+  .fd-scope-label { flex: 1; text-align: right; font: 400 14px/1 Polin, Arial, sans-serif; color: #fff; white-space: nowrap; }
+  .app-shell .v2-nav-icons .manager-scope-button > svg { color: #fff !important; }
+  /* filter pills: Figma gray */
+  .app-shell .main-column [class*="filter"] :is(button,[role=button]).pill-like, .app-shell .main-column .v2-filter-pill { background: #f0f0f0; }
+}
+@layer app.overrides {
+  .app-shell .v2-filters .v2-filter-trigger, .app-shell .v2-filters .pill-select-button { background: #f0f0f0 !important; color: #666 !important; border-color: transparent !important; }
+  .app-shell .v2-filters .v2-filter-trigger b, .app-shell .v2-filters .pill-select-button b { color: #666; font-weight: 500; }
+  .app-shell .header-search label { background: #fff; }
+}
+@layer app.overrides {
+  .fd-side-profile .profile > span:not(.avatar):not(.user-avatar) { display: none; }
+  .fd-side-profile .profile > span.avatar, .fd-side-profile .profile > .user-avatar { display: block !important; }
+  .app-shell .nav-sidebar [data-slot="sidebar-header"] { position: static !important; inset: auto !important; transform: none !important; }
+  .app-shell .nav-sidebar [data-slot="sidebar-footer"] { position: static !important; inset: auto !important; }
+}
+@layer app.overrides { .app-shell .nav-sidebar .fd-logo { width: 76px !important; height: 36px !important; } .app-shell .nav-sidebar .v2-brand-reset { background: none; border: 0; } }

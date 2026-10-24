@@ -87,7 +87,7 @@
     overflow: hidden;
   }
   .dashboard-white-controls .design-top-tabs {
-    background-color: #4c4c4cb3;
+    background-color: var(--p-ink)b3;
   }
 
   /* .design-top-tabs > button */
@@ -157,7 +157,7 @@
     min-height: 38px;
     color: var(--dashboard-ink);
     backdrop-filter: none;
-    background: #4c4c4cb3;
+    background: var(--p-ink)b3;
     border: 0;
     border-radius: 32px;
     align-items: center;
@@ -210,7 +210,7 @@
 
   /* .mobile-detail-meta */
   .mobile-detail-meta {
-    color: #2e2e2e;
+    color: var(--p-ink);
     margin: 0;
     font-size: 14px;
     line-height: 1.5;
@@ -396,7 +396,7 @@
   /* .traffic-mobile-briefs > i */
   .traffic-mobile-briefs > i {
     background: #df4a4d;
-    border: 1px solid #2e2e2e;
+    border: 1px solid var(--p-ink);
     border-radius: 50%;
     width: 9px;
     height: 9px;
@@ -540,7 +540,7 @@
 
   /* .mobile-compact-filters > select */
   .mobile-compact-filters > select {
-    color: #2e2e2e;
+    color: var(--p-ink);
     background-attachment: initial;
     background-origin: initial;
     background-clip: initial;
@@ -559,7 +559,7 @@
 
   /* .mobile-detail-meta */
   .mobile-detail-meta {
-    color: #2e2e2e;
+    color: var(--p-ink);
     font-size: 14px;
     font-weight: 700;
     line-height: 1.5;
@@ -585,7 +585,7 @@
 
   /* .mobile-new-brief */
   .mobile-new-brief {
-    color: #2e2e2e;
+    color: var(--p-ink);
     background: #d2f477;
     border-radius: 24px;
     flex: 1;
@@ -614,7 +614,7 @@
 
   /* .mobile-primary > button */
   .mobile-primary > button {
-    color: #2e2e2e;
+    color: var(--p-ink);
     background-color: #e5ebf0;
     background-image: initial;
     background-position-x: initial;
@@ -638,7 +638,7 @@
   }
   .mobile-primary > button.selected {
     color: #fff;
-    background-color: #2e2e2e;
+    background-color: var(--p-ink);
   }
   .mobile-primary > button.mobile-new-brief {
     background-color: #d2f477;
@@ -899,7 +899,7 @@
   .traffic-mobile-topbar {
     z-index: 51;
     direction: rtl;
-    background: #2e2e2e;
+    background: var(--p-ink);
     justify-content: space-between;
     align-items: center;
     gap: 10px;

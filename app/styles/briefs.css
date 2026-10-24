@@ -165,7 +165,7 @@
     background-color: var(--m-track);
   }
   .brief-card.new-assignment .brief-banner {
-    color: #2e2e2e;
+    color: var(--p-ink);
   }
   .traffic-v2:not(.traffic-role) .brief-banner {
     height: auto;
@@ -260,7 +260,7 @@
     border: 0;
   }
   .brief-card.new-pending {
-    --brief-surface: #eeecff;
+    --brief-surface: var(--p-select-soft);
   }
   .brief-card:has(.avatar) {
     border-top-color: var(--outline);
@@ -277,7 +277,7 @@
     --ri: 0;
   }
   .brief-card.new-completed {
-    --brief-surface: #eeecff;
+    --brief-surface: var(--p-select-soft);
   }
   .brief-card:nth-of-type(3) {
     --ri: 2;
@@ -456,7 +456,7 @@
 
   /* .brief-details > p */
   .brief-details > p {
-    color: #2e2e2e;
+    color: var(--p-ink);
     margin: 0;
     font-size: 14px;
     line-height: 1.5;
@@ -465,7 +465,7 @@
 
   /* .brief-event-stamp */
   .brief-event-stamp {
-    color: #2e2e2e;
+    color: var(--p-ink);
     font-size: 12px;
     font-weight: 400;
     line-height: 1.6;
@@ -531,7 +531,7 @@
 
   /* .brief-group > h3 */
   .brief-group > h3 {
-    color: #2e2e2e;
+    color: var(--p-ink);
     align-items: center;
     gap: 7px;
     margin: 0 0 6px;
@@ -728,7 +728,7 @@
     opacity: 1;
   }
   .brief-card:not(.frozen) .brief-name {
-    color: #2e2e2e;
+    color: var(--p-ink);
   }
   .brief-banner[data-draggable="true"] .brief-name {
     cursor: grab;
@@ -897,7 +897,7 @@
     overflow: hidden;
   }
   .brief-title-text > strong:is(.brief-card:not(.frozen) *) {
-    color: #2e2e2e;
+    color: var(--p-ink);
   }
 
   /* .brief-wizard-layer */
@@ -1288,7 +1288,7 @@
     line-height: 1;
   }
   .brief-card:not(.frozen) .deadline-label {
-    color: #2e2e2e;
+    color: var(--p-ink);
   }
 
   /* .deadline-label > span */
@@ -1312,7 +1312,7 @@
     display: inline-block;
   }
   .brief-card:not(.frozen) .deadline-time {
-    color: #2e2e2e;
+    color: var(--p-ink);
   }
 
   /* .design-list-title */
@@ -1419,7 +1419,7 @@
 
   /* .empty > h3 */
   .empty > h3 {
-    color: #2e2e2e;
+    color: var(--p-ink);
     font-weight: 400;
   }
   .empty > h3:is(.dashboard-white-controls *) {
@@ -1536,7 +1536,7 @@
   /* .pill */
   .pill {
     white-space: nowrap;
-    color: #2e2e2e;
+    color: var(--p-ink);
     background: #f4f6f7;
     border-radius: 30px;
     flex-shrink: 0;
@@ -1651,14 +1651,14 @@
     line-height: 1.2;
   }
   .pill.row-icon-info {
-    color: #2e2e2e;
+    color: var(--p-ink);
     border-radius: 0;
     height: 32px;
     min-height: 32px;
     line-height: 1;
   }
   .pill:nth-of-type(6) {
-    color: #2e2e2e;
+    color: var(--p-ink);
     background-color: #d2f477;
   }
   .pill.brief-deadline {
@@ -1693,7 +1693,7 @@
     line-height: 1;
   }
   .pill.row-icon-update {
-    color: #2e2e2e;
+    color: var(--p-ink);
     border-radius: 0;
     justify-items: center;
     height: 32px;
@@ -1702,7 +1702,7 @@
   }
   .mobile-nav .pill.dark {
     color: #fff;
-    background-color: #2e2e2e;
+    background-color: var(--p-ink);
   }
   .pill.row-icon-summary {
     border-top-color: initial;
@@ -1717,7 +1717,7 @@
     line-height: 1;
   }
   .pill.row-icon-approval {
-    color: #2e2e2e;
+    color: var(--p-ink);
     border-radius: 0;
     line-height: 1;
   }
@@ -1740,7 +1740,7 @@
     padding-bottom: 0;
   }
   .brief-modal .pill.green {
-    color: #2e2e2e;
+    color: var(--p-ink);
     background-color: #d2f477;
   }
   .pill.brief-stage-action {
@@ -1756,7 +1756,7 @@
     color: #fff;
     background-position-x: initial;
     background-position-y: initial;
-    background-color: #2e2e2e;
+    background-color: var(--p-ink);
   }
   .brief-card .pill.rh-pill {
     filter: none;
@@ -1789,7 +1789,7 @@
     color: var(--brief-alert);
   }
   .pill.row-icon-summary-view {
-    color: #2e2e2e;
+    color: var(--p-ink);
     border-top-color: initial;
     border-right-color: initial;
     border-bottom-color: initial;
@@ -1804,7 +1804,7 @@
     min-height: 32px;
   }
   .brief-card.new-assignment .pill {
-    color: #2e2e2e;
+    color: var(--p-ink);
   }
   .pill:first-child.brief-deadline {
     position: static;
@@ -1840,7 +1840,7 @@
     padding-bottom: 0;
   }
   .brief-card:not(.frozen) .pill:not(.red) {
-    color: #2e2e2e;
+    color: var(--p-ink);
   }
   .traffic-v2.studio-manager-role .pill.red {
     color: var(--brief-alert);
@@ -1907,7 +1907,7 @@
     line-height: 1;
   }
   .brief-badges:has(> .row-needs-completion) > .pill.brief-deadline {
-    color: #2e2e2e;
+    color: var(--p-ink);
     position: static;
     top: auto;
     left: auto;
@@ -2045,7 +2045,7 @@
     padding: 18px 22px 16px;
     animation: .28s cubic-bezier(.2,.8,.2,1) both m-pop;
     inset-inline: auto 0;
-    box-shadow: 0 12px 40px #4d4a4a24;
+    box-shadow: 0 12px 40px var(--p-ink)24;
   }
   .pill-select-menu:nth-child(n+4) {
     z-index: 1000;
@@ -2251,7 +2251,7 @@
 
   /* .placement-instruction */
   .placement-instruction {
-    color: #2e2e2e;
+    color: var(--p-ink);
     flex: none;
     margin: 0 0 12px;
     font-size: 14px;
@@ -2279,7 +2279,7 @@
     font-size: 16px;
     line-height: 1.2;
     display: flex;
-    box-shadow: 0 6px 16px #8b7cf62e;
+    box-shadow: 0 6px 16px var(--p-primary)2e;
   }
 
   /* .placement-person */
@@ -2427,7 +2427,7 @@
     stroke: #aeaeb2;
   }
   .brief-card:not(.frozen) .priority {
-    color: #2e2e2e;
+    color: var(--p-ink);
   }
 
   /* .priority > span */
@@ -2566,7 +2566,7 @@
     font-variation-settings: inherit;
     cursor: pointer;
     white-space: nowrap;
-    color: #2e2e2e;
+    color: var(--p-ink);
     width: 96px;
     min-width: 96px;
     height: 32px;
@@ -2643,7 +2643,7 @@
     color: #fff;
   }
   .row-icon-finish .v2-action-icon {
-    color: #2e2e2e;
+    color: var(--p-ink);
   }
   .row-icon-update .v2-action-icon {
     color: #fff;
@@ -2695,7 +2695,7 @@
 
   /* .v2-filter */
   div > .v2-filter {
-    color: #2e2e2e;
+    color: var(--p-ink);
     align-items: center;
     gap: 8px;
     font-size: 14px;
@@ -2743,7 +2743,7 @@
     overflow: hidden;
   }
   .team-box .v2-filter-trigger {
-    border: 1px solid #4d4a4a24;
+    border: 1px solid var(--p-ink)24;
     justify-content: center;
     min-width: 0;
     padding: 4px 16px;
@@ -2783,7 +2783,7 @@
     transform: translate(-50%,-50%)scale(0);
   }
   .office-calendar .v2-filter-trigger {
-    border: 1px solid #4d4a4a24;
+    border: 1px solid var(--p-ink)24;
     justify-content: center;
     min-width: 0;
     padding: 4px 16px;
@@ -2793,11 +2793,11 @@
     outline: 0;
   }
   .app-shell.figma-design.dashboard-white-controls .team-box .v2-filter-trigger {
-    color: #4c4c4c;
+    color: var(--p-ink);
     background-color: #fff;
   }
   .app-shell.figma-design.dashboard-white-controls .pastel-calendar .v2-filter-trigger {
-    color: #4c4c4c;
+    color: var(--p-ink);
     background-color: #fff;
   }
   .v2-filter-trigger:not(.avatar):not(.desktop-list-controls *):not(.dashboard-white-controls *):not(.brief-modal *) {
@@ -2904,12 +2904,12 @@
 
   /* .brief-details > p */
   .brief-details > p {
-    color: #2e2e2e;
+    color: var(--p-ink);
     font-size: 14px;
     line-height: 1.5;
   }
   .brief-details > p:not(:empty) {
-    color: #2e2e2e;
+    color: var(--p-ink);
     font-size: 14px;
     line-height: 1.5;
   }
@@ -3839,7 +3839,7 @@
     line-height: 1.25;
   }
   .pill.row-icon-pause:hover {
-    color: #2e2e2e;
+    color: var(--p-ink);
     box-shadow: none;
     line-height: 1.25;
   }
@@ -3868,7 +3868,7 @@
     line-height: 1.25;
   }
   .pill.row-icon-pause:focus-visible {
-    color: #2e2e2e;
+    color: var(--p-ink);
     box-shadow: none;
     line-height: 1.25;
   }
@@ -3943,7 +3943,7 @@
   /* .placement-moving-row */
   .placement-moving-row:focus-visible {
     outline-offset: 2px;
-    outline: 2px solid #2e2e2e;
+    outline: 2px solid var(--p-ink);
   }
 
   /* .row-chat-button */

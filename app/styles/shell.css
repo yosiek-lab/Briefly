@@ -7,7 +7,7 @@
     background-attachment: initial;
     background-origin: initial;
     background-clip: initial;
-    --dashboard-ink: #4d4a4a;
+    --dashboard-ink: var(--p-ink);
     --dashboard-wash: #ffffff4d;
     --dashboard-icon-filter: brightness(0) invert(18.0392%);
     --dashboard-selected-ink: #fff;
@@ -28,12 +28,12 @@
   }
   .app-shell.dashboard-white-controls {
     --dashboard-ink: #fff;
-    --dashboard-wash: #2e2e2e4d;
+    --dashboard-wash: var(--p-ink)4d;
     --dashboard-icon-filter: brightness(0) invert(1);
-    --dashboard-selected-ink: #4d4a4a;
+    --dashboard-selected-ink: var(--p-ink);
     --dashboard-selected-icon-filter: brightness(0) invert(18.0392%);
-    --p-dark-panel: #2e2e2ed9;
-    --p-dark-control: #4c4c4cb3;
+    --p-dark-panel: var(--p-ink)d9;
+    --p-dark-control: var(--p-ink)b3;
     --p-dark-muted: #a9aebc;
     --bf-panel-rgb: 46,46,46;
   }

@@ -505,7 +505,7 @@
 
   /* .nav-sidebar */
   .nav-sidebar {
-    color: #2e2e2e;
+    color: var(--p-ink);
     height: 100dvh;
     width: var(--workspace-nav-width);
     border: 0;
@@ -588,7 +588,7 @@
   .v2-brand-reset:focus-visible {
     outline-offset: 3px;
     border-radius: 8px;
-    outline: 2px solid #2e2e2e;
+    outline: 2px solid var(--p-ink);
   }
 
   /* .v2-hover-menu > button */

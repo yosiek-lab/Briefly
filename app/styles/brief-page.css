@@ -93,7 +93,7 @@
     transform: rotate(180deg);
   }
   .assign-section .pastel-section-chev {
-    background-color: #4c4c4c;
+    background-color: var(--p-ink);
     background-image: initial;
     background-position-x: initial;
     background-position-y: initial;
@@ -165,7 +165,7 @@
     line-height: 20.4px;
   }
   .pastel-section-head > h3:is(.assign-section *) {
-    color: #4c4c4c;
+    color: var(--p-ink);
   }
   .pastel-section-head > h3:is(.brief-page-team *) {
     color: var(--p-ink);
@@ -228,7 +228,7 @@
 
   /* .round-history-handover */
   .round-history-handover {
-    color: #4c4c4c;
+    color: var(--p-ink);
     margin: 0;
     font-size: 12px;
     line-height: 18px;
@@ -359,7 +359,7 @@
     display: none;
   }
   .brief-card:not(.frozen) .round-label {
-    color: #2e2e2e;
+    color: var(--p-ink);
   }
 
   /* .round-summary-status */

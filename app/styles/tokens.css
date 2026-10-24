@@ -28,7 +28,7 @@
   /* color */
   --v2-color-accent: var(--v2-primitive-red-e85356);
   --v2-color-text-primary: var(--v2-primitive-gray-666666);
-  --v2-color-text-placeholder: #4d4a4a99;
+  --v2-color-text-placeholder: var(--p-ink)99;
   --v2-color-text-on-accent: var(--v2-primitive-white-ffffff);
   --v2-color-text-tab-inactive: var(--v2-primitive-gray-c9c9c9);
   --v2-color-icon-default: var(--v2-primitive-gray-666666);

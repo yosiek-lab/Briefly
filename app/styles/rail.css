@@ -547,7 +547,7 @@
   .dashboard-rail-expand {
     font-synthesis: none;
     letter-spacing: normal;
-    color: #2e2e2e;
+    color: var(--p-ink);
     z-index: 2;
     font-variation-settings: normal;
     width: 28px;
@@ -1533,20 +1533,20 @@
 
   /* .attention-card */
   .attention-card[data-expanded="true"]:hover {
-    box-shadow: 0 4px 14px #8b7cf624;
+    box-shadow: 0 4px 14px var(--p-primary)24;
   }
   .attention-card:has(> :nth-child(2):last-child):hover {
-    box-shadow: 0 4px 14px #8b7cf624;
+    box-shadow: 0 4px 14px var(--p-primary)24;
   }
 
   /* .attention-dismiss */
   .attention-dismiss:hover {
-    background: #8b7cf624;
+    background: var(--p-primary)24;
   }
 
   /* .attention-toggle */
   .attention-toggle:hover {
-    background: #8b7cf624;
+    background: var(--p-primary)24;
   }
 
   /* .dashboard-rail-handle > div */

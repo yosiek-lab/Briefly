@@ -63,7 +63,7 @@
     border-left-color: initial;
   }
   .app-shell.dashboard-white-controls .chat-popup-wrap .chat {
-    background-color: #2e2e2e;
+    background-color: var(--p-ink);
   }
   .app-shell.figma-design:not(.dashboard-white-controls) .chat.chat-popup {
     background-color: #fff;
@@ -161,16 +161,16 @@
     inset: -12px -1px auto;
   }
   .chat-popup-wrap.is-composing .chat-composer {
-    background-color: #eeecffc7;
+    background-color: var(--p-select-soft)c7;
     border-top-left-radius: 16px;
     border-top-right-radius: 16px;
     margin-top: 4px;
   }
   .chat-popup-wrap .chat-scroll > .chat-composer.is-reply {
-    background-color: #eeecffe6;
+    background-color: var(--p-select-soft)e6;
   }
   .chat-popup-wrap .chat-composer:has(> :nth-child(2):last-child) {
-    background-color: #eeecffc7;
+    background-color: var(--p-select-soft)c7;
     border-top-left-radius: 16px;
     border-top-right-radius: 16px;
     margin-top: 4px;
@@ -1105,10 +1105,10 @@
     order: 1;
   }
   .chat-popup .message-textarea::placeholder {
-    color: #a99df9;
+    color: var(--p-primary-2);
   }
   .message-textarea:first-child::placeholder {
-    color: #a99df9;
+    color: var(--p-primary-2);
   }
 
   /* .message-view-brief */
@@ -1434,7 +1434,7 @@
 @layer app.states {
   /* .chat-message-dismiss */
   .chat-popup .chat-message-dismiss:hover {
-    background: #8b7cf624;
+    background: var(--p-primary)24;
   }
 
   /* .chat-thread-toggle */
@@ -1464,10 +1464,10 @@
 
   /* .message-textarea */
   .message-textarea:focus {
-    box-shadow: 0 0 0 2px #8b7cf638;
+    box-shadow: 0 0 0 2px var(--p-primary)38;
   }
   .message-textarea:focus-visible {
-    box-shadow: 0 0 0 2px #8b7cf638;
+    box-shadow: 0 0 0 2px var(--p-primary)38;
   }
   .message-textarea:first-child:focus {
     border: 0;

@@ -50,7 +50,7 @@
 .figma-caption:where(.figma-caption, .figma-caption *) {
   color: #fff;
   direction: rtl;
-  background: #2e2e2e;
+  background: var(--p-ink);
   justify-content: space-between;
   gap: 15px;
   padding: 12px 20px;
@@ -273,12 +273,12 @@
   position: absolute;
   top: -5px;
   right: -8px;
-  box-shadow: 0 0 0 2px #2e2e2e;
+  box-shadow: 0 0 0 2px var(--p-ink);
 }
 
 .traffic-v2 .traffic-title-switch:where(.traffic-title-switch, .traffic-title-switch *) {
   color: #fff;
-  background: #2e2e2e;
+  background: var(--p-ink);
   border-radius: 50%;
   flex: none;
   place-items: center;
@@ -932,7 +932,7 @@
 }
 
 .admin-desktop-notice:where(.admin-desktop-notice, .admin-desktop-notice *) {
-  color: #2e2e2e;
+  color: var(--p-ink);
   background: #f4f7f8;
   place-items: center;
   min-height: 100dvh;
@@ -955,7 +955,7 @@
 }
 
 .admin-desktop-notice svg:where(.admin-desktop-notice, .admin-desktop-notice *) {
-  color: #2e2e2e;
+  color: var(--p-ink);
 }
 
 .admin-desktop-notice > div > svg:where(.admin-desktop-notice, .admin-desktop-notice *) {
@@ -1020,8 +1020,8 @@
 
 .archive-detail-tabs button[aria-selected="true"]:where(.archive-detail-tabs, .archive-detail-tabs *) {
   color: #fff;
-  background: #2e2e2e;
-  border-color: #2e2e2e;
+  background: var(--p-ink);
+  border-color: var(--p-ink);
 }
 
 .archive-history > h3:where(.archive-history, .archive-history *) {
@@ -1240,7 +1240,7 @@
 }
 
 .figma-design .member-brief-group > h3 .v2-group-arrow:where(.member-brief-group, .member-brief-group *) {
-  color: #2e2e2e;
+  color: var(--p-ink);
   background: #fff;
   border: 1px solid #d5dcdf;
   border-radius: 50%;
@@ -1472,7 +1472,7 @@
 
 .office-calendar .calendar-period-title:where(.calendar-period-title, .calendar-period-title *) {
   text-align: right;
-  color: #2e2e2e;
+  color: var(--p-ink);
   flex-shrink: 0;
   margin: 0 0 16px;
   font-size: 14px;
@@ -1503,8 +1503,8 @@
 
 .stats-client-logo:where(.stats-client-logo, .stats-client-logo *) {
   text-align: center;
-  color: #2e2e2e;
-  border: 1px solid #2e2e2e;
+  color: var(--p-ink);
+  border: 1px solid var(--p-ink);
   border-radius: 50%;
   flex-shrink: 0;
   justify-content: center;
@@ -1561,7 +1561,7 @@
   gap: 10px;
   padding: 16px;
   display: flex;
-  box-shadow: 0 14px 35px #2e2e2e29;
+  box-shadow: 0 14px 35px var(--p-ink)29;
 }
 
 .stats-client-picker:where(.stats-client-picker, .stats-client-picker *) {
@@ -1635,7 +1635,7 @@
 
 .stats-client-picker .stats-client-picker-grid button:focus-visible:where(.stats-client-picker, .stats-client-picker *) {
   outline-offset: 2px;
-  outline: 2px solid #2e2e2e;
+  outline: 2px solid var(--p-ink);
 }
 
 .stats-client-picker .stats-client-picker-grid .stats-client-logo:where(.stats-client-picker, .stats-client-picker *, .stats-client-logo, .stats-client-logo *) {
@@ -1692,7 +1692,7 @@
 
 .stats-profile-client-logo .stats-client-logo:where(.stats-profile-client-logo, .stats-profile-client-logo *, .stats-client-logo, .stats-client-logo *) {
   background: #fff;
-  border: 1px solid #2e2e2e;
+  border: 1px solid var(--p-ink);
   width: 100%;
   height: 100%;
   padding: 0;
@@ -1768,7 +1768,7 @@
 }
 
 .figma-design .brief-list > .member-category-heading:where(.member-category-heading, .member-category-heading *) {
-  color: #2e2e2e;
+  color: var(--p-ink);
   margin: 8px 0 12px;
   padding: 0 2px;
   font-size: 18px;
@@ -1825,7 +1825,7 @@
 .modal-confirm:not(:disabled):where(.modal-confirm, .modal-confirm *) {
   color: #172c1c;
   background: #d2f477;
-  border: 1px solid #2e2e2e;
+  border: 1px solid var(--p-ink);
 }
 
 .figma-design.traffic-v2 .brief-card .brief-banner .brief-badges:has(.returned-completion-label):where(.returned-completion-label, .returned-completion-label *) {
@@ -1850,7 +1850,7 @@
 .returned-completion-label:where(.returned-completion-label, .returned-completion-label *) {
   letter-spacing: normal;
   white-space: nowrap;
-  color: #2e2e2e;
+  color: var(--p-ink);
   font-family: inherit;
   font-size: 16px;
   font-weight: 400;
@@ -1870,7 +1870,7 @@
 
 .brief-modal .modal-header .modal-confirm:not(:disabled):where(.modal-confirm, .modal-confirm *) {
   background: #d2f477;
-  border-color: #2e2e2e;
+  border-color: var(--p-ink);
 }
 
 .figma-design.traffic-v2 .brief-card .brief-banner .brief-badges:has(.returned-completion-label):where(.returned-completion-label, .returned-completion-label *) {
@@ -1906,12 +1906,12 @@
 }
 
 .figma-design .attention-card.assignment-message:where(.assignment-message, .assignment-message *), .chat-message.assignment-message:where(.assignment-message, .assignment-message *) {
-  color: #2e2e2e !important;
+  color: var(--p-ink) !important;
   background: #f7eefd !important;
 }
 
 .figma-design .attention-card.receipt-message:where(.receipt-message, .receipt-message *), .chat-message.receipt-message:where(.receipt-message, .receipt-message *) {
-  color: #2e2e2e !important;
+  color: var(--p-ink) !important;
   background: #f4f6f6 !important;
 }
 
@@ -1924,7 +1924,7 @@
 }
 
 .assignment-message-confirm:where(.assignment-message-confirm, .assignment-message-confirm *) {
-  color: #2e2e2e;
+  color: var(--p-ink);
   white-space: nowrap;
   background: none;
   border: 0;
@@ -1942,9 +1942,9 @@
 }
 
 .assignment-full-ack:where(.assignment-full-ack, .assignment-full-ack *) {
-  color: #2e2e2e !important;
+  color: var(--p-ink) !important;
   background: #f7eefd !important;
-  border: 1px solid #2e2e2e !important;
+  border: 1px solid var(--p-ink) !important;
 }
 
 .assignment-full-ack svg:where(.assignment-full-ack, .assignment-full-ack *) {
@@ -2004,7 +2004,7 @@
 }
 
 .workflow-runtime-fields input:where(.workflow-runtime-fields, .workflow-runtime-fields *), .workflow-runtime-fields select:where(.workflow-runtime-fields, .workflow-runtime-fields *), .workflow-runtime-fields textarea:where(.workflow-runtime-fields, .workflow-runtime-fields *) {
-  color: #2e2e2e;
+  color: var(--p-ink);
   background: #fff;
   border: 1px solid #b9c7cd;
   border-radius: 9px;
@@ -2032,7 +2032,7 @@
   display: flex;
   overflow: auto;
   box-shadow: 0 12px 32px #202c3026;
-  color: #2e2e2e !important;
+  color: var(--p-ink) !important;
   background: #fff !important;
   border: 1px solid #8b969b !important;
 }
@@ -2051,7 +2051,7 @@
 
 .workflow-options-popover button:where(.workflow-options-popover, .workflow-options-popover *) {
   text-align: right;
-  color: #2e2e2e;
+  color: var(--p-ink);
   cursor: pointer;
   background: none;
   border: 0;
@@ -2122,7 +2122,7 @@
 }
 
 .stats-client-picker .stats-client-picker-grid .stats-client-logo:where(.stats-client-picker, .stats-client-picker *, .stats-client-logo, .stats-client-logo *) {
-  border: 1px solid #2e2e2e !important;
+  border: 1px solid var(--p-ink) !important;
 }
 
 .figma-design .pill.red.studio-review-corrections:where(.studio-review-corrections, .studio-review-corrections *), .figma-design .pill.red.studio-review-corrections:is(:hover, :focus-visible, :active):where(.studio-review-corrections, .studio-review-corrections *), .figma-design.traffic-v2 .brief-card .brief-banner .brief-badges > .pill.row-text-pill.red.studio-review-corrections:not(.brief-deadline):not(.row-needs-completion):where(.studio-review-corrections, .studio-review-corrections *), .figma-design.traffic-v2 .brief-card .brief-banner .brief-badges > .pill.row-text-pill.red.studio-review-corrections:not(.brief-deadline):not(.row-needs-completion):is(:hover, :focus-visible, :active):where(.studio-review-corrections, .studio-review-corrections *) {
@@ -2135,7 +2135,7 @@
   width: 190px;
   max-width: calc(100vw - 24px);
   max-height: min(400px,var(--radix-dropdown-menu-content-available-height));
-  color: #2e2e2e;
+  color: var(--p-ink);
   box-shadow: none;
   z-index: 100;
   direction: rtl;
@@ -2228,7 +2228,7 @@
 }
 
 .figma-design.traffic-v2 .brief-card.other-traffic-brief > .brief-details:where(.other-traffic-brief, .other-traffic-brief *) {
-  color: #2e2e2e;
+  color: var(--p-ink);
   background: #f7f8fa !important;
 }
 
@@ -2262,7 +2262,7 @@
 }
 
 .figma-design .brief-card:not(.frozen):not(.other-traffic-brief) > .brief-banner :is(.priority, .brief-name, .brief-name strong, .brief-client, .brief-meta, .design-client, .v2-row-meta, .v2-row-meta span, .round-label, .deadline-label, .deadline-time, .row-text-pill):where(.brief-meta, .brief-meta *) {
-  color: #2e2e2e !important;
+  color: var(--p-ink) !important;
 }
 
 .figma-design.traffic-v2 .brief-card.other-traffic-brief > .brief-details:where(.other-traffic-brief, .other-traffic-brief *) {
@@ -2563,7 +2563,7 @@ p.personal-private:where(.personal-private, .personal-private *), .personal-priv
 }
 
 .statistics-workspace .metric-column b:where(.metric-column, .metric-column *) {
-  color: #4d4a4a;
+  color: var(--p-ink);
   white-space: nowrap;
   font-size: 11px;
   font-weight: 400;
@@ -2578,13 +2578,13 @@ p.personal-private:where(.personal-private, .personal-private *), .personal-priv
 
 .statistics-workspace .metric-columns-avg:where(.metric-columns-avg, .metric-columns-avg *) {
   pointer-events: none;
-  border-top: 1.5px dashed #8b7cf6;
+  border-top: 1.5px dashed var(--p-primary);
   position: absolute;
   inset-inline: 0;
 }
 
 .statistics-workspace .metric-columns-avg em:where(.metric-columns-avg, .metric-columns-avg *) {
-  color: #8b7cf6;
+  color: var(--p-primary);
   top: -17px;
   background: #f5f6f9;
   border-radius: 4px;
@@ -2611,7 +2611,7 @@ p.personal-private:where(.personal-private, .personal-private *), .personal-priv
 }
 
 .statistics-workspace .metric-columns-labels strong:where(.metric-columns-labels, .metric-columns-labels *) {
-  color: #4d4a4a;
+  color: var(--p-ink);
   white-space: nowrap;
   text-overflow: ellipsis;
   max-width: 100%;
@@ -2693,7 +2693,7 @@ p.personal-private:where(.personal-private, .personal-private *), .personal-priv
 }
 
 .app-shell.figma-design .done-row-actions .btn:where(.done-row-actions, .done-row-actions *) {
-  color: #4d4a4a !important;
+  color: var(--p-ink) !important;
   height: 30px !important;
   min-height: 30px !important;
   box-shadow: none !important;
@@ -2707,8 +2707,8 @@ p.personal-private:where(.personal-private, .personal-private *), .personal-priv
 
 .app-shell.figma-design .done-row-actions .btn.dark:where(.done-row-actions, .done-row-actions *) {
   color: #fff !important;
-  background: #8b7cf6 !important;
-  border-color: #8b7cf6 !important;
+  background: var(--p-primary) !important;
+  border-color: var(--p-primary) !important;
 }
 
 .app-shell.figma-design .reply-thread:where(.reply-thread, .reply-thread *) {
@@ -2734,7 +2734,7 @@ p.personal-private:where(.personal-private, .personal-private *), .personal-priv
 
 .app-shell.figma-design .reply-thread > hr:where(.reply-thread, .reply-thread *) {
   border: 0;
-  border-top: 1px solid #4d4a4a24;
+  border-top: 1px solid var(--p-ink)24;
   width: 100%;
   margin: 10px 0 8px;
 }
@@ -2762,7 +2762,7 @@ p.personal-private:where(.personal-private, .personal-private *), .personal-priv
 }
 
 .app-shell.figma-design :is(.team-briefs-filter, .planning-mine) button:where(.planning-mine, .planning-mine *) {
-  color: #4d4a4a !important;
+  color: var(--p-ink) !important;
   height: 30px !important;
   box-shadow: none !important;
   background: none !important;
@@ -2773,8 +2773,8 @@ p.personal-private:where(.personal-private, .personal-private *), .personal-priv
 }
 
 .app-shell.figma-design :is(.team-briefs-filter, .planning-mine) button[aria-pressed="true"]:where(.planning-mine, .planning-mine *) {
-  color: #8b7cf6 !important;
-  background: #eeecff !important;
+  color: var(--p-primary) !important;
+  background: var(--p-select-soft) !important;
 }
 
 :is(.app-shell, .brief-modal, .admin-app, [role="dialog"]) :is(.modal-client-logo, .stats-client-logo, .stats-profile-client-logo, .brief-focus-client-logo):where(.stats-client-logo, .stats-client-logo *, .stats-profile-client-logo, .stats-profile-client-logo *) {
@@ -2857,7 +2857,7 @@ p.personal-private:where(.personal-private, .personal-private *), .personal-priv
 }
 
 .brief-modal .summary-approval-line:where(.summary-approval-line, .summary-approval-line *) {
-  color: var(--p-ink, #4d4a4a);
+  color: var(--p-ink, var(--p-ink));
   align-items: center;
   gap: 10px;
   padding: 6px 24px 0;
@@ -2868,7 +2868,7 @@ p.personal-private:where(.personal-private, .personal-private *), .personal-priv
 
 .brief-modal .summary-approval-check:where(.summary-approval-check, .summary-approval-check *) {
   color: #fff;
-  background: #8b7cf6;
+  background: var(--p-primary);
   border-radius: 5px;
   flex: none;
   place-items: center;
@@ -2887,7 +2887,7 @@ p.personal-private:where(.personal-private, .personal-private *), .personal-priv
 
 .brief-modal .summary-approval-line:where(.summary-approval-line, .summary-approval-line *) {
   letter-spacing: -.3px;
-  color: #4d4a4a;
+  color: var(--p-ink);
   white-space: pre;
   align-items: center;
   gap: 10px;
@@ -2999,7 +2999,7 @@ html body .app-shell.figma-design .chat .chat-scroll .chat-message.assignment-me
 }
 
 .deferred-mount-loading .deferred-mount-icon:where(.deferred-mount-loading, .deferred-mount-loading *, .deferred-mount-icon, .deferred-mount-icon *) {
-  color: #8b7cf6;
+  color: var(--p-primary);
   width: 44px !important;
   height: 44px !important;
 }
@@ -3026,7 +3026,7 @@ html body :is(.app-shell, .brief-modal, .admin-app, [role="dialog"], .brief-wiza
 }
 
 .summary-wizard .wz-text-accent:where(.wz-text-accent, .wz-text-accent *) {
-  color: #8b7cf6;
+  color: var(--p-primary);
 }
 
 .summary-wizard .wz-cc-menu:where(.wz-cc-menu, .wz-cc-menu *) {
@@ -3039,7 +3039,7 @@ html body :is(.app-shell, .brief-modal, .admin-app, [role="dialog"], .brief-wiza
 }
 
 .app-shell.figma-design .summary-composer .summary-composer-subtitle:where(.summary-composer-subtitle, .summary-composer-subtitle *) {
-  color: #4c4c4c;
+  color: var(--p-ink);
   text-align: right;
   margin: -6px 0 2px;
   font-size: 14px;
@@ -3119,8 +3119,8 @@ html body :is(.app-shell, .brief-modal, .admin-app, [role="dialog"], .brief-wiza
 }
 
 .brief-wizard .bw-summary-tabs button[aria-selected="true"]:where(.bw-summary-tabs, .bw-summary-tabs *) {
-  color: #4d4a4a;
-  border-bottom-color: #8b7cf6;
+  color: var(--p-ink);
+  border-bottom-color: var(--p-primary);
 }
 
 .brief-wizard :is(.bw-input, .bw-check, .bw-tab, .bw-summary-tabs button, .bw-menu button):where(.bw-summary-tabs, .bw-summary-tabs *) {
@@ -3202,8 +3202,8 @@ html body :is(.app-shell, .brief-modal, .admin-app, [role="dialog"], .brief-wiza
 }
 
 .brief-wizard-layer > .brief-wizard .bw-summary-tabs button[aria-selected="true"]:where(.bw-summary-tabs, .bw-summary-tabs *) {
-  color: #4d4a4a !important;
-  border-bottom-color: #8b7cf6 !important;
+  color: var(--p-ink) !important;
+  border-bottom-color: var(--p-primary) !important;
 }
 
 .brief-wizard-layer > .brief-wizard .bw-summary:has(.bw-summary-tabs) .bw-summary-scroll:where(.bw-summary-tabs, .bw-summary-tabs *) {
@@ -3219,7 +3219,7 @@ html body :is(.app-shell, .brief-modal, .admin-app, [role="dialog"], .brief-wiza
 }
 
 .task-wizard-layer > .task-wizard .tw-file:where(.tw-file, .tw-file *) {
-  color: #4d4a4a;
+  color: var(--p-ink);
   align-items: center;
   gap: 6px;
   font-size: 11.75px;
@@ -3255,7 +3255,7 @@ html body :is(.app-shell, .brief-modal, .admin-app, [role="dialog"], .brief-wiza
   height: 100%;
   font: inherit;
   letter-spacing: -.2px;
-  color: #4d4a4a;
+  color: var(--p-ink);
   direction: rtl;
   background: none;
   border: 0;
@@ -3278,7 +3278,7 @@ html body :is(.app-shell, .brief-modal, .admin-app, [role="dialog"], .brief-wiza
 .assign-drag-overlay:where(.assign-drag-overlay, .assign-drag-overlay *) {
   z-index: 10050;
   pointer-events: none;
-  filter: drop-shadow(0 6px 14px #8b7cf640);
+  filter: drop-shadow(0 6px 14px var(--p-primary)40);
   position: fixed;
 }
 
@@ -3292,7 +3292,7 @@ html body :is(.app-shell, .brief-modal, .admin-app, [role="dialog"], .brief-wiza
   text-align: center;
   white-space: pre-line;
   letter-spacing: -.2px;
-  color: #4d4a4a;
+  color: var(--p-ink);
   width: 520px;
   margin: 0;
   font-size: 13px;
@@ -3383,7 +3383,7 @@ html body :is(.app-shell, .brief-modal, .admin-app, [role="dialog"], .brief-wiza
 .app-shell.figma-design .planning-mine button:where(.planning-mine, .planning-mine *) {
   height: 32px;
   font: inherit;
-  color: #4d4a4a;
+  color: var(--p-ink);
   white-space: nowrap;
   cursor: pointer;
   background: none;
@@ -3394,8 +3394,8 @@ html body :is(.app-shell, .brief-modal, .admin-app, [role="dialog"], .brief-wiza
 }
 
 .app-shell.figma-design .planning-mine button[aria-pressed="true"]:where(.planning-mine, .planning-mine *) {
-  color: #8b7cf6;
-  background: #eeecff;
+  color: var(--p-primary);
+  background: var(--p-select-soft);
 }
 
 .planning-people-foot:where(.planning-people-foot, .planning-people-foot *) {
@@ -3409,7 +3409,7 @@ html body :is(.app-shell, .brief-modal, .admin-app, [role="dialog"], .brief-wiza
 
 .planning-people-foot button:where(.planning-people-foot, .planning-people-foot *) {
   font: inherit;
-  color: #8b7cf6;
+  color: var(--p-primary);
   cursor: pointer;
   background: none;
   border: 0;
@@ -3441,7 +3441,7 @@ html body :is(.app-shell, .brief-modal, .admin-app, [role="dialog"], .brief-wiza
   width: 100%;
   min-height: 29px;
   font: inherit;
-  color: #4d4a4a;
+  color: var(--p-ink);
   box-sizing: border-box;
   border: 1px solid #0000;
   border-radius: 8px;
@@ -3488,7 +3488,7 @@ html body :is(.app-shell, .brief-modal, .admin-app, [role="dialog"], .brief-wiza
 }
 
 .app-shell.figma-design .pastel-calendar :is(.pc-event, .pc-row).office:where(.pc-row, .pc-row *) {
-  background: #eeecff !important;
+  background: var(--p-select-soft) !important;
 }
 
 .app-shell.figma-design .pastel-calendar :is(.pc-event, .pc-row).vacation:where(.pc-row, .pc-row *) {
@@ -3512,7 +3512,7 @@ html body :is(.app-shell, .brief-modal, .admin-app, [role="dialog"], .brief-wiza
 
 .planning-option:where(.planning-option, .planning-option *) {
   break-inside: avoid;
-  color: #4d4a4a;
+  color: var(--p-ink);
   cursor: pointer;
   white-space: nowrap;
   align-items: center;
@@ -3543,19 +3543,19 @@ html body :is(.app-shell, .brief-modal, .admin-app, [role="dialog"], .brief-wiza
 }
 
 .planning-option input:checked:where(.planning-option, .planning-option *) {
-  border-color: #8b7cf6;
+  border-color: var(--p-primary);
 }
 
 .planning-option input:checked:where(.planning-option, .planning-option *):after {
   content: "";
-  background: #8b7cf6;
+  background: var(--p-primary);
   border-radius: 50%;
   width: 8px;
   height: 8px;
 }
 
 .planning-option:hover:where(.planning-option, .planning-option *) {
-  color: #8b7cf6;
+  color: var(--p-primary);
 }
 
 .planning-option .planning-chip-logo:where(.planning-option, .planning-option *) {
@@ -3583,8 +3583,8 @@ html body :is(.app-shell, .brief-modal, .admin-app, [role="dialog"], .brief-wiza
 }
 
 .pastel-brief-form .brief-part-tabs button[aria-selected="true"]:where(.brief-part-tabs, .brief-part-tabs *) {
-  color: #4d4a4a;
-  border-bottom-color: #8b7cf6;
+  color: var(--p-ink);
+  border-bottom-color: var(--p-primary);
   font-weight: 500;
 }
 

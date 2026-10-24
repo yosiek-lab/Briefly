@@ -2,7 +2,7 @@
 @layer app.base {
 :root {
   --background: #f0f4f4;
-  --foreground: #2e2e2e;
+  --foreground: var(--p-ink);
   --card: #fff;
   --primary: #d2f477;
   --muted: #f4f6f7;
@@ -100,7 +100,7 @@ button, p, span, strong {
 :root {
   --font-sans: "Google Sans Flex",sans-serif;
   --background: #e9ecfd;
-  --foreground: #2e2e2e;
+  --foreground: var(--p-ink);
   --brief-alert: #df4a4d;
   --brief-working: #e4f1ff;
   --brief-done: #eafac8;
@@ -123,13 +123,13 @@ button, p, span, strong {
   --brief-working: #c7e0fe;
   --brief-done: #dcf4a3;
   --brief-waiting: #ddd;
-  --brief-ink: #2e2e2e;
-  --p-ink: #4d4a4a;
+  --brief-ink: var(--p-ink);
+  --p-ink: #666666;
   --p-text-2: #666e82;
   --p-icon-2: #7a8194;
-  --p-primary: #8b7cf6;
-  --p-select-text: #8b7cf6;
-  --p-select-soft: #eeecff;
+  --p-primary: #e85356;
+  --p-select-text: var(--p-primary);
+  --p-select-soft: #fbe4e5;
   --p-box: #f5f6f9;
   --p-track: #e3e5ec;
   --p-outline: #d5dfe4;
@@ -196,14 +196,14 @@ select[data-menu-open] {
 }
 
 :root {
-  --m-ink: #4d4a4a;
-  --m-purple: #8b7cf6;
+  --m-ink: var(--p-ink);
+  --m-purple: var(--p-primary);
   --m-lilac: #cbc4fb;
   --m-lilac-2: #cbc4fb;
-  --m-pale: #eeecff;
+  --m-pale: var(--p-select-soft);
   --m-paler: #f4f3ff;
-  --m-line: #8b7cf673;
-  --m-track: #eeecff;
+  --m-line: var(--p-primary)73;
+  --m-track: var(--p-select-soft);
 }
 
 }

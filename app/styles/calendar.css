@@ -284,7 +284,7 @@
 
   /* .office-calendar */
   .office-calendar {
-    color: #2e2e2e;
+    color: var(--p-ink);
     flex-direction: column;
     flex: 1;
     min-height: 0;
@@ -599,7 +599,7 @@
     font-size: 15px;
   }
   .people-chip-avatar.user-avatar {
-    color: #2e2e2e;
+    color: var(--p-ink);
     display: inline-flex;
   }
 

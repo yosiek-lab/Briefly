@@ -78,7 +78,7 @@ select:not([multiple]):not([size]):not(:lang(ae), :lang(ar), :lang(arc), :lang(b
 
 [data-tip]:hover:after {
   color: #e9ecfd !important;
-  background: #2e2e2e !important;
+  background: var(--p-ink) !important;
   border-radius: 10px !important;
   padding: 6px 12px !important;
   font-size: 12px !important;
@@ -91,7 +91,7 @@ select[data-menu-open] {
 }
 
 [data-tip]:hover:after {
-  background: var(--m-purple, #8b7cf6) !important;
+  background: var(--m-purple, var(--p-primary)) !important;
   color: #fff !important;
   border-radius: 999px !important;
 }

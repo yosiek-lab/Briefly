@@ -148,7 +148,7 @@
   /* .manager-statistics-person */
   .manager-statistics-person {
     box-sizing: border-box;
-    color: #2e2e2e;
+    color: var(--p-ink);
     align-items: center;
     gap: 10px;
     min-width: 0;
@@ -1531,7 +1531,7 @@
     position: relative;
   }
   .dashboard-white-controls .personal-view-tabs {
-    background-color: #4c4c4cb3;
+    background-color: var(--p-ink)b3;
   }
 
   /* .personal-view-tabs > button */
@@ -1797,7 +1797,7 @@
     box-sizing: border-box;
     --insight-card-background: #e7f5fd;
     --insight-card-border: #80bde0;
-    --insight-title: #2e2e2e;
+    --insight-title: var(--p-ink);
     --insight-body: #405058;
     font-variation-settings: normal;
     color: #fff;
@@ -1960,7 +1960,7 @@
 
   /* .statistics-workspace */
   .statistics-workspace {
-    color: #2e2e2e;
+    color: var(--p-ink);
     --filter-content-inset: 14px;
     direction: rtl;
     flex: 1;
@@ -2951,7 +2951,7 @@
 
   /* .stats-detail */
   .stats-detail {
-    color: #2e2e2e;
+    color: var(--p-ink);
     background: #fff;
     gap: 10px;
     width: calc(100vw - 40px);
@@ -4060,7 +4060,7 @@
 
   /* .stats-profile-caption > span > strong */
   .stats-profile-caption > span > strong {
-    color: #2e2e2e;
+    color: var(--p-ink);
     box-sizing: border-box;
     font-size: 24px;
     font-weight: 400;

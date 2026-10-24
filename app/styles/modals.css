@@ -26,7 +26,7 @@
   /* .completion-confirm > input */
   .completion-confirm > input {
     box-shadow: none;
-    color: #2e2e2e;
+    color: var(--p-ink);
     box-sizing: border-box;
     font-synthesis: none;
     font-variation-settings: normal;
@@ -43,7 +43,7 @@
     font-size: 14px;
   }
   .completion-confirm > input::placeholder {
-    color: #a99df9;
+    color: var(--p-primary-2);
     opacity: 1!important;
   }
 
@@ -262,7 +262,7 @@
 
   /* .member-card */
   .member-card {
-    color: #2e2e2e;
+    color: var(--p-ink);
     box-shadow: none;
     background: 0 0;
     border: 0;
@@ -607,7 +607,7 @@
   /* .modal-scroll > label > select */
   .modal-scroll > label > select {
     box-shadow: none;
-    color: #2e2e2e;
+    color: var(--p-ink);
     background-attachment: initial;
     background-origin: initial;
     background-clip: initial;
@@ -912,7 +912,7 @@
   .profile-background-grid > button > span {
     text-align: center;
     color: #fff;
-    background: linear-gradient(#4d4a4a00,#4d4a4a9e);
+    background: linear-gradient(var(--p-ink)00,var(--p-ink)9e);
     padding: 18px 8px 7px;
     font-size: 12px;
     position: absolute;
@@ -946,7 +946,7 @@
     font-synthesis: none;
     letter-spacing: normal;
     aspect-ratio: 1.65;
-    color: #2e2e2e;
+    color: var(--p-ink);
     font-variation-settings: normal;
     cursor: pointer;
     height: 94px;
@@ -970,7 +970,7 @@
   .profile-background-upload > span {
     text-align: center;
     color: #fff;
-    background: linear-gradient(#4d4a4a00,#4d4a4a9e);
+    background: linear-gradient(var(--p-ink)00,var(--p-ink)9e);
     padding: 18px 8px 7px;
     font-size: 12px;
     position: absolute;
@@ -1052,7 +1052,7 @@
     inset: 0;
   }
   .profile-custom-color > input::placeholder {
-    color: #a99df9;
+    color: var(--p-primary-2);
     opacity: 1;
   }
 
@@ -1103,7 +1103,7 @@
     transition: border-color .18s,box-shadow .18s,background-color .18s;
   }
   .profile-email > input::placeholder {
-    color: #a99df9;
+    color: var(--p-primary-2);
     opacity: 1;
   }
 
@@ -1165,7 +1165,7 @@
     color: #8a86a0;
   }
   .profile-fields > label > input::placeholder {
-    color: #a99df9;
+    color: var(--p-primary-2);
     opacity: 1;
   }
 
@@ -1304,8 +1304,8 @@
   .profile-upload-plus {
     text-align: center;
     color: #fff;
-    background: linear-gradient(#4d4a4a00,#4d4a4a9e);
-    border: 3px solid #2e2e2e;
+    background: linear-gradient(var(--p-ink)00,var(--p-ink)9e);
+    border: 3px solid var(--p-ink);
     border-radius: 50%;
     place-items: center;
     width: 44px;
@@ -1442,7 +1442,7 @@
 
   /* .studio-row-owner */
   .studio-row-owner {
-    color: #2e2e2e;
+    color: var(--p-ink);
     font-weight: 400;
   }
 
@@ -1499,7 +1499,7 @@
 
   /* .summary-box > span */
   .summary-box > span:is(.art-shell *) {
-    color: #4c4c4c;
+    color: var(--p-ink);
     letter-spacing: normal;
     margin-bottom: 4px;
     font-size: 14px;
@@ -1696,7 +1696,7 @@
     font-size: 13px;
   }
   .summary-file-input::placeholder {
-    color: #a99df9;
+    color: var(--p-primary-2);
     opacity: 1;
   }
 
@@ -1749,7 +1749,7 @@
 
   /* .summary-files-main > span */
   .summary-files-main > span:is(.art-shell *) {
-    color: #4c4c4c;
+    color: var(--p-ink);
     letter-spacing: normal;
     font-size: 14px;
     font-weight: 600;
@@ -1796,7 +1796,7 @@
     font-family: Polin,Arial,sans-serif;
   }
   .summary-info-menu > label > input::placeholder {
-    color: #a99df9;
+    color: var(--p-primary-2);
     opacity: 1!important;
   }
 
@@ -2472,17 +2472,17 @@
   .completion-confirm > input:focus {
     background: #fff;
     outline: none;
-    box-shadow: 0 0 0 3px #8b7cf62e;
+    box-shadow: 0 0 0 3px var(--p-primary)2e;
   }
   .completion-confirm > input:focus-visible {
     background: #fff;
     outline: none;
-    box-shadow: 0 0 0 3px #8b7cf62e;
+    box-shadow: 0 0 0 3px var(--p-primary)2e;
   }
 
   /* .handover-member-toggle */
   .handover-member-toggle:hover {
-    background: #4d4a4a0f;
+    background: var(--p-ink)0f;
   }
 
   /* .modal-scroll > label > select */
@@ -2512,12 +2512,12 @@
   .profile-custom-color > input:focus {
     background: #fff;
     outline: none;
-    box-shadow: 0 0 0 3px #8b7cf62e;
+    box-shadow: 0 0 0 3px var(--p-primary)2e;
   }
   .profile-custom-color > input:focus-visible {
     background: #fff;
     outline: none;
-    box-shadow: 0 0 0 3px #8b7cf62e;
+    box-shadow: 0 0 0 3px var(--p-primary)2e;
   }
 
   /* .profile-email > input */
@@ -2578,11 +2578,11 @@
   .summary-info-menu > label > input:focus {
     background: #fff;
     outline: none;
-    box-shadow: 0 0 0 3px #8b7cf62e;
+    box-shadow: 0 0 0 3px var(--p-primary)2e;
   }
   .summary-info-menu > label > input:focus-visible {
     background: #fff;
     outline: none;
-    box-shadow: 0 0 0 3px #8b7cf62e;
+    box-shadow: 0 0 0 3px var(--p-primary)2e;
   }
 }
