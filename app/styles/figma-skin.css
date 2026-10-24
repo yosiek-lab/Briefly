@@ -186,3 +186,16 @@
   .app-shell .v2-nav-icons .manager-scope-button :is(svg, img, .anim-icon, .pastel-icon) { width: 18px !important; height: 18px !important; flex: none; }
   .app-shell .fd-side-stats .personal-view-tabs > button { display: flex !important; justify-content: flex-start !important; align-items: center; }
 }
+@layer app.overrides {
+  .app-shell :is(.metric-panel, .stats-card, .stat-card, .personal-kpi, .metric-card) { background: #f4f4f4 !important; border: 0 !important; }
+  .app-shell .stats-mode-toggle { background: #f0f0f0 !important; color: #666 !important; }
+  .app-shell .personal-insight { border: 0 !important; background: #f4f4f4 !important; border-radius: 10px !important; }
+  .app-shell .personal-insight.attention { background: #fbeef0 !important; }
+  .app-shell .personal-insight.praise { background: #e3f6ea !important; }
+}
+@layer app.overrides {
+  .app-shell .personal-kpis > article { background: #f4f4f4 !important; border: 0 !important; }
+  .app-shell .personal-kpis > article strong { color: #666 !important; }
+  .app-shell .personal-filter-row :is(label, button, .menu-select-trigger), .app-shell .personal-head-actions button { background: #f0f0f0 !important; color: #666 !important; border-color: transparent !important; }
+  .app-shell .statistics-top h1 { color: #e85356 !important; font-weight: 400; }
+}
