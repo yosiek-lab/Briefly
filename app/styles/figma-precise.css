@@ -214,3 +214,7 @@
     html .app-shell .v2-filters .brief-focus-control button { max-width: 140px; }
   }
 }
+@layer app.overrides {
+  html .app-shell :is(.attention-card, .inbox-reply) .message-resolved { background: #c9c9c9 !important; color: #fff !important; border: 0 !important; border-radius: 999px !important; height: 22px !important; font-size: 12px !important; padding: 0 14px !important; }
+  html .app-shell .chat-message .message-view-brief { color: #666 !important; text-decoration: underline; text-underline-offset: 2px; }
+}
