@@ -104,7 +104,7 @@ function Snapshot({personId}: {personId: (name: string) => string | undefined}) 
     </div>
     <div className="ast-row">
       <Panel title="מצבת כוח אדם" sub="42 אנשים בצוות · 37 פעילים היום" legend={<div className="ast-legend"><span><Person c="#6cc493"/>פעילים</span><span><Person c="#8ea5f3"/>בחופש</span><span><Person c="#f3c4cf"/>מחלה</span><span><Person c="#7d7d7d"/>לא זמין</span></div>}>
-        <div className="ast-staff">{STAFF.map(s => <div key={s.l}><p><strong>{ai(s.l)}</strong> <small>{ai(s.s)}</small></p><div>{s.v.map((n, i) => <span key={i}><b>{n}</b><Person c={['#6cc493', '#8ea5f3', '#f3c4cf', '#7d7d7d'][i]}/></span>)}</div></div>)}</div>
+        <div className="ast-staff">{STAFF.map(s => <div key={s.l}><p><strong>{ai(s.l)}</strong> <small>{ai(s.s)}</small></p><div>{s.v.map((n, i) => <span key={i}><Person c={['#6cc493', '#8ea5f3', '#f3c4cf', '#7d7d7d'][i]}/><b>{n}</b></span>)}</div></div>)}</div>
       </Panel>
       <Panel title="עומס בריפים" sub="בריפים פעילים לפי סוג · 101 בריפים" legend={<Legend/>}>
         <div className="ast-list">{LOAD.map(r => <div key={r.l} className="ast-load"><p><strong>{ai(r.l)}</strong> <small>{r.s}</small></p><div className="ast-line"><Bar v={r.v} total={r.t} max={45}/><em>{r.t} בריפים · {r.p}</em></div></div>)}</div>
