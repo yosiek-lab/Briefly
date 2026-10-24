@@ -183,7 +183,7 @@
 }
 @layer app.overrides {
   .app-shell .v2-nav-icons .manager-scope-button { border: 0 !important; outline: 0 !important; box-shadow: none !important; }
-  .app-shell .v2-nav-icons .manager-scope-button :is(svg, img, .anim-icon, .pastel-icon) { width: 18px !important; height: 18px !important; flex: none; }
+  .app-shell .v2-nav-icons .manager-scope-button > :is(svg, img, .anim-icon, .pastel-icon) { width: 18px !important; height: 18px !important; flex: none; }
   .app-shell .fd-side-stats .personal-view-tabs > button { display: flex !important; justify-content: flex-start !important; align-items: center; }
 }
 @layer app.overrides {

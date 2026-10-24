@@ -1,5 +1,5 @@
 /* New brief wizard (Figma "אשף פתיחת בריף · כל המחלקות"). Unlayered on purpose: it must win over the app layers. */
-.nbw-backdrop { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; background: #ffffff8c; backdrop-filter: blur(8px); font-family: Polin, Arial, sans-serif; color: #666; }
+.nbw-backdrop { position: fixed; inset: 0; z-index: 150; display: grid; place-items: center; background: #ffffff8c; backdrop-filter: blur(8px); font-family: Polin, Arial, sans-serif; color: #666; }
 .nbw-card { position: relative; width: min(780px, calc(100vw - 32px)); height: min(673px, calc(100vh - 32px)); background: #fff; border-radius: 20px; box-shadow: 0 10px 40px #0000001a;
   padding: 40px 48px 36px; display: flex; flex-direction: column; gap: 20px; }
 .nbw-card.nbw-form { height: min(860px, calc(100vh - 32px)); }
