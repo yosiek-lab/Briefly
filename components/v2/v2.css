@@ -319,3 +319,12 @@
   .bv2 .bv2-drawer-dates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); text-align: center; }
   .bv2 .bv2-drawer-dates > span { min-inline-size: 0; white-space: nowrap; }
 }
+
+/* Oct 2026 row model (Figma Brief row 3866:1153): department · action, RTM / quick-fix time icons, link and next step. */
+@layer v2.components {
+  .bv2 .bv2-row[data-status='quickfix'] { --bv2-row-bg: #efdae3; }
+  .bv2 [data-icon='rtm'], .bv2 [data-icon='quick'], .bv2 [data-icon='link'], .bv2 [data-icon='next'] { --bv2-ink: 20px; }
+  .bv2 [data-icon='rtm'] { color: #8a8a8a; }
+  .bv2 .bv2-row-meta { color: inherit; flex-shrink: 3; }
+  .bv2 .bv2-row-name > span:first-child { flex: none; }
+}

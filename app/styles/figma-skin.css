@@ -116,3 +116,24 @@
   .app-shell .nav-sidebar [data-slot="sidebar-footer"] { position: static !important; inset: auto !important; }
 }
 @layer app.overrides { .app-shell .nav-sidebar .fd-logo { width: 76px !important; height: 36px !important; } .app-shell .nav-sidebar .v2-brand-reset { background: none; border: 0; } }
+
+/* Row popovers (Figma D1 linked window, D2b "מה הלאה"). */
+@layer app.overrides {
+  .fd-row-pop { position: fixed; z-index: 90; transform: translateX(-50%); margin-top: 8px; background: #fff; border-radius: 12px;
+    box-shadow: 0 6px 24px #0000001f; padding: 10px; min-width: 250px; color: #666; font-family: Polin, Arial, sans-serif; font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
+  .fd-pop-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #999; padding: 2px 6px 6px; gap: 12px; }
+  .fd-pop-head button { border: 0; background: none; color: #9a9a9a; font-size: 18px; line-height: 1; padding: 0; }
+  .fd-link-item { display: flex; justify-content: space-between; align-items: center; gap: 16px; border: 0; background: #f4f4f4; border-radius: 8px; padding: 7px 10px; color: #666; text-align: start; }
+  .fd-link-item.is-current { background: #fbe4e5; }
+  .fd-link-item i { font-style: normal; font-size: 11px; border-radius: 99px; padding: 2px 10px; background: #e4e4e4; }
+  .fd-link-item i[data-st='working'] { background: #d2ddfb; }
+  .fd-link-item i[data-st='done'] { background: #cff2da; }
+  .fd-next-pop { min-width: 210px; gap: 0; }
+  .fd-next-pop .fd-pop-group { font-size: 11px; color: #9a9a9a; padding: 6px 10px 4px; margin: 0; }
+  .fd-next-pop button { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; border: 0; background: none; border-radius: 8px; padding: 7px 10px; color: #666; text-align: start; }
+  .fd-next-pop button:hover { background: #f4f4f4; }
+  .fd-next-pop strong { font-weight: 400; font-size: 13px; }
+  .fd-next-pop small { font-size: 11px; color: #9a9a9a; }
+  .fd-next-pop hr { border: 0; border-top: 1px solid #eee; margin: 4px 0; }
+  .fd-row-status { display: inline-flex; margin-inline-start: 12px; }
+}

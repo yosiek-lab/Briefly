@@ -95,7 +95,7 @@ export default function PlanningBody({data,days,mode,today,month,events,rangeLab
  const toggle=(t:string)=>setPicked(p=>p.includes(t)?[]:[t]);
  const chip=(token:string,label:string,close:()=>void)=><label key={token} className="planning-option"><input type="radio" name="planning-person" checked={picked.includes(token)} onClick={()=>{toggle(token);close();}} onChange={()=>{}}/><span>{label}</span></label>;
  const byName=(list:[string,string][])=>[...list].sort((a,b)=>a[1].localeCompare(b[1],'he'));
- const tabs:[typeof peopleTab,string][]=[['all','כולם'],['creative','קריאייטיב'],['studio','סטודיו'],['account','ניהול לקוח'],['clients','לקוחות']];
+ const tabs:[typeof peopleTab,string][]=[['all','כולם'],['creative','קריאייטיב'],['studio','סטודיו'],['account','תקציבאי/ת'],['clients','לקוחות']];
  const rows=(date:Date)=>{
   const list=byDay(date);const ev=show==='all'||show==='events'?events.filter(e=>dayKey(e.date)===dayKey(date)&&eventOk(e)):[];const av=show==='all'||show==='availability'?absencesOn(date):[];
   return {list,ev,av};

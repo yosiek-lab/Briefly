@@ -74,7 +74,7 @@ export default function ManagerStatistics({data,managerId,initialPerson='all'}:{
   <div className="statistics-scroll" key={tab}>
    {!report.valid&&<p role="alert" className="stats-empty">יש לבחור טווח תאריכים תקין.</p>}
    {!team.people.length&&<p className="stats-empty">לא הוגדרו עובדות בצוות שבאחריותך.</p>}
-   {tab==='individual'&&<ManagerStatisticsPerson people={team.people} selectedId={selectedPerson} onSelect={setPerson} role={traffic?'טראפיק':'ניהול לקוח'}/>}
+   {tab==='individual'&&<ManagerStatisticsPerson people={team.people} selectedId={selectedPerson} onSelect={setPerson} role={traffic?'טראפיק':'תקציבאי/ת'}/>}
    {['overview','individual'].includes(tab)&&<>
     <section className="personal-kpis" aria-label="סיכום פעילות המחלקה">{[
      [traffic?'מכניסת בריף ועד טיפול':'המשך טיפול אחרי מסירה',statHours(primary?.stats.count?primary.stats.mean:null),(primary?.stats.count||0)+' מקרים שנמדדו'],

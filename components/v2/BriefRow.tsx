@@ -3,17 +3,18 @@ import {mixed} from './MixedText';
 // The app's own animated icons, so the row keeps the original hover / idle animations.
 import {AnimatedIcon, type AnimatedIconName} from '@/components/AnimatedIcon';
 import {Avatar, type AvatarImage} from './Avatar';
-import {BriefDocIcon, ChevronDownIcon, DotIcon, SummaryMissingIcon, SwapIcon, SwapRowIcon, TaskRowIcon} from './icons';
+import {BriefDocIcon, ChevronDownIcon, DotIcon, LinkRowIcon, NextStepIcon, QuickFixRowIcon, RtmIcon, SummaryMissingIcon, SwapIcon, SwapRowIcon, TaskRowIcon} from './icons';
 
-export type BriefRowStatus = 'working' | 'done' | 'waiting' | 'draft';
+export type BriefRowStatus = 'working' | 'done' | 'waiting' | 'draft' | 'quickfix';
 
 /** Row icons (Figma booleans). The Figma set first, then app states Figma has no boolean for (kept so no action is lost). */
 export type BriefRowIconName =
   | 'chat' | 'transfer' | 'pencil' | 'hourglass' | 'summary' | 'summary-missing' | 'task' | 'approve' | 'alert'
-  | 'pause' | 'assign' | 'missing' | 'delete';
+  | 'pause' | 'assign' | 'missing' | 'delete' | 'next' | 'link';
 
-/** Figma order, from the deadline outward: clock, chat, transfer, pencil, hourglass, summary, summary missing, task, approve, alert. */
-const ICON_ORDER: BriefRowIconName[] = ['chat', 'transfer', 'pencil', 'hourglass', 'summary', 'summary-missing', 'task', 'approve', 'alert', 'pause', 'assign', 'missing', 'delete'];
+/** Figma order (Brief row 3866:1153), from the deadline outward: time icon, chat, pencil, summary, summary missing, task,
+ *  approve, hourglass, alert, next step, transfer, link; then app states Figma has no boolean for. */
+const ICON_ORDER: BriefRowIconName[] = ['chat', 'pencil', 'summary', 'summary-missing', 'task', 'approve', 'hourglass', 'alert', 'next', 'transfer', 'link', 'pause', 'assign', 'missing', 'delete'];
 
 export interface BriefRowIcon {
   name: BriefRowIconName;
@@ -47,6 +48,12 @@ export interface BriefRowProps {
   owner?: BriefRowOwner;
   /** Row icons; rendered in the Figma order whatever the array order. */
   icons?: BriefRowIcon[];
+  /** "department · action" after the title (Figma naming "נושא · מחלקה · פעולה"). */
+  meta?: string;
+  /** Figma INSTANCE_SWAP "Time icon": clock (default), RTM circle, or the quick-fix zap. */
+  timeIcon?: 'clock' | 'rtm' | 'quick';
+  /** Extra control after the icons (team member's status menu). */
+  extra?: ReactNode;
   /** Shorthands for the three original booleans (Pencil / Hourglass / Chat). */
   pencil?: {label: string; onClick?: () => void};
   hourglass?: {label: string; onClick?: () => void};
@@ -68,6 +75,8 @@ function IconGlyph({icon}: {icon: BriefRowIcon}) {
   if (icon.name === 'transfer') return <SwapRowIcon/>;
   if (icon.name === 'summary-missing') return <SummaryMissingIcon/>;
   if (icon.name === 'task') return <TaskRowIcon/>;
+  if (icon.name === 'link') return <LinkRowIcon/>;
+  if (icon.name === 'next') return <NextStepIcon/>;
   return <AnimatedIcon key={icon.name} name={ANIMATED[icon.name]!} className="bv2-anim"/>;
 }
 
@@ -84,7 +93,7 @@ function RowIcon({icon}: {icon: BriefRowIcon}) {
   );
 }
 
-export function BriefRow({status, index, client, title, deadline, expanded = false, onToggle, owner, icons = [], pencil, hourglass, chat, onOpen, openLabel, children}: BriefRowProps) {
+export function BriefRow({status, index, client, title, deadline, expanded = false, onToggle, owner, icons = [], pencil, hourglass, chat, onOpen, openLabel, meta, timeIcon = 'clock', extra, children}: BriefRowProps) {
   const all: BriefRowIcon[] = [...icons];
   if (chat) all.push({name: 'chat', label: chat.label, unread: chat.unread, onClick: chat.onClick});
   if (pencil) all.push({name: 'pencil', ...pencil});
@@ -102,6 +111,7 @@ export function BriefRow({status, index, client, title, deadline, expanded = fal
             <span dir="auto">{mixed(client)}</span>
             <DotIcon/>
             <span dir="auto">{mixed(title)}</span>
+            {meta && <><DotIcon/><span dir="auto" className="bv2-row-meta">{mixed(meta)}</span></>}
           </button>
         </div>
         <div className="bv2-row-left">
@@ -110,9 +120,10 @@ export function BriefRow({status, index, client, title, deadline, expanded = fal
           <div className="bv2-row-deadline-group">
             <span className="bv2-row-deadline" title={deadline.title}><span><span className={/\d/.test(deadline.day) ? 'bv2-row-day bv2-row-day-date' : 'bv2-row-day'}>{deadline.day}{deadline.time ? ', ' : ''}</span><span className="bv2-row-time">{deadline.time}</span></span></span>
             <div className="bv2-row-icons">
-              <span className="bv2-row-icon anim-host" data-icon="clock" aria-hidden><span className="bv2-row-slot"><AnimatedIcon name="clock" className="bv2-anim"/></span></span>
+              <span className={'bv2-row-icon' + (timeIcon === 'clock' ? ' anim-host' : '')} data-icon={timeIcon === 'clock' ? 'clock' : timeIcon} title={timeIcon === 'rtm' ? 'RTM' : timeIcon === 'quick' ? 'קופה קטנה' : undefined}><span className="bv2-row-slot">{timeIcon === 'rtm' ? <RtmIcon/> : timeIcon === 'quick' ? <QuickFixRowIcon/> : <AnimatedIcon name="clock" className="bv2-anim"/>}</span></span>
               {ordered.map((icon, i) => <RowIcon key={icon.name + i} icon={icon}/>)}
             </div>
+            {extra}
           </div>
         </div>
       </div>

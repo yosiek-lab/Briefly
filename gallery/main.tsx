@@ -134,7 +134,7 @@ function Gallery() {
                 chat={r.chat ? {label: r.chat === 'unread' ? 'יש לך הודעה' : 'צ׳אט', unread: r.chat === 'unread'} : undefined}>
                 <BriefDrawer>
                   <AccountDrawerCard person={reut} details={[{label: 'מס בריף', value: String(4325 + i)}, {label: 'סבב', value: '1'}]} aside={[{label: 'טראפיק', value: maya.name}, {label: 'הערות', value: r.status === 'waiting' ? 'ממתין להשלמות!' : 'אין הערות'}]}/>
-                  <TeamDrawerCard person={dana} status={r.status}  assignedAt="19.10 · 11:29" startedAt="19.10 · 11:43" finishedAt={r.status === 'done' ? '20.10 · 09:12' : undefined}/>
+                  <TeamDrawerCard person={dana} status={r.status === "quickfix" ? "waiting" : r.status}  assignedAt="19.10 · 11:29" startedAt="19.10 · 11:43" finishedAt={r.status === 'done' ? '20.10 · 09:12' : undefined}/>
                 </BriefDrawer>
               </BriefRow>
             ))}

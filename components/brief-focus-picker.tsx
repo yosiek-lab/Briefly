@@ -10,7 +10,7 @@ import UserAvatar from '@/components/user-avatar';
 
 // The menu's tabs, per ASSETS (Yosi, 18.10): one tab per role group, and the clients.
 type MenuTab='copy'|'art'|'cd'|'studio'|'accounts'|'clients';
-const TABS:[MenuTab,string,string[]][]=[['copy','קופירייטרים',['copy']],['art','ארטים',['art']],['cd','מ.קריאייטיב',['creativeDirector']],['studio','סטודיו',['studio','studioManager']],['accounts','ניהול לקוח',['account','accountManager']],['clients','לקוחות',[]]];
+const TABS:[MenuTab,string,string[]][]=[['copy','קופירייטרים',['copy']],['art','ארטים',['art']],['cd','מ.קריאייטיב',['creativeDirector']],['studio','סטודיו',['studio','studioManager']],['accounts','תקציבאי/ת',['account','accountManager']],['clients','לקוחות',[]]];
 const tabOf=(u?:OrgUser):MenuTab=>TABS.find(t=>u&&t[2].includes(u.role))?.[0]||'copy';
 const LABEL='בריפים של';
 

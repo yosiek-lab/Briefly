@@ -173,7 +173,7 @@ export default function TaskWizard(props: TaskWizardProps) {
         box: <Rich text={`**התוצרים הנדרשים הם:** ${b.deliverables || '—'}\n\n**למתי:** מועד ההגשה נקבע ${dueText}.`}/>, buttons: [{label: 'אפשר להמשיך', main: true, act: next}, {label: 'רגע, בוא נחזור', act: prev}]});
       if (links.length) S.push({key: 'files', kind: 'mid', icon: 'folder', two: true, dot: true, k: 'לפני שמסיימים, הנה הקבצים שצורפו לבריף', p: `וגם כמה פרטים שחשוב ש${g('תדע', 'תדעי')}...`,
         box: <><Rich text="אלה הקבצים והקישורים שצורפו לבריף:"/><Files links={links}/></>, buttons: [{label: 'נעבור הלאה', main: true, act: next}, {label: 'רגע, בוא נחזור', act: prev}]});
-      const team = [`ניהול לקוח: ${accountName}`, `הטראפיק: ${trafficName}`, ...others].join(' · ');
+      const team = [`תקציבאי/ת: ${accountName}`, `הטראפיק: ${trafficName}`, ...others].join(' · ');
       const details = [
         iApprove ? `**${g('שים', 'שימי')} לב, ${g('אתה גם המאשר', 'את גם המאשרת')} של ה${approveWhat}.** נודיע לך כשיגיע הזמן.` : '',
         `**מי עוד בצוות הבריף?** ${team}`,
