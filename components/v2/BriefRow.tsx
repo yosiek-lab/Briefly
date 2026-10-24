@@ -164,7 +164,7 @@ export interface AccountDrawerCardProps {
 }
 
 export function AccountDrawerCard({person, details, aside, onOpenBrief}: AccountDrawerCardProps) {
-  const col = (items: DrawerDetail[]) => <div>{items.map(d => <p key={d.label} className="bv2-trim" dir="auto">{d.label}: {d.value}</p>)}</div>;
+  const col = (items: DrawerDetail[]) => <div>{items.map((d, i) => <p key={d.label + i} className="bv2-trim" dir="auto">{d.label ? <>{d.label}: {d.value}</> : d.value}</p>)}</div>;
   return (
     <section className="bv2-drawer-card">
       <DrawerHead person={person} slot={

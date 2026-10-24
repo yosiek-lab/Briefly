@@ -108,7 +108,7 @@
 @layer app.overrides {
   html .fd-side-profile .profile { height: auto !important; gap: 0 !important; }
   html .fd-side-profile small { margin-top: 0 !important; padding-top: 4px; line-height: 17px !important; }
-  html .app-shell.traffic-v2 .v2-archive-button { display: none !important; }
+  html .app-shell .v2-archive-button.fd-hide { display: none !important; }
   html .app-shell .nav-sidebar [data-slot="sidebar-header"] { padding: 0 !important; gap: 0 !important; height: 36px !important; min-height: 0 !important; justify-content: flex-end; }
   html .app-shell .nav-sidebar [data-slot="sidebar-header"] .v2-brand-reset { position: static !important; width: 76px !important; height: 36px !important; align-self: center; }
 }
@@ -134,4 +134,20 @@
   html .app-shell .assistant-reminder:is(.is-done, .notice-done, .member-done) { background: #eaf7ee !important; }
   html .app-shell .assistant-reminder .assistant-brief-title { font: 500 15px/1.3 Polin, Arial, sans-serif !important; }
   html .app-shell .assistant-reminder p { font: 400 13px/1.45 Polin, Arial, sans-serif !important; color: #666 !important; }
+}
+@layer app.overrides {
+  html .app-shell .v2-nav-icons .v2-create-brief { justify-content: space-between !important; padding: 0 5px 0 10px !important; }
+  html .app-shell .v2-nav-icons .v2-create-brief::after { flex: 1; text-align: right; font: 400 14px/1 Polin, Arial, sans-serif !important; }
+  html .app-shell .v2-nav-icons .v2-create-brief :is(.v2-plus-icon, .pastel-icon-plus) { order: 9; width: 20px !important; height: 20px !important; border-radius: 50%; background: #fff !important; color: #666 !important; padding: 3px; box-sizing: border-box; display: inline-flex !important; }
+  html .app-shell .v2-nav-icons .v2-create-brief :is(.v2-plus-icon, .pastel-icon-plus) svg { width: 14px !important; height: 14px !important; color: #666 !important; stroke: #666 !important; }
+}
+
+@layer app.overrides {
+  html .app-shell .assistant-reminder.work-done { background: #eaf7ee !important; }
+  html .app-shell .assistant-reminder.work-working { background: #edf1fd !important; }
+  html .app-shell .assistant-reminder.workflow-alert { background: #fcf3f3 !important; }
+}
+@layer app.overrides {
+  html .app-shell .main-column > [class*="group/tabs"] { border-top: 0 !important; margin: 0 !important; padding: 0 !important; }
+  html .app-shell .main-column > [class*="group/tabs"]:not(:has([role="tablist"])) { padding-top: 36px !important; }
 }
