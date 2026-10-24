@@ -19,6 +19,7 @@ const OVERRIDES: Record<number, Partial<RowMeta>> = {
   4857: {dept: 'סטודיו AI', action: 'תמונות AI', rtm: true},
   4913: {dept: 'סטודיו', action: 'תיקונים', quickFix: true},
   4880: {dept: 'סטודיו', action: 'תיקונים', quickFix: true},
+  4911: {dept: 'סטודיו', action: 'תיקונים', quickFix: true},
   4325: {dept: 'קריאייטיב', action: 'קונספטים'},
   4329: {dept: 'סושיאל', action: 'גאנט'},
 };

@@ -109,7 +109,7 @@ export default function BriefWizardV2({draft, author, existing, briefs, onClose,
   useEffect(() => { if (step !== 'sent') return; const t = setTimeout(() => setStep('next'), 1900); return () => clearTimeout(t); }, [step]);
 
   const ok1 = !!f.briefNumber.trim() && !!f.client && !!f.title.trim() && !!f.topic;
-  const deadlineOk = !!f.deadline && !isWeekendDate(f.deadline);
+  const deadlineOk = !!base.quickFix || !!f.deadline && !isWeekendDate(f.deadline);
   const ok2 = !!f.dept && (f.actions.length > 0 || !!f.other.trim()) && deadlineOk;
   const ok3 = f.roles.length > 0 && f.roles.every(r => (f.tasks[r] || '').trim());
   const ok4 = !!f.deliverables.trim();
@@ -198,13 +198,13 @@ export default function BriefWizardV2({draft, author, existing, briefs, onClose,
         </Dropdown>
         <small className="nbw-hint">{tried && !(f.actions.length || f.other.trim()) ? <span className="nbw-err">יש לבחור לפחות פעולה אחת</span> : 'אפשר לבחור יותר מפעולה אחת'}</small>
       </Field>
-      <div className="nbw-deadline-row">
+      {base.quickFix ? <p className="nbw-quick-note">קופה קטנה · בלי דדליין. הבריף ישובץ להיום, בראש הרשימה.</p> : <div className="nbw-deadline-row">
         <Field label="מועד הגשה" req><label className={'nbw-input nbw-date' + miss(!deadlineOk)} onClick={e => { const i = (e.currentTarget as HTMLElement).querySelector('input'); try { i?.showPicker(); } catch {} }}><Calendar/><span className={f.deadline ? '' : 'nbw-ph'}>{f.deadline ? `${f.deadline.slice(8, 10)}.${f.deadline.slice(5, 7)}.${f.deadline.slice(0, 4)} · ${f.deadline.slice(11, 16)}` : 'בחירת תאריך ושעה'}</span><input type="datetime-local" step={900} value={f.deadline} onChange={e => set({deadline: e.target.value})} aria-label="מועד הגשה"/></label>
           {tried && f.deadline && isWeekendDate(f.deadline) ? <small className="nbw-err">אין הגשות בסוף השבוע</small> : reqHint(!f.deadline)}</Field>
         {rtmAllowed && <Field label="RTM"><div className="nbw-seg nbw-seg-sm" role="radiogroup" aria-label="RTM">
           {[true, false].map(v => <button type="button" key={String(v)} role="radio" aria-checked={f.rtm === v} className={f.rtm === v ? 'nbw-on' : ''} onClick={() => set({rtm: v})}>{v ? 'כן' : 'לא'}</button>)}
         </div></Field>}
-      </div>
+      </div>}
     </Section>}
   </>;
 

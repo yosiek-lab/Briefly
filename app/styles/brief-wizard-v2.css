@@ -115,3 +115,72 @@
 .nbw-date input { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
 .nbw-check, .nbw-check-item { border: 0 !important; background: none; box-shadow: none; }
 .nbw-card label, .nbw-card .nbw-check, .nbw-card .nbw-check-item, .nbw-role { color: #666; }
+
+/* Assign wizard (B1-B11) on the same card. */
+.naw-grid { row-gap: 12px; }
+.naw-ro { display: flex; align-items: center; color: #666; min-height: 38px; }
+.naw-due { display: flex; justify-content: space-between; width: 100%; align-items: center; }
+.naw-due svg { color: #888; }
+.naw-ai { color: #8b7cf6 !important; }
+.naw-ai-box { background: #f2edfb !important; color: #666; }
+.naw-boxes { display: flex; flex-direction: column; gap: 12px; }
+.naw-box { background: #f4f4f4; border-radius: 10px; padding: 14px 18px; }
+.naw-box strong { display: block; font-weight: 400; font-size: 14px; margin-bottom: 2px; }
+.naw-box p { margin: 0; font-size: 13px; line-height: 1.5; }
+.naw-box-lg { min-height: 110px; }
+.naw-h { font-size: 20px !important; font-weight: 400 !important; }
+.naw-sub { margin: 18px 0 8px; font-size: 13px; }
+.naw-cards { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.naw-card { display: flex; gap: 18px; align-items: flex-start; border: 0; background: #f4f4f4; border-radius: 10px; padding: 14px 18px; text-align: start; color: #666; cursor: pointer; }
+.naw-card:hover { background: #efefef; }
+.naw-card-who { flex: none; width: 64px; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+.naw-card-who strong { font-weight: 400; font-size: 13px; margin-top: 4px; } .naw-card-who small { font-size: 10px; color: #999; }
+.naw-card-text { display: flex; flex-direction: column; gap: 2px; font-size: 12px; line-height: 1.5; min-width: 0; }
+.naw-card-text strong { font-weight: 400; font-size: 13px; } .naw-card-text em { font-style: normal; color: #e85356; font-size: 11px; }
+.naw-ring { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; flex: none; background: #fff; }
+.naw-ring > * { width: 100% !important; height: 100% !important; }
+.naw-ring.naw-empty { border: 1px solid #666; font-size: 22px; font-weight: 300; color: #666; }
+.naw-ring.naw-big { width: 64px; height: 64px; }
+.naw-pcards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.naw-pcard { display: flex; align-items: center; gap: 12px; border: 0; background: #f4f4f4; border-radius: 10px; padding: 12px 16px; color: #666; text-align: start; cursor: pointer; }
+.naw-pcard strong { display: block; font-weight: 400; font-size: 13px; } .naw-pcard small { font-size: 11px; color: #888; }
+.naw-people { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.naw-person { display: flex; align-items: center; gap: 10px; background: #f4f4f4; border: 1px solid transparent; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 13px; }
+.naw-person > :first-child { width: 26px !important; height: 26px !important; border-radius: 50%; flex: none; }
+.naw-person.naw-on { border-color: #e85356; background: #fff; }
+.naw-person.naw-sel-red { background: #e85356; color: #fff; }
+.naw-pname { flex: 1; }
+.naw-chip { font-size: 11px; border-radius: 99px; padding: 2px 16px; background: #cff2da; }
+.naw-chip.naw-away { background: #d2ddfb; }
+.naw-info { border: 0; background: none; padding: 0; color: #888; display: inline-flex; cursor: pointer; }
+.naw-empty-txt { font-size: 12px; color: #999; margin: 10px 0; }
+.naw-avail { background: #f4f4f4; border-radius: 10px; padding: 10px 16px; font-size: 12px; margin-bottom: 14px; }
+.naw-avail > button { display: flex; width: 100%; justify-content: space-between; border: 0; background: none; padding: 4px 0; color: #666; font-size: 13px; cursor: pointer; }
+.naw-avail.naw-open > button svg { transform: rotate(180deg); }
+.naw-avail p { margin: 6px 0 0; }
+.naw-board { display: flex; flex-direction: column; gap: 10px; }
+.naw-days { display: flex; border-bottom: 3px solid #d9d8d9; }
+.naw-days button { flex: 1; border: 0; background: none; font-size: 11px; color: #999; padding: 4px 0; margin-bottom: -3px; border-bottom: 3px solid transparent; cursor: pointer; }
+.naw-days button.naw-on { color: #e85356; border-bottom-color: #e85356; }
+.naw-rows { display: flex; flex-direction: column; gap: 8px; }
+.naw-q { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-radius: 6px; padding: 9px 14px; font-size: 12px; background: #e4e4e4; }
+.naw-q.working { background: #d2ddfb; } .naw-q.done { background: #cff2da; }
+.naw-q-due { display: inline-flex; gap: 6px; align-items: center; flex: none; }
+.naw-new { background: #fff !important; border: 1px solid #e85356; color: #e85356; cursor: grab; touch-action: none; }
+.naw-source .naw-new { border-style: dashed; color: #f19a9c; }
+.naw-ghost { opacity: .35; }
+.naw-placed { margin: 0; font-size: 12px; color: #999; min-height: 36px; display: flex; align-items: center; }
+.naw-drag { position: fixed; z-index: 200; pointer-events: none; font-family: Polin, Arial, sans-serif; color: #666; }
+.naw-drag .naw-q { box-shadow: 0 6px 20px #0002; }
+.naw-ready { display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; }
+.naw-ready h2 { margin: 0; font-size: 22px; font-weight: 400; line-height: 1.4; } .naw-ready h2 span { color: #e85356; }
+.naw-faces { display: flex; gap: 48px; justify-content: center; flex-wrap: wrap; }
+.naw-face { display: flex; flex-direction: column; align-items: center; gap: 4px; } .naw-face strong { font-weight: 400; font-size: 15px; margin-top: 6px; } .naw-face small { font-size: 11px; color: #999; }
+.naw-inf { margin: 0; font-size: 11px; color: #999; }
+.nbw-card.naw-card-b9 .nbw-actions { justify-content: center; }
+.naw-quick-box { background: #efdae3; border-radius: 10px; padding: 16px 18px; margin-top: 12px; font-size: 13px; }
+.naw-quick-box p { margin: 0 0 6px; } .naw-quick-box small { color: #999; font-size: 11px; }
+.naw-person-logo { border: 0; }
+.nbw-btn:disabled { opacity: .45; cursor: not-allowed; }
+.naw-person-logo > *, .naw-person-logo img { width: 100% !important; height: 100% !important; object-fit: cover; }
+.nbw-quick-note { margin: 16px 0 0; background: #efdae3; border-radius: 8px; padding: 10px 14px; font-size: 12px; }
