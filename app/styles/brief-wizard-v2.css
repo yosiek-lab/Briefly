@@ -13,7 +13,7 @@
 .nbw-head { padding-left: 120px; }
 .nbw-head-brief { display: flex; align-items: center; gap: 12px; }
 .nbw-logo { flex: none; width: 48px; height: 48px; border-radius: 50%; border: 1px solid #eee; display: grid; place-items: center; overflow: hidden; background: #fff; }
-.nbw-logo img { width: 78%; height: 78%; object-fit: contain; }
+.nbw-logo > img { width: 78%; height: 78%; object-fit: contain; }
 .nbw-logo span { font-size: 20px; color: #e85356; }
 .nbw-head-text h2 { margin: 0; font-size: 26px; font-weight: 400; color: #e85356; line-height: 1.2; }
 .nbw-head-text p { margin: 2px 0 0; font-size: 13px; color: #999; }
@@ -182,7 +182,7 @@
 .naw-quick-box p { margin: 0 0 6px; } .naw-quick-box small { color: #999; font-size: 11px; }
 .naw-person-logo { border: 0; }
 .nbw-btn:disabled { opacity: .45; cursor: not-allowed; }
-.naw-person-logo > *, .naw-person-logo img { width: 100% !important; height: 100% !important; object-fit: cover; }
+.naw-person-logo > * { width: 100% !important; height: 100% !important; }
 .nbw-quick-note { margin: 16px 0 0; background: #efdae3; border-radius: 8px; padding: 10px 14px; font-size: 12px; }
 .nsf { z-index: 95; }
 .nsf-checks { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
