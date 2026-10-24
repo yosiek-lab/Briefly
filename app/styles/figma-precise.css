@@ -180,3 +180,37 @@
   html .app-shell .v2-rail-heading :is(.v2-bell, .v2-rail-assistant-icon) > i { top: 0 !important; }
   html .bv2 [data-icon='rtm'] { color: #666 !important; }
 }
+/* Below the Figma frame width: the same layout, tightened so nothing overlaps (title, pills, day tabs). */
+@layer app.overrides {
+  html .app-shell .main-column [role="tablist"] > button[role="tab"] { min-width: 0 !important; overflow: hidden; white-space: nowrap; }
+  html .app-shell .list-toolbar.desktop-list-controls { flex-wrap: nowrap !important; gap: 16px !important; }
+  html .app-shell .list-title-status { flex: none !important; }
+  html .app-shell .v2-filters { min-width: 0; flex-shrink: 1; overflow: visible; }
+}
+@media (max-width: 1700px) {
+  @layer app.overrides {
+    html .app-shell .workspace-body { grid-template-columns: minmax(0, 1fr) 330px !important; }
+    html .app-shell .v2-filters .v2-filter-trigger, html .app-shell .v2-filters .brief-focus-control, html .app-shell .v2-filters .brief-focus-control button { width: auto !important; padding: 0 14px !important; }
+    html .app-shell .fd-search { width: 120px; }
+  }
+}
+@media (max-width: 1500px) {
+  @layer app.overrides {
+    html .app-shell .workspace-body { grid-template-columns: minmax(0, 1fr) 300px !important; column-gap: 20px !important; }
+    html .app-shell .workspace { padding: 20px !important; }
+    html .app-shell .nav-sidebar { margin: 20px 20px 20px 0 !important; height: calc(100dvh - 40px) !important; }
+    html .app-shell .workspace-body { height: calc(100dvh - 40px) !important; }
+    html .app-shell .workspace-body > .main-column { padding: 26px 24px 16px 16px !important; }
+    html .app-shell .fd-search { width: 96px; }
+    html .app-shell .v2-filters { gap: 8px !important; }
+    html .app-shell .design-list-title { font-size: 22px !important; }
+  }
+}
+@media (max-width: 1500px) {
+  @layer app.overrides {
+    html .app-shell .v2-rail-heading h2 { font-size: 19px !important; }
+    html .app-shell .v2-rail-subtitle { font-size: 11px !important; }
+    html .app-shell .v2-rail-heading { gap: 6px !important; }
+    html .app-shell .v2-filters .brief-focus-control button { max-width: 140px; }
+  }
+}
