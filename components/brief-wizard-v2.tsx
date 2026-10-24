@@ -3,7 +3,7 @@
 // W1 details + background · W2 type + task (actions, deadline, RTM) · W3 roles, approvers, informed · W4 deliverables
 // · W5 rocket · W6 "מה תרצי לעשות עכשיו?". The same content can be filled as one form (wizard-form tool).
 import {useEffect, useMemo, useRef, useState, type ReactNode} from 'react';
-import {WizardTools} from './wizard-tools';
+import {WizardToolsV2, ChevronDownV2, CalendarV2} from './wizard-tools-v2';
 import {ACTIONS, BRIEF_DEPTS, DEPT_ROLES, GENERAL_TOPICS} from '@/lib/actions-catalog';
 import type {RowDept} from '@/lib/row-meta';
 import {rowMeta, linkedIds} from '@/lib/row-meta';
@@ -64,9 +64,9 @@ function Dropdown({value, placeholder, open, onToggle, children}: {value: string
     {open && <div className="nbw-menu" role="listbox">{children}</div>}
   </div>;
 }
-const Chevron = () => <svg className="nbw-chev" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M6.75 8.375L10 11.625L13.25 8.375"/></svg>;
+const Chevron = () => <ChevronDownV2/>;
 const InfoSoft = () => <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden><path d="M8 14.667A6.667 6.667 0 1 0 8 1.333a6.667 6.667 0 0 0 0 13.334Z" fill="#E6E6E6"/><path d="M8 7.333v3.334" stroke="#666" strokeWidth="1.333" strokeLinecap="round"/><circle cx="8" cy="5.067" r=".833" fill="#666"/></svg>;
-const Calendar = () => <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" aria-hidden><rect x="2.5" y="3.75" width="15" height="13.75" rx="2"/><path d="M2.5 8h15M6.5 2.5v2.5M13.5 2.5v2.5M6 11h1M9.5 11h1M13 11h1M6 14h1M9.5 14h1"/></svg>;
+const Calendar = () => <CalendarV2/>;
 
 export interface BriefWizardV2Props {
   draft: Brief; author: UserId; existing: boolean; briefs: Brief[];
@@ -199,7 +199,7 @@ export default function BriefWizardV2({draft, author, existing, briefs, onClose,
         <small className="nbw-hint">{tried && !(f.actions.length || f.other.trim()) ? <span className="nbw-err">יש לבחור לפחות פעולה אחת</span> : 'אפשר לבחור יותר מפעולה אחת'}</small>
       </Field>
       {base.quickFix ? <p className="nbw-quick-note">קופה קטנה · בלי דדליין. הבריף ישובץ להיום, בראש הרשימה.</p> : <div className="nbw-deadline-row">
-        <Field label="מועד הגשה" req><label className={'nbw-input nbw-date' + miss(!deadlineOk)} onClick={e => { const i = (e.currentTarget as HTMLElement).querySelector('input'); try { i?.showPicker(); } catch {} }}><Calendar/><span className={f.deadline ? '' : 'nbw-ph'}>{f.deadline ? `${f.deadline.slice(8, 10)}.${f.deadline.slice(5, 7)}.${f.deadline.slice(0, 4)} · ${f.deadline.slice(11, 16)}` : 'בחירת תאריך ושעה'}</span><input type="datetime-local" step={900} value={f.deadline} onChange={e => set({deadline: e.target.value})} aria-label="מועד הגשה"/></label>
+        <Field label="מועד הגשה" req><label className={'nbw-input nbw-date' + miss(!deadlineOk)} onClick={e => { const i = (e.currentTarget as HTMLElement).querySelector('input'); try { i?.showPicker(); } catch {} }}><Calendar/><span className={f.deadline ? '' : 'nbw-ph'}>{f.deadline ? <bdi dir="ltr">{`${f.deadline.slice(8, 10)}.${f.deadline.slice(5, 7)}.${f.deadline.slice(0, 4)} · ${f.deadline.slice(11, 16)}`}</bdi> : 'בחירת תאריך ושעה'}</span><input type="datetime-local" step={900} value={f.deadline} onChange={e => set({deadline: e.target.value})} aria-label="מועד הגשה"/></label>
           {tried && f.deadline && isWeekendDate(f.deadline) ? <small className="nbw-err">אין הגשות בסוף השבוע</small> : reqHint(!f.deadline)}</Field>
         {rtmAllowed && <Field label="RTM"><div className="nbw-seg nbw-seg-sm" role="radiogroup" aria-label="RTM">
           {[true, false].map(v => <button type="button" key={String(v)} role="radio" aria-checked={f.rtm === v} className={f.rtm === v ? 'nbw-on' : ''} onClick={() => set({rtm: v})}>{v ? 'כן' : 'לא'}</button>)}
@@ -255,10 +255,7 @@ export default function BriefWizardV2({draft, author, existing, briefs, onClose,
     : <div className="nbw-head-brief">{f.client && <span className="nbw-logo">{logo ? <img src={'/client-logos/' + logo} alt=""/> : <span>{f.client.slice(0, 1)}</span>}</span>}
       <div className="nbw-head-text"><h2 dir="auto">{f.title}</h2><p>{ai(sub)}</p></div></div>;
 
-  const tools = <div className="nbw-tools">
-    <button type="button" className="nbw-x" aria-label="סגירה" title="סגירה" onClick={onClose}><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
-    {(step === 1 || step === 2 || step === 3 || step === 4) && <WizardTools onStart={step !== 1 && !form ? () => { setForm(false); setStep(1); } : undefined} onForm={() => setForm(x => !x)} formOn={form}/>}
-  </div>;
+  const tools = step === 'next' || step === 'sent' ? null : <WizardToolsV2 onClose={onClose} onStart={(step === 2 || step === 3 || step === 4) && !form ? () => { setForm(false); setStep(1); } : undefined} onForm={step === 1 || step === 2 || step === 3 || step === 4 ? () => setForm(x => !x) : undefined} formOn={form}/>;
 
   let body: ReactNode, actions: ReactNode = null;
   if (step === 'sent') body = <div className="nbw-sent"><img className="nbw-rocket" src="/design-icons/rocket-red.svg" alt=""/><h2>הבריף נשלח לטראפיק</h2></div>;

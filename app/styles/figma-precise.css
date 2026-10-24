@@ -162,3 +162,21 @@
   html .app-shell :is(.inbox-empty, .rail-empty, .empty-inbox, .inbox .empty-state) { border: 0 !important; background: #f6f6f6 !important; border-radius: 12px !important; }
 }
 @layer app.overrides { html .app-shell .empty { border: 0 !important; background: #f6f6f6 !important; border-radius: 12px !important; color: #888 !important; } }
+@layer app.overrides {
+  html .app-shell .v2-rail-heading :is(.v2-bell, .v2-rail-assistant-icon) { position: relative; width: 48px; height: 44px; display: grid !important; place-items: center; }
+  html .app-shell .v2-rail-heading :is(.v2-bell, .v2-rail-assistant-icon) > i { position: absolute !important; top: 4px !important; right: 0 !important; left: auto !important; min-width: 20px !important; height: 20px !important; padding: 0 5px !important;
+    border-radius: 99px !important; background: #e85356 !important; color: #fff !important; font: 500 10px/20px Polin, Arial, sans-serif !important; text-align: center; box-shadow: none !important; border: 0 !important; transform: none !important; }
+  html .app-shell .v2-rail-heading .rail-bell-icon svg { width: 33px !important; height: 33px !important; stroke-width: 1.5 !important; }
+  html .app-shell .fd-info-i { display: inline-grid; color: #666; }
+  html .app-shell :is(.inbox-scroll, .assistant-scroll) { overflow-y: scroll !important; padding-left: 20px !important; scrollbar-gutter: stable; }
+}
+@layer app.overrides {
+  html .app-shell .v2-rail-heading :is(.v2-bell, .v2-rail-assistant-icon) { justify-items: start !important; padding-left: 5px; box-sizing: border-box; }
+  html .app-shell :is(.inbox-scroll, .assistant-scroll, .brief-list) { scrollbar-width: thin !important; scrollbar-color: #a0a0a0 #ececec !important; }
+}
+@layer app.overrides {
+  html .app-shell :is(.inbox-scroll, .assistant-scroll, .brief-list) { scrollbar-width: auto !important; scrollbar-color: auto !important; }
+  html .app-shell .fd-info-i { width: 30px !important; height: 30px !important; padding: 0 !important; margin-top: 5px; }
+  html .app-shell .v2-rail-heading :is(.v2-bell, .v2-rail-assistant-icon) > i { top: 0 !important; }
+  html .bv2 [data-icon='rtm'] { color: #666 !important; }
+}

@@ -2,6 +2,7 @@
 // Team member's execution summary, in the wizard card language (Figma forms). One sheet, serious copy.
 // Sent to the account manager in the brief chat (or first to the approver); traffic is always informed.
 import {useEffect, useRef, useState} from 'react';
+import {WizardToolsV2} from './wizard-tools-v2';
 
 export interface SummaryFieldsV2 {note: string; performed: string; sent: string; links: string; info: string[]}
 export interface SummaryPerson {id: string; name: string; role: string}
@@ -28,7 +29,7 @@ export default function SummaryFormV2({briefTitle, client, sub, author, accountN
   return <div className="nbw-backdrop nsf" dir="rtl" lang="he" onPointerDown={e => { if (e.target === e.currentTarget && phase === 'form') onCancel(); }}>
     <div className={'nbw-card' + (phase === 'sent' ? ' nbw-center' : '')} role="dialog" aria-modal="true" aria-label="סיכום ביצוע">
       {phase === 'sent' ? <div className="nbw-sent"><img className="nbw-rocket" src="/design-icons/rocket-red.svg" alt=""/><h2>הסיכום נשלח{approver ? ' לאישור' : ''}</h2></div> : <>
-        <div className="nbw-tools"><button type="button" className="nbw-x" aria-label="סגירה" onClick={onCancel}><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div>
+        <WizardToolsV2 onClose={onCancel}/>
         <header className="nbw-head"><div className="nbw-head-text"><h2>סיכום ביצוע</h2><p>{client} · {briefTitle}{sub ? ' · ' + sub : ''}</p></div></header>
         <div className="nbw-scroll">
           <section className="nbw-section"><h3>1 · מה בוצע<b> *</b></h3><p className="nbw-note">בקצרה: מה נעשה, ומה חשוב לדעת לפני שליחה ללקוח.</p>

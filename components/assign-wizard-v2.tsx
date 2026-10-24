@@ -4,7 +4,7 @@
 // · B6 their availability · B7/B8 place in their list · B9 team ready · B10 rocket · B11 quick fix (always today, top of the list).
 import {Fragment, useEffect, useMemo, useRef, useState, type ReactNode, type PointerEvent as ReactPointerEvent} from 'react';
 import {createPortal} from 'react-dom';
-import {WizardTools} from './wizard-tools';
+import {WizardToolsV2} from './wizard-tools-v2';
 import UserAvatar from '@/components/user-avatar';
 import {addressesAsFemale, isFemaleName, USERS, briefAccount, memberUser, memberBriefs, memberStatus, displayBriefNumber, departmentMembers, userActive, briefTraffic, type Brief, type Member, type UserId} from '@/lib/briefly';
 import {PLAN_DAYS, memberQueue, memberPlanDay, dateForPlanDay, planDay, type TeamPlacement, type MemberPlacement} from '@/lib/work-planning';
@@ -230,8 +230,7 @@ export default function AssignWizardV2(props: AssignWizardProps) {
   return <div className="nbw-backdrop" dir="rtl" lang="he" onPointerDown={e => { if (e.target === e.currentTarget && cur !== 'go') onClose(); }}>
     <div className={'nbw-card naw-card-' + cur.split(':')[0] + (cur === 'go' || cur === 'b9' ? ' nbw-center' : '')} role="dialog" aria-modal="true" aria-label={'אישור ושיבוץ · ' + b.title}
       onKeyDown={e => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } }}>
-      {cur !== 'go' && <div className="nbw-tools"><button type="button" className="nbw-x" aria-label="סגירה" title="סגירה" onClick={onClose}><X/></button>
-        <WizardTools onStart={stack.length > 1 ? () => setStack([quick ? 'quick' : 'b1']) : undefined} onForm={onForm}/></div>}
+      {cur !== 'go' && <WizardToolsV2 onClose={onClose} onStart={stack.length > 1 ? () => setStack([quick ? 'quick' : 'b1']) : undefined} onForm={onForm}/>}
       {head}
       {body}
       {buttons && <div className="nbw-actions">{buttons}</div>}

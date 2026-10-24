@@ -188,3 +188,77 @@
 .nsf-checks { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
 .nsf-route { margin: 0; font-size: 11.5px; color: #888; background: #f4f4f4; border-radius: 8px; padding: 10px 14px; line-height: 1.5; }
 .nsf-author { display: none; }
+
+/* Pixel pass against Figma W1-W6 / B1-B11 (780×673 cards). */
+.nbw-card { padding: 32px 40px 37px !important; border: 0.5px solid #c4c4c4; box-shadow: 0 10px 40px #00000014; gap: 18px !important; }
+.nbw-tools { top: 32px !important; left: 40px !important; gap: 12px !important; }
+.nbw-tools .wz-tools { gap: 12px !important; }
+.nbw-tools .wz-tool, .nbw-x { width: 16px !important; height: 16px !important; color: #9a9a9a !important; }
+.nbw-tools .wz-tool :is(svg, .anim-icon, span) { width: 16px !important; height: 16px !important; }
+.nbw-x svg { width: 16px; height: 16px; }
+.nbw-head { min-height: 56px; display: flex; justify-content: flex-start; }
+.nbw-head-brief { gap: 10px !important; }
+.nbw-logo { width: 56px !important; height: 56px !important; border: 0.78px solid #d5dfe4 !important; }
+.nbw-head-text h2 { font-size: 26px !important; line-height: 36px !important; }
+.nbw-head-text p { font-size: 14px !important; line-height: 20px !important; color: #9a9a9a !important; margin: 0 !important; }
+.nbw-scroll { gap: 0 !important; }
+.nbw-section { padding: 10px 0; }
+.nbw-section h3 { font-size: 16px !important; font-weight: 500 !important; line-height: 22px; }
+.nbw-note { font-size: 13px !important; line-height: 18px; margin: 4px 0 8px !important; }
+.nbw-section > h3 + :not(.nbw-note) { margin-top: 8px !important; }
+.nbw-label { font-size: 14px !important; font-weight: 500; line-height: 20px; }
+.nbw-field { gap: 8px !important; }
+.nbw-input { min-height: 45px !important; border-radius: 10px !important; padding: 12px 16px !important; font-size: 15px !important; }
+.nbw-input.nbw-area { min-height: 118px !important; }
+.nbw-input.nbw-area-sm { min-height: 66px !important; }
+.nbw-hint { font-size: 12px !important; }
+.nbw-grid { gap: 16px 14px !important; }
+.nbw-seg { height: 45px !important; border-radius: 10px !important; }
+.nbw-seg button { font-size: 15px !important; }
+.nbw-seg button.nbw-on { border-radius: 10px !important; }
+.nbw-date { min-height: 48px !important; }
+.nbw-deadline-row { gap: 16px !important; }
+.nbw-deadline-row > .nbw-field:first-child { width: 204px !important; }
+.nbw-section .nbw-field + .nbw-deadline-row { margin-top: 28px !important; }
+.nbw-actions { gap: 10px !important; }
+.nbw-btn { height: 45px !important; border-radius: 24px !important; padding: 0 22px !important; font-size: 15px !important; min-width: 104px !important; }
+.nbw-btn.nbw-primary, .nbw-btn.nbw-dark { font-weight: 500; }
+.nbw-btn.nbw-dark { background: #999 !important; }
+.nbw-btn.nbw-light { background: #f4f4f4 !important; }
+.nbw-check { font-size: 14px !important; }
+.nbw-task { border-radius: 10px !important; }
+.nbw-task > span, .nbw-task textarea { font-size: 14px !important; }
+.nbw-role-sum { border-radius: 10px !important; font-size: 13px !important; }
+.nbw-menu > button, .nbw-check-item { font-size: 14px !important; }
+.nbw-tools { align-items: center !important; height: 16px; }
+.nbw-tool { width: 16px; height: 16px; padding: 0; border: 0; background: none; color: #9a9a9a; display: inline-flex; cursor: pointer; }
+.nbw-tool.nbw-tool-on { color: #e85356; }
+.nbw-section h3 b, .nbw-label b { color: #666 !important; font-weight: 500 !important; }
+.nbw-chev { color: #666 !important; }
+.nbw-date { justify-content: space-between; }
+.nbw-date > span { flex: 1; text-align: right; }
+.nbw-date > svg { order: 2; color: #666 !important; }
+.nbw-task textarea, .nbw-task textarea:focus { background: none !important; border: 0 !important; box-shadow: none !important; outline: 0 !important; }
+/* Assign wizard sizes per B1-B11. */
+.nbw-section h3.naw-h { font-size: 20px !important; font-weight: 500 !important; line-height: 28px; }
+.naw-grid { row-gap: 10px !important; }
+.naw-grid .nbw-label { font-size: 13px !important; line-height: 16px; }
+.naw-grid .nbw-field { gap: 6px !important; }
+.naw-ro { min-height: 32px !important; padding: 6px 16px !important; font-size: 14px !important; }
+.naw-box { padding: 14px 18px !important; border-radius: 10px; }
+.naw-box strong { font-size: 14px !important; font-weight: 500 !important; }
+.naw-box p { font-size: 14px !important; }
+.naw-box-lg { min-height: 118px !important; }
+.naw-card { padding: 16px 18px !important; }
+.naw-card-text { font-size: 13px !important; }
+.naw-card-text strong { font-size: 14px !important; font-weight: 500 !important; }
+.naw-card-who strong { font-size: 14px !important; }
+.naw-person { min-height: 36px; font-size: 14px !important; }
+.naw-q { min-height: 32px; font-size: 14px !important; padding: 8px 14px !important; border-radius: 8px !important; }
+.naw-days button { font-size: 12px !important; padding-bottom: 6px !important; }
+.naw-avail { font-size: 13px !important; padding: 12px 18px !important; }
+.naw-avail > button { font-size: 14px !important; font-weight: 500; }
+.naw-card-queue .nbw-head-text h2, .naw-card-place .nbw-head-text h2 { color: #666 !important; font-weight: 500 !important; font-size: 22px !important; }
+.naw-quick-box { font-size: 14px !important; }
+.naw-pcard strong { font-size: 14px !important; }
+.naw-pcard small { font-size: 12px !important; }
