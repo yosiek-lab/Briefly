@@ -110,8 +110,8 @@ export function BriefRow({status, index, client, title, deadline, expanded = fal
           <button type="button" className="bv2-row-name bv2-text-row-text" aria-label={openLabel ?? `${client} · ${title}`} onClick={e => { e.stopPropagation(); onOpen?.(); }}>
             <span dir="auto">{mixed(client)}</span>
             <DotIcon/>
-            <span dir="auto">{mixed(title)}</span>
-            {meta && <><DotIcon/><span dir="auto" className="bv2-row-meta">{mixed(meta)}</span></>}
+            {/* Figma: one dot after the client, then "title · department · action" as one line. */}
+            <span dir="auto" className="bv2-row-title">{mixed(meta ? `${title} · ${meta}` : title)}</span>
           </button>
         </div>
         <div className="bv2-row-left">

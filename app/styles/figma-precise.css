@@ -1,0 +1,137 @@
+/* Pixel pass against the Figma dashboards (D1 4463:23833, D2 4463:24958, D2b 4485:3711, D3 4463:26023), 1908×917 frames.
+   Frame grid: 24 outer margin · rail 390 · 24 · main panel (fluid, 1208 at 1908) · 24 · side menu 214 · 24.
+   Loaded last; html-prefixed selectors so these win over the earlier skin passes. */
+@layer app.overrides {
+  /* ---------- shell grid ---------- */
+  html .app-shell.figma-design { grid-template-columns: 238px minmax(0, 1fr) !important; background-color: #ececec; }
+  html .app-shell .nav-sidebar { margin: 24px 24px 24px 0 !important; height: calc(100dvh - 48px) !important; border-radius: 16px !important;
+    padding: 24px 16px !important; box-shadow: none !important; background: #fffffff5 !important; }
+  html .app-shell .workspace { padding: 24px !important; }
+  html .app-shell .workspace-header { display: none !important; }
+  html .app-shell .workspace-body { grid-template-columns: minmax(0, 1fr) 390px !important; column-gap: 24px !important; height: calc(100dvh - 48px) !important; }
+  html .app-shell .workspace-body > .main-column { height: 100% !important; border-radius: 16px !important; background: #fffffff5 !important; box-shadow: none !important;
+    padding: 30px 35px 19px 20px !important; }
+
+  /* ---------- main panel header: title right, pills left ---------- */
+  html .app-shell .list-toolbar.desktop-list-controls { padding: 0 0 0 15px !important; margin: 0 !important; min-height: 29px; align-items: center !important; border: 0 !important; }
+  html .app-shell .design-list-title { font: 400 24px/1 Polin, Arial, sans-serif !important; color: #e85356 !important; margin: 0 !important; }
+  html .app-shell .v2-filters { gap: 11px !important; align-items: center; flex-direction: row !important; flex-wrap: nowrap !important; }
+  html .app-shell .v2-filters .v2-filter-trigger { width: 122px !important; height: 29px !important; min-height: 0 !important; padding: 0 12px !important; justify-content: center !important;
+    border-radius: 999px !important; background: #ececec !important; font: 400 12px/1 Polin, Arial, sans-serif !important; color: #666 !important; gap: 4px; }
+  html .app-shell .v2-filters .v2-filter-trigger :is(svg, img, .design-icon) { display: none !important; }
+  html .app-shell .v2-filters .v2-filter-trigger b { font-weight: 500 !important; }
+  /* Figma has no sort or "mine only" pill on these dashboards. */
+  html .app-shell .v2-filters > div[class="v2-filter"], html .app-shell .v2-filters > .mine-filter { display: none !important; }
+  html .app-shell .v2-filters .brief-focus-control, html .app-shell .v2-filters .brief-focus-control button { width: 122px !important; overflow: hidden; min-width: 0 !important; height: 29px !important; }
+  html .app-shell .v2-filters .brief-focus-control button { border-radius: 999px !important; background: #ececec !important; font: 400 12px/1 Polin, Arial, sans-serif !important; color: #666 !important; padding: 0 10px !important; justify-content: center !important; border: 0 !important; }
+  html .app-shell .v2-filters .brief-focus-control button :is(svg,img) { display: none !important; }
+  html .app-shell .fd-search { order: 99; display: flex; align-items: center; gap: 6px; width: 156px; height: 29px; padding: 0 14px 0 8px; border-radius: 20px; background: #ececec; color: #666; flex-direction: row-reverse; }
+  html .app-shell .fd-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: 400 12px/1 Polin, Arial, sans-serif; color: #666; text-align: right; padding: 0; }
+  html .app-shell .fd-search input::placeholder { color: #4d4a4a99; }
+  html .app-shell .fd-search svg { flex: none; color: #666; }
+  html .app-shell .main-column .list-toolbar + * { border-top: 0 !important; }
+  html .app-shell .main-column .list-toolbar::after { display: none !important; }
+
+  /* ---------- day tabs: equal widths across the panel, 6px bars ---------- */
+  html .app-shell .main-column [role="tablist"][aria-orientation="horizontal"], html .app-shell .main-column .day-tabs { display: flex !important; width: 100% !important; gap: 0 !important;
+    padding: 0 0 0 28px !important; margin: 36px 0 23px !important; background: none !important; border: 0 !important; height: 24px !important; min-height: 24px !important; }
+  html .app-shell .main-column [role="tablist"] > button[role="tab"] { flex: 1 1 0 !important; width: auto !important; height: 24px !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important;
+    background: none !important; box-shadow: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: flex-start !important; gap: 6px !important;
+    font: 400 13px/1 Polin, Arial, sans-serif !important; color: #b5b5b5 !important; position: relative; }
+  html .app-shell .main-column [role="tablist"] > button[role="tab"]::after { content: ''; display: block; position: absolute; inset-inline: 0; bottom: 0; height: 6px; background: #c9c9c9; border-radius: 0; opacity: 1 !important; transform: none !important; width: auto !important; }
+  html .app-shell .main-column [role="tablist"] > button[role="tab"][data-state="active"], html .app-shell .main-column [role="tablist"] > button[role="tab"][aria-selected="true"] { color: #e85356 !important; }
+  html .app-shell .main-column [role="tablist"] > button[role="tab"][data-state="active"]::after, html .app-shell .main-column [role="tablist"] > button[role="tab"][aria-selected="true"]::after { background: #e85356; }
+
+  /* ---------- list: rows 48 tall, 10 apart, scrollbar on the left with 19 gap ---------- */
+  html .app-shell .brief-list { margin: 0 !important; width: 100% !important; padding: 0 0 0 19px !important; gap: 10px !important; scrollbar-gutter: stable; }
+  html .app-shell .brief-list .bv2-brief-card, html .app-shell .brief-list > article { margin: 0 !important; }
+  html .app-shell .brief-list > * + * { margin-top: 0 !important; }
+  html .app-shell :is(.brief-list, .inbox-scroll, .assistant-scroll)::-webkit-scrollbar { width: 8px; }
+  html .app-shell :is(.brief-list, .inbox-scroll, .assistant-scroll)::-webkit-scrollbar-track { background: #ececec; border-radius: 16px; }
+  html .app-shell :is(.brief-list, .inbox-scroll, .assistant-scroll)::-webkit-scrollbar-thumb { background: #a0a0a0; border-radius: 16px; min-height: 40px; }
+
+  /* ---------- rail boxes ---------- */
+  html .app-shell .right-rail section:is(.inbox, .assistant) { border-radius: 16px !important; background: #ffffffe6 !important; border: 1px solid #fff !important; box-shadow: none !important; }
+  html .app-shell .right-rail [data-panel-resize-handle-id], html .app-shell .right-rail [data-slot="resizable-handle"] { height: 24px !important; min-height: 24px !important; background: transparent !important; }
+  html .app-shell .right-rail [data-panel-resize-handle-id] > *, html .app-shell .right-rail [data-slot="resizable-handle"] > *, html .app-shell .right-rail [data-slot="resizable-handle"]::after { display: none !important; }
+  html .app-shell .v2-rail-heading h2 { font: 400 22px/1.1 Polin, Arial, sans-serif !important; color: #e85356 !important; }
+  html .app-shell .v2-rail-subtitle { font: 400 12px/1.3 Polin, Arial, sans-serif !important; color: #666 !important; }
+  html .app-shell .rail-expand img { filter: grayscale(1) brightness(.55); }
+  html .app-shell .attention-card { background: #f6f6f6 !important; border-radius: 12px !important; padding: 10px 16px 12px !important; }
+  html .app-shell .attention-card:has(.attention-unfold), html .app-shell .attention-card.is-open, html .app-shell .attention-card.unread { background: #f7ebf0 !important; }
+  html .app-shell .attention-card strong, html .app-shell .attention-card .inbox-brief-link { font: 500 15px/1.3 Polin, Arial, sans-serif !important; color: #666 !important; }
+  html .app-shell .attention-card p { font: 400 14px/1.45 Polin, Arial, sans-serif !important; color: #666 !important; }
+  html .app-shell .assistant-reminder { border-radius: 12px !important; padding: 10px 16px 12px !important; }
+
+  /* ---------- side menu (Figma Side menu 214×869, pad 24/16, gap 24) ---------- */
+  html .app-shell .nav-sidebar [data-slot="sidebar-content"] { flex: none !important; }
+  html .app-shell .nav-sidebar [data-slot="sidebar-footer"] { order: 2 !important; margin: 0 !important; padding: 0 10px !important; border: 0 !important; }
+  html .app-shell .nav-sidebar [data-slot="sidebar-header"] { order: 3 !important; margin-top: auto !important; }
+  html .fd-side-profile { padding: 0 0 24px !important; margin: 0 0 24px !important; border-bottom: 0 !important; gap: 0 !important; position: relative; }
+  html .fd-side-profile::after { content: ''; position: absolute; bottom: 0; inset-inline: 13px; border-bottom: 1px solid #666; }
+  html .fd-side-profile .profile .avatar, html .fd-side-profile .profile .user-avatar { width: 60px !important; height: 60px !important; box-shadow: 0 0 0 1px #666; margin-bottom: 11px; }
+  html .fd-side-profile strong { font: 400 22px/26px Polin, Arial, sans-serif !important; color: #e85356 !important; }
+  html .fd-side-profile small { font: 400 14px/17px Polin, Arial, sans-serif !important; color: #666 !important; margin-top: 4px; }
+  html .app-shell .v2-nav-icons { padding: 0 10px !important; gap: 0 !important; }
+  html .app-shell .v2-nav-icons .v2-menu-wrap { margin-bottom: 24px !important; height: 32px; }
+  html .app-shell .v2-nav-icons :is(.manager-scope-button, .v2-create-brief) { height: 32px !important; border-radius: 8px !important; margin: 0 !important; padding: 0 6px 0 8px !important; background: #666 !important; }
+  html .app-shell .v2-nav-icons > .v2-create-brief { margin-bottom: 24px !important; }
+  html .app-shell .v2-nav-icons .manager-scope-button > img, html .app-shell .v2-nav-icons .manager-scope-button > .shared-dashboard-icon { width: 24px !important; height: 24px !important; padding: 4.5px; border-radius: 12px; background: #fff; filter: none; box-sizing: border-box; }
+  html .app-shell .v2-nav-icons .manager-scope-button > :is(.avatar, .user-avatar) { width: 24px !important; height: 24px !important; }
+  html .app-shell .v2-nav-icons .manager-scope-button::before { content: ''; order: 9; width: 20px; height: 20px; flex: none; background: #fff;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6.5 8.5L10 12l3.5-3.5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6.5 8.5L10 12l3.5-3.5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat; }
+  html .app-shell .v2-nav-icons > button:not(.v2-create-brief), html .app-shell .nav-sidebar .reset-link { height: 24px !important; padding: 0 !important; gap: 12px !important; border-radius: 0 !important; background: none !important; }
+  html .app-shell .v2-nav-icons > button:not(.v2-create-brief):hover, html .app-shell .nav-sidebar .reset-link:hover { background: none !important; }
+  html .app-shell .v2-nav-icons > button:not(.v2-create-brief)::after, html .app-shell .nav-sidebar .reset-link::after { font: 400 16px/1 Polin, Arial, sans-serif !important; }
+  html .app-shell .v2-nav-icons > button:not(.v2-create-brief) + button:not(.v2-create-brief) { margin-top: 25px !important; }
+  html .app-shell .v2-nav-icons > .fd-side-folders + button { margin-top: 24px !important; }
+  html .app-shell .nav-sidebar [data-slot="sidebar-footer"] .reset-link { margin-top: 25px !important; }
+  html .app-shell .nav-sidebar [data-slot="sidebar-footer"] .reset-link :is(svg, line, path, circle) { color: #666 !important; stroke: #666 !important; }
+  html .app-shell :is(.v2-nav-icons > button, .nav-sidebar .reset-link) .pastel-icon { width: 24px !important; height: 24px !important; flex: none; }
+  html .app-shell .dashboard-notification-dot { display: none !important; }
+  html .fd-side-folders { gap: 10px !important; padding: 16px 0 0 !important; }
+  html .fd-folder-pill { height: 32px !important; border-radius: 8px !important; padding: 0 8px 0 5px !important; background: #ececec !important; font: 400 14px/1 Polin, Arial, sans-serif !important; color: #666 !important; }
+  html .fd-folder-pill.is-active { background: #e85356 !important; color: #fff !important; }
+  html .fd-folder-pill .fd-folder-count { width: 20px; min-width: 20px; height: 20px; padding: 0 !important; border-radius: 50% !important; background: #fff !important; color: #666 !important; font: 400 10px/1 Polin, Arial, sans-serif !important; }
+  html .fd-folder-pill.is-active .fd-folder-count { color: #e85356 !important; }
+  html .fd-folder-pill.has-unread:not(.is-active) .fd-folder-count { background: #e85356 !important; color: #fff !important; }
+  html .fd-folder-dot { display: none !important; }
+  html .app-shell .nav-sidebar .fd-logo { width: 76px !important; height: 36px !important; }
+}
+
+@layer app.overrides {
+  html .app-shell .v2-rail-heading :is(.rail-heading-icon, .rail-heading-icon *) { color: #666 !important; stroke: #666 !important; }
+  html .app-shell .v2-rail-heading .rail-heading-icon path[fill]:not([fill=none]) { fill: #666 !important; }
+}
+
+@layer app.overrides {
+  html .fd-side-profile .profile { height: auto !important; gap: 0 !important; }
+  html .fd-side-profile small { margin-top: 0 !important; padding-top: 4px; line-height: 17px !important; }
+  html .app-shell.traffic-v2 .v2-archive-button { display: none !important; }
+  html .app-shell .nav-sidebar [data-slot="sidebar-header"] { padding: 0 !important; gap: 0 !important; height: 36px !important; min-height: 0 !important; justify-content: flex-end; }
+  html .app-shell .nav-sidebar [data-slot="sidebar-header"] .v2-brand-reset { position: static !important; width: 76px !important; height: 36px !important; align-self: center; }
+}
+@layer app.overrides {
+  html .fd-side-profile > .profile { margin: 0 !important; }
+  html .app-shell .nav-sidebar [data-slot="sidebar-header"] { align-items: center !important; }
+}
+@layer app.overrides {
+  html .app-shell .v2-nav-icons .v2-menu-wrap + .design-brief-nav, html .app-shell .v2-nav-icons > .v2-create-brief + .design-brief-nav { margin-top: 4px !important; }
+  html .app-shell .nav-sidebar [data-slot="sidebar-footer"] .reset-link { margin-top: 19px !important; }
+  html .app-shell .nav-sidebar [data-slot="sidebar-header"] .v2-brand-reset { margin-inline: auto !important; left: auto !important; right: auto !important; }
+}
+@layer app.overrides { html .app-shell .nav-sidebar [data-slot="sidebar-header"] .v2-brand-reset { transform: none !important; translate: none !important; } }
+@layer app.overrides {
+  html .app-shell .attention-card .message-meta { display: flex !important; align-items: center; gap: 7px; font: 400 10px/14px Polin, Arial, sans-serif !important; color: #666 !important; }
+  html .fd-meta-avatar { flex: none; order: -1; }
+  html .fd-meta-avatar > * { width: 22px !important; height: 22px !important; box-shadow: 0 0 0 1px #666; border-radius: 50%; }
+  html .app-shell .attention-card .message-send, html .app-shell .inbox-reply button[type=submit] { background: #666 !important; color: #fff !important; border-radius: 999px !important; height: 22px !important; font-size: 12px !important; padding: 0 14px !important; }
+  html .app-shell .attention-card :is(.message-resolve, .resolve-button, button.is-resolve) { background: #c9c9c9 !important; color: #fff !important; }
+  html .app-shell .right-rail section.assistant { background: #fff !important; }
+  html .app-shell .assistant-reminder { background: #f6f6f6 !important; }
+  html .app-shell .assistant-reminder.workflow-urgent { background: #fcf3f3 !important; }
+  html .app-shell .assistant-reminder:is(.is-done, .notice-done, .member-done) { background: #eaf7ee !important; }
+  html .app-shell .assistant-reminder .assistant-brief-title { font: 500 15px/1.3 Polin, Arial, sans-serif !important; }
+  html .app-shell .assistant-reminder p { font: 400 13px/1.45 Polin, Arial, sans-serif !important; color: #666 !important; }
+}
