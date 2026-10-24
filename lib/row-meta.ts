@@ -45,7 +45,9 @@ function derive(b: Brief): RowMeta {
 }
 
 export function rowMeta(b: Brief): RowMeta {
-  return {...derive(b), ...OVERRIDES[b.id]};
+  // Briefs opened in the new wizard carry their own department and actions.
+  if (b.rowDept) return {dept: b.rowDept, action: (b.actions || []).join(' ו') || derive(b).action, rtm: b.rtm, quickFix: b.quickFix};
+  return {...derive(b), ...OVERRIDES[b.id], ...(b.quickFix ? {quickFix: true} : {})};
 }
 
 /** Briefs opened under one brief number (Figma "Link"): each group shares the first brief's number. */

@@ -69,7 +69,8 @@
   .app-shell .v2-nav-icons > button:hover { background: #f4f4f4 !important; }
   .app-shell .v2-nav-icons > button .pastel-icon, .app-shell .v2-nav-icons > button svg, .app-shell .nav-sidebar .reset-link .pastel-icon { color: #666 !important; --pastel-stroke: #666; }
   .app-shell .v2-nav-icons > button.selected .pastel-icon, .app-shell .v2-nav-icons > button.selected svg { color: #e85356 !important; }
-  .app-shell .v2-nav-icons .v2-create-brief { background: #666 !important; color: #fff !important; border-radius: 10px; height: 34px !important; margin-bottom: 10px; justify-content: center; }
+  .app-shell .v2-nav-icons .v2-create-brief { background: #666 !important; color: #fff !important; border-radius: 10px; height: 34px !important; margin-bottom: 10px; justify-content: flex-start; gap: 8px; padding-inline: 12px !important; }
+  .app-shell .v2-nav-icons .v2-create-brief .v2-plus-icon { display: inline-block !important; color: #fff !important; width: 18px; height: 18px; --anim-stroke: 1.8; }
   .app-shell .v2-nav-icons .v2-create-brief::after { color: #fff; }
   .app-shell .v2-nav-icons .manager-scope-button { background: #666 !important; border-radius: 10px; height: 34px !important; margin-bottom: 10px; }
   .app-shell .v2-nav-icons .manager-scope-button::after { color: #fff; }
