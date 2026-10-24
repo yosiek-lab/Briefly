@@ -314,8 +314,8 @@ export default function Home(){
  useEffect(()=>{if(!notice)return;const t=setTimeout(()=>setNotice(''),4500);return()=>clearTimeout(t);},[notice]);
  useEffect(()=>{if(!undoToast)return;const t=setTimeout(()=>setUndoToast(null),6000);return()=>clearTimeout(t);},[undoToast]);
  useEffect(()=>{if(!rowPop)return;const outside=(e:PointerEvent)=>{const t=e.target as Element;if(!t.closest?.('.fd-row-pop,[data-icon=link],[data-icon=next]'))setRowPop(null);};const esc=(e:KeyboardEvent)=>{if(e.key==='Escape')setRowPop(null);};const away=()=>setRowPop(null);
-  document.addEventListener('pointerdown',outside);document.addEventListener('keydown',esc);document.addEventListener('scroll',away,true);window.addEventListener('resize',away);
-  return()=>{document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',esc);document.removeEventListener('scroll',away,true);window.removeEventListener('resize',away);};},[rowPop]);
+  document.addEventListener('pointerdown',outside);document.addEventListener('keydown',esc);document.addEventListener('wheel',away,true);window.addEventListener('resize',away);
+  return()=>{document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',esc);document.removeEventListener('wheel',away,true);window.removeEventListener('resize',away);};},[rowPop]);
  useEffect(()=>{if(!transferPop)return;const outside=(e:PointerEvent)=>{const t=e.target as Element;if(!t.closest?.('.bv2-transfer-layer,[data-icon=transfer]'))setTransferPop(null);};const esc=(e:KeyboardEvent)=>{if(e.key==='Escape')setTransferPop(null);};const away=()=>setTransferPop(null);
   document.addEventListener('pointerdown',outside);document.addEventListener('keydown',esc);document.addEventListener('scroll',away,true);window.addEventListener('resize',away);
   return()=>{document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',esc);document.removeEventListener('scroll',away,true);window.removeEventListener('resize',away);};},[transferPop]);
