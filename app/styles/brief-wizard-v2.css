@@ -184,3 +184,7 @@
 .nbw-btn:disabled { opacity: .45; cursor: not-allowed; }
 .naw-person-logo > *, .naw-person-logo img { width: 100% !important; height: 100% !important; object-fit: cover; }
 .nbw-quick-note { margin: 16px 0 0; background: #efdae3; border-radius: 8px; padding: 10px 14px; font-size: 12px; }
+.nsf { z-index: 95; }
+.nsf-checks { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.nsf-route { margin: 0; font-size: 11.5px; color: #888; background: #f4f4f4; border-radius: 8px; padding: 10px 14px; line-height: 1.5; }
+.nsf-author { display: none; }
