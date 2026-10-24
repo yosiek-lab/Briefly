@@ -200,3 +200,8 @@
   .app-shell .statistics-top h1 { color: #e85356 !important; font-weight: 400; }
 }
 @layer app.overrides { .app-shell .design-top-tabs:has(.design-team-tab) { display: none !important; } }
+@layer app.overrides {
+  .app-shell .v2-nav-icons .v2-create-brief { width: 100% !important; display: flex !important; align-items: center; color: #fff !important; }
+  .app-shell .v2-nav-icons .v2-create-brief::after { content: 'בריף חדש' !important; color: #fff !important; font: 400 14px/1 Polin, Arial, sans-serif; }
+}
+@layer app.overrides { .app-shell .v2-nav-icons .v2-create-brief, .app-shell .v2-nav-icons .v2-create-brief * { border-color: transparent !important; outline: 0 !important; box-shadow: none !important; } }

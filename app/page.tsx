@@ -546,6 +546,7 @@ const planBucket=(b:Brief)=>isLateBrief(b)?'באיחור':planMember?memberPlanD
   add({name:'chat',label:waiting?'יש לך הודעה':'צ׳אט',unread:!!waiting,onClick:()=>setChatPop({id:b.id,focus:waiting?.message.summaryRef?.chatId||waiting?.message.id})});
   // Transfer (traffic manager only), always visible: opens the picker under the icon.
   if(isTrafficManager&&canBrief(b,'transferTraffic'))add({name:'transfer',label:'העברה לטראפיקית',expanded:transferPop?.id===b.id,noLabel:transferPop?.id===b.id,onClick:e=>{const r=(e.currentTarget.querySelector('.bv2-row-slot')||e.currentTarget).getBoundingClientRect();setTransferPop(t=>t?.id===b.id?null:{id:b.id,left:r.left+r.width/2,top:r.bottom});}});
+  if(isStudioManager&&canBrief(b,'assign')&&b.stage==='active'&&studioRoles(b).length>0)add({name:'transfer',label:'העברת עבודה',onClick:()=>studioRoles(b).length===1?setModal({kind:'reassign',id:b.id,role:studioRoles(b)[0]}):setModal({kind:'studio-transfer',id:b.id})});
   if(b.frozen)add({name:'pause',label:'הבריף מוקפא',onClick:()=>setModal({kind:'freeze-info',id:b.id})});
   else if(b.stage==='pending'&&user==='traffic'&&canBrief(b,'approve'))add({name:'assign',label:'לבדוק ולשבץ',onClick:()=>setModal({kind:'review',id:b.id})});
   else if(b.stage==='returned')add({name:'hourglass',tone:'accent',label:'מחכים להשלמות',onClick:canBrief(b,'return')?()=>setModal({kind:'return-instructions',id:b.id}):()=>openBrief(b.id)});
