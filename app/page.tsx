@@ -175,9 +175,9 @@ function TrafficBrief({brief:b,data,onOpen,onReassign,onReview,onFreeze,onComple
   {detailsAt('title')}
   <div className="brief-page-pair brief-page-top">
    <PastelSection icon="brief-details" title="פרטי הבריף" fixed className="brief-page-facts"><dl className="brief-page-facts-grid">
-    <div><dt>תקציבאי/ת:</dt><dd>{USERS[briefAccount(b)].full}</dd></div><div><dt>מספר הבריף:</dt><dd>{displayBriefNumber(b)}</dd></div><div><dt>מועד שליחה:</dt><dd>{sentAt?shortStamp(sentAt):'—'}</dd></div><div><dt>טראפיק:</dt><dd>{USERS[briefTraffic(b)].full}</dd></div>
-    <div><dt>לקוח:</dt><dd>{b.client}</dd></div><div><dt>סוג הבריף:</dt><dd>{DEPTS[b.department]}</dd></div><div><dt>מועד שיבוץ:</dt><dd>{assignedAt?shortStamp(assignedAt):'—'}</dd></div><div><dt>גורם מאשר:</dt><dd>{b.approvers?.filter(r=>r!=='תקציבאי/ת').length?approverText(b,data):'לא הוגדר'}</dd></div>
-    <div><dt>נושא:</dt><dd>{b.title}</dd></div><div><dt>סבב מספר:</dt><dd>{String(b.round).padStart(2,'0')}</dd></div><div className={late?'is-late':''}><dt>מועד הגשה:</dt><dd>{['completed','closed'].includes(b.stage)?plainDeadline(b.deadline):late?'באיחור, '+deadlineText(b.deadline):deadlineText(b.deadline)}</dd></div>{b.informed?.length?<div><dt>לידיעה:</dt><dd>{b.informed.map(role=>personRole(role)+': '+(data.members.find(m=>m.id===b.informedAssignments?.[role])?.name||'טרם שובץ')).join(' · ')}</dd></div>:<div/>}
+    <div><dt>{genderRole(USERS[briefAccount(b)].full,'תקציבאי/ת')}:</dt><dd>{USERS[briefAccount(b)].full}</dd></div><div><dt>מספר הבריף:</dt><dd>{displayBriefNumber(b)}</dd></div><div><dt>מועד שליחה:</dt><dd>{sentAt?shortStamp(sentAt):'—'}</dd></div><div><dt>טראפיק:</dt><dd>{USERS[briefTraffic(b)].full}</dd></div>
+    <div><dt>לקוח:</dt><dd>{b.client}</dd></div><div><dt>סוג ופעולות:</dt><dd>{(rowMeta(b).dept+' · '+rowMeta(b).action).replace(/AI/g,'AI\u200F')}</dd></div><div><dt>מועד שיבוץ:</dt><dd>{assignedAt?shortStamp(assignedAt):'—'}</dd></div><div><dt>גורם מאשר:</dt><dd>{b.approvers?.filter(r=>r!=='תקציבאי/ת').length?approverText(b,data):'לא הוגדר'}</dd></div>
+    <div><dt>נושא:</dt><dd>{b.title}{b.topic?' · '+b.topic:''}</dd></div><div><dt>סבב מספר:</dt><dd>{String(b.round).padStart(2,'0')}</dd></div><div className={late?'is-late':''}><dt>מועד הגשה:</dt><dd>{['completed','closed'].includes(b.stage)?plainDeadline(b.deadline):late?'באיחור, '+deadlineText(b.deadline):deadlineText(b.deadline)}</dd></div>{b.informed?.length?<div><dt>לידיעה:</dt><dd>{b.informed.map(role=>personRole(role)+': '+(data.members.find(m=>m.id===b.informedAssignments?.[role])?.name||'טרם שובץ')).join(' · ')}</dd></div>:<div/>}
    </dl></PastelSection>
   </div>
   {detailsAt('identity')}{detailsAt('brief-meta')}
@@ -991,7 +991,7 @@ function ReviewForm({brief:b,data,onClose,onApprove,onReturn,tools}:{tools?:Reac
     <CompletionRequestNotice brief={b}/>
     <PastelSection icon="brief-details" title="פרטי הבריף" open>
      <div className="brief-facts">
-      <dl><div><dt>תקציבאי/ת:</dt><dd>{USERS[briefAccount(b)]?.full||'—'}</dd></div><div><dt>לקוח:</dt><dd>{b.client}</dd></div><div><dt>נושא:</dt><dd>{b.title}</dd></div></dl>
+      <dl><div><dt>{genderRole(USERS[briefAccount(b)]?.full||'','תקציבאי/ת')}:</dt><dd>{USERS[briefAccount(b)]?.full||'—'}</dd></div><div><dt>לקוח:</dt><dd>{b.client}</dd></div><div><dt>נושא:</dt><dd>{b.title}</dd></div></dl>
       <dl><div><dt>מספר הבריף:</dt><dd>{displayBriefNumber(b)}</dd></div><div><dt>סוג הבריף:</dt><dd>{({creative:'קריאייטיב',studio:'סטודיו',combined:'משולב'} as Record<string,string>)[b.department]||b.department}</dd></div><div><dt>סבב מספר:</dt><dd>{String(b.round).padStart(2,'0')}</dd></div></dl>
       <DeadlineCard value={b.deadline}/>
      </div>
@@ -1335,7 +1335,7 @@ function RevisionReview({brief:b,data,onClose,onAction}:{brief:Brief;data:DemoSt
       {!changed.length&&<p className="pastel-hint">לא נמצאו שינויים בפרטי הבריף.</p>}{changed.length>0&&<small className="pastel-hint">שאר פרטי הבריף לא השתנו.</small>}</div>
      {b.revision.feedback&&<p className="pastel-hint">הערות להשלמה: {b.revision.feedback}</p>}
     </PastelSection>
-    <PastelSection icon="brief-details" title="פרטי הבריף"><div className="brief-facts"><dl><div><dt>תקציבאי/ת:</dt><dd>{USERS[briefAccount(b)]?.full||'—'}</dd></div><div><dt>לקוח:</dt><dd>{b.client}</dd></div><div><dt>נושא:</dt><dd>{proposed.title}</dd></div></dl><dl><div><dt>מספר הבריף:</dt><dd>{displayBriefNumber(b)}</dd></div><div><dt>סוג הבריף:</dt><dd>{DEPTS[proposed.department]}</dd></div><div><dt>סבב מספר:</dt><dd>{String(b.round).padStart(2,'0')}</dd></div></dl><DeadlineCard value={proposed.deadline}/></div></PastelSection>
+    <PastelSection icon="brief-details" title="פרטי הבריף"><div className="brief-facts"><dl><div><dt>{genderRole(USERS[briefAccount(b)]?.full||'','תקציבאי/ת')}:</dt><dd>{USERS[briefAccount(b)]?.full||'—'}</dd></div><div><dt>לקוח:</dt><dd>{b.client}</dd></div><div><dt>נושא:</dt><dd>{proposed.title}</dd></div></dl><dl><div><dt>מספר הבריף:</dt><dd>{displayBriefNumber(b)}</dd></div><div><dt>סוג ופעולות:</dt><dd>{(rowMeta(proposed).dept+' · '+rowMeta(proposed).action).replace(/AI/g,'AI\u200F')}</dd></div><div><dt>סבב מספר:</dt><dd>{String(b.round).padStart(2,'0')}</dd></div></dl><DeadlineCard value={proposed.deadline}/></div></PastelSection>
     <PastelSection className="assign-section" icon="team" title="שיבוץ אנשי צוות" open><AssignTabs brief={proposed} data={data} tabs={tabs} current={current} onPick={t=>setPicker(t.key)}/></PastelSection>
     <PastelSection icon="links" title="קישורים וחומרים"><MaterialsList text={proposed.materials}/></PastelSection>
    </>:<>

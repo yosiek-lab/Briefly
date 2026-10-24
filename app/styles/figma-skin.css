@@ -156,3 +156,22 @@
   .app-shell :is(.message-meta, .assistant-time) { color: #999 !important; }
 }
 @layer app.overrides { .app-shell .rail-heading-icon, .app-shell .rail-heading-icon * { color: #666 !important; } .app-shell .rail-expand { opacity: .6; } }
+/* Brief page + chat: gray language; red kept for primary buttons and alerts only. */
+@layer app.overrides {
+  .app-shell header.pastel-section-head, .app-shell summary.pastel-section-head { background: #f4f4f4 !important; color: #666 !important; border-color: transparent !important; }
+  .app-shell .pastel-section-head .pastel-icon, .app-shell .pastel-section-head [class*="pastel-icon-"] { background-color: #666 !important; color: #666 !important; }
+  .app-shell .pastel-section-head :is(h2, h3, h4, span, strong, svg):not(.pill):not([class*='status']) { color: #666 !important; }
+  .app-shell .pastel-section-chev { color: #888 !important; }
+  .app-shell .crew-icon-button, .app-shell .crew-icon-button * { color: #888 !important; }
+  .app-shell .chat-round-heading { color: #666 !important; }
+  .app-shell .chat-message { border-color: transparent !important; box-shadow: none !important; border-radius: 10px !important; }
+  .app-shell .chat-message.system-message { background: #f4f4f4 !important; }
+  .app-shell .message-reply { background: #f0f0f0 !important; color: #666 !important; border-color: transparent !important; }
+  .app-shell .chat-composer { background: #f4f4f4 !important; border-color: transparent !important; }
+  .app-shell .recipient-picker-trigger { background: #666 !important; color: #fff !important; }
+  .app-shell :is(.attention-foot, .notice-stack-foot) { border-color: #eee !important; }
+  .app-shell :is(.attention-chat-link, .attention-thread-toggle, .notice-stack-open, .message-view-brief.is-chat-link) { color: #666 !important; }
+  .app-shell :is(.attention-chat-link, .attention-thread-toggle, .notice-stack-open, .message-view-brief) svg, .app-shell .notice-stack-foot svg { color: #888 !important; }
+  .app-shell .anim-icon-chat, .app-shell .anim-icon-chat-more { color: #666 !important; }
+}
+@layer app.overrides { .app-shell .crew-card :is(strong, .crew-name, a) { color: #666 !important; } }
