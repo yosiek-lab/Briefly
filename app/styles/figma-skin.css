@@ -144,3 +144,15 @@
   .v2-filters { gap: 6px !important; flex-wrap: nowrap; min-width: 0; }
   .v2-filters .v2-filter-trigger { padding-inline: 12px !important; min-width: 0 !important; white-space: nowrap; }
 }
+/* Rail cards (Figma D1): no outlines, soft fills, gray titles; red only on alerts. */
+@layer app.overrides {
+  .app-shell .attention-card { border: 0 !important; background: #fbeef0 !important; border-radius: 10px !important; box-shadow: none !important; }
+  .app-shell .assistant-reminder { border: 0 !important; background: #f4f4f4 !important; border-radius: 10px !important; box-shadow: none !important; }
+  .app-shell .assistant-reminder.workflow-urgent { background: #fbeef0 !important; }
+  .app-shell .assistant-reminder.assistant-general { background: #eef3ff !important; }
+  .app-shell :is(.attention-card, .assistant-reminder) :is(strong, .inbox-brief-link, .assistant-brief-link) { color: #666 !important; font-weight: 500; }
+  .app-shell :is(.attention-dismiss, .attention-toggle, .assistant-dismiss) { color: #9a9a9a !important; }
+  .app-shell :is(.attention-dismiss, .attention-toggle, .assistant-dismiss) * { color: #9a9a9a !important; stroke: currentColor; }
+  .app-shell :is(.message-meta, .assistant-time) { color: #999 !important; }
+}
+@layer app.overrides { .app-shell .rail-heading-icon, .app-shell .rail-heading-icon * { color: #666 !important; } .app-shell .rail-expand { opacity: .6; } }

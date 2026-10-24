@@ -921,6 +921,7 @@ export function decideApproval(s:DemoState,id:number,role:string,decision:'appro
 // participants) for information. When the brief has an approver, the summary first goes only to the approver; the
 // brief's traffic gets one update that is removed when the approver decides. After approval the regular routing runs.
 const FEMALE_FIRST_NAMES=new Set(['דנה','מיכל','נועה','יעל','מאיה','רעות','ליה','תמר','שירה','שני','נגה','עדי','הילה','רונית','קרן','ענבל','אורית','גלית','שרון','ליאת']);
+export function genderRole(name:string,role:string){return role==='תקציבאי/ת'?(isFemaleName(name)?'תקציבאית':'תקציבאי'):role;}
 export function isFemaleName(name:string){return FEMALE_FIRST_NAMES.has((name||'').trim().split(' ')[0]);}
 // How the app addresses a person: the form chosen in personal settings, else a guess from the first name.
 export function addressesAsFemale(name:string,userId?:string){const u=userId?currentOrganization?.users.find(x=>x.id===userId):currentOrganization?.users.find(x=>x.name===name);return u?.address?u.address==='f':isFemaleName(name);}
