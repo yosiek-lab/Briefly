@@ -52,7 +52,7 @@ export default function Admin(){
  useEffect(()=>{if(data)try{const text=JSON.stringify(data);if(localStorage.getItem(STORE)!==text)localStorage.setItem(STORE,text);}catch{setStorageError(true);}},[data]);
  useEffect(()=>{const listen=(e:StorageEvent)=>{if(e.key===STORE&&e.newValue)try{setData(normalizeState(JSON.parse(e.newValue)));}catch{}};window.addEventListener('storage',listen);return()=>window.removeEventListener('storage',listen);},[]);
  useEffect(()=>{if(!notice)return;const t=setTimeout(()=>setNotice(''),4500);return()=>clearTimeout(t);},[notice]);
- if(desktop===false)return <main className="admin-desktop-notice" dir="rtl"><div><Monitor size={42} strokeWidth={1.5}/><span className="admin-eyebrow">Briefly · ניהול המערכת</span><h1>את האדמין פותחים במחשב</h1><p>דשבורד הניהול, הסטטיסטיקות והניתוח הפרטני זמינים כרגע בתצוגת דסקטופ.</p><a href="/" className="btn dark">חזרה ל־Briefly <ArrowLeft size={16}/></a></div></main>;
+ if(desktop===false)return <main className="admin-desktop-notice" dir="rtl"><div><Monitor size={42} strokeWidth={1.5}/><span className="admin-eyebrow">Briefly · ניהול המערכת</span><h1>את האדמין פותחים במחשב</h1><p>דשבורד הניהול, הסטטיסטיקות והניתוח הפרטני זמינים כרגע בתצוגת דסקטופ.</p><a href="/" className="btn dark">חזרה ל-Briefly <ArrowLeft size={16}/></a></div></main>;
  if(!data)return <main className="admin-loading" dir="rtl">טוען את ניהול המערכת…</main>;
  const org=data.organization!,activeUsers=org.users.filter(u=>u.active),issues=organizationIssues(org);
  const savedAdminAppearance=org.users.find(u=>u.id==='admin')?.appearance;

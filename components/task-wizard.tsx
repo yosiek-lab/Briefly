@@ -123,7 +123,7 @@ export default function TaskWizard(props: TaskWizardProps) {
       k = pending ? `${greet[0]} קיבלת בריף חדש של ${b.client} מ${accountName}.` : `${greet[0]} הנה הבריף של ${b.client}: “${b.title}”.`;
       p = `שנעבור עליו ביחד לפני ש${g('תתחיל', 'תתחילי')}?`;
     }
-    if (urgency === 'tomorrow') {p = `${g('שים', 'שימי')} לב, צריך להגיש מחר ב־${time}!`; icon = 'calendar';}
+    if (urgency === 'tomorrow') {p = `${g('שים', 'שימי')} לב, צריך להגיש מחר ב-${time}!`; icon = 'calendar';}
     if (urgency === 'today') {p = `${g('שים', 'שימי')} לב, זה להיום, עד ${time}!`; icon = 'hourglass';}
     if (urgency === 'passed') {k = `${greet[0].replace(/[.,]$/, ',')} הבריף ${b.title} עוד פתוח ${g('אצלך', 'אצלך')}.`; p = `המועד עבר, כדאי לבדוק עם ${trFirst} מה המצב`; icon = 'timer';}
     const firstJump = b.round > 1 ? 'task' : 'guidelines';
@@ -142,7 +142,7 @@ export default function TaskWizard(props: TaskWizardProps) {
         S.push({key: 'recall', kind: 'mid', icon: 'agenda', two: true, dot: true, k: `זה סבב מס׳ ${b.round}. הנה מה ש${newcomer ? 'סוכם ונשלח' : 'סיכמת ושלחת'} בסבב הקודם.`, p: 'רוצה לצפות גם בסיכומי סבבים קודמים?', box,
           buttons: [{label: 'לא, זה מספיק', main: true, act: () => {setShowHistory(false); next();}}, {label: 'כן, בוא נראה', act: () => {setShowHistory(true); setDir(1); setIdx(i => i + 1);}}, {label: 'רגע, בוא נחזור', act: prev}]});
         if (showHistory) S.push({key: 'history', kind: 'mid', icon: 'paper', two: true, k: 'אלה הסיכומים של הסבבים הקודמים,', p: `כמו ש${trFirst} ${trShe ? 'סיכמה' : 'סיכם'} אותם בסגירת כל סבב.`,
-          box: <Rich text={history.map(c => {const d = new Date(c.finishedAt); return `**סבב מס׳ ${c.round}${isNaN(d.getTime()) ? '' : ` · נסגר ב־${pad(d.getDate())}.${pad(d.getMonth() + 1)}`}**\n${c.performed}${c.notes ? ' ' + c.notes : ''}`;}).join('\n\n')}/>,
+          box: <Rich text={history.map(c => {const d = new Date(c.finishedAt); return `**סבב מס׳ ${c.round}${isNaN(d.getTime()) ? '' : ` · נסגר ב-${pad(d.getDate())}.${pad(d.getMonth() + 1)}`}**\n${c.performed}${c.notes ? ' ' + c.notes : ''}`;}).join('\n\n')}/>,
           buttons: [{label: 'סבבה, הלאה', main: true, act: () => {setShowHistory(false); setDir(1);}}, {label: 'רגע, בוא נחזור', act: () => {setShowHistory(false); setDir(-1); setIdx(i => i - 1);}}]});
       } else if (newcomer) {
         S.push({key: 'recall', kind: 'mid', icon: 'agenda', two: true, dot: true, k: `בסבב הקודם ${prevName} ${gp('עבד', 'עבדה')} על הבריף.`, p: `זה מה ש${gp('הוא סיכם ושלח', 'היא סיכמה ושלחה')}.`, box,

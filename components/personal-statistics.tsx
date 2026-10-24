@@ -38,7 +38,7 @@ export default function PersonalStatistics({data,viewer}:{data:DemoState;viewer:
  const insightItems:PersonalInsight[]=[];
  if(tab==='response'){
   const slow=[...metrics].filter(m=>m.value!==null).sort((a,b)=>b.value!-a.value!)[0];
-  if(slow)insightItems.push({kind:'suggestion',title:'נקודת זמן לבדיקה',text:slow.label+': ממוצע של '+elapsed(slow.value)+' ב־'+slow.count+' מקרים. כדאי להתחיל מחמשת הבריפים הארוכים ולבדוק מה עיכב את המענה.'});
+  if(slow)insightItems.push({kind:'suggestion',title:'נקודת זמן לבדיקה',text:slow.label+': ממוצע של '+elapsed(slow.value)+' ב-'+slow.count+' מקרים. כדאי להתחיל מחמשת הבריפים הארוכים ולבדוק מה עיכב את המענה.'});
   insightItems.push(...report.insights.filter(i=>/מענה|תגובה|פניות|זמינות|אישור|סגירת/.test(i.title)));
  }else if(tab==='clients'){
   const top=report.clients.filter(c=>c.followups).sort((a,b)=>b.followups-a.followups)[0];
@@ -47,7 +47,7 @@ export default function PersonalStatistics({data,viewer}:{data:DemoState;viewer:
   insightItems.push(...report.insights.filter(i=>/סבב|לקוח|ריכוז/.test(i.title)));
  }else if(tab==='comparison')insightItems.push(...report.insights.filter(i=>i.kind==='praise'||/מגמה/.test(i.title)));
  else if(tab==='overview')insightItems.push(...report.insights);
- if(!insightItems.length&&tab!=='process')insightItems.push({kind:'praise',title:'אין חריגות בחיתוך הזה',text:rows.length?'ב־'+rows.length+' הבריפים שבחיתוך לא נמצאו עיכובים, המתנות או סבבים חריגים.':'אין מספיק נתונים בחיתוך הנבחר כדי להסיק מסקנות.'});
+ if(!insightItems.length&&tab!=='process')insightItems.push({kind:'praise',title:'אין חריגות בחיתוך הזה',text:rows.length?'ב-'+rows.length+' הבריפים שבחיתוך לא נמצאו עיכובים, המתנות או סבבים חריגים.':'אין מספיק נתונים בחיתוך הנבחר כדי להסיק מסקנות.'});
  const comparisonMetrics=[
   ...metrics.map(m=>({label:m.kind==='message'?'זמן ממוצע למענה בצ׳אט':'ממוצע '+m.label,own:m.value,peer:report.peerResponses.find(p=>p.kind===m.kind)?.mean??null,prior:report.prior?.responseKinds.find(p=>p.kind===m.kind)?.mean??null,format:elapsed})),
   {label:'שיעור בריפים שעברו לסבב נוסף',own:report.followupRate,peer:report.comparison.followupRate,prior:report.prior?.followupRate??null,format:(v:number)=>Math.round(v*100)+'%'},
@@ -84,6 +84,6 @@ export default function PersonalStatistics({data,viewer}:{data:DemoState;viewer:
  </MetricPanel>)}</div>
  {!report.comparison.available&&<p className="personal-private">אין מספיק עמיתים עם מדידות להצגת ממוצע אנונימי בחיתוך הזה.</p>}
  <p className="stats-note comparison-note">{'אותם מסננים לכל ההשוואות. '+(priorPeriodLabel?'התקופה המקבילה הקודמת: '+priorPeriodLabel+'.':'אין תיעוד מלא לתקופה המקבילה הקודמת.')} התקופה הקודמת מציגה את הנתונים האישיים שלך באותו חיתוך. מקף מציין שאין מדידה זמינה. לממוצע בתפקיד נדרשים לפחות שלושה עמיתים נוספים, עם לפחות חמישה בריפים מתועדים לכל אחד. ממוצע העמיתים הוא ממוצע המדדים האישיים שלהם. שעות מעטות אינן מעידות לבדן על איכות או יעילות.</p></>}
- <p className="personal-footnote">{source==='demo'?'התרחיש והמספרים מומצאים להמחשה.':'התיעוד החל ב־'+new Date(report.since).toLocaleDateString('he-IL')+'.'} זמני תהליך אינם שעות עבודה. השיוך הארגוני הוא לפי האחראי הנוכחי. ייצוא PDF פותח דוח להדפסה ולשמירה כקובץ.</p>
+ <p className="personal-footnote">{source==='demo'?'התרחיש והמספרים מומצאים להמחשה.':'התיעוד החל ב-'+new Date(report.since).toLocaleDateString('he-IL')+'.'} זמני תהליך אינם שעות עבודה. השיוך הארגוני הוא לפי האחראי הנוכחי. ייצוא PDF פותח דוח להדפסה ולשמירה כקובץ.</p>
  </div><InsightRail>{insightItems.slice(0,6).map((item,i)=><article key={tab+i} className={'personal-insight '+item.kind}>{item.kind==='praise'?<Sparkles/>:item.kind==='attention'?<TriangleAlert/>:<Lightbulb/>}<div><strong>{item.title}</strong><p>{item.text}</p></div></article>)}{tab==='comparison'&&<article className="personal-insight suggestion"><div><strong>איך קוראים את ההשוואה?</strong><p>השוו עבודה דומה ושימו לב לגודל המדגם. פער בממוצע הוא נקודת פתיחה לבדיקה; הוא אינו מסביר לבדו מה גרם לו.</p></div></article>}</InsightRail></StatisticsWorkspace>;
 }

@@ -72,10 +72,10 @@ function Gallery() {
     <V2Scope className="g-page">
       <header className="g-head">
         <h1 className="bv2-text-panel-page-title">Briefly v2 · גלריית רכיבים</h1>
-        <p className="bv2-text-panel-subtitle">כל הרכיבים בכל המצבים, מתוך ה־Design System בפיגמה (AVAojFzIFdIBnEZxLHicMr). טוקנים: app/styles/tokens.css.</p>
+        <p className="bv2-text-panel-subtitle">כל הרכיבים בכל המצבים, מתוך ה-Design System בפיגמה (AVAojFzIFdIBnEZxLHicMr). טוקנים: app/styles/tokens.css.</p>
       </header>
 
-      <Section title="Message card" note="אווטאר מימין לשורת ״מאת״, חץ ו־X בפינה השמאלית העליונה (משבצות 20 צמודות, דיו 6.5), רווח אווטאר–טקסט 7, ללא קו מתאר.">
+      <Section title="Message card" note="אווטאר מימין לשורת ״מאת״, חץ ו-X בפינה השמאלית העליונה (משבצות 20 צמודות, דיו 6.5), רווח אווטאר–טקסט 7, ללא קו מתאר.">
         {CARD_STATES.map(c => (
           <Item key={c.state} label={c.label} id={c.id}>
             <MessageCard state={c.state} title={`${nova} · קולקציית החורף`}
@@ -98,7 +98,7 @@ function Gallery() {
         <Item label="Done light"><UpdateCard type="done-light" at={at(30, 9, 16, 40)} title="לומינה - השקת קולקציית הסתיו בדיגיטל" body="מאיה, סיכומי הביצוע של איתי רוזן ואלון כרמי ועומר דגן עדיין חסרים."/></Item>
       </Section>
 
-      <Section title="Brief row" note="מספר ״1.״ ב־RTL (הנקודה משמאל לספרה), עמודת דדליין ברוחב קבוע, שעון אפור 8px מהטקסט, אייקונים מונפשים של האפליקציה, תווית ריחוף מימין לאייקון.">
+      <Section title="Brief row" note="מספר ״1.״ ב-RTL (הנקודה משמאל לספרה), עמודת דדליין ברוחב קבוע, שעון אפור 8px מהטקסט, אייקונים מונפשים של האפליקציה, תווית ריחוף מימין לאייקון.">
         <Item label="Working · collapsed" id="cmp-row" wide>
           <BriefRow status="working" index={1} client={nova} title="מבצעי סוף השבוע" deadline={{day: 'היום', time: '14:00'}}/>
         </Item>
@@ -119,7 +119,7 @@ function Gallery() {
               {name: 'task', label: 'מחכים לסיכום ביצוע'}, {name: 'approve', label: 'אישור ביצוע'}, {name: 'alert', label: 'הבריף עודכן'},
             ]}/>
         </Item>
-        <Item label="מספרים 9 ו־10 (הכותרות מיושרות, 6 בין הנקודה לכותרת)" id="cmp-row-numbers" wide>
+        <Item label="מספרים 9 ו-10 (הכותרות מיושרות, 6 בין הנקודה לכותרת)" id="cmp-row-numbers" wide>
           <div className="g-rows">
             {[9, 10, 99].map(n => <BriefRow key={n} status="waiting" index={n} client={nova} title="מבצעי סוף השבוע" deadline={{day: 'מחר', time: '17:00'}} owner={maya} icons={[{name: 'chat', label: 'צ׳אט'}]}/>)}
           </div>

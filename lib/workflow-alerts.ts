@@ -145,16 +145,16 @@ export function workflowAlerts(state: DemoState, viewer: UserId, now = new Date(
         Math.min(WORKFLOW_ALERT_SETTINGS.latestStartCheckHour * 60,
           dueMinute - WORKFLOW_ALERT_SETTINGS.hoursBeforeDeadlineToCheckStart * 60));
       if (dueToday && Number.isFinite(dueMinute) && nowMinutes >= startCheck && waiting.length)
-        add(brief, 'unstarted-today', `הדדליין היום ב־${brief.deadline.slice(11, 16)}, אבל ${assignees(state, brief, waiting).join(' ו־')} עדיין לא התחיל/ה עבודה.`, true, waiting.join('|'));
+        add(brief, 'unstarted-today', `הדדליין היום ב-${brief.deadline.slice(11, 16)}, אבל ${assignees(state, brief, waiting).join(' ו-')} עדיין לא התחיל/ה עבודה.`, true, waiting.join('|'));
       if (dueToday && working.length && nowMinutes >= dueMinute - WORKFLOW_ALERT_SETTINGS.minutesBeforeDeadlineToCheckProgress)
-        add(brief, 'unfinished-soon', `הדדליין היום ב־${brief.deadline.slice(11, 16)} והעבודה של ${assignees(state, brief, working).join(' ו־')} עדיין בעיצומה. כדאי לבדוק מה נדרש למסירה.`, true, working.join('|'));
+        add(brief, 'unfinished-soon', `הדדליין היום ב-${brief.deadline.slice(11, 16)} והעבודה של ${assignees(state, brief, working).join(' ו-')} עדיין בעיצומה. כדאי לבדוק מה נדרש למסירה.`, true, working.join('|'));
 
       const unread = [...new Set(Object.values(brief.assignees))].flatMap(id => {
         const notice = pendingBriefAssignment(brief, id);
         return notice && eventAge(notice.time, now) >= WORKFLOW_ALERT_SETTINGS.minutesForAssignmentReceipt * MINUTE
           ? [{id, notice}] : [];
       });
-      if (unread.length) add(brief, 'unread-assignment', `${unread.map(({id}) => state.members.find(m => m.id === id)?.name || id).join(' ו־')} טרם אישר/ה קבלת הבריף. כדאי לוודא שהמשימה הגיעה.`, false, unread.map(({notice}) => notice.id).join('|'));
+      if (unread.length) add(brief, 'unread-assignment', `${unread.map(({id}) => state.members.find(m => m.id === id)?.name || id).join(' ו-')} טרם אישר/ה קבלת הבריף. כדאי לוודא שהמשימה הגיעה.`, false, unread.map(({notice}) => notice.id).join('|'));
 
       const sick = [...new Set([...Object.values(brief.assignees), brief.studioReview?.reviewer, ...Object.values(brief.approverAssignments || {})].filter(Boolean))].flatMap(id => {
         if (!id) return [];
@@ -179,7 +179,7 @@ export function workflowAlerts(state: DemoState, viewer: UserId, now = new Date(
         return absence || !member.active && workDay === today ? [{name:member.name,reason:absence?.type || member.reason}] : [];
       });
       if (unavailable.length) add(brief, 'unavailable-worker',
-        `המשימה מתוכננת ל${planned === tomorrow ? 'מחר' : planned === today ? 'היום' : 'יום שבו אין זמינות'}, אבל ${unavailable.map(person => person.name + (person.reason === 'חופשה' ? ' בחופשה' : person.reason === 'מחלה' ? ' במחלה' : ' לא זמין/ה')).join(' ו־')}. כדאי להעביר את המשימה או לשנות את השיבוץ.`,
+        `המשימה מתוכננת ל${planned === tomorrow ? 'מחר' : planned === today ? 'היום' : 'יום שבו אין זמינות'}, אבל ${unavailable.map(person => person.name + (person.reason === 'חופשה' ? ' בחופשה' : person.reason === 'מחלה' ? ' במחלה' : ' לא זמין/ה')).join(' ו-')}. כדאי להעביר את המשימה או לשנות את השיבוץ.`,
         true, unavailable.map(person => person.name + person.reason).join('|'));
 
       if (brief.studioReview?.status === 'pending' &&
@@ -227,7 +227,7 @@ export function workflowAlerts(state: DemoState, viewer: UserId, now = new Date(
         if (elapsed < threshold) continue;
         if (forManager && !forMe && elapsed < WORKFLOW_ALERT_SETTINGS.minutesForManagerEscalation) continue;
         const hours = Math.floor(elapsed / 60);
-        const duration = hours ? `כבר יותר מ־${hours} שעות עבודה` : `כבר יותר מחצי שעת עבודה`;
+        const duration = hours ? `כבר יותר מ-${hours} שעות עבודה` : `כבר יותר מחצי שעת עבודה`;
         const name = recipient?.name || 'הנמען';
         add(brief, forManager && !forMe ? 'message-slow-reply' : 'message-no-reply',
           forManager && !forMe ? `הודעה של ${name} מחכה למענה ${duration}. כדאי לבדוק אם יש עיכוב.` :

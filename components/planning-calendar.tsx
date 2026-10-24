@@ -22,7 +22,7 @@ export default function PlanningBody({data,days,mode,today,month,events,rangeLab
  const memberName=(id:string)=>data.members.find(m=>m.id===id)?.name||'';
  // First names, unless two people share one.
  const first=(name:string)=>{const f=name.split(' ')[0];return data.members.filter(m=>m.name.split(' ')[0]===f).length>1?name:f;};
- const and=(t:string)=>/^\d/.test(t)?'ו־'+t:'ו'+t;
+ const and=(t:string)=>/^\d/.test(t)?'ו-'+t:'ו'+t;
  const dayKeys=new Set(days.map(dayKey));
  const startOfToday=new Date(today.getFullYear(),today.getMonth(),today.getDate());
  const people=data.members.filter(m=>m.active||m.absences.length);
@@ -66,7 +66,7 @@ export default function PlanningBody({data,days,mode,today,month,events,rangeLab
   const due=briefs.filter(b=>new Date(b.deadline)>=startOfToday);
   const dayBefore=(d:Date)=>{let prev=addDays(new Date(d.getFullYear(),d.getMonth(),d.getDate()),-1);while(prev.getDay()===5||prev.getDay()===6)prev=addDays(prev,-1);return prev;};
   const ids=[...new Set(due.flatMap(assignees))];
-  const listText=(list:Brief[])=>list.length===1?`"${list[0].title}" מתוכנן להגשה ביום ${dayNames[new Date(list[0].deadline).getDay()]} ב־${timeOf(new Date(list[0].deadline))}`:`${list.length} בריפים מתוכננים להגשה (${list.map(b=>`"${b.title}"`).join(', ')})`;
+  const listText=(list:Brief[])=>list.length===1?`"${list[0].title}" מתוכנן להגשה ביום ${dayNames[new Date(list[0].deadline).getDay()]} ב-${timeOf(new Date(list[0].deadline))}`:`${list.length} בריפים מתוכננים להגשה (${list.map(b=>`"${b.title}"`).join(', ')})`;
   for(const id of ids){const n=memberName(id);const mineList=due.filter(b=>assignees(b).includes(id));
    const during=mineList.filter(b=>awayOn(id,new Date(b.deadline)));
    if(during.length){const a=awayOn(id,new Date(during[0].deadline))!;
