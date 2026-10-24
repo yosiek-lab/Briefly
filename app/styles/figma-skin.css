@@ -199,3 +199,4 @@
   .app-shell .personal-filter-row :is(label, button, .menu-select-trigger), .app-shell .personal-head-actions button { background: #f0f0f0 !important; color: #666 !important; border-color: transparent !important; }
   .app-shell .statistics-top h1 { color: #e85356 !important; font-weight: 400; }
 }
+@layer app.overrides { .app-shell .design-top-tabs:has(.design-team-tab) { display: none !important; } }
