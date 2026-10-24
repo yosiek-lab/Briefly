@@ -121,9 +121,13 @@ export function BriefRow({status, index, client, title, deadline, expanded = fal
             <span className="bv2-row-deadline" title={deadline.title}><span><span className={/\d/.test(deadline.day) ? 'bv2-row-day bv2-row-day-date' : 'bv2-row-day'}>{deadline.day}{deadline.time ? ', ' : ''}</span><span className="bv2-row-time">{deadline.time}</span></span></span>
             <div className="bv2-row-icons">
               <span className={'bv2-row-icon' + (timeIcon === 'clock' ? ' anim-host' : '')} data-icon={timeIcon === 'clock' ? 'clock' : timeIcon} title={timeIcon === 'rtm' ? 'RTM' : timeIcon === 'quick' ? 'קופה קטנה' : undefined}><span className="bv2-row-slot">{timeIcon === 'rtm' ? <RtmIcon/> : timeIcon === 'quick' ? <QuickFixRowIcon/> : <AnimatedIcon name="clock" className="bv2-anim"/>}</span></span>
-              {ordered.map((icon, i) => <RowIcon key={icon.name + i} icon={icon}/>)}
+              {(() => {
+                // The extra control (member's task menu) sits in the Task slot of the Figma order.
+                const at = ordered.findIndex(icon => ICON_ORDER.indexOf(icon.name) > ICON_ORDER.indexOf('task'));
+                const cut = at < 0 ? ordered.length : at;
+                return <>{ordered.slice(0, cut).map((icon, i) => <RowIcon key={icon.name + i} icon={icon}/>)}{extra}{ordered.slice(cut).map((icon, i) => <RowIcon key={icon.name + 'b' + i} icon={icon}/>)}</>;
+              })()}
             </div>
-            {extra}
           </div>
         </div>
       </div>

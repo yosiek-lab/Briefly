@@ -151,3 +151,14 @@
   html .app-shell .main-column > [class*="group/tabs"] { border-top: 0 !important; margin: 0 !important; padding: 0 !important; }
   html .app-shell .main-column > [class*="group/tabs"]:not(:has([role="tablist"])) { padding-top: 36px !important; }
 }
+@layer app.overrides {
+  /* D3: the member's status menu opens from the task (clipboard) icon, Figma Slot · Task. */
+  html .app-shell .fd-row-status { margin: 0 !important; display: inline-flex; }
+  html .app-shell .fd-row-status .row-status-trigger { width: 20px !important; height: 20px !important; min-width: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; font-size: 0 !important; color: transparent !important; position: relative; }
+  html .app-shell .fd-row-status .row-status-trigger > * { display: none !important; }
+  html .app-shell .fd-row-status .row-status-trigger::before { content: ''; position: absolute; inset: 0; background: #666;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='3.5' width='12' height='14' rx='1.8'/%3E%3Cpath d='M7.5 3.5V2.5h5v1M7.5 11l1.8 1.8L12.8 9.3'/%3E%3C/svg%3E") center/contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='3.5' width='12' height='14' rx='1.8'/%3E%3Cpath d='M7.5 3.5V2.5h5v1M7.5 11l1.8 1.8L12.8 9.3'/%3E%3C/svg%3E") center/contain no-repeat; }
+  html .app-shell :is(.inbox-empty, .rail-empty, .empty-inbox, .inbox .empty-state) { border: 0 !important; background: #f6f6f6 !important; border-radius: 12px !important; }
+}
+@layer app.overrides { html .app-shell .empty { border: 0 !important; background: #f6f6f6 !important; border-radius: 12px !important; color: #888 !important; } }
