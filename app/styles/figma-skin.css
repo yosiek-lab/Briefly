@@ -175,3 +175,14 @@
   .app-shell .anim-icon-chat, .app-shell .anim-icon-chat-more { color: #666 !important; }
 }
 @layer app.overrides { .app-shell .crew-card :is(strong, .crew-name, a) { color: #666 !important; } }
+@layer app.overrides {
+  .app-shell .fd-side-stats .personal-view-tabs { display: flex !important; flex-direction: column !important; height: auto !important; max-height: none !important; overflow: visible !important; flex-wrap: nowrap !important; gap: 5px; background: none !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; width: 100%; }
+  .app-shell .fd-side-stats .personal-view-tabs > button { background: #f0f0f0 !important; color: #666 !important; border-radius: 6px !important; padding: 4px 12px !important; font-size: 12px !important; text-align: start; justify-content: flex-start; height: auto !important; min-height: 26px; max-height: 28px; height: 26px !important; line-height: 1.4 !important; border: 0 !important; box-shadow: none !important; width: 100%; }
+  .app-shell .fd-side-stats .personal-view-tabs > button[aria-pressed=true] { background: #e85356 !important; color: #fff !important; }
+  .app-shell .fd-side-stats .personal-view-tabs::before, .app-shell .fd-side-stats .personal-view-tabs .pill-slider { display: none !important; }
+}
+@layer app.overrides {
+  .app-shell .v2-nav-icons .manager-scope-button { border: 0 !important; outline: 0 !important; box-shadow: none !important; }
+  .app-shell .v2-nav-icons .manager-scope-button :is(svg, img, .anim-icon, .pastel-icon) { width: 18px !important; height: 18px !important; flex: none; }
+  .app-shell .fd-side-stats .personal-view-tabs > button { display: flex !important; justify-content: flex-start !important; align-items: center; }
+}
