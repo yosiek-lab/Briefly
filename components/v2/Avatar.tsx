@@ -26,7 +26,7 @@ export function Avatar({name, image, size = 'sm', ring = 'default', className}: 
   }
   return (
     <span className={'bv2-avatar' + (className ? ' ' + className : '')} data-size={size} data-ring={ring} role="img" aria-label={name} title={name}>
-      {img ?? <span className="bv2-avatar-initials" aria-hidden>{initials(name)}</span>}
+      {img ?? (name === 'טרם שובץ' ? null : <span className="bv2-avatar-initials" aria-hidden>{initials(name)}</span>)/* unassigned: an empty circle (Yosi, 25.10) */}
     </span>
   );
 }
