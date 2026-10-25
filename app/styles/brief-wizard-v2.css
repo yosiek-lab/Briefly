@@ -306,3 +306,7 @@
 .naf .naf-date.date-field, .naf .naf-date.date-field:focus-within, .naf .naf-date.date-field[data-open] { outline: none !important; box-shadow: none !important; border: 0 !important; }
 /* Assign B1: a little more air between the field rows (Yosi, 25.10). */
 .nbw-grid.naw-grid { row-gap: 18px !important; }
+
+/* Wizard buttons share the side-menu pill's properties ("תמונת מצב": 32 high, r8, 14px regular), labels centred (Yosi, 25.10). */
+.nbw-actions .nbw-btn, .nbw-btn { height: 32px !important; min-height: 0 !important; min-width: 95px; padding: 0 14px !important; border-radius: 8px !important; font: 400 14px/18px Polin, Arial, sans-serif !important; display: inline-flex !important; align-items: center; justify-content: center !important; text-align: center; box-sizing: border-box; }
+.nbw-actions { gap: 16px !important; }
