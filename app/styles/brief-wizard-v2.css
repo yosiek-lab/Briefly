@@ -167,7 +167,7 @@
 .naw-q.working { background: #d2ddfb; } .naw-q.done { background: #cff2da; }
 .naw-q-due { display: inline-flex; gap: 6px; align-items: center; flex: none; }
 .naw-new { background: #fff !important; border: 1px solid #e85356; color: #e85356; cursor: grab; touch-action: none; }
-.naw-source .naw-new { border-style: dashed; color: #f19a9c; }
+.naw-source .naw-new.naw-src-empty { border: 1px dashed #f19a9c; color: #f19a9c; }
 .naw-ghost { opacity: .35; }
 .naw-placed { margin: 0; font-size: 12px; color: #999; min-height: 36px; display: flex; align-items: center; }
 .naw-drag { position: fixed; z-index: 200; pointer-events: none; font-family: Polin, Arial, sans-serif; color: #666; }

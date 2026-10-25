@@ -89,6 +89,9 @@ export default function AssignWizardV2(props: AssignWizardProps) {
   const [hover, setHover] = useState<MemberPlacement | null>(null);
   const dragRef = useRef(drag); dragRef.current = drag;
   const hoverRef = useRef(hover); hoverRef.current = hover;
+  const srcRef = useRef<HTMLDivElement>(null);
+  const tabWait = useRef<{day: string | null; x?: number; y?: number; t?: ReturnType<typeof setTimeout>}>({day: null});
+  const [toSrc, setToSrc] = useState(false); const toSrcRef = useRef(toSrc); toSrcRef.current = toSrc;
   const placeTab = cur.startsWith('place:') ? tabs.find(t => 'place:' + t.key === cur) : undefined;
   const placeMember = placeTab ? assign[keyOf(placeTab)] : undefined;
   const queues = useMemo(() => placeMember ? Object.fromEntries(PLAN_DAYS.map(d => [d, memberQueue(data, placeMember, d).filter(x => x.id !== b.id)])) as Record<string, Brief[]> : {}, [placeMember, data, b.id]);
@@ -97,7 +100,14 @@ export default function AssignWizardV2(props: AssignWizardProps) {
   const dayRef = useRef(placeDay); dayRef.current = placeDay;
   const findSpot = (x: number, y: number) => {
     const tabsEl = listRef.current?.closest('.naw-board')?.querySelectorAll<HTMLElement>('[data-day-tab]');
-    for (const el of tabsEl ? [...tabsEl] : []) { const r = el.getBoundingClientRect(); if (x >= r.left && x <= r.right && y >= r.top - 4 && y <= r.bottom + 4 && el.dataset.dayTab !== dayRef.current) { setDay(el.dataset.dayTab!); dayRef.current = el.dataset.dayTab!; } }
+    // Switching day while dragging needs a short rest on the tab, so passing over the tabs on the way to the list doesn't change the day.
+    let overTab: string | null = null;
+    for (const el of tabsEl ? [...tabsEl] : []) { const r = el.getBoundingClientRect(); if (x >= r.left && x <= r.right && y >= r.top - 4 && y <= r.bottom + 4) overTab = el.dataset.dayTab!; }
+    const w = tabWait.current; const moved = w.x === undefined || Math.hypot(x - w.x, y - (w.y ?? y)) > 8;
+    if (overTab !== w.day || (overTab && moved)) { clearTimeout(w.t); tabWait.current = {day: overTab, x, y}; if (overTab && overTab !== dayRef.current) { const d = overTab; tabWait.current.t = setTimeout(() => { if (tabWait.current.day === d) { setDay(d); dayRef.current = d; } }, 600); } }
+    const sr = srcRef.current?.getBoundingClientRect();
+    if (sr && x >= sr.left && x <= sr.right && y >= sr.top - 6 && y <= sr.bottom + 6) { setToSrc(true); setHover(null); return; }
+    setToSrc(false);
     const list = listRef.current; if (!list) return;
     const r = list.getBoundingClientRect();
     if (x < r.left - 40 || x > r.right + 40 || y < r.top - 30 || y > r.bottom + 30) { setHover(null); return; }
@@ -110,7 +120,7 @@ export default function AssignWizardV2(props: AssignWizardProps) {
   useEffect(() => {
     if (!dragging) return;
     const move = (e: PointerEvent) => { const d = dragRef.current; if (!d) return; e.preventDefault(); const active = d.active || Math.hypot(e.clientX - d.sx, e.clientY - d.sy) > 4; setDrag({...d, x: e.clientX - d.ox, y: e.clientY - d.oy, active}); if (active) findSpot(e.clientX, e.clientY); };
-    const up = () => { const d = dragRef.current, h = hoverRef.current; if (d?.active && h && placeMember) setPlans(p => ({...p, [placeMember]: h})); else if (d && !d.active && placeMember) setPlans(p => ({...p, [placeMember]: {date: dateForPlanDay(dayRef.current)}})); setDrag(null); setHover(null); };
+    const up = () => { const d = dragRef.current, h = hoverRef.current; if (d?.active && toSrcRef.current && placeMember) setPlans(p => { const n = {...p}; delete n[placeMember]; return n; }); else if (d?.active && h && placeMember) setPlans(p => ({...p, [placeMember]: h})); else if (d && !d.active && placeMember) setPlans(p => ({...p, [placeMember]: {date: dateForPlanDay(dayRef.current)}})); clearTimeout(tabWait.current.t); tabWait.current = {day: null}; setDrag(null); setHover(null); setToSrc(false); };
     window.addEventListener('pointermove', move, {passive: false}); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
     return () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -119,7 +129,7 @@ export default function AssignWizardV2(props: AssignWizardProps) {
   const rowText = (x: Brief) => `${x.client} · ${x.title} · ${rowMeta(x).action}`;
   const qRow = (x: Brief, n: number, id: string, withDue = false) => <div key={x.id} data-q={x.id} className={'naw-q ' + (x.frozen ? 'waiting' : memberStatus(x, id))}>
     <span>{n}. {ai(rowText(x))}</span>{withDue && <span className="naw-q-due"><Clock/>{x.deadline ? (planDay(x.deadline.slice(0, 10)) === 'היום' ? 'היום' : x.deadline.slice(8, 10) + '.' + Number(x.deadline.slice(5, 7))) + ', ' + x.deadline.slice(11, 16) : ''}</span>}</div>;
-  const incoming = (n: number, overlay = false) => <div className={'naw-q naw-new' + (drag?.active && !overlay ? ' naw-ghost' : '')} onPointerDown={overlay ? undefined : startDrag} role="button" tabIndex={overlay ? -1 : 0} aria-label={'גרירת הבריף ' + b.title + ' לרשימה'}>
+  const incoming = (n: number, overlay = false, src?: 'live' | 'empty') => <div className={'naw-q naw-new' + (src === 'empty' ? ' naw-src-empty' : src ? '' : drag?.active && !overlay ? ' naw-ghost' : '')} onPointerDown={overlay ? undefined : startDrag} role="button" tabIndex={overlay ? -1 : 0} aria-label={'גרירת הבריף ' + b.title + ' לרשימה'}>
     <span>{n ? n + '. ' : ''}{b.title} · {ai(meta.action)} (חדש)</span></div>;
   const dayTabs = (counts: (d: string) => number, sel: string, onSel: (d: string) => void) => <div className="naw-days" role="tablist">{PLAN_DAYS.map(d => <button key={d} type="button" role="tab" data-day-tab={d} aria-selected={d === sel} className={d === sel ? 'naw-on' : ''} onClick={() => onSel(d)}>{d} · {counts(d)}</button>)}</div>;
 
@@ -196,11 +206,11 @@ export default function AssignWizardV2(props: AssignWizardProps) {
       <div className="naw-board">{dayTabs(d => byDay(d).length, qd, setDay)}<div className="naw-rows">{byDay(qd).length ? byDay(qd).map((x, i) => qRow(x, i + 1, mid, true)) : <p className="naw-empty-txt">אין בריפים מתוכננים ליום הזה.</p>}</div></div></div>;
     buttons = <><Btn k="primary" onClick={() => pick(t, mid)}>נשבץ את {first(m.name)}</Btn><Btn k="dark" onClick={back}>חזרה לרשימה</Btn></>;
   } else if (cur.startsWith('place:')) {
-    const t = placeTab!; const id = assign[keyOf(t)]; const pl = plans[id]; const shown = hover || pl; const inDay = shown && planDay(shown.date) === placeDay;
+    const t = placeTab!; const id = assign[keyOf(t)]; const pl = plans[id]; const shown = toSrc ? null : hover || pl; const inDay = shown && planDay(shown.date) === placeDay;
     const rows = queues[placeDay] || []; const at = inDay ? (shown!.beforeId === undefined ? rows.length : Math.max(0, rows.findIndex(r => r.id === shown!.beforeId))) : -1;
     head = personHead(id, `שיבוץ בריף ל${first(nameOf(id))}`, `בוחרים יום וגוררים את הבריף למקום ברשימה של ${first(nameOf(id))}.`);
     body = <div className="nbw-scroll naw-board">
-      <div className="naw-source">{!pl && !hover ? incoming(0) : <p className="naw-placed">{pl ? `הבריף ממוקם ${planDay(pl.date) === 'בהמשך' ? 'בהמשך' : 'ל' + planDay(pl.date)}. אפשר לגרור אותו למקום אחר.` : ''}</p>}</div>
+      <div className={'naw-source' + (toSrc ? ' naw-back' : '')} ref={srcRef}>{incoming(0, false, (!pl && !drag?.active) || toSrc ? 'live' : 'empty')}</div>
       {dayTabs(d => (queues[d] || []).length + (shown && planDay(shown.date) === d ? 1 : 0), placeDay, setDay)}
       <div className="naw-rows" ref={listRef}>{rows.map((x, i) => <Fragment key={x.id}>{at === i && incoming(i + 1)}{qRow(x, i + 1 + (at >= 0 && at <= i ? 1 : 0), id)}</Fragment>)}{at === rows.length && incoming(rows.length + 1)}{!rows.length && at < 0 && <p className="naw-empty-txt">אין בריפים ביום הזה. אפשר לגרור לכאן.</p>}</div></div>;
     buttons = <><Btn k="primary" off={!pl} onClick={() => toScreen('b3')}>קבעתי, נמשיך</Btn><Btn k="dark" onClick={back}>הקודם</Btn></>;
