@@ -202,6 +202,7 @@
 .nbw-head-text h2 { font-size: 26px !important; line-height: 36px !important; }
 .nbw-head-text p { font-size: 14px !important; line-height: 20px !important; color: #9a9a9a !important; margin: 0 !important; }
 .nbw-scroll { gap: 0 !important; }
+.nbw-scroll.naw-board { gap: 10px !important; }
 .nbw-section { padding: 10px 0; }
 .nbw-section h3 { font-size: 16px !important; font-weight: 500 !important; line-height: 22px; }
 .nbw-note { font-size: 13px !important; line-height: 18px; margin: 4px 0 8px !important; }
