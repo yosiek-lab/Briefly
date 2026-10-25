@@ -547,7 +547,7 @@ const planBucket=(b:Brief)=>isLateBrief(b)?'באיחור':planMember?memberPlanD
   const waiting=attention.filter(a=>a.brief.id===b.id).sort((x,y)=>Date.parse(x.message.time)-Date.parse(y.message.time))[0];
   add({name:'chat',label:waiting?'יש לך הודעה':'צ׳אט',unread:!!waiting,onClick:()=>setChatPop({id:b.id,focus:waiting?.message.summaryRef?.chatId||waiting?.message.id})});
   // Transfer (traffic manager only), always visible: opens the picker under the icon.
-  if(isTrafficManager&&canBrief(b,'transferTraffic'))add({name:'transfer',label:'העברה לטראפיקית',expanded:transferPop?.id===b.id,noLabel:transferPop?.id===b.id,onClick:e=>{const r=(e.currentTarget.querySelector('.bv2-row-slot')||e.currentTarget).getBoundingClientRect();setTransferPop(t=>t?.id===b.id?null:{id:b.id,left:r.left+r.width/2,top:r.bottom});}});
+  if(isTrafficManager&&canBrief(b,'transferTraffic'))add({name:'transfer',label:'העברה לטראפיק',expanded:transferPop?.id===b.id,noLabel:transferPop?.id===b.id,onClick:e=>{const r=(e.currentTarget.querySelector('.bv2-row-slot')||e.currentTarget).getBoundingClientRect();setTransferPop(t=>t?.id===b.id?null:{id:b.id,left:r.left+r.width/2,top:r.bottom});}});
   if(isStudioManager&&canBrief(b,'assign')&&b.stage==='active'&&studioRoles(b).length>0)add({name:'transfer',label:'העברת עבודה',onClick:()=>studioRoles(b).length===1?setModal({kind:'reassign',id:b.id,role:studioRoles(b)[0]}):setModal({kind:'studio-transfer',id:b.id})});
   if(b.frozen)add({name:'pause',label:'הבריף מוקפא',onClick:()=>setModal({kind:'freeze-info',id:b.id})});
   else if(b.stage==='pending'&&user==='traffic'&&canBrief(b,'approve'))add({name:'assign',label:'לבדוק ולשבץ',onClick:()=>setModal({kind:'review',id:b.id})});
@@ -560,16 +560,16 @@ const planBucket=(b:Brief)=>isLateBrief(b)?'באיחור':planMember?memberPlanD
    if(r.status==='pending')add({name:'alert',label:'עדכון מחכה לך',onClick:()=>canReadOnly(b)?openBrief(b.id):setModal({kind:'revision',id:b.id})});
    else add({name:r.status==='returned'?'hourglass':'pencil',tone:r.status==='returned'?'accent':undefined,label:r.status==='returned'?'ממתין להשלמות':'טיוטת עדכון',onClick:()=>canReadOnly(b)||r.status==='draft'?openBrief(b.id):setModal({kind:'return-instructions',id:b.id})});}
   if(b.studioReview&&b.studioReview.status!=='approved')add(b.studioReview.status==='pending'?{name:'hourglass',label:'מחכים לאישור',onClick:()=>setModal({kind:'approval-info',id:b.id,source:'studio'})}:{name:'alert',tone:'accent',label:'יש תיקונים',onClick:()=>setModal({kind:'studio-review',id:b.id})});
-  if(canHandleTraffic(b,persona)&&view==='active'&&missingTeamSummaries(b).length>0&&b.studioReview?.status!=='pending')add({name:'summary-missing',label:'ממתין לסיכומי ביצוע',onClick:()=>setModal({kind:'approval-info',id:b.id,source:'summary'})});
+  if(canHandleTraffic(b,persona)&&view==='active'&&missingTeamSummaries(b).length>0&&b.studioReview?.status!=='pending')add({name:'summary-missing',label:'חסרים סיכומים',onClick:()=>setModal({kind:'approval-info',id:b.id,source:'summary'})});
   if(b.stage==='active'&&!myApprovalRole(b,persona)&&Object.values(b.approvals||{}).some(a=>a.status==='pending'))add({name:'hourglass',label:'ממתין לאישור'});
   const role=myApprovalRole(b,persona);if(role)add({name:'approve',label:'אישור הבריף',onClick:()=>setModal({kind:'approval',id:b.id,role})});
   const miss=missingAssignment(b);if(miss.length&&!isWorker&&user!=='account'){const act=canBrief(b,'assign');add({name:'missing',label:'חסר מישהו',onClick:act?()=>setModal({kind:'complete-assign',id:b.id}):undefined});}
   // Team member (Figma D3): own task, receipt, update and the summary review.
   if(isWorker){
    if(pendingBriefAssignment(b,memberId))add({name:'approve',label:gx('אישור קבלת הבריף','אישור קבלת הבריף'),onClick:()=>acknowledge(b)});
-   if(memberReviewNeedsApproval(b,memberId))add({name:'approve',label:'בדיקת סיכום הביצוע',onClick:()=>setModal({kind:'studio-review',id:b.id})});
+   if(memberReviewNeedsApproval(b,memberId))add({name:'approve',label:'בדיקת סיכום',onClick:()=>setModal({kind:'studio-review',id:b.id})});
    if(b.stage==='active'&&!b.frozen&&hasUpdate(b))add({name:'alert',label:'הבריף עודכן',onClick:()=>setModal({kind:'read-update',id:b.id})});
-   if(needsOwnSummary(b))add({name:'task',label:'מחכים לסיכום ביצוע',onClick:()=>setModal({kind:'member-completion',id:b.id,role:memberRole})});
+   if(needsOwnSummary(b))add({name:'task',label:'מחכים לסיכום',onClick:()=>setModal({kind:'member-completion',id:b.id,role:memberRole})});
   }
   // Account manager: edit, returned, draft delete; next step only on executed briefs (Figma D2b).
   if(user==='account'){
@@ -578,7 +578,7 @@ const planBucket=(b:Brief)=>isLateBrief(b)?'באיחור':planMember?memberPlanD
    if(b.stage==='draft'&&canBrief(b,'edit'))add({name:'delete',label:'מחיקת הטיוטה',onClick:()=>setModal({kind:'delete-draft',id:b.id})});
    if(b.stage==='completed'&&!b.frozen&&canBrief(b,'close'))add({name:'next',label:'מה הלאה?',expanded:rowPop?.kind==='next'&&rowPop.id===b.id,noLabel:rowPop?.id===b.id,onClick:e=>{const r=(e.currentTarget.querySelector('.bv2-row-slot')||e.currentTarget).getBoundingClientRect();setRowPop(t=>t?.kind==='next'&&t.id===b.id?null:{kind:'next',id:b.id,left:r.left+r.width/2,top:r.bottom});}});
   }
-  if(linkedIds(b).length>1)add({name:'link',label:'בריפים באותו מספר',expanded:rowPop?.kind==='link'&&rowPop.id===b.id,noLabel:rowPop?.id===b.id,onClick:e=>{const r=(e.currentTarget.querySelector('.bv2-row-slot')||e.currentTarget).getBoundingClientRect();setRowPop(t=>t?.kind==='link'&&t.id===b.id?null:{kind:'link',id:b.id,left:r.left+r.width/2,top:r.bottom});}});
+  if(linkedIds(b).length>1)add({name:'link',label:'בריפים מקושרים',expanded:rowPop?.kind==='link'&&rowPop.id===b.id,noLabel:rowPop?.id===b.id,onClick:e=>{const r=(e.currentTarget.querySelector('.bv2-row-slot')||e.currentTarget).getBoundingClientRect();setRowPop(t=>t?.kind==='link'&&t.id===b.id?null:{kind:'link',id:b.id,left:r.left+r.width/2,top:r.bottom});}});
   return icons;
  };
  const workerStatus=(b:Brief)=>isWorker&&view!=='linked'&&b.stage==='active'&&!b.frozen&&!pendingBriefAssignment(b,memberId)&&b.roles.some(r=>b.assignees[r]===memberId)?<span className="fd-row-status" onClick={e=>e.stopPropagation()}><RowStatusMenu status={memberStatus(b,memberId)} onChange={st=>changeWork(b,st)} onFinish={()=>setModal({kind:'member-completion',id:b.id,role:b.roles.find(r=>b.assignees[r]===memberId)!})}/></span>:null;

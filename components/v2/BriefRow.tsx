@@ -93,6 +93,8 @@ function RowIcon({icon}: {icon: BriefRowIcon}) {
   );
 }
 
+const TIME_LABEL = {clock: 'מועד הגשה', rtm: 'RTM · זמן אמת', quick: 'קופה קטנה'} as const;
+
 export function BriefRow({status, index, client, title, deadline, expanded = false, onToggle, owner, icons = [], pencil, hourglass, chat, onOpen, openLabel, meta, timeIcon = 'clock', extra, children}: BriefRowProps) {
   const all: BriefRowIcon[] = [...icons];
   if (chat) all.push({name: 'chat', label: chat.label, unread: chat.unread, onClick: chat.onClick});
@@ -120,7 +122,7 @@ export function BriefRow({status, index, client, title, deadline, expanded = fal
           <div className="bv2-row-deadline-group">
             <span className="bv2-row-deadline" title={deadline.title}><span><span className={/\d/.test(deadline.day) ? 'bv2-row-day bv2-row-day-date' : 'bv2-row-day'}>{deadline.day}{deadline.time ? ', ' : ''}</span><span className="bv2-row-time">{deadline.time}</span></span></span>
             <div className="bv2-row-icons">
-              <span className={'bv2-row-icon' + (timeIcon === 'clock' ? ' anim-host' : '')} data-icon={timeIcon === 'clock' ? 'clock' : timeIcon} title={timeIcon === 'rtm' ? 'RTM' : timeIcon === 'quick' ? 'קופה קטנה' : undefined}><span className="bv2-row-slot">{timeIcon === 'rtm' ? <RtmIcon/> : timeIcon === 'quick' ? <QuickFixRowIcon/> : <AnimatedIcon name="clock" className="bv2-anim"/>}</span></span>
+              <span className={'bv2-row-icon' + (timeIcon === 'clock' ? ' anim-host' : '')} data-icon={timeIcon === 'clock' ? 'clock' : timeIcon}  aria-label={TIME_LABEL[timeIcon]}><span className="bv2-row-slot">{timeIcon === 'rtm' ? <RtmIcon/> : timeIcon === 'quick' ? <QuickFixRowIcon/> : <AnimatedIcon name="clock" className="bv2-anim"/>}</span><span className="bv2-row-label" aria-hidden><span className="bv2-text-card-body-chat">{TIME_LABEL[timeIcon]}</span></span></span>
               {(() => {
                 // The extra control (member's task menu) sits in the Task slot of the Figma order.
                 const at = ordered.findIndex(icon => ICON_ORDER.indexOf(icon.name) > ICON_ORDER.indexOf('task'));
