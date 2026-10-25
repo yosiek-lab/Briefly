@@ -425,3 +425,12 @@
 @layer app.overrides {
   html body .app-shell .calendar-period-controls .calendar-today { height: 29px !important; min-height: 0 !important; padding: 0 16px !important; border-radius: 999px !important; background: #666 !important; color: #fff !important; border: 0 !important; box-shadow: none !important; font: 400 12px/1 Polin, Arial, sans-serif !important; }
 }
+@layer app.overrides {
+  /* Page titles in the main panel: red 24px on the same line as "בריפים פעילים" (Yosi, 25.10). */
+  html body .app-shell .design-page-heading.is-team-heading h1 { color: #E85356 !important; font: 400 24px/24px Polin, Arial, sans-serif !important; margin: 0 !important; }
+}
+@layer app.overrides {
+  html body .app-shell .design-page-heading.is-team-heading h1 { padding-top: 1px !important; }
+  html body .app-shell .planning-filters .pill-select-button { height: 29px !important; min-height: 0 !important; padding: 0 14px !important; border-radius: 999px !important; background: #ececec !important; color: #666 !important; border: 0 !important; box-shadow: none !important; font: 400 12px/1 Polin, Arial, sans-serif !important; }
+  html body .app-shell .planning-filters .pill-select-button :is(b, span) { color: #666 !important; }
+}
