@@ -272,3 +272,37 @@
 .naw-boxes .naw-box-lg { min-height: 151px !important; box-sizing: border-box; }
 .nbw-logo:not(.naw-person-logo) > img { width: 54px !important; height: 54px !important; max-width: none !important; border-radius: 50%; object-fit: cover !important; }
 .nbw-actions .nbw-btn { display: inline-flex !important; align-items: center; justify-content: center !important; text-align: center; white-space: nowrap; }
+
+/* Availability & notes (Figma ASSETS "זמינות והערות"): sections 16 medium, fields 45/48 r10 tinted by status/type. */
+.naf .naf-scroll { gap: 0 !important; }
+.naf .naf-sec { display: flex; flex-direction: column; gap: 12px; padding: 10px 0; }
+.naf .naf-sec h3 { margin: 0; font: 500 16px/22px Polin, Arial, sans-serif; color: #666; }
+.naf .naf-input { box-sizing: border-box; display: flex; align-items: center; height: 45px; padding: 12px 16px; border-radius: 10px; border: 0; background: #f4f4f4; color: #666; font: 400 15px/21px Polin, Arial, sans-serif; text-align: right; }
+.naf [data-tone='active'].naf-input, .naf .naf-input[data-tone='active'] { background: #cff2da; }
+.naf .naf-input[data-tone='vacation'] { background: #d2ddfb; }
+.naf .naf-input[data-tone='sick'] { background: #efdae3; }
+.naf .naf-input[data-tone='away'] { background: #e4e4e4; }
+.naf .naf-drop { position: relative; }
+.naf .naf-status { width: 100%; justify-content: space-between; cursor: pointer; }
+.naf .naf-status svg { color: #666; }
+.naf .naf-menu { position: absolute; top: calc(100% + 4px); right: 0; left: auto; min-width: 200px; z-index: 30; }
+.naf .naf-row { display: grid; grid-template-columns: 266px 204px 204px; gap: 14px; justify-content: space-between; }
+.naf .naf-row .naf-input { height: 48px; }
+.naf .naf-type .naf-input { justify-content: space-between; gap: 8px; }
+.naf .naf-type-btn { all: unset; flex: 1; cursor: pointer; font: inherit; color: #666; }
+.naf .naf-tools { display: inline-flex; gap: 8px; color: #666; }
+.naf .naf-tools button { all: unset; cursor: pointer; display: grid; place-items: center; width: 16px; height: 16px; }
+.naf .naf-date.date-field { width: auto !important; min-width: 0 !important; height: 48px !important; padding: 12px 16px !important; border-radius: 10px !important; border: 0 !important; box-shadow: none !important; }
+.naf .naf-date .dp-trigger { gap: 8px !important; justify-content: space-between; }
+.naf .naf-date .date-field-text { font: 400 15px/21px Polin, Arial, sans-serif !important; color: #666 !important; font-weight: 400 !important; white-space: nowrap; }
+.naf .naf-date .date-field-icon, .naf .naf-date .date-field-icon svg { width: 24px !important; height: 24px !important; }
+.naf .naf-date .dp-pop { right: auto; left: 0; }
+.naf .naf-add { all: unset; align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; font: 400 14px/20px Polin, Arial, sans-serif; color: #666; }
+.naf .naf-notes { height: 117px; align-items: flex-start; resize: none; width: 100%; outline: none; }
+.bw-dp-foot .bw-dp-extra { all: unset; cursor: pointer; color: #666; text-decoration: underline; font-size: 12px; margin-inline-start: 10px; }
+.naf .naf-row[data-tone='vacation'] .naf-date { background: #d2ddfb !important; }
+.naf .naf-row[data-tone='sick'] .naf-date { background: #efdae3 !important; }
+.naf .naf-row[data-tone='away'] .naf-date { background: #e4e4e4 !important; }
+.naf .naf-date.date-field, .naf .naf-date.date-field:focus-within, .naf .naf-date.date-field[data-open] { outline: none !important; box-shadow: none !important; border: 0 !important; }
+/* Assign B1: a little more air between the field rows (Yosi, 25.10). */
+.nbw-grid.naw-grid { row-gap: 18px !important; }

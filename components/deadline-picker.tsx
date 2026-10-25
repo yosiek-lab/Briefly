@@ -11,7 +11,7 @@ const ymd=(d:Date)=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate()
 const sameDay=(a:Date,b:Date)=>a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
 
 // dateOnly + anyDay: the same picker for plain date choices (statistics ranges etc.), Yosi 25.10.
-export default function DeadlinePicker({value,onChange,onClose,dateOnly=false,anyDay=false,label}:{value:string;onChange:(v:string)=>void;onClose:()=>void;dateOnly?:boolean;anyDay?:boolean;label?:string}){
+export default function DeadlinePicker({value,onChange,onClose,dateOnly=false,anyDay=false,label,extra}:{value:string;onChange:(v:string)=>void;onClose:()=>void;dateOnly?:boolean;anyDay?:boolean;label?:string;extra?:{label:string;onClick:()=>void}}){
  const today=useMemo(()=>{const t=new Date();t.setHours(0,0,0,0);return t;},[]);
  const picked=value?new Date(dateOnly&&/^\d{4}-\d{2}-\d{2}$/.test(value)?value+'T12:00':value):null;
  const [month,setMonth]=useState(()=>{const d=picked&&!isNaN(+picked)?picked:today;return new Date(d.getFullYear(),d.getMonth(),1);});
@@ -38,7 +38,7 @@ export default function DeadlinePicker({value,onChange,onClose,dateOnly=false,an
     {rows.map(d=>{const out=d.getMonth()!==month.getMonth(),off=blocked(d),on=!!day&&sameDay(d,day),isToday=sameDay(d,today);
      return <button type="button" key={+d} disabled={off} aria-pressed={on} className={'bw-dp-day'+(out?' is-out':'')+(isToday?' is-today':'')+(on?' is-on':'')} onClick={()=>{setDay(d);commit(d,time);}}>{d.getDate()}</button>;})}
    </div>
-   <footer className="bw-dp-foot"><button type="button" onClick={()=>{let d=new Date(today);while(blocked(d))d.setDate(d.getDate()+1);setMonth(new Date(d.getFullYear(),d.getMonth(),1));setDay(d);commit(d,time);}}>היום</button>{!anyDay&&<span>שישי ושבת לא זמינים</span>}</footer>
+   <footer className="bw-dp-foot"><button type="button" onClick={()=>{let d=new Date(today);while(blocked(d))d.setDate(d.getDate()+1);setMonth(new Date(d.getFullYear(),d.getMonth(),1));setDay(d);commit(d,time);}}>היום</button>{extra&&<button type="button" className="bw-dp-extra" onClick={()=>{extra.onClick();onClose();}}>{extra.label}</button>}{!anyDay&&<span>שישי ושבת לא זמינים</span>}</footer>
   </div>
   {!dateOnly&&<div className="bw-dp-times" ref={timesRef} aria-label="שעה">
    {TIMES.map(t=><button type="button" key={t} aria-pressed={t===time} className={'bw-dp-time'+(t===time?' is-on':'')} onClick={()=>{setTime(t);commit(day,t);if(day)onClose();}}>{t}</button>)}

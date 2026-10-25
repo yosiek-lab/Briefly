@@ -461,3 +461,7 @@
   html body .bw-dp .bw-dp-nav { color: #666 !important; background: #f4f4f4 !important; }
   html body .bw-dp .bw-dp-nav svg { stroke: #666 !important; }
 }
+@layer app.overrides {
+  /* Pills that sit on a grey panel get a very light grey of their own, so they still read as buttons (Yosi, 25.10). */
+  html body .app-shell :is(.metric-panel, .stats-subcontrols, .naw-box, .bv2-drawer) :is(.personal-filter-row label, .pill-select-button, .v2-filter-trigger, .date-field) { background: #fafafa !important; }
+}
