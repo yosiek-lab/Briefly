@@ -262,3 +262,13 @@
 .naw-quick-box { font-size: 14px !important; }
 .naw-pcard strong { font-size: 14px !important; }
 .naw-pcard small { font-size: 12px !important; }
+
+/* Assign B2 (Figma 4513:805): 19px between the text boxes, 12/16 padding, 16px text; logo fills the 56px circle
+   (54px image, round crop); button labels centred (Yosi, 25.10). */
+.nbw-scroll.naw-boxes { gap: 19px !important; }
+.naw-boxes .naw-box { padding: 12px 16px !important; }
+.naw-boxes .naw-box strong { font-size: 16px !important; font-weight: 500 !important; line-height: 22px; margin-bottom: 0; }
+.naw-boxes .naw-box p { font-size: 16px !important; line-height: 22px; }
+.naw-boxes .naw-box-lg { min-height: 151px !important; box-sizing: border-box; }
+.nbw-logo:not(.naw-person-logo) > img { width: 54px !important; height: 54px !important; max-width: none !important; border-radius: 50%; object-fit: cover !important; }
+.nbw-actions .nbw-btn { display: inline-flex !important; align-items: center; justify-content: center !important; text-align: center; white-space: nowrap; }
