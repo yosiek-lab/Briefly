@@ -434,3 +434,30 @@
   html body .app-shell .planning-filters .pill-select-button { height: 29px !important; min-height: 0 !important; padding: 0 14px !important; border-radius: 999px !important; background: #ececec !important; color: #666 !important; border: 0 !important; box-shadow: none !important; font: 400 12px/1 Polin, Arial, sans-serif !important; }
   html body .app-shell .planning-filters .pill-select-button :is(b, span) { color: #666 !important; }
 }
+
+/* Date choices everywhere open Briefly's own calendar (the deadline picker), under the field. */
+@layer app.overrides {
+  html body .date-field.dp-field { position: relative; overflow: visible !important; }
+  html body .date-field.dp-field .dp-trigger { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; width: 100%; height: 100%; cursor: pointer; font: inherit; color: inherit; }
+  html body .date-field.dp-field .dp-trigger:disabled { cursor: default; }
+  html body .date-field.dp-field .date-field-icon { display: inline-grid; place-items: center; width: 16px; height: 16px; color: #666; flex: none; position: static !important; }
+  html body .date-field.dp-field .date-field-icon svg { width: 16px !important; height: 16px !important; }
+  html body .dp-pop { position: absolute; top: calc(100% + 6px); right: 0; z-index: 120; }
+  html body .dp-pop > .bw-dp { position: static !important; inset: auto !important; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  html body .nbw-date-wrap { position: relative; display: block; }
+  html body .nbw-date-wrap > .nbw-date { width: 100%; text-align: right; cursor: pointer; }
+}
+@layer app.overrides {
+  /* Pills: no purple focus/open ring; values in semibold (Yosi, 25.10). */
+  html body .app-shell :is(.pill-select-button, .v2-filter-trigger, .menu-select, .menu-select-trigger, .personal-filter-row select, .date-field):is(:focus, :focus-visible, [aria-expanded="true"]) { outline: none !important; box-shadow: none !important; border-color: transparent !important; }
+  html body .app-shell :is(.pill-select-button, .v2-filter-trigger, .menu-select-trigger, .personal-filter-row label, .statistics-top label) b,
+  html body .app-shell .date-field .date-field-text { font-weight: 600 !important; }
+}
+@layer app.overrides {
+  html body .nbw-date-wrap > .dp-pop { top: auto; bottom: calc(100% + 6px); }
+}
+@layer app.overrides {
+  html body .bw-dp .bw-dp-foot button { color: #666 !important; text-decoration: underline; }
+  html body .bw-dp .bw-dp-nav { color: #666 !important; background: #f4f4f4 !important; }
+  html body .bw-dp .bw-dp-nav svg { stroke: #666 !important; }
+}

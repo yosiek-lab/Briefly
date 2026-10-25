@@ -4,6 +4,7 @@
 // · W5 rocket · W6 "מה תרצי לעשות עכשיו?". The same content can be filled as one form (wizard-form tool).
 import {useEffect, useMemo, useRef, useState, type ReactNode} from 'react';
 import {WizardToolsV2, ChevronDownV2, CalendarV2} from './wizard-tools-v2';
+import DeadlinePicker from './deadline-picker';
 import {ACTIONS, BRIEF_DEPTS, DEPT_ROLES, GENERAL_TOPICS} from '@/lib/actions-catalog';
 import type {RowDept} from '@/lib/row-meta';
 import {rowMeta, linkedIds} from '@/lib/row-meta';
@@ -83,6 +84,7 @@ export default function BriefWizardV2({draft, author, existing, briefs, onClose,
   const [f, setF] = useState<Fields>(() => fromBrief(draft, existing));
   const [step, setStep] = useState<Step>(1);
   const [form, setForm] = useState(false);
+  const [dpOpen, setDpOpen] = useState(false);
   const [menu, setMenu] = useState<string | null>(null);
   const [info, setInfo] = useState(false);
   const [focusRole, setFocusRole] = useState<string | null>(null);
@@ -199,7 +201,7 @@ export default function BriefWizardV2({draft, author, existing, briefs, onClose,
         <small className="nbw-hint">{tried && !(f.actions.length || f.other.trim()) ? <span className="nbw-err">יש לבחור לפחות פעולה אחת</span> : 'אפשר לבחור יותר מפעולה אחת'}</small>
       </Field>
       {base.quickFix ? <p className="nbw-quick-note">קופה קטנה · בלי דדליין. הבריף ישובץ להיום, בראש הרשימה.</p> : <div className="nbw-deadline-row">
-        <Field label="מועד הגשה" req><label className={'nbw-input nbw-date' + miss(!deadlineOk)} onClick={e => { const i = (e.currentTarget as HTMLElement).querySelector('input'); try { i?.showPicker(); } catch {} }}><Calendar/><span className={f.deadline ? '' : 'nbw-ph'}>{f.deadline ? <bdi dir="ltr">{`${f.deadline.slice(8, 10)}.${f.deadline.slice(5, 7)}.${f.deadline.slice(0, 4)} · ${f.deadline.slice(11, 16)}`}</bdi> : 'בחירת תאריך ושעה'}</span><input type="datetime-local" step={900} value={f.deadline} onChange={e => set({deadline: e.target.value})} aria-label="מועד הגשה"/></label>
+        <Field label="מועד הגשה" req><span className="nbw-date-wrap"><button type="button" className={'nbw-input nbw-date dp-trigger' + miss(!deadlineOk)} aria-label="מועד הגשה" aria-haspopup="dialog" aria-expanded={dpOpen} onClick={() => setDpOpen(o => !o)}><Calendar/><span className={f.deadline ? '' : 'nbw-ph'}>{f.deadline ? <bdi dir="ltr">{`${f.deadline.slice(8, 10)}.${f.deadline.slice(5, 7)}.${f.deadline.slice(0, 4)} · ${f.deadline.slice(11, 16)}`}</bdi> : 'בחירת תאריך ושעה'}</span></button>{dpOpen && <span className="dp-pop" onClick={e => e.preventDefault()}><DeadlinePicker value={f.deadline} onChange={v => set({deadline: v})} onClose={() => setDpOpen(false)}/></span>}</span>
           {tried && f.deadline && isWeekendDate(f.deadline) ? <small className="nbw-err">אין הגשות בסוף השבוע</small> : reqHint(!f.deadline)}</Field>
         {rtmAllowed && <Field label="RTM"><div className="nbw-seg nbw-seg-sm" role="radiogroup" aria-label="RTM">
           {[true, false].map(v => <button type="button" key={String(v)} role="radio" aria-checked={f.rtm === v} className={f.rtm === v ? 'nbw-on' : ''} onClick={() => set({rtm: v})}>{v ? 'כן' : 'לא'}</button>)}
