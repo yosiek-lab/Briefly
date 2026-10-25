@@ -310,3 +310,11 @@
 /* Wizard buttons share the side-menu pill's properties ("תמונת מצב": 32 high, r8, 14px regular), labels centred (Yosi, 25.10). */
 .nbw-actions .nbw-btn, .nbw-btn { height: 32px !important; min-height: 0 !important; min-width: 95px; padding: 0 14px !important; border-radius: 8px !important; font: 400 14px/18px Polin, Arial, sans-serif !important; display: inline-flex !important; align-items: center; justify-content: center !important; text-align: center; box-sizing: border-box; }
 .nbw-actions { gap: 16px !important; }
+.nbw-actions { gap: 12px !important; }
+/* Open/active field: a thin, soft red line inside the box (never clipped), Yosi 25.10. */
+.naf .naf-date.date-field[data-open], .naf .naf-input[aria-expanded="true"], .nbw-date-wrap > .nbw-date[aria-expanded="true"] { box-shadow: inset 0 0 0 1px rgba(232,83,86,.75) !important; outline: none !important; }
+.naf .naf-type .naf-input:has(> .naf-type-btn[aria-expanded="true"]) { box-shadow: inset 0 0 0 1px rgba(232,83,86,.75) !important; }
+/* Absence row fits the 700 column exactly (type wider, two equal date boxes). */
+.naf .naf-row { grid-template-columns: 1.3fr 1fr 1fr !important; gap: 12px !important; }
+.naf .naf-date.date-field { min-width: 0 !important; overflow: visible !important; }
+.naf .naf-date .date-field-text { overflow: hidden; text-overflow: ellipsis; }
