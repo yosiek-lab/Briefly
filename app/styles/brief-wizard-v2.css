@@ -352,3 +352,6 @@
 .nhv .nhv-notes-body textarea { background: transparent !important; padding: 0 !important; min-height: 22px !important; border-radius: 0 !important; resize: none !important; field-sizing: content; overflow: hidden; }
 .nhv .nhv-notes-body textarea:focus { box-shadow: inset 0 -1px 0 rgba(232,83,86,.6); }
 .nbw-head-text h2, .nbw-section h3, .naf .naf-sec h3, .nhv .nhv-sec h3 { letter-spacing: -0.02em !important; }
+.nhv .nhv-row.is-missing { background: #f9e3e4; }
+.nhv .nhv-row.is-missing .nhv-row-head { cursor: default; }
+.nhv .nhv-warn { display: grid; place-items: center; width: 24px; height: 24px; }
