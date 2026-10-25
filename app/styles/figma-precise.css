@@ -380,3 +380,26 @@
   html .app-shell .bv2 .bv2-row-head { cursor: default; }
   html .app-shell .bv2 .bv2-row-name { flex: 0 1 auto !important; width: auto !important; max-width: 100%; cursor: pointer; }
 }
+
+/* Dashboard scope menu (Figma "Studio manager menu · Managerial" 4058:8901): white 168w, 1px #c9c9c9/50%, r8, pad 4;
+   items 30h r6 pad 4/10 gap 8, 22px lead (avatar with #666 ring / icon on white), 13px #666; selected #ececec;
+   the shared/managerial view first, then a divider, then the people. */
+@layer app.overrides {
+  html body .app-shell .v2-menu-wrap:has(> .manager-scope-button) > .v2-hover-menu { display: flex !important; flex-direction: column; gap: 0 !important; width: 168px !important; min-width: 0 !important; box-sizing: border-box; padding: 4px !important; border-radius: 8px !important; border: 1px solid rgba(201,201,201,.5) !important; background: #fff !important; box-shadow: 0 2px 8px rgba(0,0,0,.04) !important; backdrop-filter: blur(20px); }
+  html body .app-shell .v2-menu-wrap:has(> .manager-scope-button) > .v2-hover-menu > button { position: relative; display: flex !important; flex-direction: row !important; align-items: center; justify-content: flex-start; gap: 8px !important; height: auto !important; min-height: 30px !important; padding: 4px 10px !important; margin: 0 !important; border: 0 !important; border-radius: 6px !important; background: transparent !important; color: #666 !important; font: 400 13px/18px Polin, Arial, sans-serif !important; box-shadow: none !important; text-align: right; }
+  html body .app-shell .v2-menu-wrap:has(> .manager-scope-button) > .v2-hover-menu > button:hover { background: #f4f4f4 !important; }
+  html body .app-shell .v2-menu-wrap:has(> .manager-scope-button) > .v2-hover-menu > button.v2-menu-selected { background: #ececec !important; }
+  html body .app-shell .v2-menu-wrap:has(> .manager-scope-button) > .v2-hover-menu > button > span:last-of-type { color: #666 !important; font-weight: 400 !important; }
+  html body .app-shell .v2-menu-wrap:has(> .manager-scope-button) > .v2-hover-menu > button :is(.avatar, img.avatar, .user-avatar) { width: 22px !important; height: 22px !important; border-radius: 50% !important; box-shadow: 0 0 0 1px #666 !important; flex: none; }
+  html body .app-shell .v2-menu-wrap:has(> .manager-scope-button) > .v2-hover-menu > button .scope-overview-icon { width: 22px !important; height: 22px !important; flex: none; display: grid !important; place-items: center; border-radius: 50%; background: #fff !important; border: 1px solid rgba(201,201,201,.5); color: #666 !important; }
+  html body .app-shell .v2-menu-wrap:has(> .manager-scope-button) > .v2-hover-menu > button .scope-overview-icon svg { width: 14px !important; height: 14px !important; }
+  html body .app-shell .v2-menu-wrap:has(> .manager-scope-button) > .v2-hover-menu > button:has(.scope-overview-icon) { order: -1; margin-bottom: 9px !important; }
+  html body .app-shell .v2-menu-wrap:has(> .manager-scope-button) > .v2-hover-menu > button:has(.scope-overview-icon)::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: -5px; height: 1px; background: #c9c9c9; }
+}
+@layer app.overrides {
+  html body .app-shell .v2-menu-wrap:has(> .manager-scope-button) > .v2-hover-menu > button .scope-overview-icon :is(svg, svg *) { stroke: #666 !important; color: #666 !important; }
+  html body .app-shell .v2-menu-wrap:has(> .manager-scope-button) > .v2-hover-menu > button .scope-overview-icon svg [fill]:not([fill="none"]) { fill: #666 !important; }
+}
+@layer app.overrides {
+  html body .app-shell .v2-menu-wrap:has(> .manager-scope-button) > .v2-hover-menu .shared-dashboard-icon { filter: brightness(0) invert(40%) !important; width: 14px !important; height: 14px !important; }
+}
