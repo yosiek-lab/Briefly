@@ -354,4 +354,4 @@
 .nbw-head-text h2, .nbw-section h3, .naf .naf-sec h3, .nhv .nhv-sec h3 { letter-spacing: -0.02em !important; }
 .nhv .nhv-row.is-missing { background: #f9e3e4; }
 .nhv .nhv-row.is-missing .nhv-row-head { cursor: default; }
-.nhv .nhv-warn { display: grid; place-items: center; width: 24px; height: 24px; }
+.nhv .nhv-warn { display: grid; place-items: center; width: 20px; height: 20px; }
