@@ -465,3 +465,8 @@
   /* Pills that sit on a grey panel get a very light grey of their own, so they still read as buttons (Yosi, 25.10). */
   html body .app-shell :is(.metric-panel, .stats-subcontrols, .naw-box, .bv2-drawer) :is(.personal-filter-row label, .pill-select-button, .v2-filter-trigger, .date-field) { background: #fafafa !important; }
 }
+
+/* All headings: letter spacing -2% so long titles take less room (Yosi, 25.10). */
+@layer app.overrides {
+  html body :is(h1, h2, h3, .design-list-title, .calendar-title, .nbw-head-text h2, .chat-fd-text h2, .v2-rail-heading h2) { letter-spacing: -0.02em !important; }
+}
