@@ -32,6 +32,7 @@ import {profilePhoto} from '@/lib/user-appearance';
 import {smoothToggle,rememberClosed,pageTransition} from '@/lib/motion';
 import DeadlinePicker from '@/components/deadline-picker';
 import AvailabilityFormV2 from '@/components/availability-form-v2';
+import {WizardToolsV2} from '@/components/wizard-tools-v2';
 import BriefFocusPicker from '@/components/brief-focus-picker';
 import {focusMember,matchesBriefFocus,type BriefFocus} from '@/lib/brief-focus';
 import OfficeCalendar from '@/components/office-calendar';
@@ -1860,22 +1861,23 @@ function CompletionForm({brief:b,members,onClose,onFinish}:{brief:Brief;members:
  const lockRef=useLockedHeight();
  const traffic=briefTraffic(b),account=USERS[briefAccount(b)]?.full.split(' ')[0]||'';
  const fileList=(links:string)=><ul className="summary-files">{links.split('\n').filter(Boolean).map((link,i)=>{const text=summaryFileLabel(link),isLink=text!==summaryFileName(link),href=/^(https?:)?\/\//.test(link)||link.startsWith('/')?link:undefined;return <li key={i} title={link}><SummaryFileIcon link={link}/>{href?<a className={'summary-file-name'+(isLink?' is-link':'')} href={href} target="_blank" rel="noreferrer">{text}</a>:<span className="summary-file-name">{text}</span>}</li>;})}</ul>;
- // Figma 3306:571 + 3343:22637: one card per member, then the traffic notes card, the approval line and the handover button.
- return <><ModalBox workflowForm="none" className="task-card-modal summary-view-modal handover-figma" title={'סיכום ביצוע · '+USERS[traffic].full+' · טראפיק'} subtitle={[displayBriefNumber(b),b.client,b.title,'סבב '+b.round].join('  ·  ')} leading={<span className="summary-view-avatar"><Avatar id={traffic}/></span>} onClose={onClose}>
-  <form className="modal-form completion-form" onSubmit={e=>{e.preventDefault();onFinish({...teamCompletionFields(b,members),notes},confirmed||missing.length===0);}}>
-   <div className="modal-scroll" ref={lockRef}>
+ // Figma ASSETS "סיכום וסגירת בריף": member rows (closed), traffic notes, close / cancel.
+ return <><HandoverCard label="סיכום וסגירת בריף" onClose={onClose}>
+  <HandoverHead b={b} action="סיכום וסגירת בריף"/>
+  <form className="nhv-form" onSubmit={e=>{e.preventDefault();onFinish({...teamCompletionFields(b,members),notes},confirmed||missing.length===0);}}>
+   <div className="nbw-scroll nhv-scroll">
     {blocked&&<div className="task-notice is-missing"><span className="pastel-icon pastel-icon-info" aria-hidden="true"/>{blocked}</div>}
     {b.roles.map(role=>{const c=summaries.find(c=>c.role===role),id=b.assignees[role];const name=members.find(m=>m.id===id)?.name||'טרם שובץ';
      const why=!c?(summaryNeedsConfirmation(b,role)?'נדרש אישור או עדכון הסיכום':memberSummaryFor(b,role)?.approval?.status==='pending'?'הסיכום ממתין לאישור':roleStatus(b,role)==='done'?'סומן סיימתי, אך טרם הוגש סיכום ביצוע':'טרם הוגש סיכום ביצוע'):'';
-     return <HandoverMemberCard key={role} memberId={id} name={name} role={role} summary={c} account={account} missing={why}/>;})}
+     return <HandoverRow key={role} memberId={id} name={name} role={role} summary={c} account={account} missing={why}/>;})}
     {missing.length>0&&summaries.length>0&&<div className="task-notice is-missing"><span className="pastel-icon pastel-icon-info" aria-hidden="true"/>חסר סיכום: {missing.map(personRole).join(' · ')}. החוסר יצוין גם בסיכום שיועבר להתקציבאי/ת.</div>}
-    <section className="handover-member is-notes"><span className="handover-member-avatar"><Avatar id={traffic}/></span><div className="handover-member-body"><h4>הערות טראפיק · {USERS[traffic].full}</h4><Textarea aria-label="הערות טראפיק" rows={2} placeholder="הערות להמשך טיפול להתקציבאי/ת…" value={notes} onChange={e=>setNotes(e.target.value)}/></div></section>
+    <section className="nhv-sec"><h3>הערות טראפיק</h3><textarea className="nhv-textarea" aria-label="הערות טראפיק" placeholder="הערות להמשך טיפול להתקציבאי/ת…" value={notes} onChange={e=>setNotes(e.target.value)}/></section>
     {[...new Map(summaries.filter(c=>c.approval?.status==='approved').map(c=>[c.approval!.role+'|'+c.approval!.reviewer,c])).values()].map(c=><SummaryApprovalLine key={c.approval!.role} summary={c} members={members}/>)}
-    {missing.length>0&&<label className="completion-confirm"><Checkbox checked={confirmed} onCheckedChange={v=>setConfirmed(v===true)}/><span>בדקתי את הסיכומים ואת החוסרים ואני מאשרת סיום ביצוע ומסירה להתקציבאי/ת</span></label>}
+    {missing.length>0&&<label className="completion-confirm"><Checkbox checked={confirmed} onCheckedChange={v=>setConfirmed(v===true)}/><span>בדקתי את הסיכומים ואת החוסרים ואני {addressesAsFemale(USERS[traffic]?.full||'',traffic)?'מאשרת':'מאשר'} סגירה ומסירה להתקציבאי/ת</span></label>}
    </div>
-   <div className="handover-actions"><button type="submit" className="handover-submit" disabled={!!blocked||missing.length>0&&!confirmed}>סיום ביצוע והעברה לתקציבאי/ת</button></div>
+   <div className="nbw-actions"><button type="submit" className="nbw-btn nbw-primary" disabled={!!blocked||missing.length>0&&!confirmed}>סגירת הבריף</button><button type="button" className="nbw-btn nbw-dark" onClick={onClose}>ביטול</button></div>
   </form>
- </ModalBox>
+ </HandoverCard>
  {viewing&&<MemberCompletionView brief={b} role={viewing} members={members} onEdit={()=>setViewing(null)} onClose={()=>setViewing(null)}/>}
  </>;
 }
@@ -2032,22 +2034,38 @@ function AccountTransferForm({brief,owners,onClose,onTransfer}:{owners:AccountId
 }
 
 // The approved traffic summary, read as it was handed over (Figma 3306:571); traffic can still edit its notes.
+// Summary views in the wizard card language (Figma ASSETS "סיכום ביצוע" / "סיכום וסגירת בריף", Yosi 25.10):
+// red "title - action" header with the client logo, member summaries as grey accordion rows, a drawer with
+// "מה נעשה / מה נשלח / קבצים שנשלחו", the traffic notes box, and 32px r8 buttons.
+function HandoverHead({b,action}:{b:Brief;action:string}){const meta=rowMeta(b),logo=CLIENT_LOGOS[b.client];
+ return <header className="nbw-head"><div className="nbw-head-brief"><span className="nbw-logo">{logo?<img src={'/client-logos/'+logo} alt=""/>:<span>{b.client.slice(0,1)}</span>}</span><div className="nbw-head-text"><h2>{b.title}  -  {action}</h2><p>מס {displayBriefNumber(b)} · {`${meta.dept} · ${meta.action}`.replace(/AI/g,'AI\u200F')}</p></div></div></header>;}
+function HandoverRow({memberId,name,role,summary:c,account,missing,defaultOpen=false}:{memberId?:string;name:string;role:string;summary?:MemberCompletion;account:string;missing?:string;defaultOpen?:boolean}){
+ const [open,setOpen]=useState(defaultOpen);
+ const stamp=c?(c.sentAt||!c.approval?'נשלח ל'+account+', תקציבאי/ת · '+summaryStamp(c.sentAt||c.savedAt):'טרם נשלח'):(missing||'טרם הוגש סיכום ביצוע');
+ const links=(c?.links||'').split('\n').filter(Boolean);
+ return <section className={'nhv-row'+(open?' is-open':'')}>
+  <button type="button" className="nhv-row-head" aria-expanded={open} onClick={()=>setOpen(v=>!v)}>{memberId&&<span className="nhv-avatar"><Avatar id={memberUser(memberId) as UserId}/></span>}<span className="nhv-row-text"><strong>סיכום ביצוע של {name}, {personRole(role)}</strong><small>{stamp}</small></span><span className="nhv-chev" aria-hidden="true">{open?<ChevronUp size={20} strokeWidth={1.5}/>:<ChevronDown size={20} strokeWidth={1.5}/>}</span></button>
+  {open&&<div className="nhv-drawer">{c?<><p><b>מה נעשה:</b> {c.performed||'—'}</p><p><b>מה נשלח:</b> {c.sent||'—'}</p>{links.length>0&&<div className="nhv-files"><b>קבצים שנשלחו:</b><span>{links.map((l,i)=>{const text=summaryFileLabel(l),href=/^(https?:)?\/\//.test(l)||l.startsWith('/')?l:undefined;return href?<a key={i} className="nhv-chip" href={href} target="_blank" rel="noreferrer">{text}{text!==summaryFileName(l)?' ↗':''}</a>:<span key={i} className="nhv-chip">{text}</span>;})}</span></div>}</>:<p className="nhv-missing">{missing||'טרם הוגש סיכום ביצוע'}</p>}</div>}
+ </section>;
+}
+function HandoverCard({children,onClose,label}:{children:ReactNode;onClose:()=>void;label:string}){
+ const node=<div className="nbw-backdrop nhv" dir="rtl" lang="he" onPointerDown={e=>{if(e.target===e.currentTarget)onClose();}}><div className="nbw-card nhv-card" role="dialog" aria-modal="true" aria-label={label}><WizardToolsV2 onClose={onClose}/>{children}</div></div>;
+ return typeof document!=='undefined'?createPortal(node,document.body):node;
+}
 function ApprovedCompletionDialog({brief:b,canEdit,onClose,onSave}:{brief:Brief;canEdit:boolean;onClose:()=>void;onSave:(notes:string)=>void}){
  const c=b.completion;const [notes,setNotes]=useState(c?.notes||'');
  const author=(c?.authorId||briefTraffic(b)) as UserId,account=(c?.recipientName||USERS[briefAccount(b)]?.full||'').split(' ')[0];
- const lockRef=useLockedHeight();
  const rows=c?.memberSummaries||[];
- return <ModalBox workflowForm="none" className="task-card-modal summary-view-modal handover-figma" title={'סיכום ביצוע · '+USERS[author].full+' · טראפיק'} subtitle={[displayBriefNumber(b),b.client,b.title,'סבב '+(c?.round||b.round)].join('  ·  ')} leading={<span className="summary-view-avatar"><Avatar id={author}/></span>} onClose={onClose}>
-  <div className="modal-scroll" ref={lockRef}>
-   {rows.length?rows.map(r=><HandoverMemberCard key={r.memberId+'-'+r.role} memberId={r.memberId} name={r.name} role={r.role} summary={r} account={account}/>):c&&<section className="handover-member"><div className="handover-member-body"><h4>סיכום ביצוע{c.team?' · '+c.team:''}</h4><div className="handover-item"><strong>מה עשיתי?</strong><p>{c.performed}</p></div><div className="handover-item"><strong>מה שלחתי?</strong><p>{c.sent}</p></div>{c.links&&<div className="handover-item"><strong>חומרים מצורפים ולינקים</strong><SummaryFileList links={c.links}/></div>}</div></section>}
-   <section className="handover-member is-notes"><span className="handover-member-avatar"><Avatar id={author}/></span><div className="handover-member-body"><h4>הערות טראפיק · {USERS[author].full}</h4>{canEdit?<Textarea aria-label="הערות טראפיק" rows={2} placeholder="הערות להמשך טיפול להתקציבאי/ת…" value={notes} onChange={e=>setNotes(e.target.value)}/>:<p className="handover-notes-text">{c?.notes||'לא נוספו הערות'}</p>}</div></section>
+ return <HandoverCard label="סיכום ביצוע" onClose={onClose}>
+  <HandoverHead b={b} action="סיכום ביצוע"/>
+  <div className="nbw-scroll nhv-scroll">
+   <section className="nhv-notes"><span className="nhv-avatar"><Avatar id={author}/></span><div className="nhv-notes-body"><strong>הערות טראפיק</strong>{canEdit?<textarea aria-label="הערות טראפיק" placeholder="הערות להמשך טיפול להתקציבאי/ת…" value={notes} onChange={e=>setNotes(e.target.value)}/>:<p>{c?.notes||'לא נוספו הערות'}</p>}<small>נסגר ונשלח ל{account}, תקציבאי/ת · {summaryStamp(new Date(completionTime(b)).toISOString())}</small></div></section>
+   {rows.length?rows.map((r,i)=><HandoverRow key={r.memberId+'-'+r.role} memberId={r.memberId} name={r.name} role={r.role} summary={r} account={account} defaultOpen={i===0}/>):c&&<HandoverRow name={c.team||'הצוות'} role="" summary={{performed:c.performed,sent:c.sent,links:c.links} as MemberCompletion} account={account} defaultOpen/>}
    {[...new Map(rows.filter(r=>r.approval?.status==='approved').map(r=>[r.approval!.role+'|'+r.approval!.reviewer,r])).values()].map(r=><SummaryApprovalLine key={r.approval!.role} summary={r} members={[]}/>)}
-   <p className="handover-closed-line">הועבר ל{account}, תקציבאי/ת  ·  {summaryStamp(new Date(completionTime(b)).toISOString()).replace(' · ',' ·  ')}</p>
   </div>
-  {canEdit&&<div className="handover-actions"><button type="button" className="handover-submit" disabled={notes.trim()===(c?.notes||'')} onClick={()=>onSave(notes)}>שמירת ההערות</button></div>}
- </ModalBox>;
+  {canEdit&&notes.trim()!==(c?.notes||'')&&<div className="nbw-actions"><button type="button" className="nbw-btn nbw-primary" onClick={()=>onSave(notes)}>שמירת ההערות</button><button type="button" className="nbw-btn nbw-dark" onClick={onClose}>ביטול</button></div>}
+ </HandoverCard>;
 }
-
 function CustomFormFields({brief:b,onChange,placement='bottom'}:{placement?:BriefFieldPlacement;brief:Brief;onChange:(values:Record<string,string>)=>void}){const fields=customBriefFields(b.department).filter(f=>(f.placement||'bottom')===placement);if(!fields.length)return null;return <fieldset className="custom-brief-fields"><legend>פרטים נוספים</legend>{fields.map(f=>{const value=b.customValues?.[f.id]||'',set=(value:string)=>onChange({...b.customValues,[f.id]:value});return <label key={f.id}>{f.label}{f.required?' *':''}{f.help&&<small className="custom-field-help">{f.help}</small>}{f.type==='textarea'?<Textarea required={f.required} value={value} onChange={e=>set(e.target.value)} rows={3}/>:f.type==='select'?<MenuSelect required={f.required} value={value} onChange={e=>set(e.target.value)}><option value="">בחירה</option>{f.options.map(o=><option key={o}>{o}</option>)}</MenuSelect>:<Input required={f.required} type={f.type} step={f.type==='number'?'any':undefined} value={value} onChange={e=>set(e.target.value)}/>}</label>;})}</fieldset>;}
 
 export function WorkflowFormPreview({kind,data,previewDepartment='creative'}:{kind:string;data:DemoState;previewDepartment?:Department}){

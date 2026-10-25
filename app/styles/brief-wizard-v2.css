@@ -318,3 +318,33 @@
 .naf .naf-row { grid-template-columns: 1.3fr 1fr 1fr !important; gap: 12px !important; }
 .naf .naf-date.date-field { min-width: 0 !important; overflow: visible !important; }
 .naf .naf-date .date-field-text { overflow: hidden; text-overflow: ellipsis; }
+
+/* Summary view / summary & close (Figma ASSETS, 25.10). */
+.nhv .nhv-card { height: auto !important; max-height: min(673px, calc(100vh - 32px)); }
+.nhv .nhv-form { display: flex; flex-direction: column; gap: 18px; min-height: 0; flex: 1; }
+.nhv .nhv-scroll { gap: 12px !important; }
+.nhv .nhv-avatar { flex: none; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; }
+.nhv .nhv-avatar > :is(.avatar, .user-avatar) { width: 40px !important; height: 40px !important; border: 0 !important; box-shadow: 0 0 0 0.5px #666 !important; border-radius: 50% !important; }
+.nhv .nbw-head-text h2 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nhv .nhv-row { border-radius: 8px; background: #e4e4e4; overflow: hidden; flex: none; }
+.nhv .nhv-row-head { all: unset; box-sizing: border-box; width: 100%; min-height: 55px; padding: 7px 18px 7px 16px; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.nhv .nhv-row-text { flex: 1; display: flex; flex-direction: column; align-items: flex-start; text-align: right; min-width: 0; }
+.nhv .nhv-row-text strong { font: 500 16px/22px Polin, Arial, sans-serif; color: #666; }
+.nhv .nhv-row-text small, .nhv .nhv-notes small { font: 400 10px/12px Polin, Arial, sans-serif; color: #666; }
+.nhv .nhv-chev { color: #666; display: grid; place-items: center; }
+.nhv .nhv-drawer { background: #f6f6f6; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.nhv .nhv-drawer p { margin: 0; font: 400 14px/21px Polin, Arial, sans-serif; color: #666; white-space: pre-line; }
+.nhv .nhv-drawer b, .nhv .nhv-files b { font-weight: 500; display: block; }
+.nhv .nhv-files { font: 400 14px/21px Polin, Arial, sans-serif; color: #666; display: flex; flex-direction: column; gap: 8px; }
+.nhv .nhv-files > span { display: flex; flex-wrap: wrap; gap: 6px; }
+.nhv .nhv-chip { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 10px; background: #fff; color: #666; font: 400 11px/15px Polin, Arial, sans-serif; text-decoration: none; }
+.nhv .nhv-missing { font-style: normal; }
+.nhv .nhv-notes { flex: none; display: flex; gap: 14px; align-items: flex-start; padding: 10px 18px 12px 16px; border-radius: 10px; background: #f4f4f4; }
+.nhv .nhv-notes-body { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.nhv .nhv-notes-body strong { font: 500 15px/22px Polin, Arial, sans-serif; color: #666; }
+.nhv .nhv-notes-body p { margin: 0; font: 400 15px/22px Polin, Arial, sans-serif; color: #666; }
+.nhv .nhv-notes-body textarea { border: 0; border-radius: 8px; background: #fafafa; padding: 8px 10px; min-height: 60px; resize: vertical; font: 400 15px/22px Polin, Arial, sans-serif; color: #666; outline: none; }
+.nhv .nhv-sec { display: flex; flex-direction: column; gap: 10px; padding-top: 10px; }
+.nhv .nhv-sec h3 { margin: 0; font: 500 16px/22px Polin, Arial, sans-serif; color: #666; }
+.nhv .nhv-textarea { height: 117px; box-sizing: border-box; border: 0; border-radius: 10px; background: #f4f4f4; padding: 12px 16px; resize: none; font: 400 15px/21px Polin, Arial, sans-serif; color: #666; outline: none; }
+.nhv .nbw-dark { background: #999 !important; color: #fff !important; }
