@@ -376,3 +376,7 @@
   html body .fd-link-pop .fd-link-item > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   html body .fd-link-pop .fd-link-item i { flex: none; height: 23px; box-sizing: border-box; padding: 3px 10px; border-radius: 20px; background: rgba(255,255,255,.7) !important; font: 400 13px/17px Polin, Arial, sans-serif; color: #666; }
 }
+@layer app.overrides {
+  html .app-shell .bv2 .bv2-row-head { cursor: default; }
+  html .app-shell .bv2 .bv2-row-name { flex: 0 1 auto !important; width: auto !important; max-width: 100%; cursor: pointer; }
+}

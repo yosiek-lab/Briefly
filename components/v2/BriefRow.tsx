@@ -93,7 +93,7 @@ function RowIcon({icon}: {icon: BriefRowIcon}) {
   );
 }
 
-const TIME_LABEL = {clock: 'מועד הגשה', rtm: 'RTM · זמן אמת', quick: 'קופה קטנה'} as const;
+const TIME_LABEL = {clock: 'מועד הגשה', rtm: 'זמן אמת', quick: 'קופה קטנה'} as const;
 
 export function BriefRow({status, index, client, title, deadline, expanded = false, onToggle, owner, icons = [], pencil, hourglass, chat, onOpen, openLabel, meta, timeIcon = 'clock', extra, children}: BriefRowProps) {
   const all: BriefRowIcon[] = [...icons];
@@ -103,7 +103,7 @@ export function BriefRow({status, index, client, title, deadline, expanded = fal
   const ordered = all.map((icon, i) => ({icon, i})).sort((a, b) => ICON_ORDER.indexOf(a.icon.name) - ICON_ORDER.indexOf(b.icon.name) || a.i - b.i).map(x => x.icon);
   return (
     <article className="bv2-row" data-status={status} data-expanded={expanded ? '' : undefined}>
-      <div className="bv2-row-head" onClick={onOpen}>
+      <div className="bv2-row-head">{/* Only the title opens the brief (Yosi, 25.10): a stray click elsewhere on the row does nothing. */}
         <div className="bv2-row-brief">
           {owner && <span className="bv2-row-owner"><Avatar name={owner.name} image={owner.image} size="row"/></span>}
           {/* The hidden "00." sizes the column from the font that actually renders it, so every row's column is the
