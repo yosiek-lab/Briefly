@@ -407,7 +407,11 @@
   /* Avatar rings at 22-24px: a hairline (Figma ring 1px at 22px reads as 0.5px here), never doubled with a shadow. */
   html body .app-shell .v2-menu-wrap:has(> .manager-scope-button) > .v2-hover-menu > button :is(.avatar, .user-avatar),
   html body .app-shell .v2-nav-icons .manager-scope-button > :is(.avatar, .user-avatar),
-  html body .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-message :is(.avatar, .user-avatar) { border: 0 !important; box-shadow: 0 0 0 0.5px #666 !important; }
+  html body .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-message :is(.avatar, .user-avatar),
+  html body .user-avatar.has-photo { border: 0 !important; box-shadow: 0 0 0 0.5px #666 !important; }
+  /* On dark surfaces the ring is white. */
+  html body :is(.nbw-dark, .is-dark, [data-surface="dark"]) .user-avatar.has-photo { box-shadow: 0 0 0 0.5px #fff !important; }
+  html body .user-avatar.has-photo > .avatar-photo-clip { inset: 0; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; }
 }
 
 /* Calendar: sub-categories as folder pills in the side menu (Yosi, 25.10); the top tabs give way to them.
