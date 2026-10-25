@@ -344,3 +344,35 @@
   html .app-shell :is(.rh-wrap, .rh-pill) > .rh-lbl > span { display: block; opacity: 1 !important; overflow: visible !important; transition: none !important; padding: 0 10px !important; margin: 0 !important; height: 21px; border-radius: 999px; background: #666; color: #fff !important; font: 400 12px/21px Polin, Arial, sans-serif !important; white-space: nowrap; }
   html .app-shell :is(.rh-wrap, .rh-pill):is(:hover, :focus-visible, :focus-within) > .rh-lbl { display: block !important; }
 }
+
+/* Chat head tweaks per Yosi's markup (25.10): everything lines up on the 322px card column (divider edge to edge with
+   the cards), round opening as a right-aligned red title + approval line. */
+@layer app.overrides {
+  html body .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-scroll { padding: 0 0 0 30px !important; scrollbar-gutter: stable; }
+  html body .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-scroll::-webkit-scrollbar { width: 8px; }
+  html body .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-fd-people { margin: 0 0 0 36px; }
+  html body .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-fd-text small { font-size: 13px; line-height: 16px; }
+  html body .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-round-heading { align-items: flex-start !important; text-align: right !important; gap: 2px; margin: 4px 0 6px !important; }
+  html body .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-round-heading strong { display: block !important; width: auto; font: 400 14px/18px Polin, Arial, sans-serif !important; color: #E85356 !important; }
+  html body .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-round-heading strong::before, html body .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-round-heading strong::after { content: none !important; display: none !important; }
+  html body .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-round-heading small { font: 400 11px/14px Polin, Arial, sans-serif !important; color: #666 !important; }
+}
+@layer app.overrides {
+  html body .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-round-heading :is(strong, small) { direction: rtl; text-align: right; width: 100% !important; text-indent: 0 !important; overflow: visible !important; padding: 0 !important; margin: 0 !important; }
+  html body .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-round-heading { overflow: visible !important; }
+}
+
+/* Linked briefs window per ASSETS (Group 566): 354 wide, white, 1px #c9c9c9/50%, r8, soft shadow + blur.
+   Each row 329x37 r8 in its status colour, "N. מחלקה · פעולה" 13px on the right, status chip white/70% on the left. */
+@layer app.overrides {
+  html body .fd-row-pop.fd-link-pop { width: 354px; min-width: 0; box-sizing: border-box; padding: 5px 12px 12px 13px; gap: 0; border-radius: 8px; border: 1px solid rgba(201,201,201,.5); background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.04); backdrop-filter: blur(20px); }
+  html body .fd-link-pop .fd-pop-head { position: relative; display: block; padding: 11px 0 11px 0; white-space: nowrap; letter-spacing: -0.1px; font: 400 13px/16px Polin, Arial, sans-serif; color: #666; text-align: right; }
+  html body .fd-link-pop .fd-pop-head button { position: absolute; left: -13px; top: -4px; background: none; border: 0; width: 27px; height: 27px; display: grid; place-items: center; color: #666; padding: 0; }
+  html body .fd-link-pop .fd-link-list { display: flex; flex-direction: column; gap: 7px; }
+  html body .fd-link-pop .fd-link-item { height: 37px; box-sizing: border-box; padding: 0 12px 0 10px; border-radius: 8px; background: #e4e4e4; font: 400 13px/22px Polin, Arial, sans-serif; color: #666; gap: 12px; cursor: pointer; }
+  html body .fd-link-pop .fd-link-item[data-st='working'] { background: #d2ddfb; }
+  html body .fd-link-pop .fd-link-item[data-st='done'] { background: #cff2da; }
+  html body .fd-link-pop .fd-link-item[data-st='waiting'] { background: #e4e4e4; }
+  html body .fd-link-pop .fd-link-item > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html body .fd-link-pop .fd-link-item i { flex: none; height: 23px; box-sizing: border-box; padding: 3px 10px; border-radius: 20px; background: rgba(255,255,255,.7) !important; font: 400 13px/17px Polin, Arial, sans-serif; color: #666; }
+}

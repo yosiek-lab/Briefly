@@ -13,20 +13,20 @@
     }
   }
 
-  :is(html body :is(.figma-design, .admin-app) :is(.brief-list, .team-list, .inbox-scroll, .assistant-scroll, .chat-scroll, .traffic-brief-scroll, .full-brief-scroll, .calendar-days-scroll, .statistics-scroll, .statistics-insight-scroll)).chat-scroll, :is(html body :is(.figma-design, .admin-app) :is(.brief-list, .team-list, .inbox-scroll, .assistant-scroll, .chat-scroll, .traffic-brief-scroll, .full-brief-scroll, .calendar-days-scroll, .statistics-scroll, .statistics-insight-scroll)[data-overflow]).chat-scroll {
+  :is(html body :is(.figma-design, .admin-app) :is(.brief-list, .team-list, .inbox-scroll, .assistant-scroll, .chat-scroll, .traffic-brief-scroll, .full-brief-scroll, .calendar-days-scroll, .statistics-scroll, .statistics-insight-scroll)).chat-scroll:not(:is(.rail-chat-dock, .right-rail) > .chat *), :is(html body :is(.figma-design, .admin-app) :is(.brief-list, .team-list, .inbox-scroll, .assistant-scroll, .chat-scroll, .traffic-brief-scroll, .full-brief-scroll, .calendar-days-scroll, .statistics-scroll, .statistics-insight-scroll)[data-overflow]).chat-scroll:not(:is(.rail-chat-dock, .right-rail) > .chat *) {
     padding-left: 9px !important;
   }
 
-  :is(html body :is(.figma-design, .admin-app) .chat-scroll).chat-scroll, :is(html body :is(.figma-design, .admin-app) .chat-scroll[data-overflow]).chat-scroll {
+  :is(html body :is(.figma-design, .admin-app) .chat-scroll).chat-scroll:not(:is(.rail-chat-dock, .right-rail) > .chat *), :is(html body :is(.figma-design, .admin-app) .chat-scroll[data-overflow]).chat-scroll:not(:is(.rail-chat-dock, .right-rail) > .chat *) {
     padding-left: 4px !important;
   }
 
-  :is(.figma-design .chat-scroll).chat-scroll {
+  :is(.figma-design .chat-scroll).chat-scroll:not(:is(.rail-chat-dock, .right-rail) > .chat *) {
     padding-block-end: 22px;
     padding-inline-end: 0 !important;
   }
 
-  :is(.figma-design .chat-scroll[data-overflow="true"]).chat-scroll, :is(.app-shell.figma-design .chat .chat-scroll).chat-scroll {
+  :is(.figma-design .chat-scroll[data-overflow="true"]).chat-scroll:not(:is(.rail-chat-dock, .right-rail) > .chat *), :is(.app-shell.figma-design .chat .chat-scroll).chat-scroll:not(:is(.rail-chat-dock, .right-rail) > .chat *) {
     padding-inline-end: 12px !important;
   }
 
