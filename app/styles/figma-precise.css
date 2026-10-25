@@ -22,9 +22,11 @@
   html .app-shell .v2-filters .v2-filter-trigger b { font-weight: 500 !important; }
   /* Figma has no sort or "mine only" pill on these dashboards. */
   html .app-shell .v2-filters > div[class="v2-filter"], html .app-shell .v2-filters > .mine-filter { display: none !important; }
-  html .app-shell .v2-filters .brief-focus-control, html .app-shell .v2-filters .brief-focus-control button { width: 122px !important; overflow: hidden; min-width: 0 !important; height: 29px !important; }
-  html .app-shell .v2-filters .brief-focus-control button { border-radius: 999px !important; background: #ececec !important; font: 400 12px/1 Polin, Arial, sans-serif !important; color: #666 !important; padding: 0 10px !important; justify-content: center !important; border: 0 !important; }
-  html .app-shell .v2-filters .brief-focus-control button :is(svg,img) { display: none !important; }
+  html .app-shell .v2-filters .brief-focus-control, html .app-shell .v2-filters .brief-focus-control .pill-select-button { width: 122px !important; min-width: 0 !important; height: 29px !important; }
+  html .app-shell .v2-filters .brief-focus-control .pill-select-button { overflow: hidden; }
+  html .app-shell .v2-filters .brief-focus-control .pill-select-menu { z-index: 60; }
+  html .app-shell .v2-filters .brief-focus-control .pill-select-button { border-radius: 999px !important; background: #ececec !important; font: 400 12px/1 Polin, Arial, sans-serif !important; color: #666 !important; padding: 0 10px !important; justify-content: center !important; border: 0 !important; }
+  html .app-shell .v2-filters .brief-focus-control .pill-select-button :is(svg,img) { display: none !important; }
   html .app-shell .fd-search { order: 99; display: flex; align-items: center; gap: 6px; width: 156px; height: 29px; padding: 0 14px 0 8px; border-radius: 20px; background: #ececec; color: #666; flex-direction: row-reverse; }
   html .app-shell .fd-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: 400 12px/1 Polin, Arial, sans-serif; color: #666; text-align: right; padding: 0; }
   html .app-shell .fd-search input::placeholder { color: #4d4a4a99; }
@@ -190,7 +192,7 @@
 @media (max-width: 1700px) {
   @layer app.overrides {
     html .app-shell .workspace-body { grid-template-columns: minmax(0, 1fr) 330px !important; }
-    html .app-shell .v2-filters .v2-filter-trigger, html .app-shell .v2-filters .brief-focus-control, html .app-shell .v2-filters .brief-focus-control button { width: auto !important; padding: 0 14px !important; }
+    html .app-shell .v2-filters .v2-filter-trigger, html .app-shell .v2-filters .brief-focus-control, html .app-shell .v2-filters .brief-focus-control .pill-select-button { width: auto !important; padding: 0 14px !important; }
     html .app-shell .fd-search { width: 120px; }
   }
 }
@@ -211,10 +213,19 @@
     html .app-shell .v2-rail-heading h2 { font-size: 19px !important; }
     html .app-shell .v2-rail-subtitle { font-size: 11px !important; }
     html .app-shell .v2-rail-heading { gap: 6px !important; }
-    html .app-shell .v2-filters .brief-focus-control button { max-width: 140px; }
+    html .app-shell .v2-filters .brief-focus-control .pill-select-button { max-width: 140px; }
   }
 }
 @layer app.overrides {
   html .app-shell :is(.attention-card, .inbox-reply) .message-resolved { background: #c9c9c9 !important; color: #fff !important; border: 0 !important; border-radius: 999px !important; height: 22px !important; font-size: 12px !important; padding: 0 14px !important; }
   html .app-shell .chat-message .message-view-brief { color: #666 !important; text-decoration: underline; text-underline-offset: 2px; }
+}
+
+/* Traffic: "הבריפים שלי / כל הבריפים" two-state toggle (Yosi, 25.10). First pill on the right, same 29px pill language. */
+@layer app.overrides {
+  html .app-shell .v2-filters .fd-scope-toggle { order: -1; display: inline-flex; align-items: center; height: 29px; padding: 2px; gap: 2px; border-radius: 999px; background: #ececec; }
+  html .app-shell .v2-filters .fd-scope-toggle button { height: 25px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: #666; font: 400 12px/1 Polin, Arial, sans-serif; cursor: pointer; white-space: nowrap; transition: background .15s, box-shadow .15s; }
+  html .app-shell .v2-filters .fd-scope-toggle button[aria-pressed="true"] { background: #fff; font-weight: 500; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  html .app-shell .brief-card.is-others .bv2 { opacity: .45; transition: opacity .15s; }
+  html .app-shell .brief-card.is-others:hover .bv2, html .app-shell .brief-card.is-others:focus-within .bv2 { opacity: .8; }
 }
