@@ -229,3 +229,98 @@
   html .app-shell .brief-card.is-others .bv2 { opacity: .45; transition: opacity .15s; }
   html .app-shell .brief-card.is-others:hover .bv2, html .app-shell .brief-card.is-others:focus-within .bv2 { opacity: .8; }
 }
+
+/* Rail trash: Figma Trash 24x24 frame, 21px icon, #666 stroke 1.5, full opacity (Yosi, 25.10). */
+@layer app.overrides {
+  html .app-shell .fd-rail-clear { width: 24px !important; height: 24px !important; padding: 0 !important; opacity: 1 !important; color: #666 !important; display: inline-grid; place-items: center; background: none !important; }
+  html .app-shell .fd-rail-clear svg { width: 21px !important; height: 21px !important; opacity: 1 !important; }
+}
+
+/* Row chat docked in the left rail (Figma Example C · צ׳אט הבריף): one tall white card in place of messages + updates. */
+@layer app.overrides {
+  html .app-shell .right-rail:has(> .rail-chat-dock) { display: flex; flex-direction: column; }
+  html .app-shell .rail-chat-dock { flex: 1 1 auto; min-height: 0; height: 100%; display: flex; flex-direction: column; animation: railChatIn .22s ease-out; }
+  html .app-shell .rail-chat-dock > .chat { position: relative !important; inset: auto !important; transform: none !important; width: 100% !important; max-width: none !important; height: 100% !important; max-height: none !important; flex: 1 1 auto; min-height: 0; margin: 0 !important; border: 0 !important; border-radius: 20px !important; box-shadow: none !important; background: #fff !important; }
+  @keyframes railChatIn { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+}
+
+/* Brief chat per Figma Example C (3989:4400) — docked in the rail and on the brief page (Yosi, 25.10).
+   Panel 390 wide, white 90%, r16, padding 12/24/20/8. Cards 322 wide, r12, 10px meta / 13px body, all #666. */
+@layer app.overrides {
+  html .app-shell .chat-fd-header { position: relative; display: flex !important; align-items: flex-start; justify-content: flex-start !important; min-height: 54px; padding: 0 0 0 28px !important; border: 0 !important; background: none !important; cursor: default; }
+  html .app-shell .chat-fd-header.chat-popup-header { cursor: grab; }
+  html .app-shell .chat-fd-header .chat-popup-close { position: absolute; left: -3px; top: -3px; width: 27px; height: 27px; padding: 0; display: grid; place-items: center; background: none; border: 0; color: #666; }
+  html .app-shell .chat-fd-title { display: flex; align-items: flex-start; gap: 8px; padding-top: 10px; min-width: 0; flex: 1; justify-content: flex-start; }
+  html .app-shell .chat-fd-text { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-top: 8px; min-width: 0; text-align: right; }
+  html .app-shell .chat-fd-text h2 { margin: 0; font: 400 16px/20px Polin, Arial, sans-serif; color: #E85356; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  html .app-shell .chat-fd-text h2::before { content: none !important; display: none !important; }
+  html .app-shell .chat-fd-text small { font: 400 12px/14px Polin, Arial, sans-serif; color: #666; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  html .app-shell .chat-fd-icon { flex: none; width: 48px; height: 44px; display: grid; place-items: center; color: #666; }
+  html .app-shell .chat-fd-icon :is(svg, .pastel-icon) { width: 30px !important; height: 30px !important; }
+  html .app-shell .chat-fd-divider { height: 1px; margin: 0 0 0 36px; background: #666; flex: none; }
+  html .app-shell .chat-fd-people { margin: 0; font: 400 10px/14px Polin, Arial, sans-serif; color: #666; text-align: right; flex: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat { display: flex !important; flex-direction: column; gap: 12px; padding: 12px 24px 20px 8px !important; background: rgba(255,255,255,.9) !important; border-radius: 16px !important; border: 0 !important; box-shadow: none !important; height: 100%; min-height: 0; box-sizing: border-box; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 0 0 0 28px !important; margin: 0 !important; display: flex; flex-direction: column; gap: 10px; scrollbar-width: auto; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-scroll::-webkit-scrollbar { width: 8px; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-scroll::-webkit-scrollbar-track { background: #ececec; border-radius: 16px; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-scroll::-webkit-scrollbar-thumb { background: #a0a0a0; border-radius: 16px; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-round { display: flex; flex-direction: column; gap: 10px; padding: 0 !important; margin: 0 !important; border: 0 !important; background: none !important; }
+  /* Round divider: line · "סבב N" · line */
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-round-heading { display: flex !important; flex-direction: column; align-items: center; gap: 2px; padding: 0 !important; margin: 0 !important; background: none !important; border: 0 !important; color: #666; text-align: center; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-round-heading strong { display: flex; align-items: center; gap: 8px; width: 100%; font: 400 12px/16px Polin, Arial, sans-serif; color: #666; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-round-heading strong::before, html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-round-heading strong::after { content: ""; flex: 1; height: 1px; background: #666; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-round-heading small { font: 400 10px/14px Polin, Arial, sans-serif; color: #666; }
+
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-message { position: relative; margin: 0 !important; width: auto !important; max-width: none !important; border: 0 !important; box-shadow: none !important; border-radius: 12px !important; padding: 10px 16px 12px !important; background: #ececec !important; color: #666 !important; display: flex; flex-direction: column; gap: 8px; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-message.system-message { padding: 5px 16px 12px !important; gap: 3px; background: #f5f6f9 !important; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-message.status-working { background: #eef3fe !important; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-message.status-done { background: #ecf7ef !important; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-message.awaiting-me { background: #f7ebf0 !important; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-message .message-meta { display: flex; justify-content: flex-start; align-items: center; min-height: 22px; font: 400 10px/14px Polin, Arial, sans-serif !important; color: #666 !important; padding-left: 50px; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-message .message-meta strong { font-weight: 400 !important; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-message > p { margin: 0; font: 400 13px/18px Polin, Arial, sans-serif !important; color: #666 !important; text-align: right; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-message .avatar, html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-message .message-meta img { width: 22px !important; height: 22px !important; border-radius: 50%; box-shadow: 0 0 0 1px #666; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-message-dismiss { position: absolute; left: 8px; top: 8px; width: 19px; height: 19px; color: #666; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-message-actions { display: flex; justify-content: flex-start; padding-top: 6px; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-message-buttons { display: flex; justify-content: flex-start; gap: 6px; width: auto !important; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-message-buttons button { height: 22px !important; min-height: 0 !important; width: auto !important; padding: 2px 14px !important; border-radius: 999px !important; border: 0 !important; font: 400 12px/18px Polin, Arial, sans-serif !important; color: #fff !important; background: #666 !important; box-shadow: none !important; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-message-buttons .message-resolved { background: #c9c9c9 !important; }
+
+  /* Compose box: grey r12, white field r8 88px, then [הודעה לכלל הצ׳אט] on the right and [שלחי][צרפי קובץ] on the left, 26px r4. */
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-composer { display: grid !important; grid-template-columns: auto 1fr auto auto; grid-template-areas: "field field field field" "to . attach send"; gap: 12px 4px; margin: 0 0 0 28px !important; padding: 9px 9px 10px !important; background: #ececec !important; border-radius: 12px !important; border: 0 !important; box-shadow: none !important; flex: none; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-composer .composer-row { display: contents !important; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-composer textarea { grid-area: field; height: 88px !important; min-height: 88px !important; max-height: 160px; width: 100% !important; box-sizing: border-box; padding: 10px 8px !important; border: 0 !important; border-radius: 8px !important; background: #fff !important; font: 400 14px/18px Polin, Arial, sans-serif !important; color: #666 !important; resize: none; box-shadow: none !important; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-composer textarea::placeholder { color: rgba(77,74,74,.6); }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-composer .recipient-select { grid-area: to; justify-self: end; margin: 0 !important; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-composer .recipient-picker-trigger, html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-composer .recipient-pill { height: 26px !important; min-height: 0 !important; padding: 0 12px !important; border-radius: 4px !important; background: #d9d8d9 !important; color: #666 !important; border: 0 !important; font: 400 13px/17px Polin, Arial, sans-serif !important; box-shadow: none !important; display: inline-flex; align-items: center; gap: 6px; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-composer .recipient-picker-trigger span { color: #666 !important; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-composer :is(.send-button, .chat-attachment-icon) { height: 26px !important; min-height: 0 !important; width: auto !important; padding: 0 10px !important; border-radius: 4px !important; border: 0 !important; box-shadow: none !important; display: inline-flex !important; align-items: center; justify-content: center; gap: 4px; font: 400 13px/17px Polin, Arial, sans-serif !important; align-self: center; white-space: nowrap; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-composer .send-button { grid-area: send; background: #E85356 !important; color: #fff !important; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-composer .send-button:disabled { opacity: 1; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-composer .chat-attachment-icon { grid-area: attach; background: #d9d8d9 !important; color: #666 !important; cursor: pointer; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-composer :is(.send-button, .chat-attachment-icon) :is(.pastel-icon, svg) { width: 16px !important; height: 16px !important; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-composer .send-button :is(svg, path) { stroke: #fff; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-btn-label { display: inline; }
+  html .app-shell .chat-btn-label { display: none; }
+}
+@layer app.overrides {
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-scroll > .chat-composer { margin: auto 0 0 !important; position: sticky; bottom: 0; z-index: 2; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-message-buttons button { min-width: 0 !important; flex: none !important; }
+}
+@layer app.overrides {
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-composer :is(.recipient-picker, .recipient-picker-trigger) { width: auto !important; min-width: 0 !important; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-composer { min-width: 0; overflow: visible; }
+}
+@layer app.overrides {
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-scroll > .chat-composer { align-self: stretch; width: auto !important; box-sizing: border-box; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-scroll { align-items: stretch !important; }
+}
+@layer app.overrides {
+  /* Thread corner: chevron only, #666 (Figma "Icon/Chevron card"). */
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-thread-toggle { position: absolute; left: 8px; top: 8px; width: 20px; height: 20px; padding: 0 !important; background: none !important; border: 0 !important; color: #666 !important; display: grid; place-items: center; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-thread-toggle > span { display: none !important; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-thread-toggle svg { stroke: #666 !important; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-composer .recipient-picker-trigger { padding: 0 8px !important; gap: 4px; }
+  html .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-composer :is(.send-button, .chat-attachment-icon) { padding: 0 8px !important; }
+}
