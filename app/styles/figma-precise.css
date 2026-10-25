@@ -409,3 +409,19 @@
   html body .app-shell .v2-nav-icons .manager-scope-button > :is(.avatar, .user-avatar),
   html body .app-shell :is(.rail-chat-dock, .right-rail) > .chat .chat-message :is(.avatar, .user-avatar) { border: 0 !important; box-shadow: 0 0 0 0.5px #666 !important; }
 }
+
+/* Calendar: sub-categories as folder pills in the side menu (Yosi, 25.10); the top tabs give way to them.
+   Period controls in the light grey pill language (#ececec, 12px #666) like the brief filters. */
+@layer app.overrides {
+  html .app-shell .workspace-header .calendar-top-tabs { display: none !important; }
+  html .app-shell .fd-calendar-folders .fd-folder-pill { justify-content: flex-start; }
+  html body .app-shell .calendar-period-controls :is(.pill-select-button, .calendar-date-nav) { height: 29px !important; min-height: 0 !important; border-radius: 999px !important; background: #ececec !important; color: #666 !important; border: 0 !important; box-shadow: none !important; font: 400 12px/1 Polin, Arial, sans-serif !important; }
+  html body .app-shell .calendar-period-controls .pill-select-button { padding: 0 14px !important; }
+  html body .app-shell .calendar-period-controls .pill-select-button :is(b, span) { color: #666 !important; }
+  html body .app-shell .calendar-period-controls .calendar-date-nav { display: inline-flex !important; align-items: center; gap: 6px; padding: 0 8px !important; }
+  html body .app-shell .calendar-period-controls .calendar-date-nav button { background: none !important; border: 0 !important; color: #666 !important; padding: 0 !important; width: 18px; height: 18px; display: grid; place-items: center; box-shadow: none !important; }
+  html body .app-shell .calendar-period-controls .calendar-date-nav :is(span, svg) { color: #666 !important; }
+}
+@layer app.overrides {
+  html body .app-shell .calendar-period-controls .calendar-today { height: 29px !important; min-height: 0 !important; padding: 0 16px !important; border-radius: 999px !important; background: #666 !important; color: #fff !important; border: 0 !important; box-shadow: none !important; font: 400 12px/1 Polin, Arial, sans-serif !important; }
+}
