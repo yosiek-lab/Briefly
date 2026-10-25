@@ -4,10 +4,11 @@
 // · B6 their availability · B7/B8 place in their list · B9 team ready · B10 rocket · B11 quick fix (always today, top of the list).
 import {Fragment, useEffect, useMemo, useRef, useState, type ReactNode, type PointerEvent as ReactPointerEvent} from 'react';
 import {createPortal} from 'react-dom';
-import {WizardToolsV2} from './wizard-tools-v2';
+import {WizardToolsV2, CalendarV2} from './wizard-tools-v2';
+import DeadlinePicker from '@/components/deadline-picker';
 import UserAvatar from '@/components/user-avatar';
 import {addressesAsFemale, isFemaleName, USERS, briefAccount, memberUser, memberBriefs, memberStatus, displayBriefNumber, departmentMembers, userActive, briefTraffic, type Brief, type Member, type UserId} from '@/lib/briefly';
-import {PLAN_DAYS, memberQueue, memberPlanDay, dateForPlanDay, planDay, type TeamPlacement, type MemberPlacement} from '@/lib/work-planning';
+import {PLAN_DAYS, memberQueue, memberPlanDay, memberPlanDate, dateForPlanDay, planDay, type TeamPlacement, type MemberPlacement} from '@/lib/work-planning';
 import {rowMeta, linkedIds} from '@/lib/row-meta';
 import {CLIENT_LOGOS} from '@/lib/client-logos';
 import type {AssignWizardProps, AssignTab} from './assign-wizard';
@@ -47,13 +48,17 @@ export default function AssignWizardV2(props: AssignWizardProps) {
   const [note, setNote] = useState(''), [noteMode, setNoteMode] = useState<'return' | 'parallel'>('return');
   const [chosen, setChosen] = useState<Record<string, string>>({});
   const [day, setDay] = useState(''), [availOpen, setAvailOpen] = useState(true);
+  // Later days: a date picked from the calendar shows that day alone ('clean page'); pickPrev restores the tab on 'ניקוי בחירה'.
+  const [pickDate, setPickDate] = useState<string | null>(null), [pickPrev, setPickPrev] = useState<string | null>(null), [calOpen, setCalOpen] = useState(false);
+  const pickRef = useRef(pickDate); pickRef.current = pickDate;
+  const resetPick = () => { setPickDate(null); setPickPrev(null); setCalOpen(false); };
   const [byeText, setByeText] = useState('הבריף יצא לדרך. שיהיה בהצלחה.');
   const timer = useRef<number | null>(null);
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
   const cur = stack[stack.length - 1];
-  const go = (s: Scr) => { setDay(''); setStack(x => [...x, s]); };
-  const back = () => { setDay(''); setStack(x => x.length > 1 ? x.slice(0, -1) : x); };
-  const toScreen = (s: Scr) => { setDay(''); setStack(x => { const i = x.lastIndexOf(s); return i >= 0 ? x.slice(0, i + 1) : [...x, s]; }); };
+  const go = (s: Scr) => { setDay(''); resetPick(); setStack(x => [...x, s]); };
+  const back = () => { setDay(''); resetPick(); setStack(x => x.length > 1 ? x.slice(0, -1) : x); };
+  const toScreen = (s: Scr) => { setDay(''); resetPick(); setStack(x => { const i = x.lastIndexOf(s); return i >= 0 ? x.slice(0, i + 1) : [...x, s]; }); };
   const finish = (text: string, act: () => void) => { setByeText(text); setStack(x => [...x, 'go']); timer.current = window.setTimeout(act, 1900); };
 
   const execTabs = tabs.filter(exec), otherTabs = tabs.filter(t => !exec(t));
@@ -111,6 +116,15 @@ export default function AssignWizardV2(props: AssignWizardProps) {
     const list = listRef.current; if (!list) return;
     const r = list.getBoundingClientRect();
     if (x < r.left - 40 || x > r.right + 40 || y < r.top - 30 || y > r.bottom + 30) { setHover(null); return; }
+    const groups = [...list.querySelectorAll<HTMLElement>('[data-group]')];
+    if (groups.length) {
+      // Later days: the group under the pointer decides the date; entering a group from its heading puts the brief first.
+      const gi = Math.max(0, groups.reduce((k, g, i) => g.getBoundingClientRect().top <= y ? i : k, 0));
+      const g = groups[gi], gRows = [...g.querySelectorAll<HTMLElement>('[data-q]')];
+      const before = gRows.find(el => { const rr = el.getBoundingClientRect(); return y < rr.top + rr.height / 2; });
+      const next = before || groups.slice(gi + 1).map(x => x.querySelector<HTMLElement>('[data-q]')).find(Boolean);
+      setHover({date: g.dataset.group!, beforeId: next ? Number(next.dataset.q) : undefined}); return;
+    }
     const rows = [...list.querySelectorAll<HTMLElement>('[data-q]')];
     const before = rows.find(el => { const rr = el.getBoundingClientRect(); return y < rr.top + rr.height / 2; });
     setHover({date: dateForPlanDay(dayRef.current), beforeId: before ? Number(before.dataset.q) : undefined});
@@ -120,7 +134,7 @@ export default function AssignWizardV2(props: AssignWizardProps) {
   useEffect(() => {
     if (!dragging) return;
     const move = (e: PointerEvent) => { const d = dragRef.current; if (!d) return; e.preventDefault(); const active = d.active || Math.hypot(e.clientX - d.sx, e.clientY - d.sy) > 4; setDrag({...d, x: e.clientX - d.ox, y: e.clientY - d.oy, active}); if (active) findSpot(e.clientX, e.clientY); };
-    const up = () => { const d = dragRef.current, h = hoverRef.current; if (d?.active && toSrcRef.current && placeMember) setPlans(p => { const n = {...p}; delete n[placeMember]; return n; }); else if (d?.active && h && placeMember) setPlans(p => ({...p, [placeMember]: h})); else if (d && !d.active && placeMember) setPlans(p => ({...p, [placeMember]: {date: dateForPlanDay(dayRef.current)}})); clearTimeout(tabWait.current.t); tabWait.current = {day: null}; setDrag(null); setHover(null); setToSrc(false); };
+    const up = () => { const d = dragRef.current, h = hoverRef.current; if (d?.active && toSrcRef.current && placeMember) setPlans(p => { const n = {...p}; delete n[placeMember]; return n; }); else if (d?.active && h && placeMember) setPlans(p => ({...p, [placeMember]: h})); else if (d && !d.active && placeMember) { const later = dayRef.current === 'בהמשך' ? pickRef.current || listRef.current?.querySelector<HTMLElement>('[data-group]')?.dataset.group : undefined; setPlans(p => ({...p, [placeMember]: {date: later || dateForPlanDay(dayRef.current)}})); } clearTimeout(tabWait.current.t); tabWait.current = {day: null}; setDrag(null); setHover(null); setToSrc(false); };
     window.addEventListener('pointermove', move, {passive: false}); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
     return () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -130,7 +144,7 @@ export default function AssignWizardV2(props: AssignWizardProps) {
   const qRow = (x: Brief, n: number, id: string, withDue = false) => <div key={x.id} data-q={x.id} className={'naw-q ' + (x.frozen ? 'waiting' : memberStatus(x, id))}>
     <span>{n}. {ai(rowText(x))}</span>{withDue && <span className="naw-q-due"><Clock/>{x.deadline ? (planDay(x.deadline.slice(0, 10)) === 'היום' ? 'היום' : x.deadline.slice(8, 10) + '.' + Number(x.deadline.slice(5, 7))) + ', ' + x.deadline.slice(11, 16) : ''}</span>}</div>;
   const incoming = (n: number, overlay = false, src?: 'live' | 'empty') => <div className={'naw-q naw-new' + (src === 'empty' ? ' naw-src-empty' : src ? '' : drag?.active && !overlay ? ' naw-ghost' : '')} onPointerDown={overlay ? undefined : startDrag} role="button" tabIndex={overlay ? -1 : 0} aria-label={'גרירת הבריף ' + b.title + ' לרשימה'}>
-    <span>{n ? n + '. ' : ''}{b.title} · {ai(meta.action)} (חדש)</span></div>;
+    <span>{n ? n + '. ' : ''}{b.title} · {ai(meta.action)} (חדש)</span>{src && <button type="button" className="naw-cal-btn" aria-label="בחירת יום בלוח השנה" aria-expanded={calOpen} onPointerDown={e => e.stopPropagation()} onClick={() => setCalOpen(v => !v)}><CalendarV2/></button>}</div>;
   const dayTabs = (counts: (d: string) => number, sel: string, onSel: (d: string) => void) => <div className="naw-days" role="tablist">{PLAN_DAYS.map(d => <button key={d} type="button" role="tab" data-day-tab={d} aria-selected={d === sel} className={d === sel ? 'naw-on' : ''} onClick={() => onSel(d)}>{d} · {counts(d)}</button>)}</div>;
 
   /* ---------- header ---------- */
@@ -208,11 +222,21 @@ export default function AssignWizardV2(props: AssignWizardProps) {
   } else if (cur.startsWith('place:')) {
     const t = placeTab!; const id = assign[keyOf(t)]; const pl = plans[id]; const shown = toSrc ? null : hover || pl; const inDay = shown && planDay(shown.date) === placeDay;
     const rows = queues[placeDay] || []; const at = inDay ? (shown!.beforeId === undefined ? rows.length : Math.max(0, rows.findIndex(r => r.id === shown!.beforeId))) : -1;
+    const isLater = placeDay === 'בהמשך', later = queues['בהמשך'] || [], dOf = (x: Brief) => memberPlanDate(x, id).slice(0, 10);
+    const shownLater = shown && planDay(shown.date) === 'בהמשך' ? shown.date.slice(0, 10) : null;
+    const groupDates = pickDate ? [pickDate] : [...new Set([...later.map(dOf), ...(shownLater ? [shownLater] : [])])].sort();
+    const unplace = () => setPlans(p => { const n = {...p}; delete n[id]; return n; });
+    const onPick = (v: string) => { if (pickDate === null && pickPrev === null) setPickPrev(placeDay); if (pl) unplace(); const pd = planDay(v); if (pd !== 'בהמשך') { setPickDate(null); setDay(pd); } else { setPickDate(v); setDay('בהמשך'); } };
+    const onClear = () => { if (pl) unplace(); setDay(pickPrev ?? ''); setPickDate(null); setPickPrev(null); };
+    const dayHead = (g: string, n: number) => { const dt = new Date(g + 'T12:00:00'); return `${['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'][dt.getDay()]} · ${dt.getDate()}.${dt.getMonth() + 1} · ${n} ${n === 1 ? 'בריף' : 'בריפים'}`; };
+    const group = (g: string) => { const gr = later.filter(x => dOf(x) === g); const here = shownLater === g; const ga = here ? (shown!.beforeId !== undefined && gr.some(r => r.id === shown!.beforeId) ? gr.findIndex(r => r.id === shown!.beforeId) : gr.length) : -1;
+      return <div key={g} className="naw-group" data-group={g}><p className="naw-group-h">{dayHead(g, gr.length + (here ? 1 : 0))}</p><div className="naw-group-rows">{gr.map((x, i) => <Fragment key={x.id}>{ga === i && incoming(i + 1)}{qRow(x, i + 1 + (ga >= 0 && ga <= i ? 1 : 0), id)}</Fragment>)}{ga === gr.length && incoming(gr.length + 1)}{!gr.length && ga < 0 && <p className="naw-drop">לשיבוץ ביום זה, אפשר לגרור לכאן</p>}</div></div>; };
     head = personHead(id, `שיבוץ בריף ל${first(nameOf(id))}`, `בוחרים יום וגוררים את הבריף למקום ברשימה של ${first(nameOf(id))}.`);
     body = <div className="nbw-scroll naw-board">
-      <div className={'naw-source' + (toSrc ? ' naw-back' : '')} ref={srcRef}>{incoming(0, false, (!pl && !drag?.active) || toSrc ? 'live' : 'empty')}</div>
-      {dayTabs(d => (queues[d] || []).length + (shown && planDay(shown.date) === d ? 1 : 0), placeDay, setDay)}
-      <div className="naw-rows" ref={listRef}>{rows.map((x, i) => <Fragment key={x.id}>{at === i && incoming(i + 1)}{qRow(x, i + 1 + (at >= 0 && at <= i ? 1 : 0), id)}</Fragment>)}{at === rows.length && incoming(rows.length + 1)}{!rows.length && at < 0 && <p className="naw-empty-txt">אין בריפים ביום הזה. אפשר לגרור לכאן.</p>}</div></div>;
+      <div className={'naw-source' + (toSrc ? ' naw-back' : '')} ref={srcRef}>{incoming(0, false, (!pl && !drag?.active) || toSrc ? 'live' : 'empty')}
+        {calOpen && <div className="dp-pop naw-cal-pop" onClick={e => e.preventDefault()}><DeadlinePicker dateOnly label="בחירת יום לשיבוץ" value={pickDate || pl?.date?.slice(0, 10) || ''} onChange={onPick} onClose={() => setCalOpen(false)} reset={{label: 'ניקוי בחירה', onClick: onClear}}/></div>}</div>
+      {dayTabs(d => (queues[d] || []).length + (shown && planDay(shown.date) === d ? 1 : 0), placeDay, d => { setDay(d); setPickDate(null); setPickPrev(null); })}
+      {isLater ? <div className="naw-rows naw-later" ref={listRef}>{groupDates.length ? groupDates.map(group) : <p className="naw-empty-txt">אין בריפים בהמשך. אפשר לבחור יום בלוח השנה.</p>}</div> : <div className="naw-rows" ref={listRef}>{rows.map((x, i) => <Fragment key={x.id}>{at === i && incoming(i + 1)}{qRow(x, i + 1 + (at >= 0 && at <= i ? 1 : 0), id)}</Fragment>)}{at === rows.length && incoming(rows.length + 1)}{!rows.length && at < 0 && <p className="naw-empty-txt">אין בריפים ביום הזה. אפשר לגרור לכאן.</p>}</div>}</div>;
     buttons = <><Btn k="primary" off={!pl} onClick={() => toScreen('b3')}>קבעתי, נמשיך</Btn><Btn k="dark" onClick={back}>הקודם</Btn></>;
   } else if (cur === 'b9' || cur === 'recap') {
     head = null;

@@ -356,3 +356,17 @@
 .nhv .nhv-row.is-missing { background: #f9e3e4; }
 .nhv .nhv-row.is-missing .nhv-row-head { cursor: default; }
 .nhv .nhv-warn { display: grid; place-items: center; width: 20px; height: 20px; }
+
+/* Placement · later days grouped by date, calendar pick (Yosi 25.10) */
+.naw-source { position: relative; }
+.naw-source .naw-q { padding-inline-end: 8px; }
+.naw-cal-btn { all: unset; display: inline-grid; place-items: center; width: 24px; height: 24px; color: #e85356; cursor: pointer; flex: none; }
+.naw-cal-btn svg { width: 20px !important; height: 20px !important; }
+.naw-cal-btn svg * { stroke: currentColor !important; }
+.naw-src-empty .naw-cal-btn { color: #f19a9c; }
+.naw-source .naw-cal-pop { left: 0; right: auto; top: calc(100% + 6px); }
+.naw-later { gap: 18px; }
+.naw-group { display: flex; flex-direction: column; gap: 10px; }
+.naw-group-h { margin: 0; font-size: 12px; color: #666; }
+.naw-group-rows { display: flex; flex-direction: column; gap: 8px; }
+.naw-drop { margin: 0; border: 1px dashed #c9c9c9; border-radius: 6px; padding: 9px 14px; font-size: 12px; color: #b5b5b5; min-height: 36px; box-sizing: border-box; display: flex; align-items: center; }

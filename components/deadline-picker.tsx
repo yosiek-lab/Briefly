@@ -11,14 +11,14 @@ const ymd=(d:Date)=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate()
 const sameDay=(a:Date,b:Date)=>a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
 
 // dateOnly + anyDay: the same picker for plain date choices (statistics ranges etc.), Yosi 25.10.
-export default function DeadlinePicker({value,onChange,onClose,dateOnly=false,anyDay=false,label,extra}:{value:string;onChange:(v:string)=>void;onClose:()=>void;dateOnly?:boolean;anyDay?:boolean;label?:string;extra?:{label:string;onClick:()=>void}}){
+export default function DeadlinePicker({value,onChange,onClose,dateOnly=false,anyDay=false,label,extra,reset}:{value:string;onChange:(v:string)=>void;onClose:()=>void;dateOnly?:boolean;anyDay?:boolean;label?:string;extra?:{label:string;onClick:()=>void};reset?:{label:string;onClick:()=>void}}){
  const today=useMemo(()=>{const t=new Date();t.setHours(0,0,0,0);return t;},[]);
  const picked=value?new Date(dateOnly&&/^\d{4}-\d{2}-\d{2}$/.test(value)?value+'T12:00':value):null;
  const [month,setMonth]=useState(()=>{const d=picked&&!isNaN(+picked)?picked:today;return new Date(d.getFullYear(),d.getMonth(),1);});
  const [day,setDay]=useState<Date|null>(picked&&!isNaN(+picked)?new Date(picked.getFullYear(),picked.getMonth(),picked.getDate()):null);
  const [time,setTime]=useState(picked&&!isNaN(+picked)?pad(picked.getHours())+':'+pad(picked.getMinutes()):'16:00');
  const ref=useRef<HTMLDivElement>(null),timesRef=useRef<HTMLDivElement>(null);
- useEffect(()=>{const down=(e:MouseEvent)=>{if(!ref.current?.contains(e.target as Node)&&!(e.target as HTMLElement).closest?.('.bw-deadline, .dp-trigger'))onClose();};const key=(e:KeyboardEvent)=>{if(e.key==='Escape'){e.stopPropagation();onClose();}};document.addEventListener('mousedown',down);document.addEventListener('keydown',key,true);return()=>{document.removeEventListener('mousedown',down);document.removeEventListener('keydown',key,true);};},[onClose]);
+ useEffect(()=>{const down=(e:MouseEvent)=>{if(!ref.current?.contains(e.target as Node)&&!(e.target as HTMLElement).closest?.('.bw-deadline, .dp-trigger, .naw-cal-btn'))onClose();};const key=(e:KeyboardEvent)=>{if(e.key==='Escape'){e.stopPropagation();onClose();}};document.addEventListener('mousedown',down);document.addEventListener('keydown',key,true);return()=>{document.removeEventListener('mousedown',down);document.removeEventListener('keydown',key,true);};},[onClose]);
  useEffect(()=>{const el=timesRef.current?.querySelector('[aria-pressed=true]') as HTMLElement|null;if(el&&timesRef.current)timesRef.current.scrollTop=el.offsetTop-timesRef.current.clientHeight/2+el.clientHeight/2;},[]);
  const cells=useMemo(()=>{const first=new Date(month);const start=new Date(first);start.setDate(1-first.getDay());return Array.from({length:42},(_,i)=>{const d=new Date(start);d.setDate(start.getDate()+i);return d;});},[month]);
  const rows=cells.slice(35).every(d=>d.getMonth()!==month.getMonth())?cells.slice(0,35):cells;
@@ -38,7 +38,7 @@ export default function DeadlinePicker({value,onChange,onClose,dateOnly=false,an
     {rows.map(d=>{const out=d.getMonth()!==month.getMonth(),off=blocked(d),on=!!day&&sameDay(d,day),isToday=sameDay(d,today);
      return <button type="button" key={+d} disabled={off} aria-pressed={on} className={'bw-dp-day'+(out?' is-out':'')+(isToday?' is-today':'')+(on?' is-on':'')} onClick={()=>{setDay(d);commit(d,time);}}>{d.getDate()}</button>;})}
    </div>
-   <footer className="bw-dp-foot"><button type="button" onClick={()=>{let d=new Date(today);while(blocked(d))d.setDate(d.getDate()+1);setMonth(new Date(d.getFullYear(),d.getMonth(),1));setDay(d);commit(d,time);}}>היום</button>{extra&&<button type="button" className="bw-dp-extra" onClick={()=>{extra.onClick();onClose();}}>{extra.label}</button>}{!anyDay&&<span>שישי ושבת לא זמינים</span>}</footer>
+   <footer className="bw-dp-foot">{reset?<button type="button" onClick={()=>{reset.onClick();onClose();}}>{reset.label}</button>:<button type="button" onClick={()=>{let d=new Date(today);while(blocked(d))d.setDate(d.getDate()+1);setMonth(new Date(d.getFullYear(),d.getMonth(),1));setDay(d);commit(d,time);}}>היום</button>}{extra&&<button type="button" className="bw-dp-extra" onClick={()=>{extra.onClick();onClose();}}>{extra.label}</button>}{!anyDay&&<span>שישי ושבת לא זמינים</span>}</footer>
   </div>
   {!dateOnly&&<div className="bw-dp-times" ref={timesRef} aria-label="שעה">
    {TIMES.map(t=><button type="button" key={t} aria-pressed={t===time} className={'bw-dp-time'+(t===time?' is-on':'')} onClick={()=>{setTime(t);commit(day,t);if(day)onClose();}}>{t}</button>)}
