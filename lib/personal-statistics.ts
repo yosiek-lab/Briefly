@@ -4,9 +4,9 @@ import {buildAnalytics,dayKey,distribution,splitSession,type AnalyticsStore,type
 import {collectPersonalProcess,summarizeProcess,type ProcessBrief,type ProcessTotals} from './personal-process';
 import {parseTime} from './analytics';
 
-export type PersonalPeriod='day'|'week'|'month'|'year';
+export type PersonalPeriod='day'|'week'|'month'|'year'|'custom';
 export type PersonalSource='demo'|'recorded';
-export interface PersonalFilters {client?:string;department?:string;focus?:string;}
+export interface PersonalFilters {client?:string;department?:string;focus?:string;from?:string;to?:string;}
 export interface PersonalBriefRow {department:string;finalRound:number;late:boolean;lifeHours:number|null;partial:boolean;open:boolean;id:number;client:string;title:string;hours:number|null;responseHours:number|null;rounds:number;followup:boolean;returned:boolean;pending:boolean;}
 export interface PersonalResponse {decision?:ResponseItem['decision'];start:string;end:string;kind:ResponseItem['kind'];hours:number;briefId:number;client:string;title:string;}
 export interface PersonalInsight {kind:'praise'|'attention'|'suggestion';title:string;text:string;}
@@ -28,8 +28,11 @@ export interface PersonalSnapshot {
 const hour=3600000;
 const sameJob=(a:OrgUser,b:OrgUser)=>a.role===b.role&&(a.role!=='studio'||(a.job||'סטודיו')===(b.job||'סטודיו'));
 const filters=(from:string,to:string)=>({from,to,client:'all',department:'all',team:'all',member:'all',traffic:'all',account:'all'});
-function bounds(period:PersonalPeriod,now:Date){
+function bounds(period:PersonalPeriod,now:Date,range?:{from?:string;to?:string}){
+ // Custom range (Yosi, 25.10): any from/to the person picks, never past today.
+ if(period==='custom'&&range?.from&&range?.to){const a=new Date(range.from+'T00:00:00'),b0=new Date(range.to+'T00:00:00'),todayD=new Date(now.getFullYear(),now.getMonth(),now.getDate());const b=b0>todayD?todayD:b0;const lo=a<=b?a:b,hi=a<=b?b:a;const endAt=dayKey(hi)===dayKey(todayD)?now.getTime():hi.getTime()+86400000-1;return {from:dayKey(lo),to:dayKey(hi),start:lo.getTime(),end:endAt,days:Math.round((hi.getTime()-lo.getTime())/86400000)+1};}
  const today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),from=new Date(today),to=dayKey(today);
+ if(period==='custom')from.setDate(from.getDate()-29);
  if(period==='week')from.setDate(from.getDate()-6);
  if(period==='month')from.setDate(from.getDate()-29);
  if(period==='year')from.setDate(from.getDate()-364);
@@ -49,7 +52,7 @@ function scoped(s:DemoState,store:AnalyticsStore,user:OrgUser,period:PersonalPer
  const labels=(key:string)=>period==='year'?key.slice(5)+'/'+key.slice(2,4):period==='day'?key+':00':key.slice(8,10)+'.'+key.slice(5,7);
  if(period==='day'){for(let n=0;n<24;n++){const key=String(n).padStart(2,'0');trend.set(key,{key,label:labels(key),hours:0,handled:0,briefs:0});}}
  else if(period==='year'){const a=new Date(begin);a.setDate(1);for(let i=0;i<13&&a.getTime()<end;i++){const key=dayKey(a).slice(0,7);trend.set(key,{key,label:labels(key),hours:0,handled:0,briefs:0});a.setMonth(a.getMonth()+1);}}
- else {const a=new Date(begin);a.setHours(0,0,0,0);for(let i=0;i<(period==='week'?7:30);i++){const key=dayKey(a);trend.set(key,{key,label:labels(key),hours:0,handled:0,briefs:0});a.setDate(a.getDate()+1);}}
+ else {const a=new Date(begin);a.setHours(0,0,0,0);for(let i=0,n=Math.min(400,Math.round((end-begin)/86400000)+1);i<n;i++){const key=dayKey(a);trend.set(key,{key,label:labels(key),hours:0,handled:0,briefs:0});a.setDate(a.getDate()+1);}}
  const rows:PersonalBriefRow[]=[],responses:PersonalResponse[]=[],pending:Scoped['pending']=[],days=new Set<string>();
  let hours=0,excludedLongSessions=0;const summaryTimes:number[]=[];const completedByBrief=new Map<number,number>();
  for(const row of result.rows){
@@ -92,16 +95,18 @@ export function personalStatistics(s:DemoState,store:AnalyticsStore,userId:strin
 }
 function computePersonalStatistics(s:DemoState,store:AnalyticsStore,userId:string,period:PersonalPeriod,source:PersonalSource,now=Date.now(),selection:PersonalFilters={}):PersonalSnapshot{
  const user=s.organization?.users.find(u=>u.id===userId);if(!user)throw new Error('פרופיל המשתמש אינו זמין.');
- const synthetic=store.demoBriefs?{...s,briefs:store.demoBriefs}:s,{from,to,start,end,days}=bounds(period,new Date(now));
- const current=scoped(synthetic,store,user,period,from,to,now,selection),rows=current.rows,completed=current.responses,waiting=current.pending;
+ const synthetic=store.demoBriefs?{...s,briefs:store.demoBriefs}:s,{from,to,start,end,days}=bounds(period,new Date(now),selection);
+ // A custom range is bucketed by day up to two months, by month beyond that.
+ const bucket:PersonalPeriod=period==='custom'?(days>62?'year':'month'):period;
+ const current=scoped(synthetic,store,user,bucket,from,to,now,selection),rows=current.rows,completed=current.responses,waiting=current.pending;
  const responseMean=mean(completed.filter(r=>r.kind==='message').map(r=>r.hours)),summaryMean=current.summaryTimes.length?distribution(current.summaryTimes).mean:null;
  const followups=rows.filter(r=>r.followup).length,followupRate=rows.length?followups/rows.length:null,handled=completed.length;
  const clients=[...new Set(rows.map(r=>r.client))].map(name=>{const mine=rows.filter(r=>r.client===name);return {name,briefs:mine.length,hours:current.hours===null?null:mine.reduce((n,r)=>n+(r.hours||0),0),followups:mine.filter(r=>r.followup).length};}).sort((a,b)=>(b.hours??b.briefs)-(a.hours??a.briefs));
- const peerUsers=s.organization!.users.filter(u=>u.active&&u.id!==user.id&&sameJob(u,user)),eligible=peerUsers.map(peer=>({peer,stat:scoped(synthetic,store,peer,period,from,to,now,selection)})).filter(x=>x.stat.rows.length>=5&&(x.stat.hours!==null&&x.stat.rows.some(r=>(r.hours||0)>0)||x.stat.responses.length>=5));
+ const peerUsers=s.organization!.users.filter(u=>u.active&&u.id!==user.id&&sameJob(u,user)),eligible=peerUsers.map(peer=>({peer,stat:scoped(synthetic,store,peer,bucket,from,to,now,selection)})).filter(x=>x.stat.rows.length>=5&&(x.stat.hours!==null&&x.stat.rows.some(r=>(r.hours||0)>0)||x.stat.responses.length>=5));
  const comparable=eligible.length>=3,means=(values:number[])=>values.length>=3?values.reduce((a,b)=>a+b,0)/values.length:null;
  const comparison={available:comparable,hoursPerBrief:comparable?means(eligible.map(x=>{const timed=x.stat.rows.filter(r=>(r.hours||0)>0);return timed.length?x.stat.hours!/timed.length:null;}).filter((n):n is number=>n!==null)):null,followupRate:comparable?means(eligible.map(x=>x.stat.rows.filter(r=>r.followup).length/x.stat.rows.length)):null,responseMean:comparable?means(eligible.map(x=>x.stat.responses.filter(r=>r.kind==='message').length>=5?mean(x.stat.responses.filter(r=>r.kind==='message').map(r=>r.hours)):null).filter((n):n is number=>n!==null)):null};
  const before=new Date(start);before.setDate(before.getDate()-days);const priorEnd=new Date(start-1),covered=parseTime(store.since)<=before.getTime();
- const previous=covered?scoped(synthetic,store,user,period,dayKey(before),dayKey(priorEnd),start,selection):null;
+ const previous=covered?scoped(synthetic,store,user,bucket,dayKey(before),dayKey(priorEnd),start,selection):null;
  const activeKinds=['traffic','account','approval','wrapup','message'] as const;
  const previousTimed=previous?.rows.filter(r=>(r.hours||0)>0)||[];
  const prior=previous?{from:dayKey(before),to:dayKey(priorEnd),hours:previous.hours,avgHours:previousTimed.length&&previous.hours!==null?previous.hours/previousTimed.length:null,
