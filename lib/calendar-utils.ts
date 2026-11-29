@@ -1,16 +1,40 @@
-export type CalendarEvent={id:number;date:Date;title:string;time:string;kind:string;place:string;people:string;note:string};
-export const addDays=(date:Date,n:number)=>new Date(date.getFullYear(),date.getMonth(),date.getDate()+n);
-export const weekStart=(date:Date)=>addDays(date,-date.getDay());
-export const dayKey=(date:Date)=>`${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
-export const dayNames=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
-const pad=(n:number)=>String(n).padStart(2,'0');
-export const fullDate=(date:Date)=>`${pad(date.getDate())}.${pad(date.getMonth()+1)}.${String(date.getFullYear()).slice(-2)}`;
-export const shortDayMonth=(date:Date)=>`${date.getDate()}.${date.getMonth()+1}`;
-export const timeOf=(date:Date)=>`${pad(date.getHours())}:${pad(date.getMinutes())}`;
-export const parseDay=(value:string)=>{const [y,m,d]=value.slice(0,10).split('-').map(Number);return new Date(y,(m||1)-1,d||1);};
-// An absence without an end date is current: it covers its first day through today.
-export function absenceDays(a:{from:string;to:string},today:Date):Set<string>{
- const out=new Set<string>();if(!a.from)return out;const from=parseDay(a.from);const to=a.to?parseDay(a.to):(today>from?today:from);
- for(let d=from;d<=to;d=addDays(d,1))out.add(dayKey(d));return out;
+// @ts-nocheck
+// Restored from the 24.11.2026 build (source was lost). Names recovered where possible.
+
+export const addDays = (e, t) => new Date(e.getFullYear(), e.getMonth(), e.getDate() + t);
+
+export const weekStart = (e) => addDays(e, -e.getDay());
+
+export const dayKey_2 = (e) => `${e.getFullYear()}-${e.getMonth()}-${e.getDate()}`;
+
+export const value_132 = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
+
+export const pad_4 = (e) => String(e).padStart(2, '0');
+
+export const shortDayMonth = (e) => `${e.getDate()}.${e.getMonth() + 1}`;
+
+export const timeOf = (e) => `${pad_4(e.getHours())}:${pad_4(e.getMinutes())}`;
+
+export const parseDay = (e) => {
+  let [y, m, r] = e.slice(0, 10).split('-').map(Number);
+  return new Date(y, (m || 1) - 1, r || 1);
+};
+
+export function absenceDays(e, t) {
+  let out = new Set();
+  if (!e.from) return out;
+  let r = parseDay(e.from),
+    i = e.to ? parseDay(e.to) : t > r ? t : r;
+  for (let e = r; e <= i; e = addDays(e, 1)) out.add(dayKey_2(e));
+  return out;
 }
-export const absenceClass=(type:string)=>type==='חופשה'?'vacation':type==='מחלה'?'sick':type==='יום צילום'?'shoot':'away';
+
+export const absenceClass = (e) =>
+  e === 'חופשה' ? 'vacation' : e === 'מחלה' ? 'sick' : e === 'יום צילום' ? 'shoot' : 'away';
+
+export const dayNames = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
+
+export const pad_5 = (e) => String(e).padStart(2, '0');
+
+export const fullDate = (e) =>
+  `${pad_5(e.getDate())}.${pad_5(e.getMonth() + 1)}.${String(e.getFullYear()).slice(-2)}`;

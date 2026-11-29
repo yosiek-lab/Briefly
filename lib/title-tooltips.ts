@@ -1,29 +1,142 @@
-// One tooltip look everywhere: any element's native `title` is shown as the app's dark tooltip instead of the browser's.
-// The text moves to data-tip-title while hovered so the browser bubble never appears, and is restored afterwards.
-export function enableTitleTooltips(){
- if(typeof document==='undefined')return;
- let tip:HTMLDivElement|null=null,arrow:HTMLSpanElement|null=null,owner:HTMLElement|null=null,timer=0;
- const ensure=()=>{if(tip)return tip;tip=document.createElement('div');tip.className='app-title-tip';tip.setAttribute('role','tooltip');tip.dir='rtl';arrow=document.createElement('span');arrow.className='app-title-tip-arrow';tip.appendChild(document.createElement('span'));tip.appendChild(arrow);document.body.appendChild(tip);return tip;};
- const hide=()=>{window.clearTimeout(timer);if(owner){const t=owner.getAttribute('data-tip-title');if(t!==null){owner.setAttribute('title',t);owner.removeAttribute('data-tip-title');}owner=null;}if(tip)tip.classList.remove('is-on');};
- const show=(el:HTMLElement)=>{const text=el.getAttribute('data-tip-title');if(!text)return;const t=ensure();(t.firstChild as HTMLElement).textContent=text;t.classList.remove('is-on','is-below');
-  const r=el.getBoundingClientRect();t.style.left='0px';t.style.top='0px';t.style.visibility='hidden';t.style.display='block';
-  // The bubble sits above the element, centred on it (below only when there is no room at the top). Yosi, 18.10.
-  const w=t.offsetWidth,h=t.offsetHeight;const cx=r.left+r.width/2;const left=Math.min(Math.max(6,cx-w/2),window.innerWidth-w-6);
-  let top=r.top-h-9,side='is-above';if(top<6){top=r.bottom+9;side='is-below';}
-  t.style.left=left+'px';t.style.top=top+'px';t.style.setProperty('--tip-arrow',(cx-left)+'px');t.classList.remove('is-left','is-right','is-above','is-below');t.classList.add(side);t.style.visibility='';requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.add('is-on')));};
- document.addEventListener('mouseover',e=>{const el=(e.target as Element|null)?.closest?.('[title],[data-tip-title]') as HTMLElement|null;if(el===owner)return;hide();if(!el||!el.getAttribute('title')&&!el.hasAttribute('data-tip-title'))return;
-  if(el.closest('svg')&&el.tagName.toLowerCase()!=='svg')return;
-  // Icons explain nothing on hover: an icon-only control shows no tip (its aria-label stays). Yosi, 18.10.
-  if(!(el.textContent||'').trim()&&!el.closest('.wz-tools')){el.removeAttribute('title');return;}
-  // Statistics pages (every dashboard): no hover text boxes. Yosi, 11.10.
-  if(el.closest('[data-no-tip],.statistics-workspace,.admin-statistics,.statistics-page')){el.removeAttribute('title');return;}
-  // A tip that only repeats what is already written on the element (a file name and its link, a label) is dropped,
-  // unless that text is cut off on screen. Yosi, 11.10.
-  {const t=(el.getAttribute('title')||el.getAttribute('data-tip-title')||'').trim(),shown=(el.textContent||'').replace(/\s+/g,' ').trim();
-   const cut=[el,...Array.from(el.querySelectorAll<HTMLElement>('*'))].some(x=>x.scrollWidth>x.clientWidth+1&&getComputedStyle(x).overflow!=='visible');
-   const base=(v:string)=>{const x=v.split(/[?#]/)[0].split('/').filter(Boolean).pop()||v;try{return decodeURIComponent(x);}catch{return x;}};
-   if(t&&shown&&!cut&&(shown.includes(t)||t.includes(shown)||base(t)===shown)){el.removeAttribute('title');return;}}
-  const text=el.getAttribute('title');if(text){el.setAttribute('data-tip-title',text);el.removeAttribute('title');}owner=el;timer=window.setTimeout(()=>{if(owner===el)show(el);},200);},true);
- document.addEventListener('mouseout',e=>{if(!owner)return;const to=(e as MouseEvent).relatedTarget as Node|null;if(to&&owner.contains(to))return;hide();},true);
- for(const ev of ['scroll','pointerdown','keydown','blur'])window.addEventListener(ev,hide,true);
+// @ts-nocheck
+// Restored from the 24.11.2026 build (source was lost). Names recovered where possible.
+
+export function enableTitleTooltips() {
+  if (typeof document > 'u') return;
+  let tip = null,
+    arrow = null,
+    owner = null,
+    timer = 0,
+    ensure = () =>
+      tip ||
+      ((tip = document.createElement('div')),
+      (tip.className = 'app-title-tip'),
+      tip.setAttribute('role', 'tooltip'),
+      (tip.dir = 'rtl'),
+      (arrow = document.createElement('span')),
+      (arrow.className = 'app-title-tip-arrow'),
+      tip.appendChild(document.createElement('span')),
+      tip.appendChild(arrow),
+      document.body.appendChild(tip),
+      tip),
+    hide = () => {
+      if ((window.clearTimeout(timer), owner)) {
+        let e = owner.getAttribute('data-tip-title');
+        (owner.hasAttribute('data-auto-tip')
+          ? (owner.removeAttribute('data-tip-title'),
+            owner.removeAttribute('title'),
+            owner.removeAttribute('data-auto-tip'))
+          : e !== null && (owner.setAttribute('title', e), owner.removeAttribute('data-tip-title')),
+          (owner = null));
+      }
+      tip && tip.classList.remove('is-on');
+    },
+    show = (e) => {
+      let text = e.getAttribute('data-tip-title');
+      if (!text) return;
+      let n = ensure();
+      ((n.firstChild.textContent = text), n.classList.remove('is-on', 'is-below'));
+      let r = e.getBoundingClientRect();
+      ((n.style.left = '0px'),
+        (n.style.top = '0px'),
+        (n.style.visibility = 'hidden'),
+        (n.style.display = 'block'));
+      let a = n.offsetWidth,
+        h = n.offsetHeight,
+        cx = r.left + r.width / 2,
+        left = Math.min(Math.max(6, cx - a / 2), window.innerWidth - a - 6),
+        top = r.top - h - 9,
+        side = 'is-above';
+      (top < 6 && ((top = r.bottom + 9), (side = 'is-below')),
+        (n.style.left = left + 'px'),
+        (n.style.top = top + 'px'),
+        n.style.setProperty('--tip-arrow', cx - left + 'px'),
+        n.classList.remove('is-left', 'is-right', 'is-above', 'is-below'),
+        n.classList.add(side),
+        (n.style.visibility = ''),
+        requestAnimationFrame(() => requestAnimationFrame(() => n.classList.add('is-on'))));
+    },
+    s = (e) => {
+      let t = e;
+      for (let e = 0; t && e < 4; e++, t = t.parentElement) {
+        if (t.hasAttribute?.('title') || t.hasAttribute?.('data-tip-title')) return null;
+        if (
+          getComputedStyle(t).textOverflow === 'ellipsis' &&
+          t.scrollWidth > t.clientWidth + 1 &&
+          (t.textContent || '').trim()
+        )
+          return t;
+      }
+      return null;
+    };
+  (document.addEventListener(
+    'mouseover',
+    (e) => {
+      let t = e.target?.closest?.('[title],[data-tip-title]');
+      if (!t) {
+        let n = s(e.target);
+        n &&
+          !n.closest('[data-no-tip],.statistics-workspace,.admin-statistics,.statistics-page') &&
+          (n.setAttribute('title', (n.textContent || '').replace(/\s+/g, ' ').trim()),
+          n.setAttribute('data-auto-tip', ''),
+          (t = n));
+      }
+      if (
+        t === owner ||
+        (hide(), !t || (!t.getAttribute('title') && !t.hasAttribute('data-tip-title'))) ||
+        (t.closest('svg') && t.tagName.toLowerCase() !== 'svg')
+      )
+        return;
+      if (!(t.textContent || '').trim() && !t.closest('.wz-tools')) {
+        t.removeAttribute('title');
+        return;
+      }
+      if (t.closest('[data-no-tip],.statistics-workspace,.admin-statistics,.statistics-page')) {
+        t.removeAttribute('title');
+        return;
+      }
+      {
+        let e = (t.getAttribute('title') || t.getAttribute('data-tip-title') || '').trim(),
+          shown = (t.textContent || '').replace(/\s+/g, ' ').trim(),
+          cut = [t, ...Array.from(t.querySelectorAll('*'))].some(
+            (e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflow !== 'visible',
+          );
+        if (
+          e &&
+          shown &&
+          !cut &&
+          (shown.includes(e) ||
+            e.includes(shown) ||
+            ((v) => {
+              let t = v.split(/[?#]/)[0].split('/').filter(Boolean).pop() || v;
+              try {
+                return decodeURIComponent(t);
+              } catch {
+                return t;
+              }
+            })(e) === shown)
+        ) {
+          t.removeAttribute('title');
+          return;
+        }
+      }
+      let text = t.getAttribute('title');
+      (text && (t.setAttribute('data-tip-title', text), t.removeAttribute('title')),
+        (owner = t),
+        (timer = window.setTimeout(() => {
+          owner === t && show(t);
+        }, 200)));
+    },
+    true,
+  ),
+    document.addEventListener(
+      'mouseout',
+      (e) => {
+        if (!owner) return;
+        let t = e.relatedTarget;
+        (t && owner.contains(t)) || hide();
+      },
+      true,
+    ));
+  for (let ev of ['scroll', 'pointerdown', 'keydown', 'blur']) window.addEventListener(ev, hide, true);
 }

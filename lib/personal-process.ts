@@ -1,67 +1,179 @@
-import {roundCompletions,type DemoState,type OrgUser} from './briefly.ts';
-import {parseTime,distribution,rangeLimits,type AnalyticsResult,type AnalyticsStore,type ResponseItem} from './analytics.ts';
-import {trafficDeliveryHours} from './traffic-response.ts';
+// @ts-nocheck
+// Restored from the 24.11.2026 build (source was lost). Names recovered where possible.
+import { distribution, parseTime, rangeLimits } from '@/lib/analytics';
+import { roundCompletions } from '@/lib/briefly';
+import { trafficDeliveryHours } from '@/lib/traffic-response';
 
-export interface ProcessBrief {
- id:number;title:string;client:string;department:string;returned:number;frozen:number;late:number;overdueOpen:boolean;pendingReturns:boolean;completed:number;followups:number;
- trafficDecisions:number[];trafficApproved:number[];trafficDelivery:number[];returnResubmitted:number[];wrapup:number[];afterSummary:number[];accountHandling:number[];chatReplies:number[];
- pendingTraffic:boolean;pendingWrapup:boolean;pendingAccount:boolean;
+export const hour_2 = 36e5;
+
+export const mean_2 = (values) => (values.length ? distribution(values).mean : null);
+
+export const durations = (items, kind, begin, end) =>
+  items
+    .filter(
+      (e) =>
+        e.kind === kind &&
+        !e.baseline &&
+        e.outcome === 'handled' &&
+        e.end &&
+        parseTime(e.end) >= begin &&
+        parseTime(e.end) < end,
+    )
+    .map((e) => (parseTime(e.end) - parseTime(e.start)) / hour_2)
+    .filter((e) => Number.isFinite(e) && e >= 0);
+
+export function summarizeProcess(rows) {
+  let times = (key) => rows.flatMap((e) => e[key]);
+  return {
+    briefs: rows.length,
+    creative: rows.filter((e) => e.department === 'creative').length,
+    studio: rows.filter((e) => e.department === 'studio').length,
+    combined: rows.filter((e) => e.department === 'combined').length,
+    returned: rows.reduce((e, t) => e + t.returned, 0),
+    frozen: rows.reduce((e, t) => e + t.frozen, 0),
+    late: rows.reduce((e, t) => e + t.late, 0),
+    overdueOpen: rows.filter((e) => e.overdueOpen).length,
+    pendingReturns: rows.filter((e) => e.pendingReturns).length,
+    completed: rows.reduce((e, t) => e + t.completed, 0),
+    followups: rows.reduce((e, t) => e + t.followups, 0),
+    trafficDecisions: times('trafficDecisions').length,
+    trafficDecisionMean: mean_2(times('trafficDecisions')),
+    trafficApprovedMean: mean_2(times('trafficApproved')),
+    trafficDeliveryMean: mean_2(times('trafficDelivery')),
+    trafficDeliveries: times('trafficDelivery').length,
+    returnResubmittedMean: mean_2(times('returnResubmitted')),
+    wrapupMean: mean_2(times('wrapup')),
+    afterSummaryMean: mean_2(times('afterSummary')),
+    accountHandlingMean: mean_2(times('accountHandling')),
+    chatMean: mean_2(times('chatReplies')),
+    pendingTraffic: rows.filter((e) => e.pendingTraffic).length,
+    pendingWrapup: rows.filter((e) => e.pendingWrapup).length,
+    pendingAccount: rows.filter((e) => e.pendingAccount).length,
+  };
 }
-export interface ProcessTotals {
- briefs:number;creative:number;studio:number;combined:number;returned:number;frozen:number;late:number;overdueOpen:number;pendingReturns:number;completed:number;followups:number;
- trafficDecisions:number;trafficDecisionMean:number|null;trafficApprovedMean:number|null;trafficDeliveryMean:number|null;trafficDeliveries:number;returnResubmittedMean:number|null;
- wrapupMean:number|null;afterSummaryMean:number|null;accountHandlingMean:number|null;chatMean:number|null;
- pendingTraffic:number;pendingWrapup:number;pendingAccount:number;
-}
-const hour=3600000;
-const mean=(values:number[])=>values.length?distribution(values).mean:null;
-const durations=(items:ResponseItem[],kind:ResponseItem['kind'],begin:number,end:number)=>items.filter(r=>r.kind===kind&&!r.baseline&&r.outcome==='handled'&&r.end&&parseTime(r.end)>=begin&&parseTime(r.end)<end).map(r=>(parseTime(r.end!)-parseTime(r.start))/hour).filter(n=>Number.isFinite(n)&&n>=0);
-export function summarizeProcess(rows:ProcessBrief[]):ProcessTotals{
- const times=(key:'trafficDecisions'|'trafficApproved'|'trafficDelivery'|'returnResubmitted'|'wrapup'|'afterSummary'|'accountHandling'|'chatReplies')=>rows.flatMap(r=>r[key]);
- return {briefs:rows.length,creative:rows.filter(r=>r.department==='creative').length,studio:rows.filter(r=>r.department==='studio').length,combined:rows.filter(r=>r.department==='combined').length,
-  returned:rows.reduce((n,r)=>n+r.returned,0),frozen:rows.reduce((n,r)=>n+r.frozen,0),late:rows.reduce((n,r)=>n+r.late,0),overdueOpen:rows.filter(r=>r.overdueOpen).length,pendingReturns:rows.filter(r=>r.pendingReturns).length,completed:rows.reduce((n,r)=>n+r.completed,0),followups:rows.reduce((n,r)=>n+r.followups,0),
-  trafficDecisions:times('trafficDecisions').length,trafficDecisionMean:mean(times('trafficDecisions')),trafficApprovedMean:mean(times('trafficApproved')),trafficDeliveryMean:mean(times('trafficDelivery')),trafficDeliveries:times('trafficDelivery').length,returnResubmittedMean:mean(times('returnResubmitted')),
-  wrapupMean:mean(times('wrapup')),afterSummaryMean:mean(times('afterSummary')),accountHandlingMean:mean(times('accountHandling')),chatMean:mean(times('chatReplies')),
-  pendingTraffic:rows.filter(r=>r.pendingTraffic).length,pendingWrapup:rows.filter(r=>r.pendingWrapup).length,pendingAccount:rows.filter(r=>r.pendingAccount).length};
-}
-function collectProcess(s:DemoState,store:AnalyticsStore,user:OrgUser|undefined,from:string,to:string,now:number,allowedIds?:Set<number>):ProcessBrief[]{
- const {start,end}=rangeLimits(from,to,now),all=store.demoBriefs||s.briefs,rows:ProcessBrief[]=[];
- const traffic=user?.role==='traffic'||user?.role==='trafficManager',account=user?.role==='account'||user?.role==='accountManager';
- if(user&&!traffic&&!account)return rows;
- for(const brief of all){
-  if(brief.splitIds?.length||allowedIds&&!allowedIds.has(brief.id)||user&&(traffic?brief.trafficId||'traffic':brief.accountId||'account')!==user.id)continue;
-  const record=store.records[brief.id];if(!record)continue;
-  const events=record.events.filter(e=>parseTime(e.at)<end).sort((a,b)=>parseTime(a.at)-parseTime(b.at));
-  const inRange=(at:string)=>parseTime(at)>=start&&parseTime(at)<end;
-  const responses=(record.responses||[]).filter(r=>!user||r.personId===user.id);
-  const allHandled=responses.filter(r=>r.kind==='traffic'&&r.outcome==='handled'&&!r.baseline&&r.end&&inRange(r.end));
-  const trafficDecisions=allHandled.map(r=>(parseTime(r.end!)-parseTime(r.start))/hour).filter(n=>n>=0&&Number.isFinite(n));
-  const trafficApproved=allHandled.filter(r=>r.decision==='approved').map(r=>(parseTime(r.end!)-parseTime(r.start))/hour).filter(n=>n>=0&&Number.isFinite(n));
-  const returnResubmitted:number[]=[];
-  for(const event of events.filter(e=>e.returned)){const next=events.find(e=>e.round===event.round&&e.phase==='traffic'&&parseTime(e.at)>parseTime(event.at));if(next&&inRange(next.at))returnResubmitted.push((parseTime(next.at)-parseTime(event.at))/hour);}
-  const completions=events.filter(e=>e.finished&&inRange(e.at));
-  const latest=events.at(-1),lastReturn=[...events].reverse().find(e=>e.returned);
-  const overdueOpen=!!latest&&['active','pending','returned'].includes(latest.stage)&&Number.isFinite(parseTime(latest.deadline))&&parseTime(latest.deadline)<end;
-  const pendingReturns=!!lastReturn&&latest?.stage==='returned'&&!events.some(e=>e.phase==='traffic'&&e.round===lastReturn.round&&parseTime(e.at)>parseTime(lastReturn.at));
-  const afterSummary:number[]=[];
-  if(traffic||!user)for(const finished of completions){
-   const summaries=[...(brief.memberSummaries||[]),...roundCompletions(brief).flatMap(c=>c.memberSummaries||[])].filter(m=>m.round===finished.round&&parseTime(m.savedAt)<=parseTime(finished.at));
-   const saved=brief.roles.every(role=>summaries.some(m=>m.role===role))?summaries.sort((a,b)=>parseTime(b.savedAt)-parseTime(a.savedAt))[0]:undefined;
-   if(saved)afterSummary.push((parseTime(finished.at)-parseTime(saved.savedAt))/hour);
+
+export function collectProcess(e, store, user, r, i, now, allowedIds) {
+  let { start: start, end: end } = rangeLimits(r, i, now),
+    all = store.demoBriefs || e.briefs,
+    rows = [],
+    traffic = user?.role === 'traffic' || user?.role === 'trafficManager',
+    account = user?.role === 'account' || user?.role === 'accountManager';
+  if (user && !traffic && !account) return rows;
+  for (let brief of all) {
+    if (
+      brief.splitIds?.length ||
+      (allowedIds && !allowedIds.has(brief.id)) ||
+      (user && (traffic ? brief.trafficId || 'traffic' : brief.accountId || 'account') !== user.id)
+    )
+      continue;
+    let record = store.records[brief.id];
+    if (!record) continue;
+    let events = record.events
+        .filter((e) => parseTime(e.at) < end)
+        .sort((e, b) => parseTime(e.at) - parseTime(b.at)),
+      inRange = (e) => parseTime(e) >= start && parseTime(e) < end,
+      responses = (record.responses || []).filter((e) => !user || e.personId === user.id),
+      allHandled = responses.filter(
+        (e) => e.kind === 'traffic' && e.outcome === 'handled' && !e.baseline && e.end && inRange(e.end),
+      ),
+      trafficDecisions = allHandled
+        .map((e) => (parseTime(e.end) - parseTime(e.start)) / hour_2)
+        .filter((e) => e >= 0 && Number.isFinite(e)),
+      trafficApproved = allHandled
+        .filter((e) => e.decision === 'approved')
+        .map((e) => (parseTime(e.end) - parseTime(e.start)) / hour_2)
+        .filter((e) => e >= 0 && Number.isFinite(e)),
+      returnResubmitted = [];
+    for (let event of events.filter((e) => e.returned)) {
+      let next = events.find(
+        (t) => t.round === event.round && t.phase === 'traffic' && parseTime(t.at) > parseTime(event.at),
+      );
+      next && inRange(next.at) && returnResubmitted.push((parseTime(next.at) - parseTime(event.at)) / hour_2);
+    }
+    let completions = events.filter((e) => e.finished && inRange(e.at)),
+      _ = events.at(-1),
+      lastReturn = [...events].reverse().find((e) => e.returned),
+      overdueOpen =
+        !!_ &&
+        ['active', 'pending', 'returned'].includes(_.stage) &&
+        Number.isFinite(parseTime(_.deadline)) &&
+        parseTime(_.deadline) < end,
+      pendingReturns =
+        !!lastReturn &&
+        _?.stage === 'returned' &&
+        !events.some(
+          (e) =>
+            e.phase === 'traffic' &&
+            e.round === lastReturn.round &&
+            parseTime(e.at) > parseTime(lastReturn.at),
+        ),
+      afterSummary = [];
+    if (traffic || !user)
+      for (let finished of completions) {
+        let summaries = [
+            ...(brief.memberSummaries || []),
+            ...roundCompletions(brief).flatMap((e) => e.memberSummaries || []),
+          ].filter((m) => m.round === finished.round && parseTime(m.savedAt) <= parseTime(finished.at)),
+          saved = brief.roles.every((role) => summaries.some((m) => m.role === role))
+            ? summaries.sort((e, b) => parseTime(b.savedAt) - parseTime(e.savedAt))[0]
+            : void 0;
+        saved && afterSummary.push((parseTime(finished.at) - parseTime(saved.savedAt)) / hour_2);
+      }
+    let row = {
+      id: brief.id,
+      title: brief.title,
+      client: brief.client,
+      department: brief.department,
+      returned: events.filter((e) => e.returned && inRange(e.at)).length,
+      frozen: events.filter((e) => e.frozenStarted && inRange(e.at)).length,
+      late: completions.filter(
+        (e) => Number.isFinite(parseTime(e.deadline)) && parseTime(e.at) > parseTime(e.deadline),
+      ).length,
+      overdueOpen: overdueOpen,
+      pendingReturns: pendingReturns,
+      completed: completions.length,
+      followups: events.filter(
+        (e) => e.kind !== 'baseline' && e.phase === 'draft' && e.round > 1 && inRange(e.at),
+      ).length,
+      trafficDecisions: trafficDecisions,
+      trafficApproved: trafficApproved,
+      trafficDelivery: trafficDeliveryHours(record, start, end),
+      returnResubmitted: returnResubmitted,
+      wrapup: durations(responses, 'wrapup', start, end),
+      afterSummary: afterSummary,
+      accountHandling: durations(responses, 'account', start, end),
+      chatReplies: durations(responses, 'message', start, end),
+      pendingTraffic: responses.some(
+        (e) => e.kind === 'traffic' && (!e.end || parseTime(e.end) >= end) && parseTime(e.start) < end,
+      ),
+      pendingWrapup: responses.some(
+        (e) => e.kind === 'wrapup' && (!e.end || parseTime(e.end) >= end) && parseTime(e.start) < end,
+      ),
+      pendingAccount: responses.some(
+        (e) => e.kind === 'account' && (!e.end || parseTime(e.end) >= end) && parseTime(e.start) < end,
+      ),
+    };
+    (events.some((e) => e.kind !== 'baseline' && inRange(e.at)) ||
+      responses.some((e) => (e.end ? inRange(e.end) : inRange(e.start))) ||
+      afterSummary.length ||
+      overdueOpen ||
+      pendingReturns ||
+      row.pendingTraffic ||
+      row.pendingWrapup ||
+      row.pendingAccount) &&
+      rows.push(row);
   }
-  const row:ProcessBrief={id:brief.id,title:brief.title,client:brief.client,department:brief.department,
-   returned:events.filter(e=>e.returned&&inRange(e.at)).length,frozen:events.filter(e=>e.frozenStarted&&inRange(e.at)).length,
-   late:completions.filter(e=>Number.isFinite(parseTime(e.deadline))&&parseTime(e.at)>parseTime(e.deadline)).length,overdueOpen,pendingReturns,completed:completions.length,
-   followups:events.filter(e=>e.kind!=='baseline'&&e.phase==='draft'&&e.round>1&&inRange(e.at)).length,
-   trafficDecisions,trafficApproved,trafficDelivery:trafficDeliveryHours(record,start,end),returnResubmitted,wrapup:durations(responses,'wrapup',start,end),afterSummary,
-   accountHandling:durations(responses,'account',start,end),chatReplies:durations(responses,'message',start,end),
-   pendingTraffic:responses.some(r=>r.kind==='traffic'&&(!r.end||parseTime(r.end)>=end)&&parseTime(r.start)<end),
-   pendingWrapup:responses.some(r=>r.kind==='wrapup'&&(!r.end||parseTime(r.end)>=end)&&parseTime(r.start)<end),
-   pendingAccount:responses.some(r=>r.kind==='account'&&(!r.end||parseTime(r.end)>=end)&&parseTime(r.start)<end)};
-  const activity=events.some(e=>e.kind!=='baseline'&&inRange(e.at))||responses.some(r=>r.end?inRange(r.end):inRange(r.start))||afterSummary.length||overdueOpen||pendingReturns||row.pendingTraffic||row.pendingWrapup||row.pendingAccount;
-  if(activity)rows.push(row);
- }
- return rows.sort((a,b)=>(b.returned+b.frozen+b.late+b.followups)-(a.returned+a.frozen+a.late+a.followups)||a.client.localeCompare(b.client,'he'));
+  return rows.sort(
+    (e, b) =>
+      b.returned + b.frozen + b.late + b.followups - (e.returned + e.frozen + e.late + e.followups) ||
+      e.client.localeCompare(b.client, 'he'),
+  );
 }
-export function collectPersonalProcess(s:DemoState,store:AnalyticsStore,user:OrgUser,from:string,to:string,now:number){return collectProcess(s,store,user,from,to,now);}
-export function collectOfficeProcess(s:DemoState,store:AnalyticsStore,result:AnalyticsResult,from:string,to:string,now:number){return collectProcess(s,store,undefined,from,to,now,new Set(result.rows.map(r=>r.brief.id)));}
+
+export function collectPersonalProcess(e, store, user, r, i, now) {
+  return collectProcess(e, store, user, r, i, now);
+}
+
+export function collectOfficeProcess(e, store, result, r, i, now) {
+  return collectProcess(e, store, void 0, r, i, now, new Set(result.rows.map((e) => e.brief.id)));
+}

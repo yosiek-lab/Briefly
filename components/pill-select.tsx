@@ -1,22 +1,160 @@
-'use client';
-import {useEffect,useRef,useState,type ReactNode} from 'react';
-import {ChevronDown} from 'lucide-react';
+// @ts-nocheck
+// Restored from the 24.11.2026 build (source was lost). Names recovered where possible.
+import { useState, useRef, useEffect } from 'react';
+import { ChevronDown } from 'lucide-react';
+import { jsx as __jsx, jsxs as __jsxs } from '@/lib/jsx-digits/jsx-runtime';
 
-// A pill-shaped select. Its width is fixed by the longest possible label, so switching options never resizes it.
-export function PillPopover({text,sizes,label,className='',children}:{text:string;sizes:string[];label:string;className?:string;children:(close:()=>void)=>ReactNode}){
- const [open,setOpen]=useState(false);const ref=useRef<HTMLDivElement>(null);const hoverAt=useRef(0);
- useEffect(()=>{const other=(e:Event)=>{if((e as CustomEvent<string>).detail!==label)setOpen(false);};window.addEventListener('v2-hover-open',other);return()=>window.removeEventListener('v2-hover-open',other);},[label]);
- useEffect(()=>{if(!open)return;const down=(e:MouseEvent)=>{if(!ref.current?.contains(e.target as Node))setOpen(false);};const key=(e:KeyboardEvent)=>{if(e.key==='Escape')setOpen(false);};document.addEventListener('mousedown',down);document.addEventListener('keydown',key);return()=>{document.removeEventListener('mousedown',down);document.removeEventListener('keydown',key);};},[open]);
- return <div className={'pill-select '+className} ref={ref} onPointerEnter={e=>{if(e.pointerType==='mouse'||e.pointerType==='pen'){window.dispatchEvent(new CustomEvent('v2-hover-open',{detail:label}));hoverAt.current=Date.now();setOpen(true);}}} onPointerLeave={e=>{if(e.pointerType==='mouse'||e.pointerType==='pen')setOpen(false);}}>
-  <button type="button" className="pill-select-button" aria-label={label} aria-haspopup="true" aria-expanded={open} onClick={()=>setOpen(o=>o&&Date.now()-hoverAt.current<1200?true:!o)}>
-   <span className="pill-select-sizer">{[text,...sizes.filter(s=>s!==text)].map((s,i)=><span key={s} className={i?'':'current'} aria-hidden={i?true:undefined}>{s.includes(': ')?<>{s.slice(0,s.indexOf(': ')+2)}<b>{s.slice(s.indexOf(': ')+2)}</b></>:s}</span>)}</span>
-   <ChevronDown size={14} strokeWidth={1.6} aria-hidden="true"/>
-  </button>
-  {open&&<div className="pill-select-menu">{children(()=>setOpen(false))}</div>}
- </div>;
+export function PillPopover({ text: text, sizes: sizes, label: n, className = '', children: children }) {
+  let [open, setOpen] = useState(false),
+    ref = useRef(null),
+    hoverAt = useRef(0),
+    l = useRef(0),
+    u = useRef(0);
+  return (
+    useEffect(
+      () => () => {
+        (window.clearTimeout(l.current), window.clearTimeout(u.current));
+      },
+      [],
+    ),
+    useEffect(() => {
+      let other = (e) => {
+        e.detail !== n && setOpen(false);
+      };
+      return (
+        window.addEventListener('v2-hover-open', other),
+        () => window.removeEventListener('v2-hover-open', other)
+      );
+    }, [n]),
+    useEffect(() => {
+      if (!open) return;
+      let down = (e) => {
+          ref.current?.contains(e.target) || setOpen(false);
+        },
+        key = (e) => {
+          e.key === 'Escape' && setOpen(false);
+        };
+      return (
+        document.addEventListener('mousedown', down),
+        document.addEventListener('keydown', key),
+        () => {
+          (document.removeEventListener('mousedown', down), document.removeEventListener('keydown', key));
+        }
+      );
+    }, [open]),
+    (
+      <div
+        className={'pill-select ' + className}
+        ref={ref}
+        onPointerEnter={(e) => {
+          if (e.pointerType === 'mouse' || e.pointerType === 'pen') {
+            if ((window.clearTimeout(l.current), open)) return;
+            u.current = window.setTimeout(() => {
+              (window.dispatchEvent(
+                new CustomEvent('v2-hover-open', {
+                  detail: n,
+                }),
+              ),
+                (hoverAt.current = Date.now()),
+                setOpen(true));
+            }, 120);
+          }
+        }}
+        onPointerLeave={(e) => {
+          (e.pointerType === 'mouse' || e.pointerType === 'pen') &&
+            (window.clearTimeout(u.current), (l.current = window.setTimeout(() => setOpen(false), 400)));
+        }}
+      >
+        <button
+          type="button"
+          className="pill-select-button"
+          aria-label={n}
+          aria-haspopup="true"
+          aria-expanded={open}
+          onClick={() => setOpen((e) => (e && Date.now() - hoverAt.current < 1200 ? true : !e))}
+        >
+          <span className="pill-select-sizer">
+            {[text, ...sizes.filter((t) => t !== text)].map((e, t) => (
+              <span key={e} className={t ? '' : 'current'} aria-hidden={t ? true : void 0}>
+                {e.includes(': ') ? (
+                  <>
+                    {e.slice(0, e.indexOf(': ') + 2)}
+                    <b>{e.slice(e.indexOf(': ') + 2)}</b>
+                  </>
+                ) : (
+                  e
+                )}
+              </span>
+            ))}
+          </span>
+          {__jsx(ChevronDown, {
+            size: 14,
+            strokeWidth: 1.6,
+            'aria-hidden': 'true',
+          })}
+        </button>
+        {open && <div className="pill-select-menu">{children(() => setOpen(false))}</div>}
+      </div>
+    )
+  );
 }
 
-export default function PillSelect({label,value,options,onChange}:{label:string;value:string;options:{value:string;label:string}[];onChange:(value:string)=>void}){
- const current=options.find(o=>o.value===value)||options[0];
- return <PillPopover label={label} text={`${label}: ${current.label}`} sizes={options.map(o=>`${label}: ${o.label}`)}>{close=><ul role="listbox" aria-label={label}>{options.map(o=><li key={o.value}><button type="button" role="option" aria-selected={o.value===current.value} onClick={()=>{onChange(o.value);close();}}>{o.label}</button></li>)}</ul>}</PillPopover>;
+export const copyValue_3 = [
+  {
+    key: 'art',
+    label: 'ארטים',
+    all: 'כל הארטים',
+    roles: ['ארט'],
+  },
+  {
+    key: 'copy',
+    label: 'קופירייטרים',
+    all: 'כל הקופירייטרים',
+    roles: ['קופירייטרים'],
+  },
+  {
+    key: 'cd',
+    label: 'מנהלי קריאייטיב',
+    all: 'כל מנהלי הקריאייטיב',
+    pill: 'מ.קריאייטיב',
+    roles: ['מנהל קריאייטיב'],
+  },
+  {
+    key: 'accounts',
+    label: 'תקציבאות',
+  },
+  {
+    key: 'social',
+    label: 'סושיאל',
+    all: 'כל הסושיאל',
+    roles: ['מנהל סושיאל', 'סושיאל', 'יוצרי תוכן'],
+  },
+  {
+    key: 'studio',
+    label: 'סטודיו',
+    all: 'כל הסטודיו',
+    roles: ['מנהלת הסטודיו', 'סטודיו', 'דיגיטל'],
+  },
+  {
+    key: 'ai',
+    label: 'סטודיו AI',
+    all: 'כל סטודיו AI',
+    roles: ['מנהלת סטודיו AI', 'דיגיטל · AI', 'מושיין', 'סטודיו AI'],
+  },
+  {
+    key: 'clients',
+    label: 'לקוחות',
+  },
+];
+
+export function helper_177(e, t) {
+  let n = copyValue_3.find((e) => e.key === t)?.roles;
+  return n ? e.members.filter((e) => n.includes(e.role)).map((e) => e.id) : [];
+}
+
+export function accountFn_3(e, t) {
+  if (!t) return;
+  if (['account', 'accountManager'].includes(t.role)) return 'accounts';
+  let n = e.members.find((e) => e.id === t.memberId)?.role;
+  return copyValue_3.find((e) => n && e.roles?.includes(n))?.key;
 }

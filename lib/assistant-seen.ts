@@ -1,4 +1,4 @@
-import {briefAccount,briefTraffic,userMember,type DemoState} from './briefly.ts';
+import {briefAccount,briefTraffic,userMember,type DemoState} from './briefly.tsx';
 
 export type AssistantReadSurface='pending'|'done'|'active'|'linked'|'detail';
 const INFORMATIONAL=new Set(['receipt','update-read','review-approved','completion-notes','closed','restored','approver-changed','traffic-changed','account-changed','availability']);

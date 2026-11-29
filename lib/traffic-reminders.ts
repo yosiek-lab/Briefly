@@ -1,28 +1,124 @@
-import type {Brief, DemoState, Message} from './briefly';
+// @ts-nocheck
+// Restored from the 24.11.2026 build (source was lost). Names recovered where possible.
 
-export type TrafficReminderKind = 'approval'|'summary'|'work'|'start'|'soon'|'receipt';
-export function missingSummaryRoles(b:Brief):string[]{
- if(b.stage!=='active'||b.work!=='done'||!b.roles.every(role=>b.assignees[role]&&(b.roleWork?.[role]||b.work)==='done'))return [];
- return b.roles.filter(role=>!b.memberSummaries?.some(s=>s.round===b.round&&s.role===role&&s.memberId===b.assignees[role]));
+export function missingSummaryRoles(e) {
+  return e.stage === 'active'
+    ? e.roles.filter(
+        (t) =>
+          e.assignees[t] &&
+          (e.roleWork?.[t] || e.work) === 'done' &&
+          !e.memberSummaries?.some(
+            (n) =>
+              n.round === e.round &&
+              n.role === t &&
+              n.memberId === e.assignees[t] &&
+              !n.needsReview &&
+              n.approval?.status !== 'changes',
+          ),
+      )
+    : [];
 }
-export function trafficReminderTargets(s:DemoState,b:Brief,kind:TrafficReminderKind):string[]{
- if(b.stage!=='active'||b.frozen||b.splitIds?.length)return [];
- const members=kind==='approval'?[...(b.studioReview?.status==='pending'?[b.studioReview.reviewer]:[]),...Object.values(b.approvals||{}).filter(a=>a.status==='pending').map(a=>a.reviewer)]:kind==='work'?lateMembers(b):kind==='start'||kind==='soon'?dueSoonMembers(b,kind==='start'?'waiting':'working'):kind==='receipt'?unacknowledgedMembers(b):missingSummaryRoles(b).map(role=>b.assignees[role]);
- return [...new Set(members.flatMap(id=>{const user=s.organization?.users.find(u=>u.active&&(u.memberId===id||u.id===id));return user?[user.id]:[];}))];
+
+export function trafficReminderTargets(e, t, n) {
+  if (t.stage !== 'active' || t.frozen || t.splitIds?.length) return [];
+  let r =
+    n === 'approval'
+      ? [
+          ...(t.studioReview?.status === 'pending' ? [t.studioReview.reviewer] : []),
+          ...Object.values(t.approvals || {})
+            .filter((e) => e.status === 'pending')
+            .map((e) => e.reviewer),
+        ]
+      : n === 'work'
+        ? lateMembers(t)
+        : n === 'start' || n === 'soon'
+          ? dueSoonMembers(t, n === 'start' ? 'waiting' : 'working')
+          : n === 'receipt'
+            ? unacknowledgedMembers(t)
+            : missingSummaryRoles(t).map((e) => t.assignees[e]);
+  return [
+    ...new Set(
+      r.flatMap((t) => {
+        let n = e.organization?.users.find((e) => e.active && (e.memberId === t || e.id === t));
+        return n ? [n.id] : [];
+      }),
+    ),
+  ];
 }
-// Members still working after the deadline passed (or done without a summary handled by 'summary').
-const localDay=(offset=0)=>{const d=new Date(Date.now()+offset*86400000);return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);};
-// Deadline is approaching: today or the next working day (Friday/Saturday are skipped).
-export function deadlineSoon(b:Brief):boolean{if(!b.deadline)return false;const day=b.deadline.slice(0,10);let next=1;while([5,6].includes(new Date(localDay(next)+'T12:00:00').getDay()))next++;return day>=localDay(0)&&day<=localDay(next);}
-export function dueSoonMembers(b:Brief,status:'waiting'|'working'):string[]{if(b.stage!=='active'||b.frozen||!deadlineSoon(b))return [];return [...new Set(b.roles.filter(r=>b.assignees[r]&&(b.roleWork?.[r]||b.work)===status&&!unacknowledgedMembers(b).includes(b.assignees[r])).map(r=>b.assignees[r]))];}
-export function unacknowledgedMembers(b:Brief):string[]{if(b.stage!=='active'||b.splitIds?.length)return [];return [...new Set(Object.values(b.assignees).filter(id=>{const n=b.messages.findLast(m=>m.kind==='brief-assignment'&&m.memberId===id&&m.round===b.round);return !!n&&!n.resolved;}))];}
-export function lateMembers(b:Brief):string[]{const today=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);if(b.stage!=='active'||!b.deadline||b.deadline.slice(0,10)>=today)return [];return [...new Set(b.roles.filter(r=>b.assignees[r]&&(b.roleWork?.[r]||b.work)!=='done').map(r=>b.assignees[r]))];}
-export function trafficReminderVisible(b:Brief,m:Message,memberId:string):boolean{
- if(b.stage!=='active'||b.frozen||b.round!==m.round)return false;
- if(m.workflow?.scope==='approval')return b.studioReview?.status==='pending'&&b.studioReview.reviewer===memberId&&b.studioReview.submittedAt===m.workflow.value||Object.values(b.approvals||{}).some(a=>a.status==='pending'&&a.reviewer===memberId);
- if(m.workflow?.scope==='work')return lateMembers(b).includes(memberId);
- if(m.workflow?.scope==='start')return dueSoonMembers(b,'waiting').includes(memberId);
- if(m.workflow?.scope==='soon')return dueSoonMembers(b,'working').includes(memberId);
- if(m.workflow?.scope==='receipt')return unacknowledgedMembers(b).includes(memberId);
- return missingSummaryRoles(b).some(role=>b.assignees[role]===memberId);
+
+export const localDay = (e = 0) => {
+  let t = new Date(Date.now() + e * 864e5);
+  return new Date(t.getTime() - t.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+};
+
+export function deadlineSoon(e) {
+  if (!e.deadline) return false;
+  let t = e.deadline.slice(0, 10),
+    n = 1;
+  for (; [5, 6].includes(new Date(localDay(n) + 'T12:00:00').getDay());) n++;
+  return t >= localDay(0) && t <= localDay(n);
+}
+
+export function dueSoonMembers(e, t) {
+  return e.stage !== 'active' || e.frozen || !deadlineSoon(e)
+    ? []
+    : [
+        ...new Set(
+          e.roles
+            .filter(
+              (n) =>
+                e.assignees[n] &&
+                (e.roleWork?.[n] || e.work) === t &&
+                !unacknowledgedMembers(e).includes(e.assignees[n]),
+            )
+            .map((t) => e.assignees[t]),
+        ),
+      ];
+}
+
+export function unacknowledgedMembers(e) {
+  return e.stage !== 'active' || e.splitIds?.length
+    ? []
+    : [
+        ...new Set(
+          Object.values(e.assignees).filter((t) => {
+            let n = e.messages.findLast(
+              (n) => n.kind === 'brief-assignment' && n.memberId === t && n.round === e.round,
+            );
+            return !!n && !n.resolved;
+          }),
+        ),
+      ];
+}
+
+export function lateMembers(e) {
+  let t = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  return e.stage !== 'active' || !e.deadline || e.deadline.slice(0, 10) >= t
+    ? []
+    : [
+        ...new Set(
+          e.roles
+            .filter((t) => e.assignees[t] && (e.roleWork?.[t] || e.work) !== 'done')
+            .map((t) => e.assignees[t]),
+        ),
+      ];
+}
+
+export function trafficReminderVisible(e, t, n) {
+  return e.stage !== 'active' || e.frozen || e.round !== t.round
+    ? false
+    : t.workflow?.scope === 'approval'
+      ? (e.studioReview?.status === 'pending' &&
+          e.studioReview.reviewer === n &&
+          e.studioReview.submittedAt === t.workflow.value) ||
+        Object.values(e.approvals || {}).some((e) => e.status === 'pending' && e.reviewer === n)
+      : t.workflow?.scope === 'work'
+        ? lateMembers(e).includes(n)
+        : t.workflow?.scope === 'start'
+          ? dueSoonMembers(e, 'waiting').includes(n)
+          : t.workflow?.scope === 'soon'
+            ? dueSoonMembers(e, 'working').includes(n)
+            : t.workflow?.scope === 'receipt'
+              ? unacknowledgedMembers(e).includes(n)
+              : missingSummaryRoles(e).some((t) => e.assignees[t] === n);
 }

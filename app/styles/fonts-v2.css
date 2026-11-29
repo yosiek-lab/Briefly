@@ -1,30 +1,536 @@
-/* Briefly v2 fonts. Loaded only by v2 entry points (gallery, future v2 screens); the existing app keeps fonts.css.
-   'Polin V2'     Hebrew-centred metrics (ascent 80% / descent 20%): the em box sits in the middle of the line box and
-                  Polin's Hebrew letters (0..600 units) sit in the middle of the em box, so text centres optically.
-                  Digits (U+0030-0039) come from an extra face per weight at size-adjust 100% (full size, Yosi 22.10), so they match the Hebrew letter height.
-   'Polin V2 Num' Digit-centred metrics (ascent 85.5% / descent 14.5%) at full size, for count circles and badges.
-   Polin ships 100/200/400/500/600; 700-900 map to 600 like the app's fonts.css. */
-@font-face{font-family:'Polin V2';font-style:normal;font-weight:100;font-display:swap;src:url(/fonts/polin-100.woff2)format("woff2"),url(/fonts/polin-100.otf)format("opentype");ascent-override:80%;descent-override:20%;line-gap-override:0%}
-@font-face{font-family:'Polin V2';font-style:normal;font-weight:100;font-display:swap;src:url(/fonts/polin-100.woff2)format("woff2"),url(/fonts/polin-100.otf)format("opentype");unicode-range:U+0030-0039;size-adjust:100%;ascent-override:80%;descent-override:20%;line-gap-override:0%}
-@font-face{font-family:'Polin V2';font-style:normal;font-weight:200;font-display:swap;src:url(/fonts/polin-200.woff2)format("woff2"),url(/fonts/polin-200.otf)format("opentype");ascent-override:80%;descent-override:20%;line-gap-override:0%}
-@font-face{font-family:'Polin V2';font-style:normal;font-weight:200;font-display:swap;src:url(/fonts/polin-200.woff2)format("woff2"),url(/fonts/polin-200.otf)format("opentype");unicode-range:U+0030-0039;size-adjust:100%;ascent-override:80%;descent-override:20%;line-gap-override:0%}
-@font-face{font-family:'Polin V2';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/polin-400.woff2)format("woff2"),url(/fonts/polin-400.otf)format("opentype");ascent-override:80%;descent-override:20%;line-gap-override:0%}
-@font-face{font-family:'Polin V2';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/polin-400.woff2)format("woff2"),url(/fonts/polin-400.otf)format("opentype");unicode-range:U+0030-0039;size-adjust:100%;ascent-override:80%;descent-override:20%;line-gap-override:0%}
-@font-face{font-family:'Polin V2';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/polin-500.woff2)format("woff2"),url(/fonts/polin-500.otf)format("opentype");ascent-override:80%;descent-override:20%;line-gap-override:0%}
-@font-face{font-family:'Polin V2';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/polin-500.woff2)format("woff2"),url(/fonts/polin-500.otf)format("opentype");unicode-range:U+0030-0039;size-adjust:100%;ascent-override:80%;descent-override:20%;line-gap-override:0%}
-@font-face{font-family:'Polin V2';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/polin-600.woff2)format("woff2"),url(/fonts/polin-600.otf)format("opentype");ascent-override:80%;descent-override:20%;line-gap-override:0%}
-@font-face{font-family:'Polin V2';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/polin-600.woff2)format("woff2"),url(/fonts/polin-600.otf)format("opentype");unicode-range:U+0030-0039;size-adjust:100%;ascent-override:80%;descent-override:20%;line-gap-override:0%}
-@font-face{font-family:'Polin V2';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/polin-600.woff2)format("woff2"),url(/fonts/polin-600.otf)format("opentype");ascent-override:80%;descent-override:20%;line-gap-override:0%}
-@font-face{font-family:'Polin V2';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/polin-600.woff2)format("woff2"),url(/fonts/polin-600.otf)format("opentype");unicode-range:U+0030-0039;size-adjust:100%;ascent-override:80%;descent-override:20%;line-gap-override:0%}
-@font-face{font-family:'Polin V2';font-style:normal;font-weight:800;font-display:swap;src:url(/fonts/polin-600.woff2)format("woff2"),url(/fonts/polin-600.otf)format("opentype");ascent-override:80%;descent-override:20%;line-gap-override:0%}
-@font-face{font-family:'Polin V2';font-style:normal;font-weight:800;font-display:swap;src:url(/fonts/polin-600.woff2)format("woff2"),url(/fonts/polin-600.otf)format("opentype");unicode-range:U+0030-0039;size-adjust:100%;ascent-override:80%;descent-override:20%;line-gap-override:0%}
-@font-face{font-family:'Polin V2';font-style:normal;font-weight:900;font-display:swap;src:url(/fonts/polin-600.woff2)format("woff2"),url(/fonts/polin-600.otf)format("opentype");ascent-override:80%;descent-override:20%;line-gap-override:0%}
-@font-face{font-family:'Polin V2';font-style:normal;font-weight:900;font-display:swap;src:url(/fonts/polin-600.woff2)format("woff2"),url(/fonts/polin-600.otf)format("opentype");unicode-range:U+0030-0039;size-adjust:100%;ascent-override:80%;descent-override:20%;line-gap-override:0%}
-@font-face{font-family:'Polin V2 Num';font-style:normal;font-weight:100;font-display:swap;src:url(/fonts/polin-100.woff2)format("woff2"),url(/fonts/polin-100.otf)format("opentype");ascent-override:85.5%;descent-override:14.5%;line-gap-override:0%}
-@font-face{font-family:'Polin V2 Num';font-style:normal;font-weight:200;font-display:swap;src:url(/fonts/polin-200.woff2)format("woff2"),url(/fonts/polin-200.otf)format("opentype");ascent-override:85.5%;descent-override:14.5%;line-gap-override:0%}
-@font-face{font-family:'Polin V2 Num';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/polin-400.woff2)format("woff2"),url(/fonts/polin-400.otf)format("opentype");ascent-override:85.5%;descent-override:14.5%;line-gap-override:0%}
-@font-face{font-family:'Polin V2 Num';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/polin-500.woff2)format("woff2"),url(/fonts/polin-500.otf)format("opentype");ascent-override:85.5%;descent-override:14.5%;line-gap-override:0%}
-@font-face{font-family:'Polin V2 Num';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/polin-600.woff2)format("woff2"),url(/fonts/polin-600.otf)format("opentype");ascent-override:85.5%;descent-override:14.5%;line-gap-override:0%}
-@font-face{font-family:'Polin V2 Num';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/polin-600.woff2)format("woff2"),url(/fonts/polin-600.otf)format("opentype");ascent-override:85.5%;descent-override:14.5%;line-gap-override:0%}
-@font-face{font-family:'Polin V2 Num';font-style:normal;font-weight:800;font-display:swap;src:url(/fonts/polin-600.woff2)format("woff2"),url(/fonts/polin-600.otf)format("opentype");ascent-override:85.5%;descent-override:14.5%;line-gap-override:0%}
-@font-face{font-family:'Polin V2 Num';font-style:normal;font-weight:900;font-display:swap;src:url(/fonts/polin-600.woff2)format("woff2"),url(/fonts/polin-600.otf)format("opentype");ascent-override:85.5%;descent-override:14.5%;line-gap-override:0%}
+/* Restored from the 24.11.2026 build (values kept byte-identical). */
+
+@font-face {
+  font-family:Polin V2;
+  font-style:normal;
+  font-weight:100;
+  font-display:swap;
+  src:url(../fonts/polin-100.woff2)format("woff2"),url(../fonts/polin-100.otf)format("opentype");
+  ascent-override:80%;
+  descent-override:20%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2;
+  font-style:normal;
+  font-weight:100;
+  font-display:swap;
+  src:url(../fonts/polin-100.woff2)format("woff2"),url(../fonts/polin-100.otf)format("opentype");
+  unicode-range:U+30-39;
+  size-adjust:100%;
+  ascent-override:80%;
+  descent-override:20%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2;
+  font-style:normal;
+  font-weight:200;
+  font-display:swap;
+  src:url(../fonts/polin-200.woff2)format("woff2"),url(../fonts/polin-200.otf)format("opentype");
+  ascent-override:80%;
+  descent-override:20%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2;
+  font-style:normal;
+  font-weight:200;
+  font-display:swap;
+  src:url(../fonts/polin-200.woff2)format("woff2"),url(../fonts/polin-200.otf)format("opentype");
+  unicode-range:U+30-39;
+  size-adjust:100%;
+  ascent-override:80%;
+  descent-override:20%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2;
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url(../fonts/polin-400.woff2)format("woff2"),url(../fonts/polin-400.otf)format("opentype");
+  ascent-override:80%;
+  descent-override:20%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2;
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url(../fonts/polin-400.woff2)format("woff2"),url(../fonts/polin-400.otf)format("opentype");
+  unicode-range:U+30-39;
+  size-adjust:100%;
+  ascent-override:80%;
+  descent-override:20%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2;
+  font-style:normal;
+  font-weight:500;
+  font-display:swap;
+  src:url(../fonts/polin-500.woff2)format("woff2"),url(../fonts/polin-500.otf)format("opentype");
+  ascent-override:80%;
+  descent-override:20%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2;
+  font-style:normal;
+  font-weight:500;
+  font-display:swap;
+  src:url(../fonts/polin-500.woff2)format("woff2"),url(../fonts/polin-500.otf)format("opentype");
+  unicode-range:U+30-39;
+  size-adjust:100%;
+  ascent-override:80%;
+  descent-override:20%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2;
+  font-style:normal;
+  font-weight:600;
+  font-display:swap;
+  src:url(../fonts/polin-600.woff2)format("woff2"),url(../fonts/polin-600.otf)format("opentype");
+  ascent-override:80%;
+  descent-override:20%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2;
+  font-style:normal;
+  font-weight:600;
+  font-display:swap;
+  src:url(../fonts/polin-600.woff2)format("woff2"),url(../fonts/polin-600.otf)format("opentype");
+  unicode-range:U+30-39;
+  size-adjust:100%;
+  ascent-override:80%;
+  descent-override:20%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2;
+  font-style:normal;
+  font-weight:700;
+  font-display:swap;
+  src:url(../fonts/polin-600.woff2)format("woff2"),url(../fonts/polin-600.otf)format("opentype");
+  ascent-override:80%;
+  descent-override:20%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2;
+  font-style:normal;
+  font-weight:700;
+  font-display:swap;
+  src:url(../fonts/polin-600.woff2)format("woff2"),url(../fonts/polin-600.otf)format("opentype");
+  unicode-range:U+30-39;
+  size-adjust:100%;
+  ascent-override:80%;
+  descent-override:20%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2;
+  font-style:normal;
+  font-weight:800;
+  font-display:swap;
+  src:url(../fonts/polin-600.woff2)format("woff2"),url(../fonts/polin-600.otf)format("opentype");
+  ascent-override:80%;
+  descent-override:20%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2;
+  font-style:normal;
+  font-weight:800;
+  font-display:swap;
+  src:url(../fonts/polin-600.woff2)format("woff2"),url(../fonts/polin-600.otf)format("opentype");
+  unicode-range:U+30-39;
+  size-adjust:100%;
+  ascent-override:80%;
+  descent-override:20%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2;
+  font-style:normal;
+  font-weight:900;
+  font-display:swap;
+  src:url(../fonts/polin-600.woff2)format("woff2"),url(../fonts/polin-600.otf)format("opentype");
+  ascent-override:80%;
+  descent-override:20%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2;
+  font-style:normal;
+  font-weight:900;
+  font-display:swap;
+  src:url(../fonts/polin-600.woff2)format("woff2"),url(../fonts/polin-600.otf)format("opentype");
+  unicode-range:U+30-39;
+  size-adjust:100%;
+  ascent-override:80%;
+  descent-override:20%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2 Num;
+  font-style:normal;
+  font-weight:100;
+  font-display:swap;
+  src:url(../fonts/polin-100.woff2)format("woff2"),url(../fonts/polin-100.otf)format("opentype");
+  ascent-override:85.5%;
+  descent-override:14.5%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2 Num;
+  font-style:normal;
+  font-weight:200;
+  font-display:swap;
+  src:url(../fonts/polin-200.woff2)format("woff2"),url(../fonts/polin-200.otf)format("opentype");
+  ascent-override:85.5%;
+  descent-override:14.5%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2 Num;
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url(../fonts/polin-400.woff2)format("woff2"),url(../fonts/polin-400.otf)format("opentype");
+  ascent-override:85.5%;
+  descent-override:14.5%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2 Num;
+  font-style:normal;
+  font-weight:500;
+  font-display:swap;
+  src:url(../fonts/polin-500.woff2)format("woff2"),url(../fonts/polin-500.otf)format("opentype");
+  ascent-override:85.5%;
+  descent-override:14.5%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2 Num;
+  font-style:normal;
+  font-weight:600;
+  font-display:swap;
+  src:url(../fonts/polin-600.woff2)format("woff2"),url(../fonts/polin-600.otf)format("opentype");
+  ascent-override:85.5%;
+  descent-override:14.5%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2 Num;
+  font-style:normal;
+  font-weight:700;
+  font-display:swap;
+  src:url(../fonts/polin-600.woff2)format("woff2"),url(../fonts/polin-600.otf)format("opentype");
+  ascent-override:85.5%;
+  descent-override:14.5%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2 Num;
+  font-style:normal;
+  font-weight:800;
+  font-display:swap;
+  src:url(../fonts/polin-600.woff2)format("woff2"),url(../fonts/polin-600.otf)format("opentype");
+  ascent-override:85.5%;
+  descent-override:14.5%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2 Num;
+  font-style:normal;
+  font-weight:900;
+  font-display:swap;
+  src:url(../fonts/polin-600.woff2)format("woff2"),url(../fonts/polin-600.otf)format("opentype");
+  ascent-override:85.5%;
+  descent-override:14.5%;
+  line-gap-override:0%;
+}
+:root {
+  --page-in-dur:.24s;
+  --page-ease:cubic-bezier(.2,.8,.2,1);
+  --page-shift:6px;
+  --list-stagger:30ms;
+  --list-stagger-max:7;
+  --page-out-dur:.12s;
+  --view-fade-dur:.18s;
+}
+@keyframes page-in {0%{opacity:0;transform:translateY(var(--motion-shift,var(--page-shift)))}to{opacity:1;transform:none}}
+.page-enter,
+.page-enter-item {
+  animation:page-in var(--motion-dur,var(--page-in-dur)) var(--page-ease) backwards;
+  animation-delay:calc(var(--motion-lead,0s) + var(--stagger-i,0) * var(--list-stagger));
+}
+:root[data-motion-out=page]::view-transition-old(root) {
+  --motion-shift:0px;
+  animation:page-in var(--page-out-dur) var(--page-ease) reverse both;
+}
+:root[data-motion-out]::view-transition-new(root) {
+  animation:none;
+}
+@font-face {
+  font-family:Polin V2;
+  font-style:normal;
+  font-weight:100;
+  font-display:swap;
+  src:url(../fonts/polin-100.woff2)format("woff2"),url(../fonts/polin-100.otf)format("opentype");
+  ascent-override:80%;
+  descent-override:20%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2;
+  font-style:normal;
+  font-weight:100;
+  font-display:swap;
+  src:url(../fonts/polin-100.woff2)format("woff2"),url(../fonts/polin-100.otf)format("opentype");
+  unicode-range:U+30-39;
+  size-adjust:100%;
+  ascent-override:80%;
+  descent-override:20%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2;
+  font-style:normal;
+  font-weight:200;
+  font-display:swap;
+  src:url(../fonts/polin-200.woff2)format("woff2"),url(../fonts/polin-200.otf)format("opentype");
+  ascent-override:80%;
+  descent-override:20%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2;
+  font-style:normal;
+  font-weight:200;
+  font-display:swap;
+  src:url(../fonts/polin-200.woff2)format("woff2"),url(../fonts/polin-200.otf)format("opentype");
+  unicode-range:U+30-39;
+  size-adjust:100%;
+  ascent-override:80%;
+  descent-override:20%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2;
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url(../fonts/polin-400.woff2)format("woff2"),url(../fonts/polin-400.otf)format("opentype");
+  ascent-override:80%;
+  descent-override:20%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2;
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url(../fonts/polin-400.woff2)format("woff2"),url(../fonts/polin-400.otf)format("opentype");
+  unicode-range:U+30-39;
+  size-adjust:100%;
+  ascent-override:80%;
+  descent-override:20%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2;
+  font-style:normal;
+  font-weight:500;
+  font-display:swap;
+  src:url(../fonts/polin-500.woff2)format("woff2"),url(../fonts/polin-500.otf)format("opentype");
+  ascent-override:80%;
+  descent-override:20%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2;
+  font-style:normal;
+  font-weight:500;
+  font-display:swap;
+  src:url(../fonts/polin-500.woff2)format("woff2"),url(../fonts/polin-500.otf)format("opentype");
+  unicode-range:U+30-39;
+  size-adjust:100%;
+  ascent-override:80%;
+  descent-override:20%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2;
+  font-style:normal;
+  font-weight:600;
+  font-display:swap;
+  src:url(../fonts/polin-600.woff2)format("woff2"),url(../fonts/polin-600.otf)format("opentype");
+  ascent-override:80%;
+  descent-override:20%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2;
+  font-style:normal;
+  font-weight:600;
+  font-display:swap;
+  src:url(../fonts/polin-600.woff2)format("woff2"),url(../fonts/polin-600.otf)format("opentype");
+  unicode-range:U+30-39;
+  size-adjust:100%;
+  ascent-override:80%;
+  descent-override:20%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2;
+  font-style:normal;
+  font-weight:700;
+  font-display:swap;
+  src:url(../fonts/polin-600.woff2)format("woff2"),url(../fonts/polin-600.otf)format("opentype");
+  ascent-override:80%;
+  descent-override:20%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2;
+  font-style:normal;
+  font-weight:700;
+  font-display:swap;
+  src:url(../fonts/polin-600.woff2)format("woff2"),url(../fonts/polin-600.otf)format("opentype");
+  unicode-range:U+30-39;
+  size-adjust:100%;
+  ascent-override:80%;
+  descent-override:20%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2;
+  font-style:normal;
+  font-weight:800;
+  font-display:swap;
+  src:url(../fonts/polin-600.woff2)format("woff2"),url(../fonts/polin-600.otf)format("opentype");
+  ascent-override:80%;
+  descent-override:20%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2;
+  font-style:normal;
+  font-weight:800;
+  font-display:swap;
+  src:url(../fonts/polin-600.woff2)format("woff2"),url(../fonts/polin-600.otf)format("opentype");
+  unicode-range:U+30-39;
+  size-adjust:100%;
+  ascent-override:80%;
+  descent-override:20%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2;
+  font-style:normal;
+  font-weight:900;
+  font-display:swap;
+  src:url(../fonts/polin-600.woff2)format("woff2"),url(../fonts/polin-600.otf)format("opentype");
+  ascent-override:80%;
+  descent-override:20%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2;
+  font-style:normal;
+  font-weight:900;
+  font-display:swap;
+  src:url(../fonts/polin-600.woff2)format("woff2"),url(../fonts/polin-600.otf)format("opentype");
+  unicode-range:U+30-39;
+  size-adjust:100%;
+  ascent-override:80%;
+  descent-override:20%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2 Num;
+  font-style:normal;
+  font-weight:100;
+  font-display:swap;
+  src:url(../fonts/polin-100.woff2)format("woff2"),url(../fonts/polin-100.otf)format("opentype");
+  ascent-override:85.5%;
+  descent-override:14.5%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2 Num;
+  font-style:normal;
+  font-weight:200;
+  font-display:swap;
+  src:url(../fonts/polin-200.woff2)format("woff2"),url(../fonts/polin-200.otf)format("opentype");
+  ascent-override:85.5%;
+  descent-override:14.5%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2 Num;
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url(../fonts/polin-400.woff2)format("woff2"),url(../fonts/polin-400.otf)format("opentype");
+  ascent-override:85.5%;
+  descent-override:14.5%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2 Num;
+  font-style:normal;
+  font-weight:500;
+  font-display:swap;
+  src:url(../fonts/polin-500.woff2)format("woff2"),url(../fonts/polin-500.otf)format("opentype");
+  ascent-override:85.5%;
+  descent-override:14.5%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2 Num;
+  font-style:normal;
+  font-weight:600;
+  font-display:swap;
+  src:url(../fonts/polin-600.woff2)format("woff2"),url(../fonts/polin-600.otf)format("opentype");
+  ascent-override:85.5%;
+  descent-override:14.5%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2 Num;
+  font-style:normal;
+  font-weight:700;
+  font-display:swap;
+  src:url(../fonts/polin-600.woff2)format("woff2"),url(../fonts/polin-600.otf)format("opentype");
+  ascent-override:85.5%;
+  descent-override:14.5%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2 Num;
+  font-style:normal;
+  font-weight:800;
+  font-display:swap;
+  src:url(../fonts/polin-600.woff2)format("woff2"),url(../fonts/polin-600.otf)format("opentype");
+  ascent-override:85.5%;
+  descent-override:14.5%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:Polin V2 Num;
+  font-style:normal;
+  font-weight:900;
+  font-display:swap;
+  src:url(../fonts/polin-600.woff2)format("woff2"),url(../fonts/polin-600.otf)format("opentype");
+  ascent-override:85.5%;
+  descent-override:14.5%;
+  line-gap-override:0%;
+}

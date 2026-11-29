@@ -1,99 +1,168 @@
-/* Global rules that must win over every component (kept from the original resets) */
+/* Restored from the 24.11.2026 build (values kept byte-identical). */
+
 @layer app.overrides {
-select:not([multiple]):not([size]) {
-  appearance: none !important;
-  background-image: url("/design-icons/select-chevron.svg") !important;
-  background-position: 14px !important;
-  background-repeat: no-repeat !important;
-  background-size: 14px 14px !important;
-  padding-left: 40px !important;
-  padding-right: 16px !important;
-}
-
-select:not([multiple]):not([size]):not(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi)) {
-  background-position: right 14px center !important;
-  padding-left: 16px !important;
-  padding-right: 40px !important;
-}
-
-* {
-  scrollbar-width: thin !important;
-  scrollbar-color: #aeaeb2 #f4f6f7 !important;
-}
-
-@supports selector(::-webkit-scrollbar) {
+  html body .toast.toast-undo {
+    white-space:nowrap;
+    -webkit-backdrop-filter:blur(20px);
+    backdrop-filter:blur(20px);
+    background:#666;
+    border-radius:999px;
+    gap:6px;
+    padding:7px 14px;
+    font-size:13px;
+    line-height:9px;
+    box-shadow:0 2px 8px #29334509;
+  }
+  html body .toast .toast-undo-btn {
+    color:inherit;
+    font:inherit;
+    letter-spacing:-.02em;
+    cursor:pointer;
+    background:0 0;
+    border:0;
+    padding:0;
+    font-weight:500;
+    text-decoration:none;
+  }
+  html body .toast.toast-undo.is-anchored {
+    margin:0!important;
+    position:fixed!important;
+    bottom:auto!important;
+    right:auto!important;
+    transform:translate(-50%,-100%)!important;
+  }
+  html body .app-shell .nav-sidebar .fd-side-folders[hidden][hidden] {
+    display:none!important;
+  }
+  @container listbar (width<=900px) {
+    html body .app-shell .desktop-list-controls .v2-filters>:not(.fd-search,.fd-scope-toggle,.brief-focus-control,.vm-wrap) {
+      order:3!important;
+    }
+    html body .app-shell .desktop-list-controls .v2-filters:not(:has(.vm-wrap))>.brief-focus-control {
+      margin-inline-end:auto!important;
+    }
+  }
+  html .app-shell .bv2 .bv2-row[data-frozen] .bv2-row-more-btn,
+  html .app-shell .bv2 .bv2-row[data-frozen] .bv2-row-more-btn :is(svg,svg *),
+  html .app-shell .bv2 .bv2-row[data-frozen] .bv2-row-name svg,
+  html .app-shell .bv2 .bv2-row[data-frozen] .bv2-row-name svg *,
+  html .app-shell .bv2 .bv2-row[data-frozen] .bv2-row-chevron,
+  html .app-shell .bv2 .bv2-row[data-frozen] .bv2-row-chevron :is(svg,svg *) {
+    color:#c9c9c9!important;
+  }
+  select:not([multiple]):not([size]) {
+    appearance:none!important;
+    background-image:url(../design-icons/select-chevron.svg)!important;
+    background-position:14px!important;
+    background-repeat:no-repeat!important;
+    background-size:14px 14px!important;
+    padding-left:40px!important;
+    padding-right:16px!important;
+  }
+  select:not([multiple]):not([size]):not(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi)) {
+    background-position:right 14px center!important;
+    padding-left:16px!important;
+    padding-right:40px!important;
+  }
   * {
-    scrollbar-width: auto !important;
-    scrollbar-color: auto !important;
+    scrollbar-width:thin!important;
+    scrollbar-color:#aeaeb2 #f4f6f7!important;
   }
-
-  ::-webkit-scrollbar {
-    width: 8px !important;
-    height: 8px !important;
-    display: block !important;
+  @supports selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width:auto!important;
+      scrollbar-color:auto!important;
+    }
+    ::-webkit-scrollbar {
+      width:8px!important;
+      height:8px!important;
+      display:block!important;
+    }
+    ::-webkit-scrollbar-track {
+      background:#f4f6f7!important;
+      border-radius:999px!important;
+    }
+    ::-webkit-scrollbar-thumb {
+      background:#a8aaae!important;
+      border:0!important;
+      border-radius:999px!important;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background:#999a9f!important;
+    }
+    ::-webkit-scrollbar-button {
+      width:0!important;
+      height:0!important;
+      display:none!important;
+    }
+    ::-webkit-scrollbar {
+      width:6px!important;
+      height:6px!important;
+    }
   }
-
-  ::-webkit-scrollbar-track {
-    background: #f4f6f7 !important;
-    border-radius: 999px !important;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: #a8aaae !important;
-    border: 0 !important;
-    border-radius: 999px !important;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: #999a9f !important;
-  }
-
-  ::-webkit-scrollbar-button {
-    width: 0 !important;
-    height: 0 !important;
-    display: none !important;
-  }
-
-  ::-webkit-scrollbar {
-    width: 6px !important;
-    height: 6px !important;
-  }
-}
-
-* {
-  scrollbar-color: #aeaeb2 #dedede66 !important;
-}
-
-@supports selector(::-webkit-scrollbar) {
   * {
-    scrollbar-color: auto !important;
+    scrollbar-color:#aeaeb2 #dedede66!important;
   }
-}
-
-/* Placeholders disappear on focus, except inside dialogs and panels where they stay as a hint */
-:is(textarea, input):not(:is([role="dialog"], .modal, .modal-form, .profile-settings-modal, .settings-panel, .brief-form) *):focus::placeholder {
-  color: #0000 !important;
-  opacity: 0 !important;
-}
-
-[data-tip]:hover:after {
-  color: #e9ecfd !important;
-  background: var(--p-ink) !important;
-  border-radius: 10px !important;
-  padding: 6px 12px !important;
-  font-size: 12px !important;
-  font-weight: 400 !important;
-  line-height: 16px !important;
-}
-
-select[data-menu-open] {
-  outline: 2px solid #cbc4fb !important;
-}
-
-[data-tip]:hover:after {
-  background: var(--m-purple, var(--p-primary)) !important;
-  color: #fff !important;
-  border-radius: 999px !important;
-}
-
+  @supports selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-color:auto!important;
+    }
+  }
+  :is(textarea,input):not(:is([role=dialog],.modal,.modal-form,.profile-settings-modal,.settings-panel,.brief-form,.cv-chat) *):focus::placeholder {
+    color:#0000!important;
+    opacity:0!important;
+  }
+  [data-tip]:hover:after {
+    color:#e9ecfd!important;
+    background:var(--p-ink)!important;
+    border-radius:10px!important;
+    padding:6px 12px!important;
+    font-size:12px!important;
+    font-weight:400!important;
+    line-height:16px!important;
+  }
+  select[data-menu-open] {
+    outline:2px solid #cbc4fb!important;
+  }
+  [data-tip]:hover:after {
+    background:var(--m-purple,var(--p-primary))!important;
+    color:#fff!important;
+    border-radius:999px!important;
+  }
+  :root {
+    --foreground:#666;
+    --brief-ink:#666;
+    --brief-alert:#e85356;
+    --p-ink:#666;
+    --p-text-2:#999;
+    --p-icon-2:#666;
+    --p-primary:#e85356;
+    --p-primary-2:#f19a9c;
+    --p-select-text:#e85356;
+    --p-select-soft:#fbe4e5;
+    --p-box:#f4f4f4;
+    --p-track:#d9d8d9;
+    --p-outline:#e6e6e6;
+    --p-today-col:#fdf2f2;
+    --p-late:#e85356;
+    --p-dot:#e85356;
+    --p-st-waiting:#e4e4e4;
+    --p-st-working:#d2ddfb;
+    --p-st-done:#d3ecdb;
+    --p-st-missing:#fbe4e5;
+    --p-st-frozen:#e2e3e8;
+    --p-chart-lilac:#8b7cf6;
+    --p-reminder:#f4f4f4;
+    --p-panel:#ffffffeb;
+    --m-ink:#666;
+    --m-purple:#e85356;
+    --m-lilac:#f3b7b8;
+    --m-lilac-2:#f3b7b8;
+    --m-pale:#fbe4e5;
+    --m-paler:#fdf2f2;
+    --m-line:#e8535673;
+    --m-track:#f4f4f4;
+    --ai:#8b7cf6;
+    --ai-soft:#f2edfb;
+  }
 }
