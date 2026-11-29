@@ -33714,7 +33714,7 @@ export function CompletionForm({ brief, members: members, onClose: onClose, onFi
             >
               סגירת הסבב
             </button>
-            <button type="button" className="nbw-btn nbw-dark" onClick={onClose}>
+            <button type="button" className="nbw-btn nbw-light" onClick={onClose}>
               ביטול
             </button>
           </div>
