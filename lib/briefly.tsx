@@ -9012,7 +9012,7 @@ export function restoreCompletedBrief(e, t, actor = briefAccount(e.briefs.find((
   if (!r || !canManageBrief(r, actor) || r.stage !== 'closed')
     throw Error('רק ניהול הלקוח יכול להחזיר בריף מהארכיון.');
   if (r.frozen) throw Error('יש להסיר את ההקפאה לפני החזרת הבריף מהארכיון.');
-  let text = USERS[actor].full + ' החזירה את הבריף מהארכיון לבריפים מבוצעים, ללא פתיחת סבב חדש.';
+  let text = USERS[actor].full + ' החזירה את הבריף מהארכיון לבריפים לטיפול, ללא פתיחת סבב חדש.';
   return sendSystemMessage(
     {
       ...e,

@@ -159,8 +159,9 @@ export function RecoveredView({ brief, day, onOther, onContinue }) {
   return (
     <NbwBackdropView
       title="היום שבחרת אחרי מועד ההגשה"
+      width={403}
       label="היום שבחרת אחרי מועד ההגשה"
-      text={`מועד ההגשה של הבריף: ${helper_43(brief.deadline)}. היום שבחרת: ${helper_149(day)}.`}
+      text={`מועד ההגשה של הבריף: ${helper_43(brief.deadline)}.\nהיום שבחרת: ${helper_149(day)}.`}
       onClose={onOther}
       actions={[
         {

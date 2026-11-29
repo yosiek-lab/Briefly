@@ -1,0 +1,44 @@
+/* ⋯ menu in popup and wizard headers (Figma 9879:139877, approved 26.11). */
+.pm-menu {
+  position: fixed;
+  z-index: 2000;
+  min-width: 176px;
+  box-sizing: border-box;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: #fff;
+  border: 1px solid #c9c9c9;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px #2933450a;
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  direction: rtl;
+}
+.pm-menu .pm-item {
+  height: 30px;
+  box-sizing: border-box;
+  padding: 0 10px 1.5px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font: 400 13px/1 Polin, Arial, sans-serif;
+  letter-spacing: -0.02em;
+  color: #666;
+  text-align: right;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pm-menu .pm-item:hover,
+.pm-menu .pm-item.is-on {
+  background: #f4f4f4;
+}
+.pm-menu .pm-item:disabled {
+  color: #c9c9c9;
+  cursor: default;
+  background: none;
+}

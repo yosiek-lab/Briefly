@@ -1679,6 +1679,7 @@ export function BriefWizardV2({
     _t = V ? (
       <NbwBackdropView
         title="לשמור את הבריף בטיוטות?"
+        size="S"
         text={
           _e
             ? 'הפרטים יישמרו, ותוכלי להמשיך מאותה נקודה מתוך "טיוטות".'

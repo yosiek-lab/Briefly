@@ -1911,7 +1911,7 @@ export function helper_114(e) {
   });
 }
 
-export function NbwBackdropView({ title: e, text, actions, onClose, label: i, children }) {
+export function NbwBackdropView({ title: e, text, actions, onClose, label: i, children, pre: top, size, width }) {
   return (
     <div
       className="nbw-backdrop apl-modal"
@@ -1921,12 +1921,19 @@ export function NbwBackdropView({ title: e, text, actions, onClose, label: i, ch
         e.target === e.currentTarget && onClose();
       }}
     >
-      <div className="nbw-exit apl-ask cfm no-top" role="alertdialog" aria-modal="true" aria-label={i || e}>
+      <div
+        className={'nbw-exit apl-ask cfm no-top' + (size === 'S' ? ' is-s' : '') + (top ? ' has-top' : '')}
+        role="alertdialog"
+        aria-modal="true"
+        aria-label={i || e}
+        style={width ? {'--cfm-w': width + 'px'} : undefined}
+      >
         <button type="button" className="nbw-pick-x" aria-label="סגירה" onClick={onClose}>
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="#666" strokeWidth="1.5" strokeLinecap="round" />
           </svg>
         </button>
+        {top && <p className="cfm-top">{mixed(top)}</p>}
         <h3>{mixed(e)}</h3>
         {text && <p className="nbw-exit-text">{typeof text == 'string' ? mixed(text) : helper_114(text)}</p>}
         {children}
@@ -2193,6 +2200,7 @@ export function NbwBackdropView_2({ head, initial = [], onConfirm, onClose }) {
               {g && (
                 <NbwBackdropView
                   title="לאפס את כל הבחירות?"
+                  width={360}
                   text="הפריימים שנבחרו, הקישור והתיאורים יימחקו."
                   onClose={() => _(false)}
                   actions={[
@@ -9173,6 +9181,7 @@ export function C4HeadView({
         ? createPortal(
             <NbwBackdropView
               title="למחוק את ההודעה?"
+              width={333}
               text="ההודעה תימחק מהצ׳אט אצל כל המשתתפים."
               onClose={() => Ct(null)}
               actions={[
@@ -10759,6 +10768,7 @@ export function AplCardView({ data, actor, manager = false, team, onTeam, onSave
                 return createPortal(
                   <NbwBackdropView
                     title="לאפס את השינוי?"
+                    width={360}
                     text={e ? `הבריף יחזור לשיבוץ השמור, אצל ${fe(e.from)}.` : 'הבריף יחזור לשיבוץ השמור.'}
                     onClose={() => z(null)}
                     actions={[
@@ -22646,6 +22656,7 @@ export function Home() {
           {e?.kind === 'choose-account' && isAccountManager && (
             <NbwBackdropView
               title="בשם מי לפתוח את הבריף?"
+              width={360}
               text={
                 helper_64() ? 'הבריף ייפתח בשם מי שתבחרי מהתקציבאות' : 'הבריף ייפתח בשם מי שתבחר מהתקציבאות'
               }
@@ -22768,7 +22779,7 @@ export function Home() {
                 <NbwBackdropView
                   top={[t.client, t.title].filter(Boolean).join(' · ') || void 0}
                   title="למחוק את הטיוטה?"
-                  text="הטיוטה תימחק ולא יהיה אפשר לשחזר אותה"
+                  text="הטיוטה תימחק ולא יהיה אפשר לשחזר אותה."
                   onClose={() => K(null)}
                   actions={[
                     {
@@ -23684,12 +23695,12 @@ export function Home() {
           {tn && (
             <NbwBackdropView
               top={`${tn.brief.client} · ${tn.brief.title} · הגשה: ${Number(tn.brief.deadline.slice(8, 10))}.${Number(tn.brief.deadline.slice(5, 7))}, ${tn.brief.deadline.slice(11, 16)}`}
-              title="השיבוץ אחרי מועד ההגשה"
+              title={'השיבוץ אחרי מועד ההגשה\nלאשר את השיבוץ בכל זאת?'}
               text={
                 <>
                   {`הבריף שובץ ל${tn.who} ליום ${teamViews[new Date(tn.date + 'T12:00:00').getDay()]} ${Number(tn.date.slice(8, 10))}.${Number(tn.date.slice(5, 7))},`}
                   <br />
-                  אחרי ההגשה. לאשר את השיבוץ בכל זאת?
+                  יום אחרי ההגשה.
                 </>
               }
               onClose={() => nn(null)}
@@ -24480,7 +24491,8 @@ export function Home() {
             })()}
           {e?.kind === 'restore' && user === 'account' && (
             <NbwBackdropView
-              top={(() => {
+              size="S"
+              pre={(() => {
                 let t = data.briefs.find((b) => b.id === e.id);
                 return t ? t.client + ' · ' + (t.title || 'ללא נושא') : void 0;
               })()}
@@ -24490,9 +24502,7 @@ export function Home() {
                   n = t && briefAccount(t) !== persona ? USERS[briefAccount(t)]?.full : '';
                 return (
                   <>
-                    אפשר לפתוח בריף תיקונים, או להחזיר אותו
-                    <br />
-                    לבריפים מבוצעים
+                    אפשר לפתוח בריף תיקונים, או להחזיר אותו לבריפים לטיפול
                     {n ? (
                       <>
                         <br />
@@ -24517,7 +24527,7 @@ export function Home() {
                     ),
                 },
                 {
-                  label: 'החזרה לבריפים מבוצעים',
+                  label: 'החזרה לבריפים לטיפול',
                   onClick: () => {
                     let t = e.id;
                     try {
@@ -24529,7 +24539,7 @@ export function Home() {
                     ((Pn.current = (e) => restoreCompletedBrief(e, t, persona)),
                       K(null),
                       navigate('done'),
-                      q('הבריף הוחזר לבריפים מבוצעים ולבוצעו ונשלחו אצל הטראפיק'));
+                      q('הבריף הוחזר לבריפים לטיפול ולבוצעו ונשלחו אצל הטראפיק'));
                   },
                 },
                 {
@@ -24577,13 +24587,8 @@ export function Home() {
                 <NbwBackdropView
                   top={t.client + ' · ' + (t.title || 'ללא נושא')}
                   title={helper_64() ? 'בטוחה שתרצי לסגור את הבריף?' : 'בטוח שתרצה לסגור את הבריף?'}
-                  text={
-                    <>
-                      הבריף יעבור לארכיון, והסיכומים וההיסטוריה יישמרו.
-                      <br />
-                      אפשר להחזיר אותו לעבודה מהארכיון.
-                    </>
-                  }
+                  width={432}
+                  text="הבריף יעבור לארכיון, והסיכומים וההיסטוריה יישמרו. אפשר להחזיר אותו לעבודה מהארכיון."
                   onClose={() => K(null)}
                   actions={[
                     {
@@ -25030,11 +25035,10 @@ export function Home() {
           {e?.kind === 'reset' && (
             <NbwBackdropView
               title="לאפס את ההדגמה?"
+              width={371}
               text={
                 <>
-                  הבריפים וההודעות שהוספת יימחקו מהדפדפן הזה,
-                  <br />
-                  ונתוני הדוגמה יחזרו למצב ההתחלתי
+                  הבריפים וההודעות שהוספת יימחקו מהדפדפן הזה, ונתוני הדוגמה יחזרו למצב ההתחלתי.
                 </>
               }
               onClose={() => K(null)}
@@ -29405,6 +29409,7 @@ export function CvHeadView({
         ? createPortal(
             <NbwBackdropView
               title="למחוק את ההודעה?"
+              width={333}
               text="ההודעה תימחק מהצ׳אט אצל כל המשתתפים."
               onClose={() => ne(null)}
               actions={[

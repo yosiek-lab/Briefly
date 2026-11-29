@@ -833,6 +833,7 @@ export function NbwCheckView({
               {ge && (
                 <NbwBackdropView
                   title="לאפס את ההודעה?"
+                  width={360}
                   text="כל מה שנכתב וצורף בהודעה יימחק."
                   onClose={() => _e(false)}
                   actions={[

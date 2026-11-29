@@ -2131,6 +2131,7 @@ export function RailExpandView({ onConfirm, small = false, heading = false }) {
           createPortal(
             <NbwBackdropView
               title="למחוק את כל העדכונים?"
+              width={440}
               text="העדכונים יימחקו מהתיבה, ולא יהיה אפשר לשחזר אותם."
               onClose={o}
               actions={[
