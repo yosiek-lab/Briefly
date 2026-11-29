@@ -3606,6 +3606,18 @@ html body .app-shell .rb-tabbed .dashboard-rail-tab-content>:is(section,.ch5-act
 .ch5-shell.is-form .ch5-titles h2 {
   font-size:20px;
 }
+.ch5-shell.is-form .ch5-titles {
+  gap:9px;
+}
+.ch5-shell.is-form:is([data-size=M],[data-size=L]) .ch5-titles {
+  gap:12px;
+}
+.ch5-shell.is-form:is([data-size=M],[data-size=L]) .ch5-titles h2 {
+  font-size:26px;
+}
+.ch5-shell.is-form:is([data-size=M],[data-size=L]) .ch5-titles p {
+  font-size:14px;
+}
 .ch5-foot {
   flex-wrap:wrap;
   justify-content:space-between;

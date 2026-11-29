@@ -654,7 +654,7 @@
     overflow:hidden;
     color:#e85356!important;
     margin:0!important;
-    font:400 20px Polin,Arial,sans-serif!important;
+    font:400 26px Polin,Arial,sans-serif!important;
   }
   html body .nbw-card.pm-m .nbw-head-text p {
     text-box:trim-both cap alphabetic;
@@ -662,8 +662,8 @@
     text-overflow:ellipsis;
     overflow:hidden;
     color:#999!important;
-    margin:10px 0 0!important;
-    font:400 12px Polin,Arial,sans-serif!important;
+    margin:12px 0 0!important;
+    font:400 14px Polin,Arial,sans-serif!important;
   }
   html body .nbw-card.pm-m :is(input,textarea)::placeholder {
     color:#9a9a9a!important;

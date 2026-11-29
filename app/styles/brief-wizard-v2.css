@@ -1655,17 +1655,12 @@ html body .summary-approval-check {
   width:12px!important;
   height:12px!important;
 }
-.nhv .nhv-link-row svg [stroke=\#666] {
-  stroke:#e85356;
-}
-.nhv .nhv-link-row svg [fill=\#666] {
-  fill:#e85356;
-}
+/* Link field 10248:163946 (Figma 27.11): icons #666 */
 .nhv .nhv-link-row>svg,
 .nhv .nhv-folder>svg,
 .nhv .nhv-folder>svg path {
-  color:#e85356!important;
-  stroke:#e85356!important;
+  color:#666!important;
+  stroke:#666!important;
 }
 .nhv .nhv-avatar {
   border-radius:50%;
@@ -1682,6 +1677,10 @@ html body .summary-approval-check {
   width:40px!important;
   height:40px!important;
   box-shadow:0 0 0 .5px #666!important;
+}
+.nhv .nbw-head-brief,
+.nhv .nbw-head-text {
+  min-width:0;
 }
 .nhv .nbw-head-text h2 {
   white-space:nowrap;

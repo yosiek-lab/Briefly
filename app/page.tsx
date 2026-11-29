@@ -4683,6 +4683,15 @@ export function RecoveredView_6({ brief, people, selected, guests, onClose, onSa
   );
 }
 
+/** Client avatar for popup headers (Figma 28.11: every brief popup shows its client). */
+export function BriefClientLogo({ client }) {
+  return (
+    <span className="ch5-guests-logo">
+      {CLIENT_LOGOS[client] ? <img src={'./client-logos/' + CLIENT_LOGOS[client]} alt="" /> : <span>{(client || '').slice(0, 1)}</span>}
+    </span>
+  );
+}
+
 export function Ch5GuestsView({ brief, sub, logo, people, guests, onClose, onSave }) {
   let [s, c] = useState(''),
     [l, u] = useState(0),
@@ -6245,6 +6254,7 @@ export function FormView({ brief, sub, to: n, onSend, onClose }) {
       kind="form"
       size="S"
       title={brief.title + ' · בקשת הארכת מועד'}
+      avatar={<BriefClientLogo client={brief.client} />}
       sub={sub}
       onClose={onClose}
       actions={
@@ -6284,6 +6294,7 @@ export function FormView_2({ brief, sub, people, onSave, onClose }) {
       kind="form"
       size="S"
       title={brief.title + ' · עדכון מועד ההגשה'}
+      avatar={<BriefClientLogo client={brief.client} />}
       sub={sub}
       onClose={onClose}
       actions={
@@ -6339,6 +6350,7 @@ export function ScfBoxView_5({ brief, sub, kind, to: r, view, onSend, onAct, onC
       kind="form"
       size="S"
       title={brief.title + ' · ' + c.req}
+      avatar={<BriefClientLogo client={brief.client} />}
       sub={sub}
       onClose={onClose}
       actions={
@@ -6371,6 +6383,7 @@ export function ScfBoxView_5({ brief, sub, kind, to: r, view, onSend, onAct, onC
       kind="form"
       size="S"
       title={brief.title + ' · ' + c.req}
+      avatar={<BriefClientLogo client={brief.client} />}
       sub={sub}
       onClose={onClose}
       actions={
@@ -6425,6 +6438,7 @@ export function FormView_3({ brief, sub, kind, people, initial, editing, onSave,
       kind="form"
       size="S"
       title={brief.title + ' · ' + (editing ? (kind === 'stop' ? 'עריכת העצירה' : 'עריכת ההקפאה') : c.act)}
+      avatar={<BriefClientLogo client={brief.client} />}
       sub={sub}
       onClose={onClose}
       actions={
@@ -6475,6 +6489,7 @@ export function FormView_4({ brief, sub, people, onSave, onClose }) {
       kind="form"
       size="S"
       title={brief.title + ' · החזרה לעבודה'}
+      avatar={<BriefClientLogo client={brief.client} />}
       sub={sub}
       onClose={onClose}
       actions={
@@ -6514,6 +6529,7 @@ export function ScfBoxView_6({ brief, sub, accounts, linked, traffics, onSave, o
       kind="form"
       size="S"
       title={brief.title + ' · העברת בריף'}
+      avatar={<BriefClientLogo client={brief.client} />}
       sub={sub}
       onClose={onClose}
       actions={
@@ -33669,7 +33685,7 @@ export function CompletionForm({ brief, members: members, onClose: onClose, onFi
               </label>
             </section>
             <section className="nhv-sec">
-              <h3>הערות טראפיק</h3>
+              <h3>הערות</h3>
               <textarea
                 className="nhv-textarea"
                 aria-label="הערות טראפיק"
@@ -35041,7 +35057,7 @@ export function NbwHeadView({ b, action, round = false }) {
           </h2>
           <p>
             {mixed(
-              `מס ${displayBriefNumber(b)} · ${r.label} · ${r.action}${round ? ` · סבב ${String(b.round).padStart(2, '0')}` : ''}`.replace(
+              `מס׳ ${displayBriefNumber(b)} · ${r.label} · ${r.action}${round ? ` · סבב ${String(b.round).padStart(2, '0')}` : ''}`.replace(
                 /AI/g,
                 'AI‏',
               ),
