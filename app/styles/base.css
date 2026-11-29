@@ -475,9 +475,10 @@
     min-width:12px!important;
     height:12px!important;
     min-height:12px!important;
-    box-shadow:none!important;
+    /* ASSETS Checkbox 7784:33172 · Off: 1px #c9c9c9 outline, no fill */
+    box-shadow:inset 0 0 0 1px #c9c9c9!important;
     cursor:pointer!important;
-    background:#c9c9c9!important;
+    background:transparent!important;
     border:0!important;
     border-radius:2.5px!important;
     flex:none!important;
@@ -487,6 +488,7 @@
   }
   html:not(#_) body :is(.mp-check.is-on,.mp-g-check.is-on,.adm2-check.on,.nbw-act.is-on .nbw-act-check,.scf-check>i.is-on,.cev-check.is-on:not(.cal2-show .cev-check),.nbw-card input[type=checkbox]:checked,.nhv input[type=checkbox]:checked,.nsf input[type=checkbox]:checked,.apl input[type=checkbox]:checked,.apl-ask input[type=checkbox]:checked,.admin-main button.peer[role=checkbox][data-state=checked],.admin-modal button.peer[role=checkbox][data-state=checked],[data-slot=checkbox][data-state=checked]) {
     background:#e85356!important;
+    box-shadow:none!important;
   }
   html:not(#_) body :is(.mp-g-check,.nbw-card input[type=checkbox],.nhv input[type=checkbox],.nsf input[type=checkbox],.apl input[type=checkbox],.apl-ask input[type=checkbox]):after {
     content:none!important;

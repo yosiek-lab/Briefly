@@ -5816,6 +5816,7 @@ export function RfSumView({
             onStart={x && onRestart ? Ge : void 0}
             onForm={x ? () => j((e) => !e) : void 0}
             formOn={A}
+            formLabel={A ? 'חזרה לאשף' : 'טופס הבריף'}
           />
         )}
         {ze === 'next' && <WizardToolsV2 onClose={onClose} />}

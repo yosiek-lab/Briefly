@@ -48,9 +48,10 @@ export function WizardToolsV2({
 }) {
   // Figma 26.11: only X and ⋯ in the header; the tools are text items in the ⋯ menu.
   const items = [
+    // Figma 9879:139877: the form item comes first
+    onForm && {label: formLabel || (formOn ? 'חזרה לאשף' : 'מילוי כטופס'), onClick: () => onForm()},
     onSummary && {label: 'סיכומי סבבים', onClick: () => onSummary()},
     onStart && {label: 'חזרה להתחלה', onClick: () => onStart()},
-    onForm && {label: formLabel || (formOn ? 'חזרה לאשף' : 'מילוי כטופס'), onClick: () => onForm()},
     share && {label: share.label, on: share.open, onClick: (el) => share.onClick(anchorEvent(el))},
     onRestore && {label: 'החזרה לעבודה', onClick: () => onRestore()},
     onReset && {label: 'איפוס הטופס', disabled: resetOff, onClick: () => onReset()},
