@@ -33224,6 +33224,24 @@ export function summaryStamp(v) {
   );
 }
 
+/** Tooltip for the hourglass in a summary row: "ממתין לאישור תמר רונן · 29.11 · 09:58". Empty once approved. */
+export function summaryWaitTip(summary, members) {
+  if (!summary) return '';
+  let open = helper_66(summary).filter((e) => e.status !== 'approved');
+  return open
+    .map((e) => {
+      let name =
+        members.find((m) => m.id === e.reviewer || memberUser(m.id) === e.reviewer)?.name ||
+        USERS[e.reviewer]?.full ||
+        e.role.replace(/^(מנהל|מנהלת)\s+ה?/, '$1 ');
+      return (
+        (e.status === 'changes' ? 'הוחזר לתיקונים · ' + name : 'ממתין לאישור ' + name) +
+        (e.decidedAt || e.sentAt ? ' · ' + summaryStamp(e.decidedAt || e.sentAt) : '')
+      );
+    })
+    .join('\n');
+}
+
 export function SummaryApprovalLine({ summary, members: members }) {
   let n = helper_66(summary);
   return n.length ? (
@@ -33626,10 +33644,8 @@ export function CompletionForm({ brief, members: members, onClose: onClose, onFi
                       account={account}
                       missing={o}
                       onView={() => setViewing(role)}
+                      waitTip={summaryWaitTip(r || s, members)}
                     />
-                    {(r?.approval?.status === 'approved' || s) && (
-                      <SummaryApprovalLine summary={r || s} members={members} />
-                    )}
                   </Fragment>
                 );
               })}
@@ -33706,14 +33722,21 @@ export function CompletionForm({ brief, members: members, onClose: onClose, onFi
             )}
           </div>
           <div className="nbw-actions">
-            <button
-              type="submit"
-              className="nbw-btn nbw-primary"
-              title={blocked || (w ? 'בבריף הזה לא שובץ ' + w + '.' : void 0)}
-              disabled={!!blocked || (S.length > 0 && !m)}
+            <span
+              className="nhv-submit-tip"
+              data-icontip={blocked || (w ? 'בבריף הזה לא שובץ ' + w + '.' : void 0)}
+              data-icontip-long=""
+              data-icontip-w="240"
+              data-icontip-align-left=""
             >
-              סגירת הסבב
-            </button>
+              <button
+                type="submit"
+                className="nbw-btn nbw-primary"
+                disabled={!!blocked || (S.length > 0 && !m)}
+              >
+                סגירת הסבב
+              </button>
+            </span>
             <button type="button" className="nbw-btn nbw-light" onClick={onClose}>
               ביטול
             </button>
@@ -35077,6 +35100,7 @@ export function HandoverRow({
   account: account,
   missing: missing,
   onView: defaultOpen,
+  waitTip,
 }) {
   let s = summary
     ? summary.sentAt || !summary.approval
@@ -35111,6 +35135,12 @@ export function HandoverRow({
           </strong>
           <small>{s}</small>
         </span>
+        {waitTip && (
+          // Figma H2e 10326:85758 (30.11): hourglass right of the summary icon, details in a tooltip
+          <span className="nhv-wait" data-icontip={waitTip} data-icontip-align-left=".nhv-view" aria-label={waitTip}>
+            <AnimatedIcon name="hourglass" size={20} />
+          </span>
+        )}
         <span className="nhv-view" data-icontip="לצפייה בסיכום" aria-hidden="true">
           <AnimatedIcon name="clipboard-check" size={20} />
         </span>

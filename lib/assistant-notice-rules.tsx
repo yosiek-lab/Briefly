@@ -2057,7 +2057,12 @@ export function fdIcontipFn() {
         e.style.top = Math.round(n.top + n.height / 2 - e.offsetHeight / 2) + 'px';
         return;
       }
-      ((e.style.left = Math.round(o.left + o.width / 2 - s / 2) + 'px'),
+      // data-icontip-align-left: the tooltip's left edge sits on the left edge of a sibling
+      // (selector value) or of the element itself, so it stays inside the window (Figma H2e).
+      let al = 'icontipAlignLeft' in r.dataset;
+      let ae = al && r.dataset.icontipAlignLeft ? r.parentElement?.querySelector(r.dataset.icontipAlignLeft) : null;
+      ((e.style.left =
+        (al ? Math.round((ae || r).getBoundingClientRect().left) : Math.round(o.left + o.width / 2 - s / 2)) + 'px'),
         (e.style.top = Math.round(o.top - 6 - e.offsetHeight) + 'px'));
     },
     i = (e) => {

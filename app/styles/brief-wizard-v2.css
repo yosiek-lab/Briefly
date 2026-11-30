@@ -1862,7 +1862,8 @@ html body .summary-approval-check {
   height:20px;
   display:grid;
 }
-.nhv .nhv-view {
+.nhv .nhv-view,
+.nhv .nhv-wait {
   color:#666;
   flex:none;
   place-items:center;
@@ -1870,6 +1871,18 @@ html body .summary-approval-check {
   height:20px;
   display:grid;
 }
+.nhv .nhv-wait {
+  cursor:default;
+}
+/* Disabled "סגירת הסבב": the wrapper carries the tooltip, since a disabled button gets no pointer events */
+.nhv .nhv-submit-tip {
+  display:inline-flex;
+  flex:none;
+}
+.nhv .nhv-submit-tip>button:disabled {
+  pointer-events:none;
+}
+.nhv .nhv-wait svg,
 .nhv .nhv-view svg {
   width:20px;
   height:20px;
