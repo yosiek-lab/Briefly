@@ -10153,7 +10153,7 @@ export const AplPickIcView = () => (
   </svg>
 );
 
-export function AplCardView({ data, actor, manager = false, team, onTeam, onSave, onLocate }) {
+export function AplCardView({ data, actor, manager = false, team, teams, onTeam, onSave, onLocate }) {
   let [s, c] = useState(() => value_178.date || value_176[0]),
     [l, u] = useState(() => value_178.picked),
     [d, p] = useState(null),
@@ -10208,7 +10208,7 @@ export function AplCardView({ data, actor, manager = false, team, onTeam, onSave
     U = Object.entries(de.reduce((e, t) => ((e[t.role] ||= []).push(t), e), {})),
     fe = (t) => data.members.find((e) => e.id === t)?.name || t,
     W = copyValue.find((e) => e.key === team).label,
-    pe = copyValue.filter((t) => helper_155(data, t.key).length),
+    pe = copyValue.filter((t) => (!teams || teams.includes(t.key)) && helper_155(data, t.key).length),
     me = (e) => copyValue.find((t) => t.roles.includes(first(e)))?.key,
     he = v.filter((e) => e.date === s && me(e.role) === team);
   function ge(t) {
@@ -16669,7 +16669,7 @@ export function Home() {
         : user === 'account'
           ? completedUnreadCount + returnedUnreadCount
           : 0,
-    doneLabel = isTraffic(persona) ? 'בוצעו ונסגרו' : user === 'account' ? 'בריפים לטיפול' : 'בריפים מבוצעים',
+    doneLabel = isTraffic(persona) || isStudioManager ? 'בוצעו ונסגרו' : user === 'account' ? 'בריפים לטיפול' : 'בריפים מבוצעים',
     selectedWorkMember = focusMember(data, briefFocusSelection),
     sharedTraffic = isTraffic(persona) && scopedTraffic === 'all',
     planMember =
@@ -25688,7 +25688,8 @@ export function Home() {
                 data={data}
                 actor={persona}
                 manager={isTrafficManager}
-                team={Zt}
+                teams={isStudioManager ? ['studio', 'ai'] : void 0}
+                team={isStudioManager && !['studio', 'ai'].includes(Zt) ? 'studio' : Zt}
                 onTeam={Qt}
                 onSave={(e) => {
                   let t = e.find((e) => {
@@ -25902,7 +25903,7 @@ export function Home() {
                             </div>
                           )}
                           {/* Account, other views (Figma 10104:112766): the same filter button instead of the pills. */}
-                          {view !== 'active' && user === 'account' && !isAccountManager && (
+                          {view !== 'active' && ((user === 'account' && !isAccountManager) || isStudioManager) && (
                             <VmSectionView
                               filter
                               live
@@ -25923,7 +25924,8 @@ export function Home() {
                           )}
                           {(view === 'active' && v2Rows && !isWorker) ||
                           (view === 'active' && isWorker) ||
-                          (user === 'account' && !isAccountManager) ? null : (
+                          (user === 'account' && !isAccountManager) ||
+                          (isStudioManager && view !== 'active') ? null : (
                             <>
                               {v2Rows && !isWorker && (
                                 <div className="v2-filter dept-filter">
@@ -25977,7 +25979,10 @@ export function Home() {
                             </>
                           )}
                           {/* Figma 10104:112808 (approved 27.11): the account header has only search + filter. */}
-                          {!isWorker && !(user === 'account' && !isAccountManager) && focusPicker}
+                          {!isWorker &&
+                            !(user === 'account' && !isAccountManager) &&
+                            !(isStudioManager && view !== 'active') &&
+                            focusPicker}
                           {!(view === 'active' && v2Rows && !isWorker) && !isWorker && view === 'active' && (
                             <div className="v2-filter status-filter">
                               <V2HoverMenu
@@ -27403,13 +27408,14 @@ export function Home() {
                     <V2HoverMenu
                       label="בחירת מבט ובעלי תפקיד בסטודיו"
                       className={
-                        'manager-scope-button ' + (studioScope === 'all' ? 'scope-all' : 'scope-person')
+                        'manager-scope-button fd-scope-white fd-scope-plain ' +
+                        (studioScope === 'all' ? 'scope-all' : 'scope-person')
                       }
                       side="right"
                       items={studioScopeItems}
                     >
                       {studioScope === 'all' ? (
-                        <FdEyeCircleView tone="white" />
+                        <FdEyeCircleView />
                       ) : (
                         <Avatar_2 id={memberUser(studioScope)} />
                       )}
@@ -27552,21 +27558,17 @@ export function Home() {
                   </BackwardsView>
                   {user === 'traffic' ? (
                     <button
-                      title={isStudioManager ? 'סטטוס צוותים' : 'שיבוצים'}
-                      aria-label={isStudioManager ? 'סטטוס צוותים' : 'שיבוצים'}
-                      data-side-sub={
-                        (isStudioManager ? Tc.length : personaRole === 'traffic' ? 2 : 1) > 1
-                          ? 'team'
-                          : void 0
-                      }
+                      title={isStudioManager ? 'שיבוצי צוותים' : 'שיבוצים'}
+                      aria-label={isStudioManager ? 'שיבוצי צוותים' : 'שיבוצים'}
+                      data-side-sub={!isStudioManager && personaRole === 'traffic' ? 'team' : void 0}
                       aria-current={view.endsWith('-team') || view === 'planning' || xn ? 'page' : void 0}
-                      onClick={() => navigate(isStudioManager ? Tc[0]?.[0] || 'studio-team' : 'planning')}
+                      onClick={() => (isStudioManager && !['studio', 'ai'].includes(Zt) && Qt('studio'), navigate('planning'))}
                       className={view.endsWith('-team') || view === 'planning' || xn ? 'selected' : ''}
                     >
                       <V2Icon kind="team" />
                     </button>
                   ) : null}
-                  {isStudioManager ? (
+                  {isStudioManager ? null && (
                     <BackwardsView
                       open={!!(Bn ? Bn === 'team' : view.endsWith('-team'))}
                       className="fd-side-folders"

@@ -144,7 +144,8 @@
     height:24px!important;
     min-height:24px!important;
     margin:36px 0 23px!important;
-    padding:0 0 0 28px!important;
+    /* 10.12: Figma (approved 27.11) runs the day-tab line over the scrollbar gutter too, so no left padding. */
+    padding:0!important;
     display:flex!important;
   }
   html .app-shell .main-column [role=tablist]>button[role=tab] {

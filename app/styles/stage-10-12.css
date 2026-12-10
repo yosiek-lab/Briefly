@@ -144,3 +144,9 @@ html body .app-shell .right-rail .rb-heading.rb-v5.rb-v6 .rb-hicons > button.rb-
   color: #e85356 !important;
 }
 }
+
+/* Board (Figma 5332:43210, approved 28.10): "שינוי שיבוצים" sits at the far left of the header, not next to the title. */
+html body .apl-head-actions { margin-inline-start: auto; }
+@layer app.overrides {
+  html body .app-shell .apl .list-toolbar.desktop-list-controls.apl-toolbar { padding-left: 15px !important; }
+}
