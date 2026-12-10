@@ -4,7 +4,7 @@ import { useState, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import { WizardToolsV2 } from '@/components/wizard-tools-v2';
 import { UserAvatar } from '@/components/user-avatar';
-import { memberUser, memberStatus, helper_55, displayBriefNumber, deadlineText, dateAt } from '@/lib/briefly';
+import { memberUser, memberStatus, helper_55, displayBriefNumber, deadlineText, dateAt, briefAccount } from '@/lib/briefly';
 import { Doc } from '@/components/admin-stats-v2';
 import { DateField } from '@/components/date-field';
 import { memberPlanDate, planDay, memberQueue } from '@/lib/work-planning';
@@ -799,13 +799,17 @@ export function AbsHeadView({
                       className={'abs-brief s-' + memberStatus(n, a ? a.to : m.id) + (a ? ' is-moved' : '')}
                     >
                       <button type="button" className="abs-brief-main" onClick={() => onOpenBrief(n.id)}>
+                        {/* Figma 10167:102244: owner avatar, client name, then number · title · dept · action in small type */}
+                        <UserAvatar id={briefAccount(n)} className="abs-brief-owner" />
                         <span className="abs-n">{r}.</span> {n.client} <span className="abs-dot">•</span>{' '}
-                        {displayBriefNumber(n)}
-                        {' · '}
-                        {n.title}
-                        {' · '}
-                        {s.dept}
-                        {a && o ? ` · הועבר ל${o.name}` : ` · ${s.action}`}
+                        <small className="abs-brief-meta">
+                          {displayBriefNumber(n)}
+                          {' · '}
+                          {n.title}
+                          {' · '}
+                          {s.dept}
+                          {a && o ? ` · הועבר ל${o.name}` : ` · ${s.action}`}
+                        </small>
                       </button>
                       <span className="abs-brief-end">
                         <button
@@ -839,7 +843,9 @@ export function AbsHeadView({
                           {__jsx(a ? CircleGlyph_8 : Glyph_73, {})}
                         </button>
                         <CircleGlyph_7 />
-                        <span className="abs-dl">{deadlineText(n.deadline)}</span>
+                        <span className="abs-dl">
+                          {Number(n.deadline.slice(8, 10)) + '.' + Number(n.deadline.slice(5, 7)) + ' · ' + n.deadline.slice(11, 16)}
+                        </span>
                       </span>
                     </div>
                   );
