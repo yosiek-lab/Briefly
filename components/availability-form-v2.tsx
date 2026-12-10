@@ -536,6 +536,7 @@ export function AbsHeadView({
     [S, C] = useState(null),
     [w, T] = useState(false),
     [E, D] = useState(m ? structuredClone(m) : null),
+    [pq, setPq] = useState(''),
     O = state.draft || {
       type: '',
       from: '',
@@ -969,7 +970,53 @@ export function AbsHeadView({
         <div className="abs-content abs-scroll">
           <div className="abs-sec">
             <p className="abs-label">בחירת בעל תפקיד</p>
-            <button type="button" className="abs-in abs-person" onClick={() => _(m?.id || '')}>
+            {/* Figma 9985:51002 steps 1-2: before a choice the field is a search by name or role. */}
+            {!m ? (
+              <div className="abs-field abs-search">
+                <label className="abs-in abs-search-in">
+                  <input
+                    value={pq}
+                    placeholder="חיפוש לפי שם או תפקיד"
+                    aria-label="חיפוש לפי שם או תפקיד"
+                    onChange={(e) => setPq(e.target.value)}
+                  />
+                  <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+                    <circle cx="8.5" cy="8.5" r="6" />
+                    <path d="M13 13l4.5 4.5" />
+                  </svg>
+                </label>
+                {pq.trim() && (
+                  <div className="abs-menu abs-search-menu" role="listbox">
+                    {(() => {
+                      let q = pq.trim(),
+                        list = [...new Map(teams.flatMap((t) => helper_155(data, t)).map((x) => [x.id, x])).values()].filter(
+                          (x) => (x.name + ' ' + helper_55(x.name, x.role) + ' ' + x.role).includes(q),
+                        );
+                      return list.length ? (
+                        list.slice(0, 8).map((x) => (
+                          <button key={x.id} type="button" role="option" onClick={() => (setPq(''), j(x.id))}>
+                            <UserAvatar id={memberUser(x.id)} name={x.name} />
+                            <span>
+                              {x.name}
+                              {' · '}
+                              {helper_55(x.name, x.role)}
+                            </span>
+                          </button>
+                        ))
+                      ) : (
+                        <p className="abs-search-empty">לא נמצאו בעלי תפקיד</p>
+                      );
+                    })()}
+                  </div>
+                )}
+              </div>
+            ) : (
+            <button
+              type="button"
+              className="abs-in abs-person"
+              aria-label="החלפת בעל התפקיד"
+              onClick={() => onState({ ...state, memberId: void 0, draft: void 0 })}
+            >
               {m ? (
                 <>
                   <UserAvatar id={memberUser(m.id)} name={m.name} />
@@ -986,8 +1033,12 @@ export function AbsHeadView({
               ) : (
                 <span className="abs-ph">בחירה מרשימה</span>
               )}
-              <Doc />
+              <svg className="abs-person-search" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+                <circle cx="8.5" cy="8.5" r="6" />
+                <path d="M13 13l4.5 4.5" />
+              </svg>
             </button>
+            )}
           </div>
           <div className="abs-sec">
             <p className="abs-label">הוספת היעדרות</p>
@@ -1041,7 +1092,7 @@ export function AbsHeadView({
             )}
           </div>
           <div className="abs-sec">
-            <p className="abs-label">הערות טראפיק</p>
+            <p className="abs-label">הערות</p>
             {m && E ? (
               <div className={'abs-box abs-notes-box' + (w ? ' is-editing' : '')}>
                 {w ? (

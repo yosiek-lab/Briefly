@@ -160,3 +160,17 @@ html body .apl-head-actions { margin-inline-start: auto; }
 @layer app.overrides {
   html body .app-shell .planning-calendar:not(.is-compact) .cal2-actions .cal2-toggle > button { min-width: 98px !important; }
 }
+
+/* Absence update, steps 1-2 (Figma 9987:51459, 9987:51599): search field with a results list under it. */
+.abs-field.abs-search { position: relative; }
+.abs-search .abs-search-in { cursor: text; }
+.abs-search .abs-search-in input { flex: 1; min-width: 0; border: 0; background: none; outline: 0; font: inherit; color: #666; letter-spacing: -0.02em; }
+.abs-search .abs-search-in input::placeholder { color: #9a9a9a; }
+.abs-search .abs-search-in svg { color: #666; flex: none; }
+.abs-search .abs-search-menu { top: 36px; border-color: #d9d9d9; padding: 4px 6px; }
+.abs-search .abs-search-menu button { display: flex; align-items: center; gap: 8px; height: 32px; letter-spacing: -0.02em; }
+.abs-search .abs-search-menu button .user-avatar { width: 22px !important; height: 22px !important; min-width: 22px; flex: none; }
+.abs-search-empty { margin: 0; padding: 8px 12px; font-size: 14px; color: #9a9a9a; }
+.abs-search .abs-search-menu button { height: 26px; }
+.abs-person .abs-person-search { color: #666; flex: none; }
+.abs-win.abs-m > .abs-head { margin-bottom: 12px; }

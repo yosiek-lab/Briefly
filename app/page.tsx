@@ -22117,7 +22117,7 @@ export function Home() {
         run: n,
       });
     },
-    Cc = isTraffic(persona) ? copyValue.map((e) => e.key) : isStudioManager ? ['studio'] : [],
+    Cc = isTraffic(persona) ? copyValue.map((e) => e.key) : isStudioManager ? ['studio', 'ai'] : [],
     wc = (e) => {
       (sn(false),
         an((t) =>
