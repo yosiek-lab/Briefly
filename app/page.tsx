@@ -18149,7 +18149,9 @@ export function Home() {
               );
             },
           }),
-        isStudioManager &&
+        // 10.12: a studio brief can have several people, so the studio manager swaps only from the drawer, not the row bar.
+        false &&
+          isStudioManager &&
           Br(b, 'assign') &&
           b.stage === 'active' &&
           studioRoles(b).length > 0 &&
@@ -19389,12 +19391,17 @@ export function Home() {
                 (myBriefs && trafficFilter === 'all' && !helper_20(b, persona))
               }
               owners={
-                myBriefs && trafficFilter === 'all'
-                  ? helper_19(b).map((e) => ({
-                      name: USERS[e.id]?.full || e.id,
-                      image: v2Photo(e.id),
-                    }))
-                  : void 0
+                // Managers' overview (Figma 10364:111899): the people the brief is assigned to, stacked as in the drawer.
+                isStudioManager && studioScope === 'all' && view === 'active'
+                  ? Object.values(b.assignees)
+                      .filter((e, i, a) => studioIds.has(e) && a.indexOf(e) === i)
+                      .map((e) => ({ name: USERS[memberUser(e)]?.full || e, image: v2Photo(memberUser(e)) }))
+                  : (isAccountManager && scopedAccount === 'all') || (myBriefs && trafficFilter === 'all')
+                    ? helper_19(b).map((e) => ({
+                        name: USERS[e.id]?.full || e.id,
+                        image: v2Photo(e.id),
+                      }))
+                    : void 0
               }
               check={
                 fa && wn

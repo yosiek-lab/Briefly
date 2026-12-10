@@ -669,12 +669,9 @@ export function BriefRow({
                 data-icontip={helper_113(owners.map((e) => e.name))}
                 aria-label={owners.map((e) => e.name).join(', ')}
               >
-                {owners.slice(0, 2).map((e, t) => (
+                {owners.slice(0, 3).map((e, t) => (
                   <Avatar key={e.name + t} name={e.name} image={e.image} size="row" />
                 ))}
-                {owners.length > 2 && (
-                  <span className="bv2-row-owners-more">{'‎+' + (owners.length - 2)}</span>
-                )}
               </span>
             )}
             <span className="bv2-row-number bv2-text-row-text" dir="rtl">
