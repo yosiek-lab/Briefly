@@ -182,3 +182,13 @@ html body .apl-head-actions { margin-inline-start: auto; }
 .abs-win .abs-brief-main .abs-brief-meta { font-size: 12px; color: #666; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .abs-win .abs-brief-end { font-size: 13px; }
 .abs-win .abs-brief-end .abs-swap { margin-left: 24px; }
+
+/* Studio manager scope menu (Figma 10065:101135): opens beside the nav, people grouped by department. */
+@layer app.overrides {
+  html body .app-shell .v2-menu-wrap:has(>.manager-scope-button.scope-side) { position: relative; }
+  html body .app-shell .v2-menu-wrap:has(>.manager-scope-button.scope-side)>.v2-hover-menu {
+    position: fixed !important; left: auto !important; bottom: auto !important; margin: 0 !important; transform: none !important;
+    width: 180px !important; max-height: 70vh; overflow: auto; z-index: 40;
+  }
+}
+.v2-hover-menu .v2-menu-heading { display: block; padding: 8px 10px 4px; font: 400 12px/16px Polin, sans-serif; color: #9a9a9a; letter-spacing: -0.02em; text-align: right; }

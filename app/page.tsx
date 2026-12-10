@@ -14324,7 +14324,15 @@ export function V2HoverMenu({
       )}
       {open && !renderMenu && (
         <div
-          ref={menuRef}
+          ref={(m) => {
+            menuRef.current = m;
+            // A side menu (studio manager scope) escapes the nav's overflow: placed fixed, beside the nav, top on the button.
+            if (m && className.includes('scope-side') && triggerRef.current) {
+              let r = triggerRef.current.getBoundingClientRect();
+              m.style.setProperty('top', r.top + 'px', 'important');
+              m.style.setProperty('right', window.innerWidth - r.left + 36 + 'px', 'important');
+            }
+          }}
           className={'v2-hover-menu' + (pinned ? ' is-pinned' : '')}
           role="menu"
           aria-label={e}
@@ -14338,6 +14346,11 @@ export function V2HoverMenu({
           {l.map((item, t) => (
             <Fragment key={item.value}>
               {pinned && t === 1 && <span className="bom-divider" aria-hidden="true" />}
+              {item.heading ? (
+                <span className="v2-menu-heading" role="presentation">
+                  {item.heading}
+                </span>
+              ) : (
               <button
                 type="button"
                 role="menuitem"
@@ -14360,6 +14373,7 @@ export function V2HoverMenu({
                 {item.unread && <i className="v2-menu-notification-dot" aria-hidden="true" />}
                 {item.count !== void 0 && <span className="bom-count">{item.count}</span>}
               </button>
+              )}
             </Fragment>
           ))}
         </div>
@@ -16826,7 +16840,7 @@ export function Home() {
           .filter(([, e]) => e > 0)
       : [],
     filtered = view === 'pending' && isTraffic(persona),
-    ra = view === 'done' && isTraffic(persona),
+    ra = view === 'done' && (isTraffic(persona) || isStudioManager),
     ia = (e) => {
       let t = completionTime(e);
       if (!t) return 'ללא תאריך סגירה';
@@ -16851,6 +16865,8 @@ export function Home() {
           (trafficFilterOn === 'all' || briefTraffic(n) === trafficFilterOn) &&
           clientFn(data, n, briefFocusSelection),
       ).length,
+    // 10.12: the studio manager sees only studio briefs, so only studio types are offered in the filter.
+    deptOpts = isStudioManager ? value_192.filter((o) => o.value === 'all' || o.value.startsWith('סטודיו')) : value_192,
     ca = {
       sort: group,
       dept: deptFilter,
@@ -22070,33 +22086,41 @@ export function Home() {
           ]
         : []),
     ],
+    // Short function names as in the Figma menu: "ביצוע", "מ. סטודיו".
+    scopeRole = (m) =>
+      helper_55(m.name, m.role)
+        .replace(/^ביצועיסט(ית)?$/, 'ביצוע')
+        .replace(/^מנהל(ת)? סטודיו.*$/, 'מ. סטודיו'),
+    // Figma 10065:101135 / 101137: people grouped by department as "name · role"; "מבט על" only while acting for someone.
     studioScopeItems = [
-      {
-        value: ownMember,
-        avatarId: persona,
-        label: USERS[persona].full,
-        selected: studioPersonal,
-        onSelect: () => selectStudioScope(ownMember),
-      },
-      ...(canOverview
+      ...(canOverview && studioScope !== 'all'
         ? [
             {
               value: 'all',
               overview: true,
               shared: true,
               label: 'מבט על',
-              selected: studioScope === 'all',
+              selected: false,
               onSelect: () => selectStudioScope('all'),
             },
           ]
         : []),
-      ...studioMembers.map((m) => ({
-        value: m.id,
-        avatarId: memberUser(m.id),
-        label: m.name,
-        selected: studioScope === m.id,
-        onSelect: () => selectStudioScope(m.id),
-      })),
+      ...['studio', 'ai'].flatMap((team) => {
+        let t = copyValue.find((e) => e.key === team),
+          list = studioMembers.filter((m) => m.id !== ownMember && t.roles.includes(first(m.role)));
+        return list.length
+          ? [
+              { value: 'h:' + team, heading: t.label },
+              ...list.map((m) => ({
+                value: m.id,
+                avatarId: memberUser(m.id),
+                label: m.name + ' · ' + scopeRole(m),
+                selected: studioScope === m.id,
+                onSelect: () => selectStudioScope(m.id),
+              })),
+            ]
+          : [];
+      }),
     ],
     teamViews = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'],
     Sc = (e, t, n) => {
@@ -25779,7 +25803,7 @@ export function Home() {
                           }}
                           defaults={priorityValue}
                           sortOptions={[]}
-                          deptOptions={value_192}
+                          deptOptions={deptOpts}
                           statusOptions={waitingValue}
                           deptCount={(e) => da(e)}
                           statusCount={() => 0}
@@ -25813,7 +25837,7 @@ export function Home() {
                                 label: 'מועד הגשה',
                               },
                             ]}
-                            deptOptions={value_192}
+                            deptOptions={deptOpts}
                             statusOptions={waitingValue}
                             deptCount={(e) => da(e)}
                             statusCount={() => 0}
@@ -25838,7 +25862,7 @@ export function Home() {
                                 value: e,
                                 label: t,
                               }))}
-                              deptOptions={value_192}
+                              deptOptions={deptOpts}
                               statusOptions={waitingValue}
                               deptCount={() => 0}
                               statusCount={(st) => Ji.filter((b) => ha(b) && (st === 'all' || oa(b) === st)).length}
@@ -25856,7 +25880,7 @@ export function Home() {
                                 value: e,
                                 label: t,
                               }))}
-                              deptOptions={value_192}
+                              deptOptions={deptOpts}
                               statusOptions={waitingValue}
                               deptCount={(e, t) => sa(e, t)}
                               statusCount={(e, t) => sa(t, e)}
@@ -25914,7 +25938,7 @@ export function Home() {
                                 value: e,
                                 label: t,
                               }))}
-                              deptOptions={value_192}
+                              deptOptions={deptOpts}
                               statusOptions={waitingValue}
                               deptCount={(e) => da(e)}
                               statusCount={() => 0}
@@ -27408,26 +27432,27 @@ export function Home() {
                     <V2HoverMenu
                       label="בחירת מבט ובעלי תפקיד בסטודיו"
                       className={
-                        'manager-scope-button fd-scope-white fd-scope-plain ' +
-                        (studioScope === 'all' ? 'scope-all' : 'scope-person')
+                        'manager-scope-button scope-side ' +
+                        (studioScope === 'all' || studioPersonal ? 'fd-scope-white fd-scope-plain scope-all' : 'scope-person')
                       }
                       side="right"
                       items={studioScopeItems}
                     >
-                      {studioScope === 'all' ? (
+                      {studioScope === 'all' || studioPersonal ? (
                         <FdEyeCircleView />
                       ) : (
                         <Avatar_2 id={memberUser(studioScope)} />
                       )}
                       <FdScopeLabelView
                         full={
-                          studioScope === 'all'
+                          studioScope === 'all' || studioPersonal
                             ? 'מבט על'
-                            : managerOverview
-                              ? USERS[memberUser(studioScope)]?.full || managerOverview
-                              : 'דשבורד שלי'
+                            : (() => {
+                                let m = data.members.find((e) => e.id === studioScope);
+                                return m ? m.name + ' · ' + scopeRole(m) : managerOverview || 'דשבורד שלי';
+                              })()
                         }
-                        short={studioScope === 'all' ? 'מבט על' : managerOverview || 'שלי'}
+                        short={studioScope === 'all' || studioPersonal ? 'מבט על' : managerOverview || 'שלי'}
                       />
                     </V2HoverMenu>
                   )}
