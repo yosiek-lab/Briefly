@@ -150,3 +150,13 @@ html body .apl-head-actions { margin-inline-start: auto; }
 @layer app.overrides {
   html body .app-shell .apl .list-toolbar.desktop-list-controls.apl-toolbar { padding-left: 15px !important; }
 }
+
+/* Load planning (Figma 10065:101169): title and controls share one row; the filter is the icon button. */
+@layer app.overrides {
+  html body .app-shell .planning-calendar:not(.is-compact) .cal2-head.calendar-toolbar { flex-wrap: nowrap !important; align-items: center !important; }
+  html body .app-shell .planning-calendar:not(.is-compact) .cal2-head .cal2-title { width: auto !important; flex: 1 1 auto !important; }
+  html body .app-shell .planning-calendar:not(.is-compact) .cal2-head .cal2-actions { width: auto !important; flex: none !important; margin: 0 !important; }
+}
+@layer app.overrides {
+  html body .app-shell .planning-calendar:not(.is-compact) .cal2-actions .cal2-toggle > button { min-width: 98px !important; }
+}

@@ -399,6 +399,7 @@ export function PlanningBody({
                   ];
                 return (
                   <VmSectionView
+                    filter
                     value={{
                       sort: mine,
                       dept: u,
