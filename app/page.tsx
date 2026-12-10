@@ -1677,6 +1677,7 @@ export function VmSectionView({
   filter = false,
   sections: d = ['sort', 'dept', 'status'],
   titles = {},
+  className: wrapClass = '',
 }) {
   let [m, h] = useState(false),
     [g, _] = useState(e),
@@ -1789,7 +1790,7 @@ export function VmSectionView({
           }))
       : [];
   return (
-    <div ref={v} className={(filter ? 'vf-wrap' : 'vm-wrap') + (A ? ' is-changed' : '')} dir="rtl">
+    <div ref={v} className={(filter ? 'vf-wrap' : 'vm-wrap') + (A ? ' is-changed' : '') + (wrapClass ? ' ' + wrapClass : '')} dir="rtl">
       {filter ? (
         <div className={'vf-pill' + (m ? ' is-open' : '') + (te.length ? ' has-tags' : '')} onClick={T}>
           {te.map((n) => (
@@ -25823,6 +25824,27 @@ export function Home() {
                         )
                       ) : (
                         <>
+                          {/* Figma 10104:116247 (approved 27.11): a team member gets the same filter popup, sort + status. */}
+                          {view === 'active' && isWorker && (
+                            <VmSectionView
+                              filter
+                              live
+                              className="is-member"
+                              sections={['sort', 'status']}
+                              value={ca}
+                              defaults={priorityValue}
+                              sortOptions={sortOptions.map(([e, t]) => ({
+                                value: e,
+                                label: t,
+                              }))}
+                              deptOptions={value_192}
+                              statusOptions={waitingValue}
+                              deptCount={() => 0}
+                              statusCount={(st) => Ji.filter((b) => ha(b) && (st === 'all' || oa(b) === st)).length}
+                              summary={ua}
+                              onApply={la}
+                            />
+                          )}
                           {view === 'active' && v2Rows && !isWorker && (
                             <VmSectionView
                               filter
@@ -25841,7 +25863,7 @@ export function Home() {
                               onApply={la}
                             />
                           )}
-                          {myBriefs && (
+                          {false && myBriefs && (
                             <div className="fd-scope-toggle" role="group" aria-label="אילו בריפים להציג">
                               {[
                                 ['mine', 'הבריפים שלי'],
@@ -25879,7 +25901,29 @@ export function Home() {
                               ))}
                             </div>
                           )}
-                          {view === 'active' && v2Rows && !isWorker ? null : (
+                          {/* Account, other views (Figma 10104:112766): the same filter button instead of the pills. */}
+                          {view !== 'active' && user === 'account' && !isAccountManager && (
+                            <VmSectionView
+                              filter
+                              live
+                              sections={['sort', 'dept']}
+                              value={ca}
+                              defaults={priorityValue}
+                              sortOptions={sortOptions.map(([e, t]) => ({
+                                value: e,
+                                label: t,
+                              }))}
+                              deptOptions={value_192}
+                              statusOptions={waitingValue}
+                              deptCount={(e) => da(e)}
+                              statusCount={() => 0}
+                              summary={ua}
+                              onApply={la}
+                            />
+                          )}
+                          {(view === 'active' && v2Rows && !isWorker) ||
+                          (view === 'active' && isWorker) ||
+                          (user === 'account' && !isAccountManager) ? null : (
                             <>
                               {v2Rows && !isWorker && (
                                 <div className="v2-filter dept-filter">
@@ -25932,8 +25976,9 @@ export function Home() {
                               </div>
                             </>
                           )}
-                          {!isWorker && focusPicker}
-                          {!(view === 'active' && v2Rows && !isWorker) && view === 'active' && (
+                          {/* Figma 10104:112808 (approved 27.11): the account header has only search + filter. */}
+                          {!isWorker && !(user === 'account' && !isAccountManager) && focusPicker}
+                          {!(view === 'active' && v2Rows && !isWorker) && !isWorker && view === 'active' && (
                             <div className="v2-filter status-filter">
                               <V2HoverMenu
                                 label="סטטוס"
@@ -27303,9 +27348,7 @@ export function Home() {
                       )}
                     </em>
                   </span>
-                  <small>
-                    {me.full}
-                    {' · '}
+                  <small title={me.full}>
                     {me.role === 'תקציבאי/ת' || me.role === 'תקציבאית'
                       ? genderRole(me.full, 'תקציבאי/ת')
                       : helper_55(me.full, me.role)}

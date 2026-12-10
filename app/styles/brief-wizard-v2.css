@@ -4522,10 +4522,14 @@ html body .nbw-pick.is-topic .nbw-topic-other .nbw-other-ok {
   display:grid;
 }
 .vf-wrap .vm-menu {
-  width:260px;
-  left:auto;
-  right:0;
+  /* Figma 10104:112806: 214 wide (team member 10104:116247: 262), left edge on the filter button, opens toward the list */
+  width:214px;
+  left:-1px;
+  right:auto;
   transform:none;
+}
+.vf-wrap.is-member .vm-menu {
+  width:262px;
 }
 .of-wrap {
   flex:none;
