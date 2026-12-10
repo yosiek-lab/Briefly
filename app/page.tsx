@@ -15294,6 +15294,8 @@ export function Home() {
     [persona, setUser] = useState('traffic'),
     [accountScope, setAccountScope] = useState('all'),
     [studioScopeChoice, setStudioScope] = useState('all'),
+    // Figma 10065:101137: the studio manager opens a team member's dashboard exactly as they see it, acting for them.
+    [actingManager, setActingManager] = useState(null),
     [trafficScope, setTrafficScope] = useState('traffic'),
     [started, setStarted] = useState(false),
     [view, setView] = useState('active'),
@@ -16546,6 +16548,10 @@ export function Home() {
         appearance.type === 'image' ? 'url("' + appearanceImage(appearance.value) + '")' : void 0,
     },
     me = USERS[persona],
+    actingFor = actingManager && actingManager !== persona ? persona : null,
+    shownMe = USERS[actingFor ? actingManager : persona],
+    scopeManager = actingFor ? actingManager : persona,
+    scopeMembers = actingFor ? managedStudioMembers(data, actingManager) : null,
     brief = data.briefs.find((b) => b.id === selected && visibleBrief(data, persona, b)),
     isWorker = user === 'art' || user === 'copy',
     memberId = userMember(persona),
@@ -17508,13 +17514,17 @@ export function Home() {
       ));
   }
   let profile = (
-    <PswItemView organization={data.organization} current={persona} onSelect={switchUser}>
+    <PswItemView
+      organization={data.organization}
+      current={actingManager || persona}
+      onSelect={(e) => (setActingManager(null), switchUser(e))}
+    >
       <button className="profile" aria-label="החלפת משתמש">
-        <Avatar_2 id={persona} />
+        <Avatar_2 id={actingManager || persona} />
         <span>
-          {me.name}
+          {shownMe.name}
           {' · '}
-          {helper_55(me.full, me.role)}
+          {helper_55(shownMe.full, shownMe.role)}
         </span>
         {__jsx(ChevronDown, {
           size: 14,
@@ -22099,22 +22109,24 @@ export function Home() {
         .replace(/^ביצועיסט(ית)?$/, 'ביצוע')
         .replace(/^מנהל(ת)? סטודיו.*$/, 'מ. סטודיו'),
     // Figma 10065:101135 / 101137: people grouped by department as "name · role"; "מבט על" only while acting for someone.
+    actAsMember = (id) => {
+      let mgr = actingFor ? actingManager : persona;
+      (setActingManager(mgr), setStudioScope('all'), setUser(memberUser(id)), setView('active'), setSelected(null));
+    },
+    leaveActing = () => {
+      let mgr = actingManager;
+      (setActingManager(null), setUser(mgr), setStudioScope('all'), setView('active'), setSelected(null));
+    },
     studioScopeItems = [
-      ...(canOverview && studioScope !== 'all'
-        ? [
-            {
-              value: 'all',
-              overview: true,
-              shared: true,
-              label: 'מבט על',
-              selected: false,
-              onSelect: () => selectStudioScope('all'),
-            },
-          ]
+      ...(actingFor
+        ? [{ value: 'all', overview: true, shared: true, label: 'מבט על', selected: false, onSelect: leaveActing }]
         : []),
       ...['studio', 'ai'].flatMap((team) => {
         let t = copyValue.find((e) => e.key === team),
-          list = studioMembers.filter((m) => m.id !== ownMember && t.roles.includes(first(m.role)));
+          own = userMember(scopeManager),
+          list = (actingFor ? scopeMembers : studioMembers).filter(
+            (m) => m.id !== own && t.roles.includes(first(m.role)),
+          );
         return list.length
           ? [
               { value: 'h:' + team, heading: t.label },
@@ -22122,8 +22134,8 @@ export function Home() {
                 value: m.id,
                 avatarId: memberUser(m.id),
                 label: m.name + ' · ' + scopeRole(m),
-                selected: studioScope === m.id,
-                onSelect: () => selectStudioScope(m.id),
+                selected: actingFor === memberUser(m.id),
+                onSelect: () => actAsMember(m.id),
               })),
             ]
           : [];
@@ -27372,22 +27384,22 @@ export function Home() {
                   {profile}
                   <strong>
                     {'בוקר טוב, '}
-                    {me.name.split(' ')[0]}
+                    {shownMe.name.split(' ')[0]}
                   </strong>
                   <span className="fd-narrow-who" aria-hidden="true">
-                    <b>{firstName(me.full)}</b>
+                    <b>{firstName(shownMe.full)}</b>
                     <em>
                       {helper_140(
-                        me.role === 'תקציבאי/ת' || me.role === 'תקציבאית'
-                          ? genderRole(me.full, 'תקציבאי/ת')
-                          : helper_55(me.full, me.role),
+                        shownMe.role === 'תקציבאי/ת' || shownMe.role === 'תקציבאית'
+                          ? genderRole(shownMe.full, 'תקציבאי/ת')
+                          : helper_55(shownMe.full, shownMe.role),
                       )}
                     </em>
                   </span>
-                  <small title={me.full}>
-                    {me.role === 'תקציבאי/ת' || me.role === 'תקציבאית'
-                      ? genderRole(me.full, 'תקציבאי/ת')
-                      : helper_55(me.full, me.role)}
+                  <small title={shownMe.full}>
+                    {shownMe.role === 'תקציבאי/ת' || shownMe.role === 'תקציבאית'
+                      ? genderRole(shownMe.full, 'תקציבאי/ת')
+                      : helper_55(shownMe.full, shownMe.role)}
                   </small>
                 </div>
                 <div className="v2-nav-icons" aria-label="ניווט דשבורד">
@@ -27435,31 +27447,27 @@ export function Home() {
                       />
                     </V2HoverMenu>
                   )}
-                  {isStudioManager && (
+                  {(isStudioManager || actingFor) && (
                     <V2HoverMenu
                       label="בחירת מבט ובעלי תפקיד בסטודיו"
                       className={
                         'manager-scope-button scope-side ' +
-                        (studioScope === 'all' || studioPersonal ? 'fd-scope-white fd-scope-plain scope-all' : 'scope-person')
+                        (actingFor ? 'scope-person' : 'fd-scope-white fd-scope-plain scope-all')
                       }
                       side="right"
                       items={studioScopeItems}
                     >
-                      {studioScope === 'all' || studioPersonal ? (
-                        <FdEyeCircleView />
-                      ) : (
-                        <Avatar_2 id={memberUser(studioScope)} />
-                      )}
+                      {actingFor ? <Avatar_2 id={actingFor} /> : <FdEyeCircleView />}
                       <FdScopeLabelView
                         full={
-                          studioScope === 'all' || studioPersonal
-                            ? 'מבט על'
-                            : (() => {
-                                let m = data.members.find((e) => e.id === studioScope);
-                                return m ? m.name + ' · ' + scopeRole(m) : managerOverview || 'דשבורד שלי';
+                          actingFor
+                            ? (() => {
+                                let m = data.members.find((e) => e.id === userMember(actingFor));
+                                return m ? m.name + ' · ' + scopeRole(m) : USERS[actingFor]?.full || '';
                               })()
+                            : 'מבט על'
                         }
-                        short={studioScope === 'all' || studioPersonal ? 'מבט על' : managerOverview || 'שלי'}
+                        short={actingFor ? (USERS[actingFor]?.name || '').split(' ')[0] : 'מבט על'}
                       />
                     </V2HoverMenu>
                   )}
