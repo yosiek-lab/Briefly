@@ -192,3 +192,8 @@ html body .apl-head-actions { margin-inline-start: auto; }
   }
 }
 .v2-hover-menu .v2-menu-heading { display: block; padding: 8px 10px 4px; font: 400 12px/16px Polin, sans-serif; color: #9a9a9a; letter-spacing: -0.02em; text-align: right; }
+
+/* Board header buttons are pills like every other header button (Form button · Shape=Pill, 29px). */
+@layer app.overrides {
+  html body .app-shell .apl-head-actions :is(.apl-main-btn, .apl-cancel-btn) { border-radius: 999px !important; height: 29px !important; min-height: 29px !important; min-width: 95px !important; width: auto !important; padding: 0 18px !important; font-size: 12px !important; }
+}
