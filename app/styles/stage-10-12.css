@@ -1,0 +1,146 @@
+/* Stage 2 (10.12): side box with a bottom tab bar — Figma Side box 10196:45740, Side tab bar 10196:43893
+   (approved 28.11). One full-height box, a 56px bar under it, 24 apart. */
+html body .app-shell .right-rail .dashboard-rail-panels.rb-side {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  flex: auto;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  direction: rtl;
+}
+html body .app-shell .right-rail .rb-side-box {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+html body .app-shell .right-rail .rb-side-box > :is(section, .first-view-inbox) {
+  flex: 1 1 0;
+  min-height: 0;
+  height: auto;
+  max-height: none;
+  margin: 0;
+}
+html body .app-shell .right-rail .rb-side-box > .first-view-inbox {
+  display: flex;
+  flex-direction: column;
+}
+html body .app-shell .right-rail .rb-side-box > .first-view-inbox > section {
+  flex: 1 1 0;
+  min-height: 0;
+  height: auto;
+}
+/* Side tab bar: 56 high, r16, px 24 (narrow: icons only, px 60), labels Polin 13 #9a9a9a, active red */
+html body .app-shell .right-rail .rb-sbar {
+  flex: none;
+  box-sizing: border-box;
+  height: 56px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  direction: rtl;
+  border-radius: 16px;
+  background: #ffffffe6;
+  box-shadow: 0 4px 16px #2933450f;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  container: rbsbar / inline-size;
+}
+html body .app-shell .right-rail .rb-stab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: 400 13px/1 Polin, Arial, sans-serif;
+  letter-spacing: -0.02em;
+  color: #9a9a9a;
+}
+html body .app-shell .right-rail .rb-stab.is-on {
+  color: #e85356;
+  cursor: default;
+}
+html body .app-shell .right-rail .rb-stab-icon {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+html body .app-shell .right-rail .rb-stab-label {
+  padding-top: 1px;
+  white-space: nowrap;
+}
+html body .app-shell .right-rail .rb-stab-dot {
+  position: absolute;
+  top: 1px;
+  right: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e85356;
+  box-shadow: 0 0 0 1.5px #fff;
+}
+html body .app-shell .right-rail .rb-stab:not(.is-on):hover {
+  color: #666;
+}
+@container rbsbar (width < 320px) {
+  html body .app-shell .right-rail .rb-sbar {
+    padding: 0 36px;
+  }
+  html body .app-shell .right-rail .rb-stab-label {
+    display: none;
+  }
+}
+/* Heading: one ⋯ at the far (left) side, 28×28; the old switch/expand icons are gone */
+html body .app-shell .right-rail .rb-heading.rb-v6 .rb-hicons .rb-more {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: #666;
+  cursor: pointer;
+  border-radius: 6px;
+}
+html body .app-shell .right-rail .rb-heading.rb-v6 .rb-hicons .rb-more:hover {
+  background: #f4f4f4;
+}
+
+html body .app-shell .right-rail .rb-heading.rb-v6 .rb-hicons .rb-more svg {
+  scale: 1;
+}
+
+/* Archive dialog (Figma 9825:48610) */
+.rb-arch { display: flex; flex-direction: column; margin: 16px 0 30px; text-align: right; }
+.rb-arch .rb-arch-label { font: 500 14px/20px Polin, sans-serif; color: #666; letter-spacing: -0.02em; margin: 0 0 8px; }
+.rb-arch .rb-arch-date { width: 100%; }
+html body .rb-arch .rb-arch-date .dp-trigger { height: 44px; width: 100%; background: #f4f4f4; border: 0; border-radius: 8px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; font: 400 14px/1 Polin, sans-serif; color: #666; }
+html body .rb-arch .rb-arch-date .date-field-text { font-weight: 400 !important; font-size: 14px !important; color: #666 !important; }
+.rb-arch .rb-arch-count { margin: 20px 0 0; font: 400 13px/18px Polin, sans-serif; color: #666; letter-spacing: -0.02em; }
+@layer app.overrides {
+
+html body .nbw-exit.apl-ask.cfm:not(.ssp):not(.is-compact):has(.rb-arch) { padding: 30px !important; border: 1px solid #c9c9c980 !important; border-radius: 20px !important; }
+html body .nbw-exit.apl-ask.cfm:not(.ssp):not(.is-compact):has(.rb-arch) > h3 { font: 400 20px/28px Polin, sans-serif !important; color: #e85356 !important; margin: 18px 0 26px !important; letter-spacing: -0.02em; }
+html body .nbw-exit.apl-ask.cfm:not(.ssp):not(.is-compact):has(.rb-arch) > .nbw-exit-text { font: 400 15px/22px Polin, sans-serif !important; color: #666 !important; margin: 0 !important; letter-spacing: -0.02em; }
+html body .nbw-exit.apl-ask.cfm:not(.ssp):not(.is-compact):has(.rb-arch) .nbw-exit-actions { margin-top: 0 !important; }
+html body .rb-arch .rb-arch-date .date-field-text, html body .rb-arch .rb-arch-date .dp-trigger * { font-weight: 400 !important; }
+}
+
+/* app.base wins for !important over later layers, so the red alert sits here */
+@layer app.base {
+html body .app-shell .right-rail .rb-heading.rb-v5.rb-v6 .rb-hicons > button.rb-more.is-alert,
+html body .app-shell .right-rail .rb-heading.rb-v5.rb-v6 .rb-hicons > button.rb-more.is-alert:hover {
+  color: #e85356 !important;
+}
+}

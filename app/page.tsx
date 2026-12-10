@@ -1,5 +1,6 @@
 // @ts-nocheck
 // Restored from the 24.11.2026 build (source was lost). Names recovered where possible.
+import { PopupMore } from '@/components/popup-more';
 import {
   useState,
   useRef,
@@ -360,6 +361,9 @@ import {
   Glyph_52,
   RbUdotGlyph,
   Glyph_54,
+  Glyph_53,
+  Glyph_55,
+  value_85,
   helper_176,
   storyFn,
   adminFn_5,
@@ -1951,6 +1955,36 @@ export function NbwBackdropView({ title: e, text, actions, onClose, label: i, ch
         </div>
       </div>
     </div>
+  );
+}
+
+// "העברה לארכיון" (Figma 9825:48610): archives every active chat with no activity since the chosen date.
+function RailArchiveDialogView({ chats, onClose, onArchive }) {
+  let [since, setSince] = useState(() => {
+      // Figma default: the first day of the previous month.
+      let d = new Date();
+      return new Date(d.getFullYear(), d.getMonth() - 1, 1, 12).toISOString().slice(0, 10);
+    }),
+    cut = Date.parse(since + 'T00:00:00'),
+    list = chats.filter((e) => !e.pref.pinned && (e.last || 0) < cut),
+    n = list.length;
+  return (
+    <NbwBackdropView
+      title="העברה לארכיון"
+      width={404}
+      text={'צ׳אטים שלא הייתה בהם פעילות מאז התאריך שנבחר יעברו לארכיון. אפשר להחזיר כל צ׳אט מ"צ׳אטים בארכיון", וצ׳אט חוזר לרשימה גם כשמגיעה בו הודעה חדשה.'}
+      onClose={onClose}
+      actions={[
+        { label: 'העברה לארכיון', primary: true, onClick: () => (n ? onArchive(list) : onClose()) },
+        { label: 'ביטול', onClick: onClose },
+      ]}
+    >
+      <div className="rb-arch">
+        <label className="rb-arch-label">ללא פעילות מאז</label>
+        <DateField className="rb-arch-date" value={since} onChange={(e) => e.target.value && setSince(e.target.value)} aria-label="ללא פעילות מאז" />
+        <p className="rb-arch-count">{n ? (n === 1 ? 'יעבור לארכיון צ׳אט אחד' : 'יעברו לארכיון ' + n + ' צ׳אטים') : 'אין צ׳אטים ללא פעילות מאז התאריך הזה'}</p>
+      </div>
+    </NbwBackdropView>
   );
 }
 
@@ -5213,7 +5247,7 @@ export function remindFn(e, t, n) {
         ];
 }
 
-export function Ch5ActiveView({ entries, render, onNew, people = [], hasPrivate, onPerson }) {
+export function Ch5ActiveView({ entries, render, onNew, people = [], hasPrivate, onPerson, empty }) {
   let [o, s] = useState(''),
     c = useRef(null),
     [l, u] = useState(false);
@@ -5263,7 +5297,7 @@ export function Ch5ActiveView({ entries, render, onNew, people = [], hasPrivate,
         )}
         {!p.length && !h.length && (
           <div className="rb-empty">
-            <p>{m ? 'לא נמצאו צ׳אטים או אנשים' : 'אין צ׳אטים פעילים'}</p>
+            <p>{m ? 'לא נמצאו צ׳אטים או אנשים' : empty || 'אין צ׳אטים פעילים'}</p>
           </div>
         )}
       </div>
@@ -15172,6 +15206,9 @@ export function Home() {
       }
     }),
     [setRailTab, setSetRailTab] = useState('inbox'),
+    // Side box ⋯ filters per tab (Figma 9823:33112); the first option of each is the default.
+    [railFilter, setRailFilter] = useState({ inbox: 'in', chats: 'all', updates: 'time', reminders: 'active' }),
+    [railArchiveOpen, setRailArchiveOpen] = useState(false),
     [assistantCount, setAssistantCount] = useState('updates'),
     [ae, oe] = useState('briefs'),
     [se, ce] = useState(null),
@@ -20321,9 +20358,27 @@ export function Home() {
           what: e.kind === 'group' ? 'close' : 'delete',
         }),
     }),
+    railArchived = railFilter.chats === 'archive',
     as = (
       <Ch5ActiveView
-        entries={Vo}
+        entries={
+          railArchived
+            ? helper_211(data, persona)
+            : railFilter.chats === 'private'
+              ? Vo.filter((e) => ['direct', 'brief-private', 'pre'].includes(e.kind))
+              : railFilter.chats === 'group'
+                ? Vo.filter((e) => ['group', 'brief'].includes(e.kind))
+                : Vo
+        }
+        empty={
+          railArchived
+            ? 'אין צ׳אטים בארכיון'
+            : railFilter.chats === 'private'
+              ? 'אין צ׳אטים פרטיים'
+              : railFilter.chats === 'group'
+                ? 'אין צ׳אטים קבוצתיים'
+                : void 0
+        }
         onNew={() =>
           N({
             kind: 'group',
@@ -20347,7 +20402,18 @@ export function Home() {
               entry={e}
               info={n}
               onOpen={() => ns(e)}
-              items={helper_236(e, persona, is(e))}
+              items={
+                railArchived
+                  ? [
+                      {
+                        label: 'החזרה לצ׳אטים פעילים',
+                        run: () => {
+                          ($o(e.ref, { archivedAt: void 0 }), q('הצ׳אט חזר לצ׳אטים פעילים'));
+                        },
+                      },
+                    ]
+                  : helper_236(e, persona, is(e))
+              }
               onUnpin={() =>
                 $o(e.ref, {
                   pinned: false,
@@ -20701,15 +20767,39 @@ export function Home() {
       );
     },
     Ss = Vo.filter((e) => e.unread && !e.pref.muted).length,
+    railFilterFn = (e) => (v) => setRailFilter((f) => ({ ...f, [e]: v })),
+    allInboxDone = () => {
+      let byBrief = {};
+      attention.forEach((e) => {
+        (byBrief[e.brief.id] = byBrief[e.brief.id] || new Set()).add(e.message.id);
+      });
+      update((t) => ({
+        ...t,
+        briefs: t.briefs.map((b) =>
+          byBrief[b.id] && !canReadOnly(b)
+            ? {
+                ...b,
+                messages: b.messages.map((m) => (byBrief[b.id].has(m.id) ? helper_17(m, persona) : m)),
+              }
+            : b,
+        ),
+      }));
+      fs.forEach((e) => bs(e.entry.ref));
+      ps.forEach((e) => helper_295(e.id, me.full));
+      q('כל ההודעות סומנו כטופלו');
+    },
     Cs = (e) => (
       <V2RailHeadingView
         view={e}
         count={e === 'inbox' ? ys : Ss}
         tip={e === 'inbox' ? 'הודעות מבריפים שדורשות את התייחסותך' : 'הצ׳אטים הפעילים שלך'}
-        place="top"
-        layout={railPopupMode === 'messages' ? 'full' : railPopupMode === 'updates' ? 'bar' : 'equal'}
-        onExpand={() => chooseRailPopupMode(railPopupMode === 'messages' ? 'split' : 'messages')}
-        onSwitch={() => setSetRailTab(e === 'inbox' ? 'chats' : 'inbox')}
+        filter={railFilter[e]}
+        onFilter={railFilterFn(e)}
+        actions={
+          e === 'inbox'
+            ? [ys > 0 && { label: 'הכל טופל', run: allInboxDone }]
+            : [{ label: 'העברה לארכיון…', run: () => setRailArchiveOpen(true) }]
+        }
       />
     ),
     ws = (e, t, n) => (
@@ -20717,12 +20807,9 @@ export function Home() {
         view={e}
         count={t}
         tip={e === 'updates' ? 'דברים שדורשים תשומת לב במשימות שלך' : 'תזכורות שהגיע זמנן ותזכורות מהמערכת'}
-        place="bottom"
-        layout={railPopupMode === 'updates' ? 'full' : railPopupMode === 'messages' ? 'bar' : 'equal'}
-        onExpand={() => chooseRailPopupMode(railPopupMode === 'updates' ? 'split' : 'updates')}
-        onSwitch={() => setAssistantCount(e === 'updates' ? 'reminders' : 'updates')}
-        switchDot={e === 'updates' ? Bs > 0 : (isWorker ? workerAssistantCount : dc) > 0}
-        onClear={n}
+        filter={railFilter[e]}
+        onFilter={railFilterFn(e)}
+        actions={e === 'updates' && n && t > 0 ? [{ label: 'מחיקת הכל', danger: true, run: n }] : []}
       />
     ),
     inbox = (
@@ -20731,7 +20818,77 @@ export function Home() {
           {Ko}
           {Cs('inbox')}
           <div className="inbox-scroll">
-            {ys ? (
+            {railFilter.inbox === 'sent' ? (
+              (() => {
+                let hid = new Set(data.dismissedAssistant?.[persona] || []),
+                  sent = data.briefs
+                    .flatMap((b) =>
+                      b.messages
+                        .filter((m) => m.author === persona && !m.system && !m.card && m.text && !hid.has('sent:' + m.id))
+                        .map((m) => ({ b, m })),
+                    )
+                    .sort((x, y) => Date.parse(y.m.time) - Date.parse(x.m.time))
+                    .slice(0, 40);
+                return sent.length ? (
+                  sent.map(({ b, m }) => {
+                    let open = expandedAttentionId === 'sent-' + m.id,
+                      rid = m.recipient || m.to,
+                      to = rid
+                        ? { id: memberUser(rid) || rid, name: USERS[rid]?.full || data.members.find((x) => x.id === rid)?.name || rid }
+                        : { name: 'צ׳אט הבריף' };
+                    return (
+                      <div
+                        key={'sent-' + m.id}
+                        className="attention-card is-sent-v6 is-read-v4"
+                        data-message-id={m.id}
+                        data-expanded={open}
+                        onClick={(e) => {
+                          e.target.closest('button,a,input,textarea,select') ||
+                            window.getSelection()?.toString() ||
+                            toggleAttention('sent-' + m.id);
+                        }}
+                      >
+                        <div className="attention-icons">
+                          <button
+                            className="attention-dismiss"
+                            aria-label="הסרה מהרשימה"
+                            onClick={() => Os('sent:' + m.id)}
+                          >
+                            <Glyph_34 />
+                          </button>
+                          <button
+                            type="button"
+                            className="attention-toggle"
+                            aria-label={open ? 'סגירת ההודעה' : 'פתיחת ההודעה'}
+                            aria-expanded={open}
+                            onClick={(e) => {
+                              (e.stopPropagation(), toggleAttention('sent-' + m.id));
+                            }}
+                          >
+                            <Glyph_33 up={open} />
+                          </button>
+                        </div>
+                        <div className="attention-main">
+                          <MessageMetaView message={m} members={data.members} to={to} />
+                          <strong>
+                            <button type="button" className="inbox-brief-link" onClick={() => Wa(b.id)}>
+                              {mixed(b.client + ' · ' + b.title)}
+                            </button>
+                          </strong>
+                          {open && (
+                            <div className="attention-unfold">
+                              <p>{mixed(messageBody(m))}</p>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })
+                ) : (
+                  <RbEmptyView text="אין הודעות שנשלחו" icon="envelope" />
+                );
+              })()
+            ) : ys ? (
               [
                 ...attention.map((e) => ({
                   ...e,
@@ -21583,6 +21740,17 @@ export function Home() {
           </div>
         ),
       })),
+    // ⋯ "מיון לפי בריף": cards of one brief together, briefs by their newest card; cards with no brief last
+    railUpdatesOrder = (e, b) => {
+      let byTime = (Date.parse(b.time) || 0) - (Date.parse(e.time) || 0);
+      if (railFilter.updates !== 'brief') return byTime;
+      if (!e.briefId || !b.briefId) return e.briefId ? -1 : b.briefId ? 1 : byTime;
+      if (e.briefId === b.briefId) return byTime;
+      let lead = (id) => data.briefs.find((x) => x.id === id),
+        n1 = lead(e.briefId),
+        n2 = lead(b.briefId);
+      return ((n1 ? n1.client + n1.title : '') || '').localeCompare((n2 ? n2.client + n2.title : '') || '', 'he') || byTime;
+    },
     ac = [
       ...assistantInfoEntries.map((e) => ({
         time: e.time,
@@ -21632,7 +21800,7 @@ export function Home() {
           ),
         };
       }),
-    ].sort((e, b) => (Date.parse(b.time) || 0) - (Date.parse(e.time) || 0)),
+    ].sort(railUpdatesOrder),
     workerAssistantCount = ac.length,
     workerAssistant = (
       <section className="assistant worker-assistant" aria-label="עדכונים ותזכורות">
@@ -21689,6 +21857,7 @@ export function Home() {
       .map((item) => ({
         time: item.time,
         kind: 'overdue',
+        briefId: item.brief.id,
         card: (
           <div key={item.key} className="assistant-reminder">
             <DismissReminder label={item.brief.title} onDismiss={() => Os(item.key)} />
@@ -21714,10 +21883,11 @@ export function Home() {
         ...Vs.map((e, t) => ({
           time: workflowTime(workflowCards[t].briefId),
           kind: 'workflow',
+          briefId: workflowCards[t].briefId,
           card: e,
         })),
         ...overdueReminderCards,
-      ].sort((e, b) => (Date.parse(b.time) || 0) - (Date.parse(e.time) || 0)),
+      ].sort(railUpdatesOrder),
     ).map((e) => e.card),
     dc =
       assistantCards.length +
@@ -21788,10 +21958,17 @@ export function Home() {
       <section className="assistant ch5-reminders" aria-label="תזכורות">
         {ws('reminders', Bs)}
         <div className="assistant-scroll">
-          {zs.map((e) => (
-            <Ch5RcardView key={e.key} r={e} />
-          ))}
-          {!zs.length && <RbEmptyView text="אין תזכורות" icon="alarm" />}
+          {(() => {
+            let list = zs.filter((e) => (railFilter.reminders === 'scheduled' ? !e.due : e.due));
+            return list.length ? (
+              list.map((e) => <Ch5RcardView key={e.key} r={e} />)
+            ) : (
+              <RbEmptyView
+                text={railFilter.reminders === 'scheduled' ? 'אין תזכורות מתוזמנות' : 'אין תזכורות פעילות'}
+                icon="alarm"
+              />
+            );
+          })()}
         </div>
         <Ch5SelfView
           onSave={(e, t) => {
@@ -27032,10 +27209,24 @@ export function Home() {
                 chats={mc}
                 assistant={isWorker ? workerAssistant : assistant}
                 reminders={pc}
-                mode={railPopupMode}
-                onMode={chooseRailPopupMode}
-                msgTab={setRailTab}
-                updTab={assistantCount}
+                dots={{
+                  inbox: ys > 0,
+                  chats: Ss > 0,
+                  updates: (isWorker ? workerAssistantCount : dc) > 0,
+                  reminders: Bs > 0,
+                }}
+              />
+            )}
+            {railArchiveOpen && (
+              <RailArchiveDialogView
+                chats={Vo}
+                onClose={() => setRailArchiveOpen(false)}
+                onArchive={(list) => {
+                  let at = new Date().toISOString();
+                  list.forEach((e) => $o(e.ref, { archivedAt: at, pinned: void 0 }));
+                  setRailArchiveOpen(false);
+                  q(list.length === 1 ? 'צ׳אט אחד הועבר לארכיון' : list.length + ' צ׳אטים הועברו לארכיון');
+                }}
               />
             )}
           </aside>
@@ -28514,7 +28705,29 @@ export function FirstViewInbox({ viewer: viewer, children }) {
   );
 }
 
-export function MessageMetaView({ message, members }) {
+export function MessageMetaView({ message, members, to }) {
+  // to: {id?, name} — a sent message shows "אל <name>" with the recipient's avatar (Figma 9813:39649, state 6)
+  if (to) {
+    let d = new Date(message.time),
+      w = `${d.getDate()}.${d.getMonth() + 1} · ${d.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' })}`;
+    return (
+      <small className="message-meta is-sent">
+        {to.id && (
+          <span className="fd-meta-avatar">
+            <UserAvatar id={to.id} name={to.name} />
+          </span>
+        )}
+        <span className="meta-who" title={to.name}>
+          <span className="meta-name">
+            {'אל '}
+            {to.name}
+          </span>
+        </span>
+        <span className="meta-sep">·</span>
+        <time dateTime={message.time}>{w}</time>
+      </small>
+    );
+  }
   let n = new Date(message.time),
     r = `${n.getDate()}.${n.getMonth() + 1} · ${n.toLocaleTimeString('he-IL', {
       hour: '2-digit',
@@ -34292,27 +34505,42 @@ export const value_198 = {
   reminders: 'תזכורות',
 };
 
-export function V2RailHeadingView({
-  view,
-  count,
-  tip,
-  place,
-  layout,
-  onExpand,
-  onSwitch,
-  switchDot,
-  onClear,
-}) {
-  let l =
-      view === 'inbox' ? 'chats' : view === 'chats' ? 'inbox' : view === 'updates' ? 'reminders' : 'updates',
-    u = layout === 'full';
+// Side box heading (Figma Side box 10196:45740, approved 28.11): the view name and its current
+// filter ("הודעות · נכנסות"), the count badge, and one ⋯ menu at the far side. The ⋯ lists the
+// filter options (the current one on grey) and the tab's actions under a line; a non-default
+// filter turns the ⋯ red. The switch/expand icons of the two-box layout are gone.
+export const value_199 = {
+  inbox: [
+    ['in', 'נכנסות', 'הודעות נכנסות'],
+    ['sent', 'נשלחו', 'הודעות שנשלחו'],
+  ],
+  chats: [
+    ['all', 'הכל', 'כל הצ׳אטים'],
+    ['private', 'פרטיים', 'צ׳אטים פרטיים'],
+    ['group', 'קבוצתיים', 'צ׳אטים קבוצתיים'],
+    ['archive', 'בארכיון', 'צ׳אטים בארכיון'],
+  ],
+  updates: [
+    ['time', 'לפי מועד', 'מיון לפי מועד'],
+    ['brief', 'לפי בריף', 'מיון לפי בריף'],
+  ],
+  reminders: [
+    ['active', 'פעילות', 'תזכורות פעילות'],
+    ['scheduled', 'מתוזמנות', 'תזכורות מתוזמנות'],
+  ],
+};
+
+export function V2RailHeadingView({ view, count, tip, filter, onFilter, actions = [] }) {
+  let opts = value_199[view] || [],
+    cur = opts.find((o) => o[0] === filter) || opts[0],
+    label = value_198[view] + (cur ? ' · ' + cur[1] : '');
   return (
-    <div className="v2-rail-heading rb-heading rb-v5" data-view={view}>
+    <div className="v2-rail-heading rb-heading rb-v5 rb-v6" data-view={view}>
       <div className="v2-rail-heading-text">
         <h2 title={tip}>
           <RbTiconView view={view} />
-          <span title={value_198[view]}>{value_198[view]}</span>
-          {count > 0 && (
+          <span title={label}>{label}</span>
+          {count > 0 && cur === opts[0] && (
             <i className="rb-hbadge" aria-label={count + ' · ' + value_198[view]}>
               {count > 99 ? '99+' : count}
             </i>
@@ -34320,242 +34548,109 @@ export function V2RailHeadingView({
         </h2>
       </div>
       <div className="rb-hicons">
-        <button
-          type="button"
-          className="rb-switch"
-          aria-label={'מעבר ל' + value_198[l]}
-          data-icontip={value_198[l]}
-          onClick={onSwitch}
-        >
-          <RbHdotView to={l} dot={switchDot} />
-        </button>
-        {onClear && <RailExpandView heading onConfirm={onClear} />}
-        <button
-          type="button"
-          className="rb-layout"
-          aria-label={u ? 'חזרה לשתי תיבות' : 'הגדלת התיבה'}
-          data-icontip={u ? 'שתי תיבות' : 'הגדלה'}
-          onClick={onExpand}
-        >
-          {__jsx(u ? RbHglyphView_3 : place === 'top' ? RbHglyphView : RbHglyphView_2, {})}
-        </button>
+        <PopupMore
+          className="rb-more"
+          label={'אפשרויות · ' + value_198[view]}
+          alert={!!cur && cur !== opts[0]}
+          items={[
+            ...opts.map((o) => ({
+              label: o[2],
+              on: o === cur,
+              onClick: () => onFilter?.(o[0]),
+            })),
+            ...actions.filter(Boolean).map((a, k) => ({
+              label: a.label,
+              danger: a.danger,
+              line: k === 0,
+              onClick: a.run,
+            })),
+          ]}
+        />
       </div>
     </div>
   );
 }
 
-export function DashboardRailPanelsView({
-  viewer,
-  enabled,
-  inbox,
-  chats,
-  assistant,
-  reminders,
-  mode,
-  onMode,
-  msgTab,
-  updTab,
-}) {
+// Side box with a bottom tab bar (Figma 10196:45740 + 10196:43893, approved 28.11): one full-height
+// box shows one of four tabs; the bar under it switches between them. The first visit opens
+// "הודעות", afterwards the last tab. A red dot on a tab icon marks new content in that tab.
+export const value_200 = ['inbox', 'chats', 'updates', 'reminders'];
+
+export function RailTabIconView({ view, on, dot }) {
+  let c = on ? value_85 : '#9a9a9a';
+  return (
+    <span className={'rb-stab-icon is-' + view} aria-hidden="true">
+      {view === 'inbox' ? (
+        <Glyph_54 color={c} size={24} />
+      ) : view === 'chats' ? (
+        <Glyph_55 color={c} size={18} />
+      ) : view === 'updates' ? (
+        <Glyph_53 color={c} size={19} />
+      ) : (
+        <Glyph_52 color={c} width={20} />
+      )}
+      {dot && <i className="rb-stab-dot" aria-label="חדש" />}
+    </span>
+  );
+}
+
+export function DashboardRailPanelsView({ viewer, enabled, inbox, chats, assistant, reminders, dots = {} }) {
   helper_176();
-  let u = msgTab === 'chats' ? chats : inbox,
-    d = updTab === 'reminders' ? reminders : assistant,
-    p = useRef(null),
-    [m, h] = useState(false),
-    [g, _] = useState(false),
-    [v, y] = useState(false),
-    [b, x] = useState(() => {
+  let key = 'briefly-rail-view-' + viewer,
+    [view, setView] = useState(() => {
       try {
-        let t = JSON.parse(localStorage.getItem('briefly-rail-heights-' + viewer) || 'null');
-        if (t && Number.isFinite(t.inbox) && Number.isFinite(t.assistant) && t.inbox + t.assistant > 0)
-          return t.inbox / (t.inbox + t.assistant);
+        let v = localStorage.getItem(key);
+        if (value_200.includes(v)) return v;
       } catch {}
-      return 496 / 845;
+      return 'inbox';
     }),
-    [S, C] = useState({
-      inbox: 320,
-      assistant: 250,
-    }),
-    [w, T] = useState(0);
-  (useEffect(() => {
+    [wide, setWide] = useState(false),
+    box = useRef(null),
+    first = useRef(true);
+  useEffect(() => {
     let e = window.matchMedia('(min-width:851px)'),
-      t = () => h(e.matches);
+      t = () => setWide(e.matches);
     return (t(), e.addEventListener('change', t), () => e.removeEventListener('change', t));
-  }, []),
-    useEffect(() => {
-      if (!enabled || !m) return;
-      let e = window.setTimeout(() => _(true), 150);
-      return () => window.clearTimeout(e);
-    }, [enabled, m]),
-    useEffect(() => {
-      let e = p.current;
-      if (!enabled || !m || !e) return;
-      let n = () => T(Math.max(0, e.clientHeight - 24)),
-        r = new ResizeObserver(n);
-      return (r.observe(e), n(), () => r.disconnect());
-    }, [enabled, m]),
-    useEffect(() => {
-      if (!enabled || !m || mode !== 'split' || !p.current) return;
-      let e = p.current,
-        n = () => {
-          let t = (t, n, r) => {
-              let i = e.querySelector(t),
-                a = i?.querySelector(n),
-                o = a?.firstElementChild,
-                s = i?.querySelector('.v2-rail-heading');
-              if (!i || !a || !o || !s) return r;
-              let c = getComputedStyle(i),
-                l = getComputedStyle(a),
-                u = [...a.querySelectorAll(':scope > [data-expanded="true"]')],
-                d = Math.max(
-                  o.getBoundingClientRect().height,
-                  ...u.map((e) => e.getBoundingClientRect().height),
-                );
-              return Math.max(
-                r,
-                Math.ceil(
-                  s.getBoundingClientRect().height +
-                    d +
-                    (parseFloat(c.rowGap) || 0) +
-                    (parseFloat(c.paddingTop) || 0) +
-                    (parseFloat(c.paddingBottom) || 0) +
-                    (parseFloat(c.borderTopWidth) || 0) +
-                    (parseFloat(c.borderBottomWidth) || 0) +
-                    (parseFloat(l.paddingTop) || 0) +
-                    (parseFloat(l.paddingBottom) || 0) +
-                    8,
-                ),
-              );
-            },
-            n = {
-              inbox: t('.rb-slot.is-top section', '.inbox-scroll', 320),
-              assistant: t('.rb-slot.is-bottom section', '.assistant-scroll', 250),
-            };
-          C((e) => (e.inbox === n.inbox && e.assistant === n.assistant ? e : n));
-        },
-        r = new ResizeObserver(n);
-      return (
-        e
-          .querySelectorAll(
-            '.rb-slot section, .v2-rail-heading, .inbox-scroll>:first-child, .assistant-scroll>:first-child, .inbox-scroll>[data-expanded="true"], .assistant-scroll>[data-expanded="true"]',
-          )
-          .forEach((e) => r.observe(e)),
-        n(),
-        () => r.disconnect()
-      );
-    }, [enabled, m, u, d, mode]));
-  let E = (e) => Math.min(Math.max(e, S.inbox), Math.max(S.inbox, w - S.assistant)),
-    D = w > 0 ? E(b * w) / w : b,
-    O = (t) => {
-      try {
-        localStorage.setItem(
-          'briefly-rail-heights-' + viewer,
-          JSON.stringify({
-            inbox: +(t * 100).toFixed(3),
-            assistant: +((1 - t) * 100).toFixed(3),
-          }),
-        );
-      } catch {}
-    },
-    k = (e) => {
-      if (e.button !== 0 || w <= 0) return;
-      e.preventDefault();
-      let t = e.currentTarget,
-        n = e.clientY,
-        r = D * w,
-        i = D;
-      (t.setPointerCapture(e.pointerId), y(true));
-      let a = (e) => {
-          ((i = E(r + e.clientY - n) / w), x(i));
-        },
-        o = () => {
-          (t.removeEventListener('pointermove', a),
-            t.removeEventListener('pointerup', o),
-            t.removeEventListener('pointercancel', o),
-            y(false),
-            x(i),
-            O(i));
-        };
-      (t.addEventListener('pointermove', a),
-        t.addEventListener('pointerup', o),
-        t.addEventListener('pointercancel', o));
-    },
-    A = (e) => {
-      if (w <= 0 || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
-      e.preventDefault();
-      let t = E(D * w + (e.key === 'ArrowUp' ? -16 : 16)) / w;
-      (x(t), O(t));
-    },
-    j = useRef({
-      msgTab: msgTab,
-      updTab: updTab,
-    });
-  if (
-    (useLayoutEffect(() => {
-      let e = j.current;
-      j.current = {
-        msgTab: msgTab,
-        updTab: updTab,
-      };
-      let t = p.current;
-      if (!t) return;
-      let n = [e.msgTab !== msgTab && '.rb-slot.is-top', e.updTab !== updTab && '.rb-slot.is-bottom']
-        .filter(Boolean)
-        .flatMap((e) => {
-          let n = t.querySelector(e);
-          if (!n || n.classList.contains('is-bar')) return [];
-          let r = n.querySelector('section.inbox, section.assistant');
-          return r
-            ? [...r.children].filter((e) => e instanceof HTMLElement && !e.matches('.rb-heading, .avb'))
-            : [];
-        });
-      n.length && pageFn('view', n);
-    }, [msgTab, updTab]),
-    !enabled || !m)
-  )
+  }, []);
+  useEffect(() => {
+    try {
+      localStorage.setItem(key, view);
+    } catch {}
+  }, [key, view]);
+  useLayoutEffect(() => {
+    if (first.current) return void (first.current = false);
+    let r = box.current?.querySelector('section.inbox, section.assistant');
+    r && pageFn('view', [...r.children].filter((e) => e instanceof HTMLElement && !e.matches('.rb-heading, .avb')));
+  }, [view]);
+  if (!enabled || !wide)
     return (
       <>
-        {u}
-        {d}
+        {inbox}
+        {assistant}
       </>
     );
-  let M = mode === 'messages' ? 'full' : mode === 'updates' ? 'bar' : 'equal',
-    N = mode === 'updates' ? 'full' : mode === 'messages' ? 'bar' : 'equal',
-    ee = (e) => (t) => {
-      !t.currentTarget.contains(t.target) ||
-        t.target.closest('button,a,input,textarea,select,[role="dialog"],[role="separator"]') ||
-        onMode(e);
-    };
+  let content = view === 'chats' ? chats : view === 'updates' ? assistant : view === 'reminders' ? reminders : inbox;
   return (
-    <div
-      ref={p}
-      className={'dashboard-rail-panels rb-stack' + (g ? ' is-armed' : '') + (v ? ' is-dragging' : '')}
-      data-layout={mode}
-      style={{
-        '--rb-top': D,
-        '--rb-min': S.inbox + S.assistant + 24 + 'px',
-      }}
-    >
-      <div className={'rb-slot is-top is-' + M} onClick={M === 'bar' ? ee('messages') : void 0}>
-        {u}
-        {mode === 'split' && (
-          <div
-            className="rb-drag"
-            role="separator"
-            aria-orientation="horizontal"
-            aria-label="שינוי גובה תיבות ההודעות והעדכונים"
-            aria-valuenow={Math.round(D * 100)}
-            aria-valuemin={w ? Math.round((S.inbox / w) * 100) : 0}
-            aria-valuemax={w ? Math.round((1 - S.assistant / w) * 100) : 100}
-            tabIndex={0}
-            title="מזיז לי!"
-            onPointerDown={k}
-            onKeyDown={A}
-          />
-        )}
+    <div className="dashboard-rail-panels rb-side" data-view={view}>
+      <div ref={box} className="rb-side-box">
+        {content}
       </div>
-      <div className={'rb-slot is-bottom is-' + N} onClick={N === 'bar' ? ee('updates') : void 0}>
-        {d}
-      </div>
+      <nav className="rb-sbar" role="tablist" aria-label="תיבת הצד">
+        {value_200.map((v) => (
+          <button
+            key={v}
+            type="button"
+            role="tab"
+            aria-selected={view === v}
+            className={'rb-stab' + (view === v ? ' is-on' : '')}
+            data-icontip={value_198[v]}
+            onClick={() => setView(v)}
+          >
+            <RailTabIconView view={v} on={view === v} dot={dots[v] && view !== v} />
+            <span className="rb-stab-label">{value_198[v]}</span>
+          </button>
+        ))}
+      </nav>
     </div>
   );
 }

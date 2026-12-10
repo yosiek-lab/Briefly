@@ -14,8 +14,9 @@ export function MoreGlyph() {
   );
 }
 
-/** items: [{label, onClick(anchor), disabled?, on?}] — falsy entries are skipped. */
-export function PopupMore({items, className = 'nbw-tool', label = 'פעולות נוספות'}) {
+/** items: [{label, onClick(anchor), disabled?, on?, line?, danger?}] — falsy entries are skipped.
+ *  line: a divider above the item (Figma Menu "Line"); danger: destructive red item. */
+export function PopupMore({items, className = 'nbw-tool', label = 'פעולות נוספות', alert = false, align = 'left'}) {
   const list = (items || []).filter(Boolean);
   const btn = useRef(null);
   const menu = useRef(null);
@@ -59,7 +60,7 @@ export function PopupMore({items, className = 'nbw-tool', label = 'פעולות 
       <button
         ref={btn}
         type="button"
-        className={className + ' pm-more'}
+        className={className + ' pm-more' + (alert ? ' is-alert' : '')}
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={label}
@@ -71,12 +72,13 @@ export function PopupMore({items, className = 'nbw-tool', label = 'פעולות 
       {open &&
         createPortal(
           <div ref={menu} className="pm-menu" role="menu" dir="rtl" lang="he" style={{top: pos.top, left: pos.left}}>
-            {list.map((it) => (
+            {list.map((it) => [
+              it.line && <span key={it.label + '-line'} className="pm-line" role="separator" />,
               <button
                 key={it.label}
                 type="button"
                 role="menuitem"
-                className={'pm-item' + (it.on ? ' is-on' : '')}
+                className={'pm-item' + (it.on ? ' is-on' : '') + (it.danger ? ' is-danger' : '')}
                 disabled={it.disabled}
                 onClick={() => {
                   const anchor = btn.current;
@@ -85,8 +87,8 @@ export function PopupMore({items, className = 'nbw-tool', label = 'פעולות 
                 }}
               >
                 {it.label}
-              </button>
-            ))}
+              </button>,
+            ])}
           </div>,
           document.body,
         )}

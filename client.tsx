@@ -5,6 +5,7 @@ import './app/styles/index.css';
 import './components/v2/styles';
 import './app/styles/popup-more.css';
 import './app/styles/stage-29-11.css';
+import './app/styles/stage-10-12.css';
 import './app/styles/host-guard.css';
 import { createRoot } from 'react-dom/client';
 import { isAdminRoute } from '@/lib/app-routes';

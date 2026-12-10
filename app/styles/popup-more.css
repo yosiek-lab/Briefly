@@ -9,7 +9,7 @@
   flex-direction: column;
   gap: 4px;
   background: #fff;
-  border: 1px solid #c9c9c9;
+  border: 1px solid #c9c9c980;
   border-radius: 8px;
   box-shadow: 0 2px 8px #2933450a;
   -webkit-backdrop-filter: blur(20px);
@@ -35,7 +35,26 @@
 }
 .pm-menu .pm-item:hover,
 .pm-menu .pm-item.is-on {
-  background: #f4f4f4;
+  background: #ececec;
+}
+/* Figma Menu item Kind=Destructive (4023:5473): red label, hover #FBE4E7 */
+.pm-menu .pm-item.is-danger {
+  color: #e85356;
+}
+.pm-menu .pm-item.is-danger:hover {
+  background: #fbe4e7;
+}
+/* Figma Menu "Line" (9823:33124): 9 high, 1px #d3d3d3 inset 7 */
+.pm-menu .pm-line {
+  display: block;
+  flex: none;
+  height: 9px;
+  margin: 0 7px;
+  background: linear-gradient(#d3d3d3, #d3d3d3) center / 100% 1px no-repeat;
+}
+/* A non-default view in the side box: the ⋯ turns red (Figma 9813:39649, state 6) */
+.pm-more.is-alert {
+  color: #e85356;
 }
 .pm-menu .pm-item:disabled {
   color: #c9c9c9;
