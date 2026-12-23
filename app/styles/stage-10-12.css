@@ -203,7 +203,6 @@ html body .apl-head-actions { margin-inline-start: auto; }
 @layer app.overrides {
   html body .bv2 .bv2-row-owner { width: 20px !important; flex: none !important; display: inline-flex !important; justify-content: flex-start !important; align-items: center; margin-inline-end: 4px; }
   /* number sits right next to the avatars (8px), the "00." sizer still keeps the client names aligned */
-  html body .bv2 .bv2-row-brief:has(.bv2-row-owner) .bv2-row-number-text { justify-self: start !important; }
   html body .bv2 .bv2-row-owners[data-slot="2"] { width: 34px !important; }
   html body .bv2 .bv2-row-owners[data-slot="3"] { width: 48px !important; }
   html body .bv2 .bv2-row-owner .bv2-avatar[data-size=row] { --bv2-avatar-size: 20px; position: relative; }
@@ -235,5 +234,17 @@ html body .apl-head-actions { margin-inline-start: auto; }
   html body .app-shell .main-column .apl > :has(> .brief-day-navigation) > .brief-day-navigation {
     margin-left: var(--bv2-list-gutter, 28px) !important;
     width: calc(100% - var(--bv2-list-gutter, 28px)) !important;
+  }
+}
+
+/* 23.12: the number always hugs the brief name (no gap when an avatar is shown). When any row of the
+   open day has an owner avatar, rows without one keep an empty avatar slot so all names share one line. */
+@layer app.overrides {
+  html body .bv2 .bv2-row-brief .bv2-row-number-text { justify-self: end !important; }
+  html body .brief-list:has(.bv2-row-owner .bv2-avatar) .bv2-row-brief:not(:has(.bv2-row-owner, .bv2-row-owners))::before {
+    content: ''; flex: none; width: 20px; margin-inline-end: 4px; order: -1;
+  }
+  html body .brief-list:has(.bv2-row-owner .bv2-avatar) .bv2-row-brief:not(:has(.bv2-row-owner, .bv2-row-owners)) {
+    padding-inline-start: 3px !important; margin-inline-start: -3px !important;
   }
 }
