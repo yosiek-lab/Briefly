@@ -221,3 +221,11 @@ html body .apl-head-actions { margin-inline-start: auto; }
 @layer app.overrides {
   html body .bv2 .bv2-row-brief:has(.bv2-avatar) { padding-block: 3px !important; margin-block: -3px !important; padding-inline-start: 3px !important; margin-inline-start: -3px !important; }
 }
+
+/* 23.12: day tabs end on the brief rows' line (not over the scrollbar gutter), as in Figma */
+@layer app.overrides {
+  html body .app-shell .main-column :has(> .brief-list) > .brief-day-navigation {
+    margin-left: var(--bv2-list-gutter, 28px) !important;
+    width: calc(100% - var(--bv2-list-gutter, 28px)) !important;
+  }
+}
