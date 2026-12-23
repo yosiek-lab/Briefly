@@ -14241,6 +14241,8 @@ export function V2HoverMenu({
       className={`v2-menu-wrap ${side === 'right' ? 'side-right' : 'side-bottom'}${S ? ' is-changed' : ''}`}
       dir="rtl"
       onPointerEnter={(event) => {
+        // 23.12: coming back from a side menu that sits away from the button keeps it open
+        (event.pointerType === 'mouse' || event.pointerType === 'pen') && v();
         if (
           !rootRef.current?.closest('.side-narrow [data-side-pin]') &&
           (event.pointerType === 'mouse' || event.pointerType === 'pen')
@@ -14250,7 +14252,9 @@ export function V2HoverMenu({
         }
       }}
       onPointerLeave={(event) => {
+        // in the collapsed side menu menus open on click and close on an outside click, not on leave
         (event.pointerType === 'mouse' || event.pointerType === 'pen') &&
+          !rootRef.current?.closest('.side-narrow [data-side-pin]') &&
           ((_.current &&= (clearTimeout(_.current), null)), y());
       }}
       onBlurCapture={(event) => {
@@ -15693,7 +15697,7 @@ export function Home() {
   useEffect(() => {
     userRole(persona) === 'creativeDirector' && setView('linked');
   }, [persona]);
-  let zn = changeFn(persona, 1280),
+  let zn = changeFn(actingManager || persona, 1280),
     Bn = zn.expanded;
   (overFn(), helper_176());
   let Vn = completedFn_5(data?.briefs || [], persona);
@@ -27413,7 +27417,7 @@ export function Home() {
                   )}
                   {isTraffic(persona) && canOverview && (
                     <V2HoverMenu
-                      label="בחירת מבט וטראפיקית"
+                      label={scopedTraffic === 'all' ? 'מבט על' : scopedTraffic === persona ? 'דשבורד שלי' : USERS[scopedTraffic]?.full || 'בחירת מבט וטראפיקית'}
                       className={
                         'manager-scope-button shared-traffic-scope ' +
                         (scopedTraffic === 'all' ? 'scope-all' : 'scope-person')
@@ -27446,7 +27450,7 @@ export function Home() {
                   )}
                   {(isStudioManager || actingFor) && (
                     <V2HoverMenu
-                      label="בחירת מבט ובעלי תפקיד בסטודיו"
+                      label={actingFor ? USERS[actingFor]?.full || 'בחירת מבט' : 'מבט על'}
                       className={
                         'manager-scope-button scope-side ' +
                         (actingFor ? 'scope-person' : 'fd-scope-white fd-scope-plain scope-all')
@@ -27471,7 +27475,7 @@ export function Home() {
                   )}
                   {isAccountManager && (
                     <V2HoverMenu
-                      label="בחירת מבט"
+                      label={scopedAccount === 'all' ? 'מבט על' : scopedAccount === persona ? 'דשבורד שלי' : USERS[scopedAccount]?.full || 'בחירת מבט'}
                       className={
                         'manager-scope-button fd-scope-white fd-scope-plain ' +
                         (scopedAccount === 'all' ? 'scope-all' : 'scope-person')
