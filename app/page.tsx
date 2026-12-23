@@ -97,6 +97,7 @@ import {
   helper_33,
   purgedFn,
   isChatMessage,
+  ensureOverdueExamples,
   helper_20,
   helper_68,
   helper_72,
@@ -15885,8 +15886,8 @@ export function Home() {
             parsed.storySeed &&
             Array.isArray(parsed.briefs) &&
             Array.isArray(parsed.members)
-              ? grpMintFn(archiveLinkFn(helper_23(parsed)))
-              : grpMintFn(archiveLinkFn(storyFn()));
+              ? ensureOverdueExamples(grpMintFn(archiveLinkFn(helper_23(parsed))))
+              : ensureOverdueExamples(grpMintFn(archiveLinkFn(storyFn())));
         setData(loaded);
         let r = routeParams().get('user');
         if (r && loaded.organization?.users.some((e) => e.id === r && e.active)) {

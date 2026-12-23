@@ -2479,6 +2479,7 @@ export function normalizeStateBase(e) {
     (e = helper_44(e)),
     (e = ensureTrafficOwners(e)),
     (e = ensureAttentionExamples(ensureRoundConversations(e))),
+    (e = ensureOverdueExamples(e)),
     (e = refreshDemoDeadlines(e)),
     (e = ensureStudioWorkExamples(e)),
     (e = activeFn(e)),
@@ -2589,6 +2590,39 @@ export function dateAt(days = 0, t = '16:00') {
   );
 }
 
+/** The date `n` working days (Sun-Thu) before `day` (YYYY-MM-DD). */
+export function workdaysBefore(day, n) {
+  let d = new Date(day + 'T12:00:00Z');
+  for (let i = 0; i < n; ) {
+    d.setUTCDate(d.getUTCDate() - 1);
+    let w = d.getUTCDay();
+    if (w !== 5 && w !== 6) i++;
+  }
+  return d.toISOString().slice(0, 10);
+}
+
+/**
+ * 23.12 demo: two of Maya's active briefs stay overdue (1 and 2 working days late) so the
+ * "באיחור" tab of the deadline sort can be seen. refreshDemoDeadlines keeps them in the past.
+ */
+export function ensureOverdueExamples(state) {
+  if (state.demoOverdueMarked) return state;
+  let picks = state.briefs
+    .filter((b) => b.stage === 'active' && briefTraffic(b) === 'traffic' && b.department !== 'studio' && !b.frozen)
+    .sort((a, b) => b.priority - a.priority)
+    .slice(0, 2)
+    .map((b) => b.id);
+  if (picks.length < 2) return state;
+  return {
+    ...state,
+    demoOverdueMarked: true,
+    briefs: state.briefs.map((b) => {
+      let i = picks.indexOf(b.id);
+      return i < 0 ? b : { ...b, demoLateDays: i + 1 };
+    }),
+  };
+}
+
 export function refreshDemoDeadlines(state, t = dateAt().slice(0, 10)) {
   let refresh = 'demo-day:' + t,
     open = (b) => b.stage !== 'closed' && b.stage !== 'completed',
@@ -2619,8 +2653,9 @@ export function refreshDemoDeadlines(state, t = dateAt().slice(0, 10)) {
         old = snapshots[key],
         currentRevision = b.revision?.content.deadline,
         shifted = shift ? move(b.deadline) : b.deadline,
-        deadline =
-          shifted && shifted.slice(0, 10) < t && /^\d{4}-\d\d-\d\d/.test(shifted)
+        deadline = b.demoLateDays
+          ? workdaysBefore(t, b.demoLateDays) + (b.deadline || '').slice(10)
+          : shifted && shifted.slice(0, 10) < t && /^\d{4}-\d\d-\d\d/.test(shifted)
             ? t + shifted.slice(10)
             : shifted,
         priorityDate = b.priorityDate && shift ? move(b.priorityDate) : b.priorityDate,
