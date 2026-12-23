@@ -15342,6 +15342,18 @@ export function purgedFn(e, t, n = 0) {
     : 'brief';
 }
 
+/**
+ * 23.12 · system rule: a "sent message" is only a message a person typed in one of the brief's chats
+ * (צ׳אט הבריף, a private chat or the quick chat). Automatic notices (brief-assignment, info notices,
+ * receipts, summaries' system lines), system updates, auto replies and assistant/internal lines never count.
+ */
+export function isChatMessage(brief, m) {
+  if (!m || m.system || m.card || m.autoReply || m.deletedAt || !m.text) return false;
+  if (m.channel === 'assistant' || m.channel === 'internal') return false;
+  const ch = purgedFn(brief, m);
+  return ch === 'brief' || ch.startsWith('p:') || ch.startsWith('q:');
+}
+
 export function helper_70(e) {
   return !e.system && !!e.summaryRef && !e.deletedAt;
 }

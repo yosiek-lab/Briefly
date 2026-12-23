@@ -96,6 +96,7 @@ import {
   helper_69,
   helper_33,
   purgedFn,
+  isChatMessage,
   helper_20,
   helper_68,
   helper_72,
@@ -20868,7 +20869,7 @@ export function Home() {
                   sent = data.briefs
                     .flatMap((b) =>
                       b.messages
-                        .filter((m) => m.author === persona && !m.system && !m.card && m.text && !hid.has('sent:' + m.id))
+                        .filter((m) => m.author === persona && isChatMessage(b, m) && !hid.has('sent:' + m.id))
                         .map((m) => ({ b, m })),
                     )
                     .sort((x, y) => Date.parse(y.m.time) - Date.parse(x.m.time))
