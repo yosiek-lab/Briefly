@@ -14324,6 +14324,13 @@ export function V2HoverMenu({
               let r = triggerRef.current.getBoundingClientRect();
               m.style.setProperty('top', r.top + 'px', 'important');
               m.style.setProperty('right', window.innerWidth - r.left + 36 + 'px', 'important');
+              // a transformed ancestor makes "fixed" relative to it: correct by the measured offset
+              let q = m.getBoundingClientRect(),
+                dy = q.top - r.top,
+                dx = q.right - (r.left - 36);
+              (dy || dx) &&
+                (m.style.setProperty('top', r.top - dy + 'px', 'important'),
+                m.style.setProperty('right', window.innerWidth - r.left + 36 + dx + 'px', 'important'));
             }
           }}
           className={'v2-hover-menu' + (pinned ? ' is-pinned' : '')}

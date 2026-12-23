@@ -262,7 +262,7 @@ html body .apl-head-actions { margin-inline-start: auto; }
 }
 /* base layer: earlier layer's !important wins over the nav rules in base.css */
 @layer app.base {
-  html body .app-shell.side-narrow .nav-sidebar .v2-nav-icons>.v2-menu-wrap:has(>.manager-scope-button.scope-person) { width: 77px !important; min-width: 77px !important; height: auto !important; min-height: 0 !important; margin-left: -10.5px !important; margin-right: -27.5px !important; align-self: auto !important; inset: auto !important; transform: none !important; translate: none !important; }
+  html body .app-shell.side-narrow .nav-sidebar .v2-nav-icons>.v2-menu-wrap:has(>.manager-scope-button.scope-person) { width: 77px !important; min-width: 77px !important; height: auto !important; min-height: 0 !important; margin-left: -10.5px !important; margin-right: -27.5px !important; align-self: auto !important; inset: auto !important; }
   /* managers: overview icon +10% (20 → 22) */
   html body .app-shell.side-narrow .nav-sidebar .v2-nav-icons .manager-scope-button.scope-all .fd-eye-circle { transform: scale(1.1); }
   /* on someone's desktop: their photo 22 with the grey ring, their name under it (Figma Top actions: Lead 22 + Name 11) */
