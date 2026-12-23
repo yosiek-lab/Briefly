@@ -1687,16 +1687,12 @@ export function VmSectionView({
     b = useRef(e),
     x = useRef(onApply);
   x.current = onApply;
+  // 23.12: no Cancel/Approve — every choice applies at once and stays when the menu closes
+  // (outside click, X or Esc). Reset (the ↺ tool) or a tag's × undo it.
   let S = (e) => {
-      (_(e), live && x.current(e));
+      (_(e), x.current(e));
     },
     C = () => {
-      if (live) {
-        let e = b.current;
-        x.current({
-          ...e,
-        });
-      }
       h(false);
     },
     w = useRef(C);
@@ -1778,7 +1774,7 @@ export function VmSectionView({
         </div>
       </div>
     ),
-    N = m && live ? b.current : e,
+    N = e,
     ee = (e, t) =>
       (e === 'sort' ? sortOptions : e === 'dept' ? deptOptions : statusOptions).find((e) => e.value === t)
         ?.label || t,
@@ -1875,7 +1871,7 @@ export function VmSectionView({
               <button
                 type="button"
                 className="vm-tool"
-                aria-label="סגירה בלי שינוי"
+                aria-label="סגירה"
                 title="סגירה"
                 onClick={C}
               >
@@ -1888,20 +1884,6 @@ export function VmSectionView({
             M(titles.dept || 'סוג הבריף', 'dept', deptOptions, (e) => deptCount(e, g.status))}
           {d.includes('status') &&
             M(titles.status || 'סטטוס', 'status', statusOptions, (e) => statusCount(e, g.dept))}
-          <div className="vm-footer">
-            <button type="button" className="vm-btn" onClick={C}>
-              ביטול
-            </button>
-            <button
-              type="button"
-              className="vm-btn is-primary"
-              onClick={() => {
-                (onApply(g), h(false));
-              }}
-            >
-              אישור
-            </button>
-          </div>
         </div>
       )}
     </div>
