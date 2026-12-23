@@ -229,3 +229,11 @@ html body .apl-head-actions { margin-inline-start: auto; }
     width: calc(100% - var(--bv2-list-gutter, 28px)) !important;
   }
 }
+
+/* 23.12: scheduling board — day tabs end on the cards' line (Figma Day tabs paddingLeft 27) */
+@layer app.overrides {
+  html body .app-shell .main-column .apl > :has(> .brief-day-navigation) > .brief-day-navigation {
+    margin-left: var(--bv2-list-gutter, 28px) !important;
+    width: calc(100% - var(--bv2-list-gutter, 28px)) !important;
+  }
+}
