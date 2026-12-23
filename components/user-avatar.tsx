@@ -324,12 +324,19 @@ export function changeFn(e, t) {
       },
       t = (e) => {
         e.key === 'Escape' && u(null);
+      },
+      // pills rendered through a portal (המספרים שלי) don't pass the nav's React click handler
+      k = (e) => {
+        e.target?.closest?.('[data-flyout] .fd-folder-pill') && window.setTimeout(() => u(null), 0);
       };
     return (
       document.addEventListener('pointerdown', e, true),
       document.addEventListener('keydown', t),
+      document.addEventListener('click', k, true),
       () => {
-        (document.removeEventListener('pointerdown', e, true), document.removeEventListener('keydown', t));
+        (document.removeEventListener('pointerdown', e, true),
+          document.removeEventListener('keydown', t),
+          document.removeEventListener('click', k, true));
       }
     );
   }, [o, s, l]);
@@ -379,6 +386,19 @@ export function changeFn(e, t) {
               Math.round(window.innerWidth - (side ? side.left : q.left) + 8) + 'px',
             ),
             u((k) => (k === n ? null : n)));
+          return;
+        }
+        // a page whose sub-pages live on the page itself (המספרים שלי): go there, then show its flyout
+        if (n === 'page' && t.hasAttribute('data-side-flyout')) {
+          let q = t.getBoundingClientRect(),
+            side = t.closest('[data-side-pin]')?.getBoundingClientRect();
+          (document.documentElement.style.setProperty('--fd-fly-top', Math.round(q.top - 6) + 'px'),
+            document.documentElement.style.setProperty(
+              '--fd-fly-right',
+              Math.round(window.innerWidth - (side ? side.left : q.left) + 8) + 'px',
+            ));
+          let open = l === 'page';
+          window.setTimeout(() => u(open ? null : 'page'), 0);
           return;
         }
         window.setTimeout(() => u(null), 0);

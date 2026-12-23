@@ -27752,6 +27752,7 @@ export function Home() {
                       title={rl}
                       aria-label={rl}
                       data-side-sub="page"
+                      data-side-flyout=""
                       aria-current={view === 'statistics' ? 'page' : void 0}
                       onClick={() => navigate('statistics')}
                     >
@@ -27763,6 +27764,8 @@ export function Home() {
                       id="personal-stats-topnav"
                       className="fd-side-folders fd-side-stats"
                       hidden={!!Bn && Bn !== 'page'}
+                      data-flyout={zn.collapsed && Bn === 'page' ? '' : void 0}
+                      data-flyout-title={rl}
                     />
                   )}
                 </div>

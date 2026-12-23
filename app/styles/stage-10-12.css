@@ -334,3 +334,9 @@ html body .apl-head-actions { margin-inline-start: auto; }
   html body .app-shell.side-narrow:not(.side-peek) .nav-sidebar .fd-side-folders[data-flyout] .fd-folder-pill > .fd-folder-count { order: 0 !important; margin: 0 auto 0 0 !important; }
   html body .app-shell.side-narrow:not(.side-peek) .nav-sidebar .fd-side-folders[data-flyout] .fd-folder-pill > .fd-folder-label { order: 1 !important; flex: none !important; margin: 0 !important; }
 }
+@layer app.base {
+  /* collapsed: inline sub-page groups never take room (their open/close animation made the icons jump) */
+  html body .app-shell.side-narrow:not(.side-peek) .nav-sidebar .fd-side-folders:not([data-flyout]) { display: none !important; }
+}
+/* no icon tooltip on top of an open side flyout */
+body:has(.app-shell.side-narrow [data-flyout]) .fd-icontip { display: none !important; }
