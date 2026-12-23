@@ -14316,7 +14316,7 @@ export function V2HoverMenu({
           ref={(m) => {
             menuRef.current = m;
             // A side menu (studio manager scope) escapes the nav's overflow: placed fixed, beside the nav, top on the button.
-            if (m && className.includes('scope-side') && triggerRef.current) {
+            if (m && (className.includes('scope-side') || (className.includes('manager-scope-button') && triggerRef.current?.closest('.side-narrow'))) && triggerRef.current) {
               let r = triggerRef.current.getBoundingClientRect();
               m.style.setProperty('top', r.top + 'px', 'important');
               m.style.setProperty('right', window.innerWidth - r.left + 36 + 'px', 'important');
@@ -15126,11 +15126,13 @@ export function roundLabel(b) {
   return `סבב ${b.round} · ${request}`;
 }
 
-export function FdScopeLabelView({ full, short }) {
+export function FdScopeLabelView({ full, short, narrow }) {
   return (
     <span className="fd-scope-label" title={full}>
       <span className="fd-scope-full">{full}</span>
       <span className="fd-scope-short">{short}</span>
+      {/* 23.12: collapsed side menu shows the person's full name under the photo (Figma Top actions · Name) */}
+      <span className="fd-scope-narrow">{narrow || full}</span>
     </span>
   );
 }
@@ -27463,6 +27465,7 @@ export function Home() {
                             : 'מבט על'
                         }
                         short={actingFor ? (USERS[actingFor]?.name || '').split(' ')[0] : 'מבט על'}
+                        narrow={actingFor ? USERS[actingFor]?.full : void 0}
                       />
                     </V2HoverMenu>
                   )}
