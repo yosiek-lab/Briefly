@@ -317,6 +317,22 @@ export function changeFn(e, t) {
       }
     );
   }, [s]);
+  useEffect(() => {
+    if (!o || s || !l) return;
+    let e = (e) => {
+        e.target?.closest?.('[data-side-pin]') || u(null);
+      },
+      t = (e) => {
+        e.key === 'Escape' && u(null);
+      };
+    return (
+      document.addEventListener('pointerdown', e, true),
+      document.addEventListener('keydown', t),
+      () => {
+        (document.removeEventListener('pointerdown', e, true), document.removeEventListener('keydown', t));
+      }
+    );
+  }, [o, s, l]);
   let p = useCallback(() => {
       (c(false), r(false));
       try {
@@ -351,7 +367,21 @@ export function changeFn(e, t) {
       let n = t.getAttribute('data-side-sub'),
         r = n !== null && n !== '' && n !== 'page';
       if (h) {
-        n !== null && (u(null), c(true));
+        // 23.12: collapsed side menu never opens by itself. An icon with sub-pages opens them in a
+        // flyout beside it (Figma Menu · Side flyout); any other click navigates and closes the flyout.
+        if (r) {
+          (e.stopPropagation(), e.preventDefault());
+          let q = t.getBoundingClientRect(),
+            side = t.closest('[data-side-pin]')?.getBoundingClientRect();
+          (document.documentElement.style.setProperty('--fd-fly-top', Math.round(q.top - 6) + 'px'),
+            document.documentElement.style.setProperty(
+              '--fd-fly-right',
+              Math.round(window.innerWidth - (side ? side.left : q.left) + 8) + 'px',
+            ),
+            u((k) => (k === n ? null : n)));
+          return;
+        }
+        window.setTimeout(() => u(null), 0);
         return;
       }
       if (s && r) {

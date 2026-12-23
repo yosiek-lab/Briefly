@@ -27570,6 +27570,8 @@ export function Home() {
                     className="fd-side-folders"
                     role="group"
                     aria-label="רשימות בריפים"
+                    data-flyout={zn.collapsed && Bn === 'briefs' ? '' : void 0}
+                    data-flyout-title={nl}
                   >
                     {briefFolders.map(([v, t, count]) => {
                       let r = t === 'קופה מהירה',
@@ -27627,6 +27629,8 @@ export function Home() {
                     <BackwardsView
                       open={!!(Bn ? Bn === 'team' : view.endsWith('-team') || view === 'planning' || xn)}
                       className="fd-side-folders fd-team-pages"
+                      data-flyout={zn.collapsed && Bn === 'team' ? '' : void 0}
+                      data-flyout-title="שיבוצים"
                     >
                       {[
                         [
@@ -27673,6 +27677,8 @@ export function Home() {
                   <BackwardsView
                     open={Bn ? Bn === 'calendar' : view === 'calendar'}
                     className="fd-side-folders fd-calendar-folders"
+                    data-flyout={zn.collapsed && Bn === 'calendar' ? '' : void 0}
+                    data-flyout-title="יומן"
                     role="group"
                     aria-label="סוג היומן"
                   >
@@ -27718,6 +27724,8 @@ export function Home() {
                   <BackwardsView
                     open={Bn ? Bn === 'closed' : view === 'closed'}
                     className="fd-side-folders"
+                    data-flyout={zn.collapsed && Bn === 'closed' ? '' : void 0}
+                    data-flyout-title="ארכיון"
                     role="group"
                     aria-label="ארכיון"
                   >
