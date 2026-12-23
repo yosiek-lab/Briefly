@@ -19249,6 +19249,20 @@ export function Home() {
         },
       ];
     },
+    // Managers' overview (Figma 10364:111899): the people the brief is assigned to, stacked as in the drawer.
+    rowOwners = (b) =>
+      isStudioManager && studioScope === 'all' && view === 'active'
+        ? Object.values(b.assignees)
+            .filter((e, i, a) => studioIds.has(e) && a.indexOf(e) === i)
+            .map((e) => ({ name: USERS[memberUser(e)]?.full || e, image: v2Photo(memberUser(e)) }))
+        : (isAccountManager && scopedAccount === 'all') || (myBriefs && trafficFilter === 'all')
+          ? helper_19(b).map((e) => ({
+              name: USERS[e.id]?.full || e.id,
+              image: v2Photo(e.id),
+            }))
+          : void 0,
+    // 23.12: the avatar slot is as wide as the largest stack in the whole view (all day tabs), so titles line up and don't move between tabs.
+    ownerSlot = Math.min(3, Math.max(1, ...Ji.map((b) => rowOwners(b)?.length || 0))),
     v2Card = (b, owner, order, displayIndex) => {
       let exp = expanded.includes(b.id),
         canSort = allowPriorityDrag && !!owner && canPlanMember(data, persona, b, owner, sharedTraffic),
@@ -19400,19 +19414,8 @@ export function Home() {
                 (trafficOthersFaded && briefTraffic(b) !== scopedTraffic) ||
                 (myBriefs && trafficFilter === 'all' && !helper_20(b, persona))
               }
-              owners={
-                // Managers' overview (Figma 10364:111899): the people the brief is assigned to, stacked as in the drawer.
-                isStudioManager && studioScope === 'all' && view === 'active'
-                  ? Object.values(b.assignees)
-                      .filter((e, i, a) => studioIds.has(e) && a.indexOf(e) === i)
-                      .map((e) => ({ name: USERS[memberUser(e)]?.full || e, image: v2Photo(memberUser(e)) }))
-                  : (isAccountManager && scopedAccount === 'all') || (myBriefs && trafficFilter === 'all')
-                    ? helper_19(b).map((e) => ({
-                        name: USERS[e.id]?.full || e.id,
-                        image: v2Photo(e.id),
-                      }))
-                    : void 0
-              }
+              owners={rowOwners(b)}
+              ownerSlot={ownerSlot}
               check={
                 fa && wn
                   ? {

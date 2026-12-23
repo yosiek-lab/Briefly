@@ -201,7 +201,11 @@ html body .apl-head-actions { margin-inline-start: auto; }
 /* Managers' overview rows (Figma Brief row · Owner slot, 10.12): up to 3 stacked 20px avatars, first on top,
    in a fixed 48px slot so the brief names always start at the same point. */
 @layer app.overrides {
-  html body .bv2 .bv2-row-owner { width: 48px !important; flex: none !important; display: inline-flex !important; justify-content: flex-start !important; align-items: center; margin-inline-end: 10px; }
+  html body .bv2 .bv2-row-owner { width: 20px !important; flex: none !important; display: inline-flex !important; justify-content: flex-start !important; align-items: center; margin-inline-end: 4px; }
+  /* number sits right next to the avatars (8px), the "00." sizer still keeps the client names aligned */
+  html body .bv2 .bv2-row-brief:has(.bv2-row-owner) .bv2-row-number-text { justify-self: start !important; }
+  html body .bv2 .bv2-row-owners[data-slot="2"] { width: 34px !important; }
+  html body .bv2 .bv2-row-owners[data-slot="3"] { width: 48px !important; }
   html body .bv2 .bv2-row-owner .bv2-avatar[data-size=row] { --bv2-avatar-size: 20px; position: relative; }
   /* 23.12: every photo in a stack keeps its grey outline; the white 0.8px separator sits outside it (Figma: grey stroke + white spread). */
   html body .bv2 :is(.bv2-row-owners, .bv2-drawer-avatars) .bv2-avatar { box-shadow: 0 0 0 var(--v2-stroke-avatar-ring, 1px) var(--v2-color-avatar-ring, #666), 0 0 0 calc(var(--v2-stroke-avatar-ring, 1px) + .8px) #fff !important; }

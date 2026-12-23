@@ -574,6 +574,7 @@ export function BriefRow({
   hollow,
   check,
   owners,
+  ownerSlot = 1,
   more,
 }) {
   let all = [...icons];
@@ -665,6 +666,7 @@ export function BriefRow({
             )}
             {!owner && owners && owners.length > 0 && (
               <span
+                data-slot={Math.min(3, Math.max(ownerSlot, Math.min(3, owners.length)))}
                 className="bv2-row-owner bv2-row-owners"
                 data-icontip={helper_113(owners.map((e) => e.name))}
                 aria-label={owners.map((e) => e.name).join(', ')}
