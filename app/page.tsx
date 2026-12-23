@@ -20922,6 +20922,8 @@ export function Home() {
                           {open && (
                             <div className="attention-unfold">
                               <p>{mixed(messageBody(m))}</p>
+                              {/* 23.12: sent message opens in the brief chat, like incoming (Figma Message card State=Sent open) */}
+                              <ReplyInput readOnly onSend={() => {}} onView={() => O({ id: b.id, focus: m.id })} />
                             </div>
                           )}
                         </div>
