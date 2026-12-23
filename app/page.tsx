@@ -14321,16 +14321,19 @@ export function V2HoverMenu({
             menuRef.current = m;
             // A side menu (studio manager scope) escapes the nav's overflow: placed fixed, beside the nav, top on the button.
             if (m && (className.includes('scope-side') || (className.includes('manager-scope-button') && triggerRef.current?.closest('.side-narrow'))) && triggerRef.current) {
-              let r = triggerRef.current.getBoundingClientRect();
+              let r = triggerRef.current.getBoundingClientRect(),
+                // collapsed bar: 8px from the bar's edge, like the side flyouts; otherwise 36px from the button
+                bar = triggerRef.current.closest('.side-narrow [data-side-pin]')?.getBoundingClientRect(),
+                edge = bar ? bar.left - 8 : r.left - 36;
               m.style.setProperty('top', r.top + 'px', 'important');
-              m.style.setProperty('right', window.innerWidth - r.left + 36 + 'px', 'important');
+              m.style.setProperty('right', window.innerWidth - edge + 'px', 'important');
               // a transformed ancestor makes "fixed" relative to it: correct by the measured offset
               let q = m.getBoundingClientRect(),
                 dy = q.top - r.top,
-                dx = q.right - (r.left - 36);
+                dx = q.right - edge;
               (dy || dx) &&
                 (m.style.setProperty('top', r.top - dy + 'px', 'important'),
-                m.style.setProperty('right', window.innerWidth - r.left + 36 + dx + 'px', 'important'));
+                m.style.setProperty('right', window.innerWidth - edge + dx + 'px', 'important'));
             }
           }}
           className={'v2-hover-menu' + (pinned ? ' is-pinned' : '')}
