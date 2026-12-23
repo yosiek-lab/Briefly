@@ -211,3 +211,9 @@ html body .apl-head-actions { margin-inline-start: auto; }
   html body .bv2 :is(.bv2-row-owners, .bv2-drawer-avatars) .bv2-avatar:nth-child(2) { z-index: 2; position: relative; }
   html body .bv2 :is(.bv2-row-owners, .bv2-drawer-avatars) .bv2-avatar:nth-child(3) { z-index: 1; position: relative; }
 }
+
+/* 23.12: containers that clip (overflow hidden, for "…") get a small inner padding around avatars,
+   balanced by a negative margin, so an avatar's outline is never cut and the layout doesn't move. */
+@layer app.overrides {
+  html body .bv2 .bv2-row-brief:has(.bv2-avatar) { padding-block: 3px !important; margin-block: -3px !important; padding-inline-start: 3px !important; margin-inline-start: -3px !important; }
+}
