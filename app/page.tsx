@@ -13933,6 +13933,11 @@ export function DesignIcon({ name: name, className = '' }) {
 
 export const BRIEF_TITLE_MAX = 40;
 
+// 23.12: by deadline the dashboard uses the same work-day columns as by priority ("באיחור" first, only when there is something late).
+export function deadlineDay(deadline) {
+  return deadline.slice(0, 10) < dateAt().slice(0, 10) ? 'באיחור' : planDay(deadline);
+}
+export const DAY_ORDER = ['באיחור', ...PLAN_DAYS.slice(0, -1), 'מחר', 'מחרתיים', 'בהמשך'];
 export function pastDeadlineDay(deadline) {
   return (
     !!deadline &&
@@ -15718,7 +15723,7 @@ export function Home() {
       target &&
         setBriefDay(
           group === 'deadline'
-            ? dayGroup(target.deadline)
+            ? deadlineDay(target.deadline)
             : planBucketRef.current
               ? planBucketRef.current(target)
               : sharedPlanDay(target),
@@ -16976,11 +16981,11 @@ export function Home() {
               ? USERS[briefTraffic(b)].full
               : isWorker
                 ? group === 'deadline'
-                  ? dayGroup(b.deadline)
+                  ? deadlineDay(b.deadline)
                   : planBucket(b)
                 : missingAssignment && (group === 'priority' || group === 'deadline')
                   ? group === 'deadline'
-                    ? dayGroup(b.deadline)
+                    ? deadlineDay(b.deadline)
                     : pastDeadlineDay(b.deadline)
                       ? 'היום'
                       : sharedPlanDay(b)
@@ -16998,7 +17003,7 @@ export function Home() {
                           : priorityMode
                             ? planBucket(b)
                             : group === 'deadline' && view !== 'done'
-                              ? dayGroup(b.deadline)
+                              ? deadlineDay(b.deadline)
                               : view === 'active'
                                 ? 'לפי עדיפות'
                                 : view === 'pending'
@@ -17010,11 +17015,13 @@ export function Home() {
                                     : 'ארכיון';
     (groups[name] ??= []).push(b);
   }
-  let listDays = group === 'priority' ? PLAN_DAYS : PRIORITY_BUCKETS;
+  // A fixed grid of 6 columns: 5 work days + "בהמשך"; by deadline, when something is late, "באיחור" + 4 days + "בהמשך".
+  let hasLate = !!groups.באיחור?.length,
+    listDays = group === 'deadline' && hasLate ? [...PLAN_DAYS.slice(0, 4), 'בהמשך'] : PLAN_DAYS;
+  if (dayNavigation && group === 'deadline' && hasLate && groups[PLAN_DAYS[4]]?.length)
+    ((groups.בהמשך = [...groups[PLAN_DAYS[4]], ...(groups.בהמשך || [])]), delete groups[PLAN_DAYS[4]]);
   if (dayNavigation) for (let bucket of listDays) groups[bucket] ??= [];
-  let Ca = group === 'deadline';
-  dayNavigation && Ca && (groups.באיחור ??= []);
-  let dayOptions = [...(Ca || groups.באיחור?.length || briefDay === 'באיחור' ? ['באיחור'] : []), ...listDays],
+  let dayOptions = [...(hasLate ? ['באיחור'] : []), ...listDays],
     Ta =
       (dayNavigation && search.trim() && trafficBriefVisibility !== search && !groups[briefDay]?.length
         ? dayOptions.find((e) => groups[e]?.length)
@@ -26253,8 +26260,7 @@ export function Home() {
                           group === 'member' && !isWorker
                             ? Number(memberCategory(e) === 'סטודיו') - Number(memberCategory(b) === 'סטודיו')
                             : isWorker || group === 'deadline' || priorityMode
-                              ? ['באיחור', 'היום', 'מחר', 'מחרתיים', 'בהמשך'].indexOf(e) -
-                                ['באיחור', 'היום', 'מחר', 'מחרתיים', 'בהמשך'].indexOf(b)
+                              ? DAY_ORDER.indexOf(e) - DAY_ORDER.indexOf(b)
                               : 0,
                         )
                         .map(([e, items], index, orderedGroups) => {

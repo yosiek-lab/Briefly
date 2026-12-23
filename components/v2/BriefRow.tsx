@@ -661,18 +661,17 @@ export function BriefRow({
           <div className="bv2-row-brief">
             {owner && (
               <span className="bv2-row-owner">
-                <Avatar name={owner.name} image={owner.image} size="row" />
+                <Avatar name={owner.name} image={owner.image} size="row" tip />
               </span>
             )}
             {!owner && owners && owners.length > 0 && (
               <span
                 data-slot={Math.min(3, Math.max(ownerSlot, Math.min(3, owners.length)))}
                 className="bv2-row-owner bv2-row-owners"
-                data-icontip={helper_113(owners.map((e) => e.name))}
                 aria-label={owners.map((e) => e.name).join(', ')}
               >
                 {owners.slice(0, 3).map((e, t) => (
-                  <Avatar key={e.name + t} name={e.name} image={e.image} size="row" />
+                  <Avatar key={e.name + t} name={e.name} image={e.image} size="row" tip />
                 ))}
               </span>
             )}

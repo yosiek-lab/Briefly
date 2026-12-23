@@ -9,7 +9,7 @@ export const initials = (name) =>
     .slice(0, 2)
     .join('');
 
-export function Avatar({ name: name, image: image, size = 'sm', ring = 'default', className: className }) {
+export function Avatar({ name: name, image: image, size = 'sm', ring = 'default', className: className, tip = false }) {
   let img = null;
   if (typeof image == 'string') img = <img src={image} alt="" draggable={false} />;
   else if (image) {
@@ -29,7 +29,8 @@ export function Avatar({ name: name, image: image, size = 'sm', ring = 'default'
       data-ring={ring}
       role="img"
       aria-label={name}
-      title={name}
+      title={tip ? void 0 : name}
+      data-icontip={tip ? name : void 0}
       data-person={name === 'טרם שובץ' ? void 0 : name}
     >
       {img ??
