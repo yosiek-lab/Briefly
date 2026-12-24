@@ -397,6 +397,36 @@
     padding-block:0;
     display:flex;
   }
+  html body .nsf .nsv-m .nsv-people {
+    white-space:normal;
+    direction:rtl;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:8px;
+    padding:12px 16px;
+    display:flex;
+  }
+  html body .nsf .nsv-m .nsv-person {
+    box-sizing:border-box;
+    letter-spacing:-.02em;
+    color:#666;
+    white-space:nowrap;
+    background:#fff;
+    border-radius:10px;
+    flex:none;
+    align-items:center;
+    gap:8px;
+    height:38px;
+    padding:0 12px;
+    font:400 15px/20px Polin,Arial,sans-serif;
+    display:inline-flex;
+  }
+  html body .nsf .nsv-m .nsv-person>:first-child {
+    border-radius:50%;
+    flex:none;
+    width:30px!important;
+    height:30px!important;
+  }
   html body .nsf .nsv-m .nsv-row-text {
     text-overflow:ellipsis;
     flex:auto;

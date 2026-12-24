@@ -1287,8 +1287,20 @@ export function NsfSecView({ data, onClose, onApprove, onChanges, onEdit, onFold
                   </div>,
                 )
               : null}
-            {data.informed.length > 0 &&
-              _('מכותבים לידיעה', <p className="nsv-plain">{data.informed.join(' · ')}</p>)}
+            {data.informedPeople?.length
+              ? _(
+                  'מכותבים לידיעה',
+                  <div className="nsv-box nsv-people">
+                    {data.informedPeople.map((e) => (
+                      <span key={e.id} className="nsv-person" title={e.label}>
+                        <UserAvatar id={e.id} name={e.name} />
+                        <span>{mixed(e.label)}</span>
+                      </span>
+                    ))}
+                  </div>,
+                )
+              : data.informed.length > 0 &&
+                _('מכותבים לידיעה', <p className="nsv-plain">{data.informed.join(' · ')}</p>)}
             {data.changesNote && (
               <section className="nsf-sec">
                 <h3>
@@ -1328,7 +1340,7 @@ export function NsfSecView({ data, onClose, onApprove, onChanges, onEdit, onFold
                       </button>
                     )}
                     <button type="button" className="nsf-btn is-primary" onClick={onApprove}>
-                      אישור התוצרים
+                      {data.approveLabel || 'אישור התוצרים'}
                     </button>
                   </>
                 ) : (

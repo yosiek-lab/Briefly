@@ -2623,6 +2623,50 @@ export function ensureOverdueExamples(state) {
   };
 }
 
+export function ensureSummaryExamples(state) {
+  if (state.demoSummaryMarked) return state;
+  let next = state,
+    made = {},
+    perAccount = { account: 2 },
+    notes = [
+      ['מצרף את הסקיצות. הנבחרת מסומנת בקובץ, אשמח להערות עד מחר בצהריים.', 'פותח הכיוון החזותי, הוכנו שתי סקיצות ונבדקו היררכיית הכותרות והצבעוניות.'],
+      ['סיימתי את הסבב. עברתי על כל ההערות מהפגישה, אשמח שתעברי לפני שליחה ללקוח.', 'עודכנו הטקסטים לפי ההערות, הותאמו הגדלים לכל הפורמטים והוכנו קבצים סופיים.'],
+      ['הכל מוכן מצידי. הקבצים בתיקייה, תגידי אם צריך עוד משהו.', 'הוכנו שלוש חלופות, נבחרה אחת והותאמה לכל המידות.'],
+    ],
+    k = 0;
+  for (let b of state.briefs) {
+    let acc = briefAccount(b),
+      cap = perAccount[acc] ?? (Object.keys(made).filter((a) => a !== 'account').length < 1 || made[acc] ? 1 : 0);
+    if ((made[acc] || 0) >= cap) continue;
+    if (b.stage !== 'active' || b.frozen || b.splitIds?.length || b.demoLateDays) continue;
+    let role = b.roles.find(
+      (r) =>
+        b.assignees[r] &&
+        roleStatus(b, r) === 'working' &&
+        !summaryApprover(next, b, b.assignees[r], r).length &&
+        !(b.memberSummaries || []).some((s) => s.role === r && s.round === b.round),
+    );
+    if (!role) continue;
+    let [note, performed] = notes[k % notes.length];
+    try {
+      next = sendMemberSummary(next, b.id, b.assignees[role], role, {
+        note: note,
+        performed: performed,
+        sent: '',
+        links: ['Sketches.pdf', 'Final.zip', 'Layouts.pdf'][k % 3],
+        info: b.roles
+          .filter((r) => r !== role && b.assignees[r])
+          .map((r) => memberUser(b.assignees[r]))
+          .slice(0, 1),
+      });
+      made[acc] = (made[acc] || 0) + 1;
+      k++;
+    } catch {}
+    if ((made.account || 0) >= 2 && Object.keys(made).length >= 2) break;
+  }
+  return { ...next, demoSummaryMarked: true };
+}
+
 export function refreshDemoDeadlines(state, t = dateAt().slice(0, 10)) {
   let refresh = 'demo-day:' + t,
     open = (b) => b.stage !== 'closed' && b.stage !== 'completed',

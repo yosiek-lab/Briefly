@@ -98,6 +98,7 @@ import {
   purgedFn,
   isChatMessage,
   ensureOverdueExamples,
+  ensureSummaryExamples,
   helper_20,
   helper_68,
   helper_72,
@@ -15902,8 +15903,8 @@ export function Home() {
             parsed.storySeed &&
             Array.isArray(parsed.briefs) &&
             Array.isArray(parsed.members)
-              ? ensureOverdueExamples(grpMintFn(archiveLinkFn(helper_23(parsed))))
-              : ensureOverdueExamples(grpMintFn(archiveLinkFn(storyFn())));
+              ? ensureSummaryExamples(ensureOverdueExamples(grpMintFn(archiveLinkFn(helper_23(parsed)))))
+              : ensureSummaryExamples(ensureOverdueExamples(grpMintFn(archiveLinkFn(storyFn()))));
         setData(loaded);
         let r = routeParams().get('user');
         if (r && loaded.organization?.users.some((e) => e.id === r && e.active)) {
@@ -33668,6 +33669,14 @@ export function PendingView({
         return t ? `${t.name}, ${roleLabel(t.role)}` : D(e);
       })
       .filter(Boolean),
+    P = (_?.info || [])
+      .filter((t) => t !== briefTraffic(brief))
+      .map((e) => {
+        let t = members.find((t) => memberUser(t.id) === e);
+        return t ? { id: e, name: t.name, label: `${t.name}, ${roleLabel(t.role)}` } : D(e) ? { id: e, name: D(e), label: D(e) } : null;
+      })
+      .filter(Boolean),
+    sm = !!h && !h.summaryRef?.approval && !!viewer && viewer === briefAccount(brief),
     k = _?.sentAt || _?.savedAt,
     A = k ? new Date(k) : null,
     j = [
@@ -33685,12 +33694,15 @@ export function PendingView({
     <NsfSecView
       host={host}
       data={{
-        title: `הודעת סיום · ${S}, ${helper_55(S, role)}`,
+        title: `${sm ? 'סיכום ביצוע' : 'הודעת סיום'} · ${S}, ${helper_55(S, role)}`,
+        summaryMode: sm,
+        approveLabel: sm ? 'אישור תוצרים' : void 0,
+        informedPeople: sm ? P : void 0,
         sub: j,
         client: brief.client,
         logo: CLIENT_LOGOS[brief.client],
         noteTitle: 'הודעה ל' + C.split(' ')[0],
-        note: _.note,
+        note: sm ? void 0 : _.note,
         performed: _.performed,
         figma: _.figma || draftFn_2(brief),
         folder: true,
@@ -33717,12 +33729,13 @@ export function PendingView({
           .filter(Boolean),
         informed: O,
         route: `נשלח ל${C}, ${genderRole(C, 'תקציבאי/ת')}${k ? ' · ' + E(k) : ''}. ${M}`,
-        approverRoute:
-          h && !h.summaryRef?.approval
+        approverRoute: sm
+          ? `אחרי האישור ${w} מהטראפיק ${isFemaleName(w) ? 'מקבלת' : 'מקבל'} עדכון.`
+          : h && !h.summaryRef?.approval
             ? `נשלח אליך${k ? ' · ' + E(k) : ''}. אחרי האישור ${w} מהטראפיק ${isFemaleName(w) ? 'מקבלת' : 'מקבל'} עדכון.`
             : `אחרי האישור ההודעה תגיע ל${C}. ${w} מהטראפיק ${isFemaleName(w) ? 'מקבלת' : 'מקבל'} עדכון.`,
         approval:
-          _.approval?.status === 'pending'
+          !sm && _.approval?.status === 'pending'
             ? [
                 ...helper_66(_)
                   .filter((e) => e.status === 'pending')
